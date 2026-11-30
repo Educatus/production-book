@@ -1,0 +1,52 @@
+[
+  {
+    "objectID": "Chapters/Ch_Manual_Assy_Lines.html",
+    "href": "Chapters/Ch_Manual_Assy_Lines.html",
+    "title": "2  Manual Assembly Lines",
+    "section": "",
+    "text": "2.1 What is a manual assembly line?\nThis is the chapter for manual assembly lines.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Manual Assembly Lines</span>"
+    ]
+  },
+  {
+    "objectID": "Chapters/Ch_Manual_Assy_Lines.html#what-are-the-types-of-products-and-volumes-to-mak-ein-a-manual-assembly-lines",
+    "href": "Chapters/Ch_Manual_Assy_Lines.html#what-are-the-types-of-products-and-volumes-to-mak-ein-a-manual-assembly-lines",
+    "title": "2  Manual Assembly Lines",
+    "section": "2.2 What are the types of products and volumes to mak ein a manual assembly lines",
+    "text": "2.2 What are the types of products and volumes to mak ein a manual assembly lines",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Manual Assembly Lines</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html",
+    "href": "intro.html",
+    "title": "1  Introduction",
+    "section": "",
+    "text": "This is a book created from markdown and executable code.\nSee Knuth (1984) for additional discussion of literate programming.\n\n\n\n\nKnuth, Donald E. 1984. “Literate Programming.” Comput. J. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "summary.html",
+    "href": "summary.html",
+    "title": "3  Summary",
+    "section": "",
+    "text": "In summary, this book has no content whatsoever.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Summary</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Knuth, Donald E. 1984. “Literate Programming.” Comput.\nJ. (USA) 27 (2): 97–111. https://doi.org/10.1093/comjnl/27.2.97.",
+    "crumbs": [
+      "References"
+    ]
+  }
+]
