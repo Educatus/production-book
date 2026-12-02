@@ -1,27 +1,71 @@
 project:
   type: book
+  output-dir: _book
+
+lang: en
 
 book:
   title: "Integrated Production Systems"
   author: "Dr. Ernesto Garcia"
   date: "11/30/2026"
+  site-url: https://Educatus.github.io/Production-Book/
+  repo-url: https://github.com/Educatus/Production-Book
+  repo-actions: [issue]
+  downloads: [pdf]
+  search: true
+  page-navigation: true
   chapters:
     - index.qmd
     - intro.qmd
+    - Chapters/Ch_OEE.qmd
     - Chapters/Ch_Manual_Assy_Lines.qmd
+    - Chapters/Ch_Manufacturing_System_Metrics_New.qmd
     - summary.qmd
     - references.qmd
-    
 
 bibliography: references.bib
+
+execute:
+  freeze: auto
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      light: [united, styles/custom.scss]
+      dark: [darkly, styles/custom.scss]
+    mainfont: "Source Serif 4"
+    monofont: "JetBrains Mono"
+    include-in-header:
+      text: |
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono&display=swap">
+    html-math-method: mathjax
+    toc-depth: 2
+    number-sections: true
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    lightbox: true
+    code-copy: true
+
   pdf:
-    documentclass: scrreprt
-
-
-
+    documentclass: scrbook
+    classoption: [fontsize=10.5pt]
+    geometry:
+      - paperwidth=6.25in
+      - paperheight=9.5in
+      - inner=0.8in
+      - outer=0.65in
+      - top=0.75in
+      - bottom=0.75in
+    pdf-engine: lualatex
+    mainfont: "Libertinus Serif"
+    sansfont: "Libertinus Sans"
+    mathfont: "Libertinus Math"
+    monofont: "JetBrains Mono"
+    monofontoptions:
+      - Scale=0.85
+    toc-depth: 2
+    number-sections: true
+    fig-cap-location: bottom
+    tbl-cap-location: top

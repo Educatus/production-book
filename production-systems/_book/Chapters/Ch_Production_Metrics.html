@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Manufacturing-system measures: formal and plain-language definitions – Integrated Production Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Chapters/Ch_Manufacturing_System_Metrics.html" rel="next">
+<link href="../Chapters/Ch_Manual_Assy_Lines.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b4e0b1e3f832ff7edd43e226d1ee3942.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Source+Sans+3:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Production_Metrics.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing-system measures: formal and plain-language definitions</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Integrated Production Systems</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Educatus/Production-Book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="../Integrated-Production-Systems.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Production_Metrics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing-system measures: formal and plain-language definitions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manufacturing_System_Metrics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#scope-and-notation" id="toc-scope-and-notation" class="nav-link active" data-scroll-target="#scope-and-notation"><span class="header-section-number">3.1</span> 1. Scope and notation</a></li>
+  <li><a href="#definitions" id="toc-definitions" class="nav-link" data-scroll-target="#definitions"><span class="header-section-number">4</span> 2. Definitions</a>
+  <ul class="collapse">
+  <li><a href="#cycle-time" id="toc-cycle-time" class="nav-link" data-scroll-target="#cycle-time"><span class="header-section-number">4.1</span> 2.1 Cycle time</a></li>
+  <li><a href="#production-rate" id="toc-production-rate" class="nav-link" data-scroll-target="#production-rate"><span class="header-section-number">4.2</span> 2.2 Production rate</a></li>
+  <li><a href="#production-time" id="toc-production-time" class="nav-link" data-scroll-target="#production-time"><span class="header-section-number">4.3</span> 2.3 Production time</a></li>
+  <li><a href="#availability" id="toc-availability" class="nav-link" data-scroll-target="#availability"><span class="header-section-number">4.4</span> 2.4 Availability</a></li>
+  <li><a href="#mean-time-to-failure-mttf" id="toc-mean-time-to-failure-mttf" class="nav-link" data-scroll-target="#mean-time-to-failure-mttf"><span class="header-section-number">4.5</span> 2.5 Mean time to failure — MTTF</a></li>
+  <li><a href="#mean-time-to-repair-mttr" id="toc-mean-time-to-repair-mttr" class="nav-link" data-scroll-target="#mean-time-to-repair-mttr"><span class="header-section-number">4.6</span> 2.6 Mean time to repair — MTTR</a></li>
+  <li><a href="#workload" id="toc-workload" class="nav-link" data-scroll-target="#workload"><span class="header-section-number">4.7</span> 2.7 Workload</a></li>
+  <li><a href="#production-capacity" id="toc-production-capacity" class="nav-link" data-scroll-target="#production-capacity"><span class="header-section-number">4.8</span> 2.8 Production capacity</a></li>
+  <li><a href="#manufacturing-lead-time" id="toc-manufacturing-lead-time" class="nav-link" data-scroll-target="#manufacturing-lead-time"><span class="header-section-number">4.9</span> 2.9 Manufacturing lead time</a></li>
+  <li><a href="#work-in-progress-wip" id="toc-work-in-progress-wip" class="nav-link" data-scroll-target="#work-in-progress-wip"><span class="header-section-number">4.10</span> 2.10 Work in progress — WIP</a></li>
+  </ul></li>
+  <li><a href="#applying-the-measures-to-different-production-systems" id="toc-applying-the-measures-to-different-production-systems" class="nav-link" data-scroll-target="#applying-the-measures-to-different-production-systems"><span class="header-section-number">5</span> 3. Applying the measures to different production systems</a>
+  <ul class="collapse">
+  <li><a href="#job-shop" id="toc-job-shop" class="nav-link" data-scroll-target="#job-shop"><span class="header-section-number">5.1</span> 3.1 Job shop</a></li>
+  <li><a href="#batch-production" id="toc-batch-production" class="nav-link" data-scroll-target="#batch-production"><span class="header-section-number">5.2</span> 3.2 Batch production</a></li>
+  <li><a href="#assembly-line" id="toc-assembly-line" class="nav-link" data-scroll-target="#assembly-line"><span class="header-section-number">5.3</span> 3.3 Assembly line</a></li>
+  <li><a href="#continuous-production" id="toc-continuous-production" class="nav-link" data-scroll-target="#continuous-production"><span class="header-section-number">5.4</span> 3.4 Continuous production</a></li>
+  </ul></li>
+  <li><a href="#summary-comparison" id="toc-summary-comparison" class="nav-link" data-scroll-target="#summary-comparison"><span class="header-section-number">6</span> 4. Summary comparison</a></li>
+  <li><a href="#essential-cautions" id="toc-essential-cautions" class="nav-link" data-scroll-target="#essential-cautions"><span class="header-section-number">7</span> 5. Essential cautions</a></li>
+  <li><a href="#peer-reviewed-references" id="toc-peer-reviewed-references" class="nav-link" data-scroll-target="#peer-reviewed-references"><span class="header-section-number">8</span> 6. Peer-reviewed references</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing-system measures: formal and plain-language definitions</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="scope-and-notation" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="scope-and-notation"><span class="header-section-number">3.1</span> 1. Scope and notation</h2>
+<p>The attached diagram uses <strong>“Workshop”</strong>; the standard term used below is <strong>job shop</strong>.</p>
+<p>To prevent a common terminology problem, this answer uses:</p>
+<ul>
+<li><strong>Cycle time (C):</strong> time between successive completed good units.</li>
+<li><strong>Manufacturing lead time (T_{</strong>}): time one particular order or unit spends in the production system.</li>
+<li><strong>Production time (T_{</strong>}): elapsed time required to produce a specified order or quantity.</li>
+</ul>
+<p>Some publications use “cycle time” to mean lead time or flow time. Therefore, every calculation should explicitly state which definition is being used.</p>
+<section id="general-notation" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="general-notation"><span class="header-section-number">3.1.1</span> General notation</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(H\)</span></td>
+<td>observation or planning horizon, such as 480 min/shift</td>
+</tr>
+<tr class="even">
+<td>(N_g(H))</td>
+<td>number of good units completed during (H)</td>
+</tr>
+<tr class="odd">
+<td>(Q)</td>
+<td>required quantity of good units</td>
+</tr>
+<tr class="even">
+<td>(R)</td>
+<td>production or throughput rate</td>
+</tr>
+<tr class="odd">
+<td>(C)</td>
+<td>output cycle time</td>
+</tr>
+<tr class="even">
+<td>(A)</td>
+<td>availability</td>
+</tr>
+<tr class="odd">
+<td>(y)</td>
+<td>good-unit yield, (0y)</td>
+</tr>
+<tr class="even">
+<td>(p)</td>
+<td>processing time per unit</td>
+</tr>
+<tr class="odd">
+<td>(s)</td>
+<td>setup time</td>
+</tr>
+<tr class="even">
+<td>(B)</td>
+<td>batch size</td>
+</tr>
+<tr class="odd">
+<td>(m_k)</td>
+<td>number of parallel machines at work center (k)</td>
+</tr>
+<tr class="even">
+<td>(I(t))</td>
+<td>WIP at time (t)</td>
+</tr>
+</tbody>
+</table>
+<p>Unless otherwise stated, rates are <strong>good-output rates</strong>, and capacity formulas are expected values under stable operating conditions.</p>
+<hr>
+</section>
+</section>
+<section id="definitions" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> 2. Definitions</h1>
+<section id="cycle-time" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="cycle-time"><span class="header-section-number">4.1</span> 2.1 Cycle time</h2>
+<section id="formal-mathematical-definition" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="formal-mathematical-definition"><span class="header-section-number">4.1.1</span> Formal mathematical definition</h3>
+<p>If completed good units leave the system at times (d_1,d_2,,d_n), the observed average output cycle time is</p>
+<p>[ C=^{n}(d_i-d*{i-1}) =. ]</p>
+<p>For a stable production system over a sufficiently long period,</p>
+<p>[ C=_{H} =. ]</p>
+<p>Thus,</p>
+<p>[ ]</p>
+<p>provided that (C) and (R) refer to the same product, output boundary and time basis.</p>
+</section>
+<section id="layman-definition" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="layman-definition"><span class="header-section-number">4.1.2</span> Layman definition</h3>
+<p><strong>Cycle time tells us how often the factory finishes another good unit.</strong></p>
+<p>If one finished product leaves the line every two minutes, the output cycle time is two minutes per unit.</p>
+</section>
+<section id="important-distinction" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="important-distinction"><span class="header-section-number">4.1.3</span> Important distinction</h3>
+<p>The processing time of one product may be 20 minutes while the cycle time is only two minutes because several units can be processed simultaneously at different stations.</p>
+<hr>
+</section>
+</section>
+<section id="production-rate" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="production-rate"><span class="header-section-number">4.2</span> 2.2 Production rate</h2>
+<section id="formal-mathematical-definition-1" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="formal-mathematical-definition-1"><span class="header-section-number">4.2.1</span> Formal mathematical definition</h3>
+<p>The average good-output rate over period (H) is</p>
+<p>[ R(H)=. ]</p>
+<p>Its long-run value is</p>
+<p>[ R=_{H}. ]</p>
+<p>Typical units are:</p>
+<ul>
+<li>parts/hour;</li>
+<li>batches/day;</li>
+<li>automobiles/shift;</li>
+<li>kilograms/hour;</li>
+<li>liters/minute.</li>
+</ul>
+<p>If the input or gross rate is (R_{}), yield is (y), and availability is (A), a basic approximation is</p>
+<p>[ R_{}A,y,R_{}. ]</p>
+</section>
+<section id="layman-definition-1" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="layman-definition-1"><span class="header-section-number">4.2.2</span> Layman definition</h3>
+<p><strong>Production rate tells us how much good product the system produces during a given amount of time.</strong></p>
+<p>For example, 30 good parts per hour is a production rate.</p>
+<hr>
+</section>
+</section>
+<section id="production-time" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="production-time"><span class="header-section-number">4.3</span> 2.3 Production time</h2>
+<p>Because “production time” has several meanings, it should always be attached to a defined order or quantity.</p>
+<section id="formal-mathematical-definition-2" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="formal-mathematical-definition-2"><span class="header-section-number">4.3.1</span> Formal mathematical definition</h3>
+<p>For an order containing a set of jobs (J_Q), production time is the elapsed time from the beginning of the first production activity to completion of the final good unit:</p>
+<p>[ T_{}(Q) = C_j - S_j, ]</p>
+<p>where (S_j) and (C_j) are the starting and completion times of job (j).</p>
+<p>This is closely related to the scheduling concept of <strong>makespan</strong>.</p>
+<p>For a simple system that immediately produces at constant good rate (R),</p>
+<p>[ T_{}(Q). ]</p>
+<p>If setup and startup time are required,</p>
+<p>[ T_{}(Q) T_{}+. ]</p>
+</section>
+<section id="layman-definition-2" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="layman-definition-2"><span class="header-section-number">4.3.2</span> Layman definition</h3>
+<p><strong>Production time is how long it takes to complete the requested amount of product.</strong></p>
+<p>It is not necessarily the sum of all labor or machine hours because several machines and workers may operate at the same time.</p>
+<hr>
+</section>
+</section>
+<section id="availability" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="availability"><span class="header-section-number">4.4</span> 2.4 Availability</h2>
+<section id="formal-mathematical-definition-3" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="formal-mathematical-definition-3"><span class="header-section-number">4.4.1</span> Formal mathematical definition</h3>
+<p>Observed operational availability over scheduled time (T_s) is</p>
+<p>[ A_o = = . ]</p>
+<p>Thus,</p>
+<p>[ . ]</p>
+<p>For an alternating renewal process having mean operating interval (_U) and mean repair interval (_D),</p>
+<p>[ A_i=. ]</p>
+<p>For repairable equipment, (_U) is normally represented by <strong>MTBF</strong> or mean uptime:</p>
+<p>[ . ]</p>
+<p>When each failed unit is replaced or restored “as good as new,” and MTTF represents the mean operating interval,</p>
+<p>[ A_i= {+}. ]</p>
+<p>Availability is also the first component of overall equipment effectiveness:</p>
+<p>[ = . ]</p>
+<p>Peer-reviewed research cautions that availability and OEE must be calculated with clearly defined time losses and production boundaries.OEE and Equipment Effectiveness: An Evaluation</p>
+</section>
+<section id="layman-definition-3" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="layman-definition-3"><span class="header-section-number">4.4.2</span> Layman definition</h3>
+<p><strong>Availability is the percentage of scheduled time during which the machine or production system is ready and able to produce.</strong></p>
+<p>A machine available for 420 minutes of a scheduled 480-minute shift has</p>
+<p>[ A==0.875=87.5%. ]</p>
+<hr>
+</section>
+</section>
+<section id="mean-time-to-failure-mttf" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="mean-time-to-failure-mttf"><span class="header-section-number">4.5</span> 2.5 Mean time to failure — MTTF</h2>
+<section id="formal-mathematical-definition-4" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="formal-mathematical-definition-4"><span class="header-section-number">4.5.1</span> Formal mathematical definition</h3>
+<p>Let (T_f) be the random lifetime of a nonrepairable component and let</p>
+<p>[ S(t)=P(T_f&gt;t) ]</p>
+<p>be its survival or reliability function. Then</p>
+<p>[ . ]</p>
+<p>For (n) observed lifetimes without censoring,</p>
+<p>[ = ^{n}t*{f,i}. ]</p>
+<p>If the lifetime is exponentially distributed with failure rate (_f),</p>
+<p>[ =. ]</p>
+</section>
+<section id="layman-definition-4" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="layman-definition-4"><span class="header-section-number">4.5.2</span> Layman definition</h3>
+<p><strong>MTTF is the average length of time a component operates before it fails.</strong></p>
+<p>It is most appropriate for items that are replaced rather than repaired, such as certain bearings, electronic components or disposable devices.</p>
+</section>
+<section id="mttf-versus-mtbf" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="mttf-versus-mtbf"><span class="header-section-number">4.5.3</span> MTTF versus MTBF</h3>
+<ul>
+<li><strong>MTTF:</strong> generally used for a nonrepairable item or one life cycle.</li>
+<li><strong>MTBF:</strong> generally used for repairable equipment and measures average operating time between successive failures.</li>
+</ul>
+<p>The distinction is important when availability is calculated. Research on manufacturing-equipment reliability also emphasizes obtaining enough uptime and downtime observations before treating MTBF and MTTR estimates as reliable.The ((,))-Precise Estimates of MTBF and MTTR: Definition, Calculation, and Observation Time</p>
+<hr>
+</section>
+</section>
+<section id="mean-time-to-repair-mttr" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="mean-time-to-repair-mttr"><span class="header-section-number">4.6</span> 2.6 Mean time to repair — MTTR</h2>
+<section id="formal-mathematical-definition-5" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="formal-mathematical-definition-5"><span class="header-section-number">4.6.1</span> Formal mathematical definition</h3>
+<p>If (T_r) is the random time required to restore failed equipment,</p>
+<p>[ . ]</p>
+<p>For (n) repair events,</p>
+<p>[ = ^{n}t*{r,i}. ]</p>
+<p>The repair-time boundary must be defined. Depending on the study, it may include:</p>
+<ul>
+<li>diagnosis;</li>
+<li>obtaining tools;</li>
+<li>active repair;</li>
+<li>adjustment and testing;</li>
+<li>restart.</li>
+</ul>
+<p>Logistics and spare-parts delays may be included in operational downtime but excluded from a narrowly defined “active MTTR.”</p>
+</section>
+<section id="layman-definition-5" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="layman-definition-5"><span class="header-section-number">4.6.2</span> Layman definition</h3>
+<p><strong>MTTR is the average time needed to get failed equipment working again.</strong></p>
+<p>Lower MTTR means the maintenance organization restores equipment more quickly.</p>
+<hr>
+</section>
+</section>
+<section id="workload" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="workload"><span class="header-section-number">4.7</span> 2.7 Workload</h2>
+<section id="formal-mathematical-definition-6" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="formal-mathematical-definition-6"><span class="header-section-number">4.7.1</span> Formal mathematical definition</h3>
+<p>For work center (k), products or jobs (j), quantities (q_j), processing times (p_{jk}), setup times (s_{jk}), and numbers of setups (n_{jk}),</p>
+<p>[ ]</p>
+<p>in machine-minutes, machine-hours or labor-hours.</p>
+<p>Available capacity time is</p>
+<p>[ T_{k,}=m_kHA_k. ]</p>
+<p>The corresponding workload ratio or planned utilization is</p>
+<p>[ . ]</p>
+<p>Interpretation:</p>
+<ul>
+<li>(_k&lt;1): nominal workload is below effective capacity;</li>
+<li>(_k=1): the resource is fully loaded;</li>
+<li>(_k&gt;1): the planned work cannot be completed during (H) without overtime, added capacity, reduced demand or rescheduling.</li>
+</ul>
+<p>At high utilization, variability can cause queues and lead times to increase substantially even when (_k&lt;1). This relationship is central to workload-control research.Three Decades of Workload Control Research: A Systematic Review of the Literature</p>
+</section>
+<section id="layman-definition-6" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="layman-definition-6"><span class="header-section-number">4.7.2</span> Layman definition</h3>
+<p><strong>Workload is the amount of work assigned to a worker, machine, station or department.</strong></p>
+<p>If a machine receives 500 minutes of work but has only 450 available minutes, it has more work than it can finish during the period.</p>
+<hr>
+</section>
+</section>
+<section id="production-capacity" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="production-capacity"><span class="header-section-number">4.8</span> 2.8 Production capacity</h2>
+<section id="formal-mathematical-definition-7" class="level3" data-number="4.8.1">
+<h3 data-number="4.8.1" class="anchored" data-anchor-id="formal-mathematical-definition-7"><span class="header-section-number">4.8.1</span> Formal mathematical definition</h3>
+<p>Production capacity over horizon (H) is the maximum feasible good output under a stated combination of resources, product mix, availability and operating conditions:</p>
+<p>[ ]</p>
+<p>If each good unit requires (a_k) effective machine-hours at resource (k),</p>
+<p>[ K(H) _k . ]</p>
+<p>The minimum identifies the capacity-constraining resource or bottleneck.</p>
+<p>The capacity rate is</p>
+<p>[ R_{}=. ]</p>
+<p>Capacity is not necessarily actual production:</p>
+<p>[ R_{} R_{}. ]</p>
+<p>Actual output may be lower because of insufficient demand, starvation, blocking, shortages, quality losses or poor scheduling. Research explicitly links capacity planning with lead-time performance rather than treating capacity as an isolated number.Capacity Planning and Lead Time Management</p>
+</section>
+<section id="layman-definition-7" class="level3" data-number="4.8.2">
+<h3 data-number="4.8.2" class="anchored" data-anchor-id="layman-definition-7"><span class="header-section-number">4.8.2</span> Layman definition</h3>
+<p><strong>Capacity is the most the system can reasonably produce during a specified period under stated conditions.</strong></p>
+<p>Capacity answers, “How much could we produce?” Production rate answers, “How much did we actually produce?”</p>
+<hr>
+</section>
+</section>
+<section id="manufacturing-lead-time" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="manufacturing-lead-time"><span class="header-section-number">4.9</span> 2.9 Manufacturing lead time</h2>
+<section id="formal-mathematical-definition-8" class="level3" data-number="4.9.1">
+<h3 data-number="4.9.1" class="anchored" data-anchor-id="formal-mathematical-definition-8"><span class="header-section-number">4.9.1</span> Formal mathematical definition</h3>
+<p>For job (j),</p>
+<p>[ T_{,j}=C_j-r_j, ]</p>
+<p>where (r_j) is its release time and (C_j) its completion time.</p>
+<p>Average manufacturing lead time is</p>
+<p>[ T_{} = _{j=1}^{n}(C_j-r_j). ]</p>
+<p>A useful decomposition is</p>
+<p>[ ]</p>
+<p>Not every component is present in every system.</p>
+<p>Peer-reviewed batch-production research defines manufacturing lead time as including processing, waiting and transportation and demonstrates that batch size, capacity utilization and congestion influence both lead time and WIP.Lot Sizes, Lead Times and In-Process Inventories</p>
+</section>
+<section id="layman-definition-8" class="level3" data-number="4.9.2">
+<h3 data-number="4.9.2" class="anchored" data-anchor-id="layman-definition-8"><span class="header-section-number">4.9.2</span> Layman definition</h3>
+<p><strong>Manufacturing lead time is the total time an order spends inside the factory—from release to final completion.</strong></p>
+<p>Most of that time may be waiting rather than actual machining.</p>
+<hr>
+</section>
+</section>
+<section id="work-in-progress-wip" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="work-in-progress-wip"><span class="header-section-number">4.10</span> 2.10 Work in progress — WIP</h2>
+<section id="formal-mathematical-definition-9" class="level3" data-number="4.10.1">
+<h3 data-number="4.10.1" class="anchored" data-anchor-id="formal-mathematical-definition-9"><span class="header-section-number">4.10.1</span> Formal mathematical definition</h3>
+<p>At time (t),</p>
+<p>[ I(t) = #{}. ]</p>
+<p>Average WIP over (H) is</p>
+<p>[ I = _0^H I(t),dt. ]</p>
+<p>For a stable production system, Little’s Law gives</p>
+<p>[ . ]</p>
+<p>Equivalently,</p>
+<p>[ T_{}=, R=. ]</p>
+<p>Little’s original peer-reviewed proof established (L=W), while subsequent manufacturing research developed finite-horizon and continuous-production versions.A Proof for the Queuing Formula: (L=W)Mean Flowtime and Inventory in Production Systems: A Finite Time Analogue to Little’s LawLittle’s Law in a Continuous Setting</p>
+</section>
+<section id="layman-definition-9" class="level3" data-number="4.10.2">
+<h3 data-number="4.10.2" class="anchored" data-anchor-id="layman-definition-9"><span class="header-section-number">4.10.2</span> Layman definition</h3>
+<p><strong>WIP is everything that has entered production but is not yet finished.</strong></p>
+<p>It includes items waiting in queues, being processed, being moved or waiting for inspection.</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="applying-the-measures-to-different-production-systems" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 3. Applying the measures to different production systems</h1>
+<section id="job-shop" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="job-shop"><span class="header-section-number">5.1</span> 3.1 Job shop</h2>
+<p>A job shop has different products following different machine routes.</p>
+<p>For product (j), let:</p>
+<ul>
+<li>(q_j) = quantity;</li>
+<li>(p_{jk}) = unit processing time at work center (k);</li>
+<li>(n_{jk}) = number of setups;</li>
+<li>(s_{jk}) = setup time.</li>
+</ul>
+<section id="core-formulas" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="core-formulas"><span class="header-section-number">5.1.1</span> Core formulas</h3>
+<p><strong>Workload at work center (k):</strong></p>
+<p>[ W_k = j(q_jp*{jk}+n_{jk}s_{jk}). ]</p>
+<p><strong>Capacity condition:</strong></p>
+<p>[ W_km_kHA_k k. ]</p>
+<p><strong>Utilization:</strong></p>
+<p>[ _k= . ]</p>
+<p><strong>Lead time of job (j):</strong></p>
+<p>[ T_{,j} = ( t{q,o}+t_{s,o}+t_{p,o} +t_{m,o}+t_{i,o} ), ]</p>
+<p>where (R_j) is the job’s route.</p>
+<p><strong>Production time for a group of jobs—makespan:</strong></p>
+<p>[ T_{} = _j C_j-_j S_j. ]</p>
+<p><strong>Actual production rate and cycle time:</strong></p>
+<p>[ R_j=, C_j=. ]</p>
+<p><strong>Average WIP:</strong></p>
+<p>[ I=R,T_{}. ]</p>
+</section>
+<section id="interpretation" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="interpretation"><span class="header-section-number">5.1.2</span> Interpretation</h3>
+<p>In a job shop, one plant-wide “cycle time” can be misleading because products have different routes. Workload, capacity and cycle time should therefore normally be calculated:</p>
+<ul>
+<li>by product family;</li>
+<li>by work center;</li>
+<li>by bottleneck;</li>
+<li>and for the shop as a whole.</li>
+</ul>
+<p>Workload-control research is particularly relevant to this production type.Three Decades of Workload Control Research: A Systematic Review of the Literature</p>
+<hr>
+</section>
+</section>
+<section id="batch-production" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="batch-production"><span class="header-section-number">5.2</span> 3.2 Batch production</h2>
+<p>Consider a serial-processing batch of (B) units with setup time (s), processing time (p) per unit, availability (A), and yield (y).</p>
+<section id="core-formulas-1" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="core-formulas-1"><span class="header-section-number">5.2.1</span> Core formulas</h3>
+<p><strong>Batch workload or nominal batch-processing time:</strong></p>
+<p>[ T_B=s+Bp. ]</p>
+<p><strong>Effective work content per started unit:</strong></p>
+<p>[ a_B=p+. ]</p>
+<p><strong>Approximate effective good production rate:</strong></p>
+<p>[ . ]</p>
+<p><strong>Effective cycle time:</strong></p>
+<p>[ C_B . ]</p>
+<p><strong>Capacity during (H):</strong></p>
+<p>[ K_B(H) . ]</p>
+<p><strong>Time to finish the last unit of one batch:</strong></p>
+<p>[ T_{}=s+Bp. ]</p>
+<p>If units finish sequentially, average completion time within the batch, measured from the beginning of setup, is</p>
+<p>[ T_{} = s+p.&nbsp;]</p>
+<p><strong>Production time for (n_B) consecutive batches:</strong></p>
+<p>[ T_{} . ]</p>
+<p><strong>Lead time:</strong></p>
+<p>[ T_{} = T_{} +T_{} +T_{} +T_{} +T_{} +T_{}. ]</p>
+<p><strong>WIP:</strong></p>
+<p>[ I=R_BT_{}. ]</p>
+</section>
+<section id="parallel-batch-equipment" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="parallel-batch-equipment"><span class="header-section-number">5.2.2</span> Parallel batch equipment</h3>
+<p>For an oven, furnace or autoclave that processes all (B) units simultaneously in (p_B) minutes,</p>
+<p>[ R_B , ]</p>
+<p>not (Ay/(p+s/B)) based on serial unit processing.</p>
+</section>
+<section id="interpretation-1" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="interpretation-1"><span class="header-section-number">5.2.3</span> Interpretation</h3>
+<p>Increasing (B):</p>
+<ul>
+<li>reduces setup time per unit (s/B);</li>
+<li>may increase nominal capacity;</li>
+<li>but can increase batch-formation waiting, queueing, WIP and lead time.</li>
+</ul>
+<p>This tradeoff is directly examined in peer-reviewed research on lot sizes, lead times and in-process inventory.Lot Sizes, Lead Times and In-Process Inventories</p>
+</section>
+</section>
+<section id="assembly-line" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="assembly-line"><span class="header-section-number">5.3</span> 3.3 Assembly line</h2>
+<p>Suppose a line has (K) stations. Task (i) has time (t_i), and (x_{is}=1) when task (i) is assigned to station (s).</p>
+<section id="core-formulas-2" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="core-formulas-2"><span class="header-section-number">5.3.1</span> Core formulas</h3>
+<p><strong>Station workload:</strong></p>
+<p>[ w_s=i x*{is}t_i. ]</p>
+<p><strong>Nominal line cycle time:</strong></p>
+<p>[ . ]</p>
+<p>Every station must satisfy</p>
+<p>[ w_sC_0. ]</p>
+<p><strong>Nominal line rate:</strong></p>
+<p>[ R_0=. ]</p>
+<p><strong>Effective good production rate:</strong></p>
+<p>[ R_{} . ]</p>
+<p><strong>Capacity during (H):</strong></p>
+<p>[ K_{}(H) . ]</p>
+<p><strong>Line-balancing efficiency:</strong></p>
+<p>[ _{} = . ]</p>
+<p><strong>Production time from an empty (K)-station synchronous line:</strong></p>
+<p>If (Q_s=Q/y) units must be started to obtain approximately (Q) good units,</p>
+<p>[ T_{} . ]</p>
+<p><strong>Ideal first-unit manufacturing lead time:</strong></p>
+<p>[ T_{}KC_0. ]</p>
+<p>More generally,</p>
+<p>[ T_{} = s t_s +* s t*{,s} + T{}. ]</p>
+<p><strong>WIP:</strong></p>
+<p>[ I = R_{}T_{}. ]</p>
+<p>In an ideal single-piece paced line with no external buffers, WIP is approximately one unit per occupied station.</p>
+</section>
+<section id="availability-of-an-unbuffered-line" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="availability-of-an-unbuffered-line"><span class="header-section-number">5.3.2</span> Availability of an unbuffered line</h3>
+<p>If all stations must operate and station failures are independent,</p>
+<p>[ A_{} _{s=1}^K A_s. ]</p>
+<p>This product approximation should not be used blindly for buffered lines because buffers allow upstream or downstream stations to continue temporarily after a failure.</p>
+<p>Assembly-line balancing research formalizes cycle time as a constraint on station workloads and studies the assignment of tasks to stations.</p>
+<hr>
+</section>
+</section>
+<section id="continuous-production" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="continuous-production"><span class="header-section-number">5.4</span> 3.4 Continuous production</h2>
+<p>Suppose a continuous process contains stages with nominal flow capacities (r_k), expressed in kilograms/hour, liters/minute or another flow unit.</p>
+<section id="core-formulas-3" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="core-formulas-3"><span class="header-section-number">5.4.1</span> Core formulas</h3>
+<p><strong>Nominal bottleneck flow rate:</strong></p>
+<p>[ r_0=_k r_k. ]</p>
+<p><strong>Effective good-output rate:</strong></p>
+<p>[ R_{} A_{}y,r_0. ]</p>
+<p><strong>Capacity during (H):</strong></p>
+<p>[ K_{}(H) = HA_{}y,r_0. ]</p>
+<p><strong>Production time for material quantity (Q):</strong></p>
+<p>[ T_{} T_{} + . ]</p>
+<p><strong>Process loading:</strong></p>
+<p>[ = . ]</p>
+<p><strong>Residence or manufacturing lead time from material inventory:</strong></p>
+<p>[ T_{} = {R_{}}. ]</p>
+<p>For ideal plug flow through volume (V) at volumetric flow (q),</p>
+<p>[ T_{}=. ]</p>
+<p><strong>Material WIP:</strong></p>
+<p>[ I_{} = R_{}T_{}. ]</p>
+<p><strong>Equivalent unit cycle time:</strong></p>
+<p>If an accounting unit contains mass (m_u),</p>
+<p>[ C_{} = . ]</p>
+</section>
+<section id="interpretation-2" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="interpretation-2"><span class="header-section-number">5.4.2</span> Interpretation</h3>
+<p>For a truly continuous process, “cycle time per piece” may not be physically meaningful. Flow rate, residence time and material inventory are usually better measures. A peer-reviewed continuous-setting extension confirms the applicability of the WIP–throughput–time relationship to continuous production.Little’s Law in a Continuous Setting</p>
+</section>
+</section>
+</section>
+<section id="summary-comparison" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 4. Summary comparison</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Job shop</th>
+<th>Batch</th>
+<th>Assembly line</th>
+<th>Continuous</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Cycle time</strong></td>
+<td>(H/N_{g,j}), normally by product</td>
+<td>((p+s/B)/(Ay))</td>
+<td>(_s w_s), then adjust for availability and yield</td>
+<td>(m_u/R_{}) for an equivalent unit</td>
+</tr>
+<tr class="even">
+<td><strong>Rate</strong></td>
+<td>(N_{g,j}/H)</td>
+<td>(Ay/(p+s/B))</td>
+<td>(A_{}y/C_0)</td>
+<td>(A_{}yr_0)</td>
+</tr>
+<tr class="odd">
+<td><strong>Production time</strong></td>
+<td>Makespan</td>
+<td>(n_B(s+Bp)/A)</td>
+<td>((K+Q_s-1)C_0/A_{})</td>
+<td>(T_{}+Q/R)</td>
+</tr>
+<tr class="even">
+<td><strong>Workload</strong></td>
+<td>By work center and route</td>
+<td>Setup plus unit processing</td>
+<td>Task time assigned to each station</td>
+<td>Input flow relative to process limit</td>
+</tr>
+<tr class="odd">
+<td><strong>Capacity</strong></td>
+<td>Minimum work-center capacity</td>
+<td>(HAy/(p+s/B))</td>
+<td>(HA_{}y/C_0)</td>
+<td>(HA_{}yr_0)</td>
+</tr>
+<tr class="even">
+<td><strong>Lead time</strong></td>
+<td>Processing plus substantial queueing</td>
+<td>Batch formation plus queue and batch processing</td>
+<td>Transit through stations and buffers</td>
+<td>Material residence time</td>
+</tr>
+<tr class="odd">
+<td><strong>WIP</strong></td>
+<td>Jobs in queues and processing</td>
+<td>Waiting and active batches</td>
+<td>Units at stations and in buffers</td>
+<td>Mass or volume inside process</td>
+</tr>
+<tr class="even">
+<td><strong>Primary constraint</strong></td>
+<td>Loaded work center</td>
+<td>Setup–batch-size tradeoff</td>
+<td>Slowest station</td>
+<td>Flow bottleneck</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="essential-cautions" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> 5. Essential cautions</h1>
+<ol type="1">
+<li><p><strong>Do not use cycle time and lead time interchangeably.</strong><br>
+Output cycle time measures the spacing between completions; lead time measures how long one item remains in the system.</p></li>
+<li><p><strong>Rate and cycle time are reciprocals only when their boundaries match.</strong></p></li>
+</ol>
+<p>[ R= ]</p>
+<p>requires the same product, good-output definition and time basis.</p>
+<ol start="3" type="1">
+<li><p><strong>Availability is not utilization.</strong></p>
+<ul>
+<li>Availability: Can the equipment operate?</li>
+<li>Utilization: How much of available capacity is loaded or used?</li>
+</ul></li>
+<li><p><strong>Capacity is not actual output.</strong><br>
+Capacity is a feasible maximum under stated assumptions.</p></li>
+<li><p><strong>MTTF should not automatically replace MTBF.</strong><br>
+MTBF or mean uptime is normally the correct numerator for repairable equipment.</p></li>
+<li><p><strong>Little’s Law requires consistent boundaries and long-run flow balance.</strong><br>
+Count WIP, throughput and lead time over the same process boundary.</p></li>
+<li><p><strong>Product mix matters in job shops.</strong><br>
+Two product mixes with the same total number of units can impose very different workloads.</p></li>
+</ol>
+</section>
+<section id="peer-reviewed-references" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> 6. Peer-reviewed references</h1>
+<ol type="1">
+<li><p>Little, J. D. C. (1961). A Proof for the Queuing Formula: (L=W). <em>Operations Research, 9</em>(3), 383–387. https://doi.org/10.1287/opre.9.3.383</p></li>
+<li><p>Kanet, J. J. (2004). Mean Flowtime and Inventory in Production Systems: A Finite Time Analogue to Little’s Law. <em>International Journal of Production Economics, 91</em>(1), 37–46.</p></li>
+<li><p>Jodlbauer, H., &amp; Stöcher, W. (2006). Little’s Law in a Continuous Setting. <em>International Journal of Production Economics, 103</em>(1), 10–16. https://doi.org/10.1016/j.ijpe.2005.04.006</p></li>
+<li><p>Karmarkar, U. S. (1987). Lot Sizes, Lead Times and In-Process Inventories. <em>Management Science, 33</em>(3), 409–418. https://doi.org/10.1287/mnsc.33.3.409</p></li>
+<li><p>Zijm, W. H. M., &amp; Buitenhek, R. (1996). Capacity Planning and Lead Time Management. <em>International Journal of Production Economics, 46–47</em>, 165–179. https://doi.org/10.1016/0925-5273(95)00161-1</p></li>
+<li><p>Thürer, M., Stevenson, M., &amp; Silva, C. (2011). Three Decades of Workload Control Research: A Systematic Review of the Literature. <em>International Journal of Production Research, 49</em>(23), 6905–6935. https://doi.org/10.1080/00207543.2010.519000</p></li>
+<li><p>Boysen, N., Fliedner, M., &amp; Scholl, A. (2007). A Classification of Assembly Line Balancing Problems. <em>European Journal of Operational Research, 183</em>(2), 674–693. https://doi.org/10.1016/j.ejor.2006.10.010</p></li>
+<li><p>de Ron, A. J., &amp; Rooda, J. E. (2006). OEE and Equipment Effectiveness: An Evaluation. <em>International Journal of Production Research, 44</em>(23), 4987–5003. https://doi.org/10.1080/00207540600573402</p></li>
+<li><p>Alavian, P., Eun, Y., Liu, K., Meerkov, S. M., &amp; Zhang, L. (2021). The ((,))-Precise Estimates of MTBF and MTTR: Definition, Calculation, and Observation Time. <em>IEEE Transactions on Automation Science and Engineering, 18</em>(3), 1469–1477. https://doi.org/10.1109/TASE.2020.3017134</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Educatus\.github\.io\/Production-Book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="pagination-link" aria-label="Manual Assembly Lines">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Chapters/Ch_Manufacturing_System_Metrics.html" class="pagination-link" aria-label="Manufacturing System Metrics">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
