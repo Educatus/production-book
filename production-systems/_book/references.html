@@ -59,10 +59,14 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c4e36d280143fd6601661590cc78acae.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-b4e0b1e3f832ff7edd43e226d1ee3942.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -90,11 +94,176 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Source+Sans+3:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
 
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -119,6 +288,11 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Integrated Production Systems</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Educatus/Production-Book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Integrated-Production-Systems.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -142,14 +316,26 @@ div.csl-indent {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapters/Ch_Manufacturing_System_Metrics_New.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -168,6 +354,7 @@ div.csl-indent {
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -189,9 +376,169 @@ div.csl-indent {
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-alavian2021precise" class="csl-entry" role="listitem">
+Alavian, Pooya, Yongsoon Eun, Kang Liu, Semyon M. Meerkov, and Liang
+Zhang. 2021. <span>“The <span class="math inline">(<em>α</em>, <em>β</em>)</span>-Precise Estimates of
+<span>MTBF</span> and <span>MTTR</span>: Definition, Calculation, and
+Observation Time.”</span> <em>IEEE Transactions on Automation Science
+and Engineering</em> 18 (3): 1469–77.
+</div>
+<div id="ref-braglia2009overall" class="csl-entry" role="listitem">
+Braglia, Marcello, Marco Frosolini, and Francesco Zammori. 2009.
+<span>“Overall Equipment Effectiveness of a Manufacturing Line
+(<span>OEEML</span>): An Integrated Approach to Assess Systems
+Performance.”</span> <em>Journal of Manufacturing Technology
+Management</em> 20 (1): 8–29. <a href="https://doi.org/10.1108/17410380910925389">https://doi.org/10.1108/17410380910925389</a>.
+</div>
+<div id="ref-dal2000overall" class="csl-entry" role="listitem">
+Dal, Bulent, Phil Tugwell, and Richard Greatbanks. 2000. <span>“Overall
+Equipment Effectiveness as a Measure of Operational Improvement – a
+Practical Analysis.”</span> <em>International Journal of Operations
+&amp; Production Management</em> 20 (12): 1488–502. <a href="https://doi.org/10.1108/01443570010355750">https://doi.org/10.1108/01443570010355750</a>.
+</div>
+<div id="ref-appaloosa2021oee" class="csl-entry" role="listitem">
+Garcia Contreras, Ernesto Luis. 2021. <em><span>OEE</span>-Brief:
+Lean-Sigma Training Material Sample</em>. Training material. Appaloosa
+Engineering LLC.
+</div>
+<div id="ref-garzareyes2010overall" class="csl-entry" role="listitem">
+Garza-Reyes, Jose Arturo, Steve Eldridge, Kevin D. Barber, and Horacio
+Soriano-Meier. 2010. <span>“Overall Equipment Effectiveness
+(<span>OEE</span>) and Process Capability (<span>PC</span>) Measures: A
+Relationship Analysis.”</span> <em>International Journal of Quality
+&amp; Reliability Management</em> 27 (1): 48–62. <a href="https://doi.org/10.1108/02656711011009308">https://doi.org/10.1108/02656711011009308</a>.
+</div>
+<div id="ref-groover2015automation" class="csl-entry" role="listitem">
+Groover, Mikell P. 2015. <em>Automation, Production Systems, and
+Computer-Integrated Manufacturing</em>. 4th ed. Pearson.
+</div>
+<div id="ref-hansen2001overall" class="csl-entry" role="listitem">
+Hansen, Robert C. 2001. <em>Overall Equipment Effectiveness: A Powerful
+Production/Maintenance Tool for Increased Profits</em>. Industrial
+Press.
+</div>
+<div id="ref-hopp2008factory" class="csl-entry" role="listitem">
+Hopp, Wallace J., and Mark L. Spearman. 2008. <em>Factory Physics</em>.
+3rd ed. McGraw-Hill/Irwin.
+</div>
+<div id="ref-huang2003manufacturing" class="csl-entry" role="listitem">
+Huang, Samuel H., John P. Dismukes, J. Shi, et al. 2003.
+<span>“Manufacturing Productivity Improvement Using Effectiveness
+Metrics and Simulation Analysis.”</span> <em>International Journal of
+Production Research</em> 41 (3): 513–27. <a href="https://doi.org/10.1080/0020754021000042391">https://doi.org/10.1080/0020754021000042391</a>.
+</div>
+<div id="ref-iso2014kpi" class="csl-entry" role="listitem">
+International Organization for Standardization. 2014. <em>Automation
+Systems and Integration – Key Performance Indicators (<span>KPIs</span>)
+for Manufacturing Operations Management – Part 2: Definitions and
+Descriptions</em>. International Standard ISO 22400-2:2014. ISO.
+</div>
+<div id="ref-jodlbauer2006little" class="csl-entry" role="listitem">
+Jodlbauer, Herbert, and Wolfgang Stöcher. 2006. <span>“<span class="nocase">Little’s</span> Law in a Continuous Setting.”</span>
+<em>International Journal of Production Economics</em> 103 (1): 10–16.
+<a href="https://doi.org/10.1016/j.ijpe.2005.04.006">https://doi.org/10.1016/j.ijpe.2005.04.006</a>.
+</div>
+<div id="ref-jonsson1999evaluation" class="csl-entry" role="listitem">
+Jonsson, Patrik, and Magnus Lesshammar. 1999. <span>“Evaluation and
+Improvement of Manufacturing Performance Measurement Systems – the Role
+of <span>OEE</span>.”</span> <em>International Journal of Operations
+&amp; Production Management</em> 19 (1): 55–78. <a href="https://doi.org/10.1108/01443579910244223">https://doi.org/10.1108/01443579910244223</a>.
+</div>
+<div id="ref-kanet2004mean" class="csl-entry" role="listitem">
+Kanet, John J. 2004. <span>“Mean Flowtime and Inventory in Production
+Systems: A Finite Time Analogue to <span class="nocase">Little’s</span>
+Law.”</span> <em>International Journal of Production Economics</em> 91
+(1): 37–46.
+</div>
+<div id="ref-karmarkar1987lot" class="csl-entry" role="listitem">
+Karmarkar, Uday S. 1987. <span>“Lot Sizes, Lead Times and in-Process
+Inventories.”</span> <em>Management Science</em> 33 (3): 409–18.
+</div>
 <div id="ref-knuth84" class="csl-entry" role="listitem">
 Knuth, Donald E. 1984. <span>“Literate Programming.”</span> <em>Comput.
 J.</em> (USA) 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97">https://doi.org/10.1093/comjnl/27.2.97</a>.
+</div>
+<div id="ref-liker2004toyota" class="csl-entry" role="listitem">
+Liker, Jeffrey K. 2004. <em>The <span>Toyota</span> Way: 14 Management
+Principles from the World’s Greatest Manufacturer</em>. McGraw-Hill.
+</div>
+<div id="ref-little1961proof" class="csl-entry" role="listitem">
+Little, John D. C. 1961. <span>“A Proof for the Queuing Formula:
+<span><span class="math inline"><em>L</em> = <em>λ</em><em>W</em></span></span>.”</span>
+<em>Operations Research</em> 9 (3): 383–87.
+</div>
+<div id="ref-ljungberg1998measurement" class="csl-entry" role="listitem">
+Ljungberg, Örjan. 1998. <span>“Measurement of Overall Equipment
+Effectiveness as a Basis for <span>TPM</span> Activities.”</span>
+<em>International Journal of Operations &amp; Production Management</em>
+18 (5): 495–507. <a href="https://doi.org/10.1108/01443579810206334">https://doi.org/10.1108/01443579810206334</a>.
+</div>
+<div id="ref-muchiri2008performance" class="csl-entry" role="listitem">
+Muchiri, Peter, and Liliane Pintelon. 2008. <span>“Performance
+Measurement Using Overall Equipment Effectiveness (<span>OEE</span>):
+Literature Review and Practical Application Discussion.”</span>
+<em>International Journal of Production Research</em> 46 (13): 3517–35.
+<a href="https://doi.org/10.1080/00207540601142645">https://doi.org/10.1080/00207540601142645</a>.
+</div>
+<div id="ref-nachiappan2006evaluation" class="csl-entry" role="listitem">
+Nachiappan, R. M., and N. Anantharaman. 2006. <span>“Evaluation of
+Overall Line Effectiveness (<span>OLE</span>) in a Continuous Product
+Line Manufacturing System.”</span> <em>Journal of Manufacturing
+Technology Management</em> 17 (7): 987–1008. <a href="https://doi.org/10.1108/17410380610688278">https://doi.org/10.1108/17410380610688278</a>.
+</div>
+<div id="ref-nakajima1988tpm" class="csl-entry" role="listitem">
+Nakajima, Seiichi. 1988b. <em>Introduction to <span>TPM</span>: Total
+Productive Maintenance</em>. Productivity Press.
+</div>
+<div id="ref-nakajima1988introduction" class="csl-entry" role="listitem">
+Nakajima, Seiichi. 1988a. <em>Introduction to <span>TPM</span>: Total
+Productive Maintenance</em>. Productivity Press.
+</div>
+<div id="ref-ohno1988toyota" class="csl-entry" role="listitem">
+Ohno, Taiichi. 1988. <em>Toyota Production System: Beyond Large-Scale
+Production</em>. Productivity Press.
+</div>
+<div id="ref-deron2005equipment" class="csl-entry" role="listitem">
+Ron, A. J. de, and J. E. Rooda. 2005. <span>“Equipment Effectiveness:
+<span>OEE</span> Revisited.”</span> <em>IEEE Transactions on
+Semiconductor Manufacturing</em> 18 (1): 190–96. <a href="https://doi.org/10.1109/TSM.2004.836657">https://doi.org/10.1109/TSM.2004.836657</a>.
+</div>
+<div id="ref-deron2006oee" class="csl-entry" role="listitem">
+Ron, A. J. de, and J. E. Rooda. 2006. <span>“<span>OEE</span> and
+Equipment Effectiveness: An Evaluation.”</span> <em>International
+Journal of Production Research</em> 44 (23): 4987–5003.
+</div>
+<div id="ref-rother2001creating" class="csl-entry" role="listitem">
+Rother, Mike, and Rick Harris. 2001. <em>Creating Continuous Flow: An
+Action Guide for Managers, Engineers and Production Associates</em>.
+Lean Enterprise Institute.
+</div>
+<div id="ref-rother1999learning" class="csl-entry" role="listitem">
+Rother, Mike, and John Shook. 1999. <em>Learning to See: Value Stream
+Mapping to Add Value and Eliminate <span>MUDA</span></em>. Lean
+Enterprise Institute.
+</div>
+<div id="ref-scholl2006state" class="csl-entry" role="listitem">
+Scholl, Armin, and Christian Becker. 2006. <span>“State-of-the-Art Exact
+and Heuristic Solution Procedures for Simple Assembly Line
+Balancing.”</span> <em>European Journal of Operational Research</em> 168
+(3): 666–93.
+</div>
+<div id="ref-suetonius1914lives" class="csl-entry" role="listitem">
+Suetonius. 1914. <em>Lives of the Caesars, Volume i: Julius. Augustus.
+Tiberius. Gaius Caligula</em>. Translated by J. C. Rolfe. Loeb Classical
+Library 31. Harvard University Press.
+</div>
+<div id="ref-thurer2011three" class="csl-entry" role="listitem">
+Thürer, Matthias, Mark Stevenson, and Cristovão Silva. 2011.
+<span>“Three Decades of Workload Control Research: A Systematic Review
+of the Literature.”</span> <em>International Journal of Production
+Research</em> 49 (23): 6905–35.
+</div>
+<div id="ref-zijm1996capacity" class="csl-entry" role="listitem">
+Zijm, W. H. M., and R. Buitenhek. 1996. <span>“Capacity Planning and
+Lead Time Management.”</span> <em>International Journal of Production
+Economics</em> 46–47: 165–79. <a href="https://doi.org/10.1016/0925-5273(95)00161-1">https://doi.org/10.1016/0925-5273(95)00161-1</a>.
 </div>
 </div>
 
@@ -200,6 +547,19 @@ J.</em> (USA) 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97"
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -271,7 +631,7 @@ J.</em> (USA) 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97"
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/Educatus\.github\.io\/Production-Book\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -601,7 +961,7 @@ J.</em> (USA) 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97"
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./summary.html" class="pagination-link" aria-label="Summary">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Summary</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Summary</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -612,4 +972,4 @@ J.</em> (USA) 27 (2): 97–111. <a href="https://doi.org/10.1093/comjnl/27.2.97"
 
 
 
-</body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

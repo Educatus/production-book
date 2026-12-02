@@ -1,0 +1,149 @@
+### Job Shop {#sec-msm-jobshop}
+
+**In plain terms,** a job shop is a plant organized by *type of operation* rather than by product. All the lathes are in one area, all the mills in another, all the grinders in a third, and each order, or *job*, travels from area to area in whatever sequence its own drawing requires. Two jobs released on the same morning may share no machines at all, or they may compete for the same grinder. The term **"workshop"** found in some diagrams refers to the same arrangement; this book uses **job shop**.
+
+::: {#def-msm-jobshop}
+## Job shop
+
+A **job shop** is a production system in which
+
+1. machines and operators are grouped into **work centers** $k = 1, \ldots, K$, each made up of $m_k$ functionally similar machines and $o_k$ operators that perform one type of process (a **functional** or **process layout**);
+2. each job $j$ has its own **routing** $\mathcal{R}_j = (k_{j1}, k_{j2}, \ldots, k_{jn_j})$, the ordered list of work centers it must visit, with processing time $p_{jk}$ and setup time $s_{jk}$ at each one; and
+3. routings differ from job to job, so material flow between work centers is not unidirectional and work waits in a queue in front of each work center.
+
+The load that the job mix places on work center $k$ is the workload of @eq-msm-workload,
+$$
+\mathcal{W}_k = \sum_{j:\,k\in\mathcal{R}_j}\left(q_j p_{jk} + n_{jk} s_{jk}\right),
+$$
+and the work center is feasible over horizon $H$ only if its workload ratio (@eq-msm-rho) satisfies $\rho_k = \mathcal{W}_k/(m_k H A_k) \le 1$.
+:::
+
+@fig-msm-jobshop shows a typical functional layout with nine work centers and three jobs. Each box is a work center; the white squares are its machines and the dark dots its operators. Each colored line is one job's routing.
+
+![Functional (process) layout of a typical job shop. Work centers group machines of the same type, each staffed by its own operators; three jobs follow different routings through the shop.](/images/job-shop-layout.png){#fig-msm-jobshop fig-alt="Plan view of a job shop with nine work centers arranged in two rows. Top row, left to right: Receiving and raw stock (1 operator), Sawing (2 saws, 1 operator), Turning with 3 CNC lathes and 2 operators, and Milling with 3 CNC mills and 2 operators. Bottom row, left to right: Shipping (1 operator), Inspection (1 station, 1 operator), Grinding (2 grinders, 1 operator), Drilling (2 drills, 1 operator), and Heat treatment (1 furnace, 1 operator). Three routings are drawn with different colors and line styles. Job A, a shaft, solid blue: receiving, sawing, turning, grinding, inspection, shipping. Job B, a bracket, dashed orange: receiving, sawing, milling, drilling, inspection, shipping. Job C, a gear, dotted green: receiving, turning, milling, heat treatment, grinding, inspection, shipping. The routings cross and pass work centers they do not use, showing the jumbled flow typical of a job shop." width="100%"}
+
+#### Work centers {.unnumbered .unlisted}
+
+| Work center | Process type | Machines $m_k$ | Operators $o_k$ |
+|:--|:--|--:|--:|
+| Receiving & raw stock | Material receipt and storage | — | 1 |
+| Sawing | Cutting bar stock to length | 2 | 1 |
+| Turning | CNC lathes: cylindrical features | 3 | 2 |
+| Milling | CNC mills: flat faces, slots, gear teeth | 3 | 2 |
+| Drilling | Drill presses: holes | 2 | 1 |
+| Grinding | Precision finishing of surfaces | 2 | 1 |
+| Heat treatment | Batch furnace: hardening | 1 | 1 |
+| Inspection (QC) | Dimensional and visual inspection | 1 | 1 |
+| Shipping | Packing and dispatch | — | 1 |
+| **Total** | | **14** | **11** |
+: Work centers of the job shop in @fig-msm-jobshop {#tbl-msm-jobshop-wc}
+
+Two features of @tbl-msm-jobshop-wc are typical of job shops. First, machines are grouped by **process**, not by product, so the same lathe may turn a shaft in the morning and a gear blank in the afternoon. Second, several work centers have **fewer operators than machines** (turning, milling, grinding), so labor as well as equipment can limit output. Such shops are called *dual-resource constrained*.
+
+#### Routings {.unnumbered .unlisted}
+
+| Job | Product | Routing $\mathcal{R}_j$ (excluding receiving and shipping) | Operations |
+|:--|:--|:--|--:|
+| A | Shaft | Sawing → Turning → Grinding → Inspection | 4 |
+| B | Bracket | Sawing → Milling → Drilling → Inspection | 4 |
+| C | Gear | Turning → Milling → Heat treatment → Grinding → Inspection | 5 |
+: Routings of the three jobs in @fig-msm-jobshop {#tbl-msm-jobshop-routing}
+
+The routings in @tbl-msm-jobshop-routing share work centers but in different orders and combinations. Turning receives jobs A and C, milling receives B and C, and grinding receives A and C, with C arriving at grinding only after heat treatment. This variety is what gives the job shop its flexibility, and it is also what makes it hard to schedule.
+
+::: {.callout-important}
+## Why is it important?
+
+The job shop is the usual organization for high-variety, low-volume production: tooling, repair parts, prototypes, aerospace components, and contract machining. Its flexibility comes at a price. Because each job waits in a queue at every work center on its routing, most of its manufacturing lead time (@sec-msm-mlt) is spent waiting rather than being processed, and WIP is high (@sec-msm-wip). Lot sizes, utilization, and congestion therefore drive lead time directly [@karmarkar1987lot].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+In a job shop a single plant-wide cycle time or takt time is rarely meaningful, because every job has a different routing and demand is a mix of custom orders. The IE must instead compute workload, utilization, and capacity **work center by work center** and **product mix by product mix** to find the bottleneck, decide which jobs to release, and quote reliable delivery dates. Workload-control research addresses exactly this problem [@thurer2011three].
+:::
+
+#### How to implement it? {.unnumbered .unlisted}
+
+1. List the work centers with their machines $m_k$, operators $o_k$, and availability $A_k$ (@tbl-msm-jobshop-wc).
+2. Write the routing $\mathcal{R}_j$ of each job, with $p_{jk}$, $s_{jk}$, and $n_{jk}$ at every work center it visits (@tbl-msm-jobshop-routing).
+3. For the planned mix of quantities $q_j$, compute the workload $\mathcal{W}_k$ of every work center with @eq-msm-workload.
+4. Compute $\rho_k$ with @eq-msm-rho. The largest $\rho_k$ marks the bottleneck; any $\rho_k > 1$ is an overload.
+5. Where operators tend machines throughout setup and processing, also check labor: $\mathcal{W}_k \le o_k H$.
+6. Release jobs, set overtime, or reroute work so that no work center, by machines or by operators, exceeds its capacity.
+
+::: {#exm-msm-jobshop}
+## Workload in the job shop
+
+The shop in @fig-msm-jobshop works one 480-minute shift with machine availability $A_k = 0.90$ at every work center. Today's release is 80 shafts (job A), 60 brackets (job B), and 40 gears (job C), with one setup per job at each work center it visits. Unit processing and setup times in minutes are:
+
+| Work center | A: $p$, $s$ | B: $p$, $s$ | C: $p$, $s$ |
+|:--|:--|:--|:--|
+| Sawing | 2, 10 | 2, 10 | — |
+| Turning | 6, 30 | — | 10, 30 |
+| Milling | — | 8, 40 | 12, 40 |
+| Drilling | — | 3, 15 | — |
+| Grinding | 5, 20 | — | 9, 20 |
+| Heat treatment | — | — | 2 furnace loads of 20 gears, 180 min each |
+| Inspection | 1, 0 | 1, 0 | 2, 0 |
+
+(a) Compute the workload $\mathcal{W}_k$ and the machine-based workload ratio $\rho_k$ of every work center, and identify the bottleneck. (b) Assume that an operator must attend a machine throughout setup and processing at turning, milling, and grinding. Check whether the operators can cover the workload at those three work centers.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+(a) Machine capacity is $m_k H A_k = 432\,m_k$ min. Applying @eq-msm-workload and @eq-msm-rho:
+
+| Work center | $\mathcal{W}_k$ (min) | $m_k H A_k$ (min) | $\rho_k$ |
+|:--|--:|--:|--:|
+| Sawing | $80(2)+10+60(2)+10 = 300$ | 864 | 0.347 |
+| Turning | $80(6)+30+40(10)+30 = 940$ | 1296 | 0.725 |
+| Milling | $60(8)+40+40(12)+40 = 1040$ | 1296 | 0.802 |
+| Drilling | $60(3)+15 = 195$ | 864 | 0.226 |
+| Grinding | $80(5)+20+40(9)+20 = 800$ | 864 | **0.926** |
+| Heat treatment | $2(180) = 360$ | 432 | 0.833 |
+| Inspection | $80(1)+60(1)+40(2) = 220$ | 432 | 0.509 |
+
+All $\rho_k < 1$, so by machines the release is feasible. Grinding, at $\rho_k = 0.926$, is the bottleneck. It is the work center where queues and lead time will grow fastest.
+
+(b) Operator capacity is $o_k H$:
+
+- Turning: $940/(2 \times 480) = 0.979$, feasible but with almost no margin.
+- Milling: $1040/(2 \times 480) = 1.083$, **overloaded** by 80 min.
+- Grinding: $800/(1 \times 480) = 1.667$, **overloaded** by 320 min.
+
+The machines can absorb the release, but the operators cannot. With one operator for two grinders, grinding can deliver at most 480 attended minutes, not 864. The true constraint is labor. Remedies include a second grinding operator or overtime, cross-training a turning operator, or releasing fewer gears today.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Computing one plant-wide cycle time or takt time for a shop whose jobs follow different routings.
+- Checking only machine capacity and ignoring operator capacity in work centers with fewer operators than machines.
+- Judging capacity from total units released. A different mix of the same 180 units can overload a different work center.
+- Forgetting setup time, which is large in job shops because every job change requires one.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+1. In @exm-msm-jobshop, the gear order rises from 40 to 60 units, needing 3 furnace loads. Which work centers change, and does any machine-based $\rho_k$ exceed 1?
+2. Why does job C pass over the sawing work center in @fig-msm-jobshop without stopping, and what does that say about material handling in a job shop?
+3. Compare a job shop with an assembly line (@sec-msm-line): which one has the higher flexibility, and which one the shorter lead time? Why?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+In three sentences, explain from your current understanding how a job shop works, using a hospital in which patients visit radiology, the laboratory, and surgery in different orders. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2015automation: job shops, process layouts, and production-system types.
+- @hopp2008factory: queueing, variability, and lead time in multi-station systems.
+- @thurer2011three: workload control for order release in job shops.
+- @karmarkar1987lot: the effect of lot sizes on lead time and WIP.
+:::

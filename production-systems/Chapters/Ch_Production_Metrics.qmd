@@ -1,0 +1,697 @@
+
+
+# Manufacturing-system measures: formal and plain-language definitions
+
+## 1. Scope and notation
+
+The attached diagram uses **“Workshop”**; the standard term used below is **job shop**.
+
+To prevent a common terminology problem, this answer uses:
+
+- **Cycle time (C):** time between successive completed good units.
+- **Manufacturing lead time (T\_{**\mathrm{MLT}}): time one particular order or unit spends in the production system.
+- **Production time (T\_{**\mathrm{prod}}): elapsed time required to produce a specified order or quantity.
+
+Some publications use “cycle time” to mean lead time or flow time. Therefore, every calculation should explicitly state which definition is being used.
+
+### General notation
+
+| Symbol   | Meaning                                                |
+|----------|--------------------------------------------------------|
+| $H$      | observation or planning horizon, such as 480 min/shift |
+| (N_g(H)) | number of good units completed during (H)              |
+| \(Q\)    | required quantity of good units                        |
+| \(R\)    | production or throughput rate                          |
+| \(C\)    | output cycle time                                      |
+| \(A\)    | availability                                           |
+| \(y\)    | good-unit yield, (0\le y\le1)                          |
+| \(p\)    | processing time per unit                               |
+| \(s\)    | setup time                                             |
+| \(B\)    | batch size                                             |
+| (m_k)    | number of parallel machines at work center (k)         |
+| (I(t))   | WIP at time (t)                                        |
+
+Unless otherwise stated, rates are **good-output rates**, and capacity formulas are expected values under stable operating conditions.
+
+------------------------------------------------------------------------
+
+# 2. Definitions
+
+## 2.1 Cycle time
+
+### Formal mathematical definition
+
+If completed good units leave the system at times (d_1,d_2,\ldots,d_n), the observed average output cycle time is
+
+\[ \bar C=\frac{1}{n-1}\sum*{i=2}\^{n}(d_i-d\*{i-1}) =\frac{d_n-d_1}{n-1}. \]
+
+For a stable production system over a sufficiently long period,
+
+\[ C=\lim\_{H\rightarrow\infty}\frac{H}{N_g(H)} =\frac{1}{R}. \]
+
+Thus,
+
+\[ \boxed{C=\frac{1}{R}} \]
+
+provided that (C) and (R) refer to the same product, output boundary and time basis.
+
+### Layman definition
+
+**Cycle time tells us how often the factory finishes another good unit.**
+
+If one finished product leaves the line every two minutes, the output cycle time is two minutes per unit.
+
+### Important distinction
+
+The processing time of one product may be 20 minutes while the cycle time is only two minutes because several units can be processed simultaneously at different stations.
+
+------------------------------------------------------------------------
+
+## 2.2 Production rate
+
+### Formal mathematical definition
+
+The average good-output rate over period (H) is
+
+\[ R(H)=\frac{N_g(H)}{H}. \]
+
+Its long-run value is
+
+\[ R=\lim\_{H\rightarrow\infty}\frac{N_g(H)}{H}. \]
+
+Typical units are:
+
+- parts/hour;
+- batches/day;
+- automobiles/shift;
+- kilograms/hour;
+- liters/minute.
+
+If the input or gross rate is (R\_{\mathrm{gross}}), yield is (y), and availability is (A), a basic approximation is
+
+\[ R\_{\mathrm{good}}\approx A,y,R\_{\mathrm{gross}}. \]
+
+### Layman definition
+
+**Production rate tells us how much good product the system produces during a given amount of time.**
+
+For example, 30 good parts per hour is a production rate.
+
+------------------------------------------------------------------------
+
+## 2.3 Production time
+
+Because “production time” has several meanings, it should always be attached to a defined order or quantity.
+
+### Formal mathematical definition
+
+For an order containing a set of jobs (\mathcal J_Q), production time is the elapsed time from the beginning of the first production activity to completion of the final good unit:
+
+\[ T\_{\mathrm{prod}}(Q) = \max*{j*\in\mathcal J_Q} C_j - \min{j\in\mathcal J_Q} S_j, \]
+
+where (S_j) and (C_j) are the starting and completion times of job (j).
+
+This is closely related to the scheduling concept of **makespan**.
+
+For a simple system that immediately produces at constant good rate (R),
+
+\[ T\_{\mathrm{prod}}(Q)\approx \frac{Q}{R}. \]
+
+If setup and startup time are required,
+
+\[ T\_{\mathrm{prod}}(Q) \approx T\_{\mathrm{startup}}+\frac{Q}{R}. \]
+
+### Layman definition
+
+**Production time is how long it takes to complete the requested amount of product.**
+
+It is not necessarily the sum of all labor or machine hours because several machines and workers may operate at the same time.
+
+------------------------------------------------------------------------
+
+## 2.4 Availability
+
+### Formal mathematical definition
+
+Observed operational availability over scheduled time (T_s) is
+
+\[ A_o = \frac{T_{\mathrm{uptime}}}{T_s} = \frac{T_s-T_{\mathrm{downtime}}}{T_s}. \]
+
+Thus,
+
+\[ \boxed{A_o=1-\frac{T_{\mathrm{downtime}}}{T_s}}. \]
+
+For an alternating renewal process having mean operating interval (\mu\_U) and mean repair interval (\mu\_D),
+
+\[ A_i=\frac{\mu_U}{\mu_U+\mu_D}. \]
+
+For repairable equipment, (\mu\_U) is normally represented by **MTBF** or mean uptime:
+
+\[ \boxed{A_i=\frac{\mathrm{MTBF}}
+{\mathrm{MTBF}+\mathrm{MTTR}}}. \]
+
+When each failed unit is replaced or restored “as good as new,” and MTTF represents the mean operating interval,
+
+\[ A_i=\frac{\mathrm{MTTF}} {\mathrm{MTTF}+\mathrm{MTTR}}. \]
+
+Availability is also the first component of overall equipment effectiveness:
+
+\[ \mathrm{OEE} = \mathrm{Availability} \times \mathrm{Performance} \times \mathrm{Quality}. \]
+
+Peer-reviewed research cautions that availability and OEE must be calculated with clearly defined time losses and production boundaries.OEE and Equipment Effectiveness: An Evaluation
+
+### Layman definition
+
+**Availability is the percentage of scheduled time during which the machine or production system is ready and able to produce.**
+
+A machine available for 420 minutes of a scheduled 480-minute shift has
+
+\[ A=\frac{420}{480}=0.875=87.5%. \]
+
+------------------------------------------------------------------------
+
+## 2.5 Mean time to failure — MTTF
+
+### Formal mathematical definition
+
+Let (T_f) be the random lifetime of a nonrepairable component and let
+
+\[ S(t)=P(T_f\>t) \]
+
+be its survival or reliability function. Then
+
+\[ \boxed{\mathrm{MTTF}=E[T_f]=\int_0^\infty S(t)\,dt}. \]
+
+For (n) observed lifetimes without censoring,
+
+\[ \widehat{\mathrm{MTTF}} = \frac{1}{n}\sum*{i=1}\^{n}t\*{f,i}. \]
+
+If the lifetime is exponentially distributed with failure rate (\lambda\_f),
+
+\[ \mathrm{MTTF}=\frac{1}{\lambda_f}. \]
+
+### Layman definition
+
+**MTTF is the average length of time a component operates before it fails.**
+
+It is most appropriate for items that are replaced rather than repaired, such as certain bearings, electronic components or disposable devices.
+
+### MTTF versus MTBF
+
+- **MTTF:** generally used for a nonrepairable item or one life cycle.
+- **MTBF:** generally used for repairable equipment and measures average operating time between successive failures.
+
+The distinction is important when availability is calculated. Research on manufacturing-equipment reliability also emphasizes obtaining enough uptime and downtime observations before treating MTBF and MTTR estimates as reliable.The ((\alpha,\beta))-Precise Estimates of MTBF and MTTR: Definition, Calculation, and Observation Time
+
+------------------------------------------------------------------------
+
+## 2.6 Mean time to repair — MTTR
+
+### Formal mathematical definition
+
+If (T_r) is the random time required to restore failed equipment,
+
+\[ \boxed{\mathrm{MTTR}=E[T_r]}. \]
+
+For (n) repair events,
+
+\[ \widehat{\mathrm{MTTR}} = \frac{1}{n}\sum*{i=1}\^{n}t\*{r,i}. \]
+
+The repair-time boundary must be defined. Depending on the study, it may include:
+
+- diagnosis;
+- obtaining tools;
+- active repair;
+- adjustment and testing;
+- restart.
+
+Logistics and spare-parts delays may be included in operational downtime but excluded from a narrowly defined “active MTTR.”
+
+### Layman definition
+
+**MTTR is the average time needed to get failed equipment working again.**
+
+Lower MTTR means the maintenance organization restores equipment more quickly.
+
+------------------------------------------------------------------------
+
+## 2.7 Workload
+
+### Formal mathematical definition
+
+For work center (k), products or jobs (j), quantities (q_j), processing times (p\_{jk}), setup times (s\_{jk}), and numbers of setups (n\_{jk}),
+
+\[ \boxed{
+\mathcal W_k
+=
+\sum_j
+\left(q_jp_{jk}+n_{jk}s_{jk}\right)
+} \]
+
+in machine-minutes, machine-hours or labor-hours.
+
+Available capacity time is
+
+\[ T\_{k,\mathrm{available}}=m_kHA_k. \]
+
+The corresponding workload ratio or planned utilization is
+
+\[ \boxed{
+\rho_k=
+\frac{\mathcal W_k}{m_kHA_k}
+}. \]
+
+Interpretation:
+
+- (\rho\_k\<1): nominal workload is below effective capacity;
+- (\rho\_k=1): the resource is fully loaded;
+- (\rho\_k\>1): the planned work cannot be completed during (H) without overtime, added capacity, reduced demand or rescheduling.
+
+At high utilization, variability can cause queues and lead times to increase substantially even when (\rho\_k\<1). This relationship is central to workload-control research.Three Decades of Workload Control Research: A Systematic Review of the Literature
+
+### Layman definition
+
+**Workload is the amount of work assigned to a worker, machine, station or department.**
+
+If a machine receives 500 minutes of work but has only 450 available minutes, it has more work than it can finish during the period.
+
+------------------------------------------------------------------------
+
+## 2.8 Production capacity
+
+### Formal mathematical definition
+
+Production capacity over horizon (H) is the maximum feasible good output under a stated combination of resources, product mix, availability and operating conditions:
+
+\[ \boxed{
+K(H)=
+\max\left\{N_g(H):\text{resource and process constraints are satisfied}\right\}.
+} \]
+
+If each good unit requires (a_k) effective machine-hours at resource (k),
+
+\[ K(H) \approx \min\_k \left{ \frac{m_kHA_k}{a_k} \right}. \]
+
+The minimum identifies the capacity-constraining resource or bottleneck.
+
+The capacity rate is
+
+\[ R\_{\mathrm{cap}}=\frac{K(H)}{H}. \]
+
+Capacity is not necessarily actual production:
+
+\[ R\_{\mathrm{actual}} \le R\_{\mathrm{cap}}. \]
+
+Actual output may be lower because of insufficient demand, starvation, blocking, shortages, quality losses or poor scheduling. Research explicitly links capacity planning with lead-time performance rather than treating capacity as an isolated number.Capacity Planning and Lead Time Management
+
+### Layman definition
+
+**Capacity is the most the system can reasonably produce during a specified period under stated conditions.**
+
+Capacity answers, “How much could we produce?” Production rate answers, “How much did we actually produce?”
+
+------------------------------------------------------------------------
+
+## 2.9 Manufacturing lead time
+
+### Formal mathematical definition
+
+For job (j),
+
+\[ T\_{\mathrm{MLT},j}=C_j-r_j, \]
+
+where (r_j) is its release time and (C_j) its completion time.
+
+Average manufacturing lead time is
+
+\[ \overline T\_{\mathrm{MLT}} = \frac{1}{n}\sum\_{j=1}\^{n}(C_j-r_j). \]
+
+A useful decomposition is
+
+\[ \boxed{
+T_{\mathrm{MLT}}
+=
+T_{\mathrm{batch\ formation}}
++T_{\mathrm{queue}}
++T_{\mathrm{setup}}
++T_{\mathrm{processing}}
++T_{\mathrm{move}}
++T_{\mathrm{inspection}}
++T_{\mathrm{blocking}}.
+} \]
+
+Not every component is present in every system.
+
+Peer-reviewed batch-production research defines manufacturing lead time as including processing, waiting and transportation and demonstrates that batch size, capacity utilization and congestion influence both lead time and WIP.Lot Sizes, Lead Times and In-Process Inventories
+
+### Layman definition
+
+**Manufacturing lead time is the total time an order spends inside the factory—from release to final completion.**
+
+Most of that time may be waiting rather than actual machining.
+
+------------------------------------------------------------------------
+
+## 2.10 Work in progress — WIP
+
+### Formal mathematical definition
+
+At time (t),
+
+\[ I(t) = #{\text{units released into production but not yet completed}}. \]
+
+Average WIP over (H) is
+
+\[ \overline I = \frac{1}{H}\int\_0\^H I(t),dt. \]
+
+For a stable production system, Little’s Law gives
+
+\[ \boxed{
+\overline I
+=
+R\,\overline T_{\mathrm{MLT}}
+}. \]
+
+Equivalently,
+
+\[ \overline T\_{\mathrm{MLT}}=\frac{\overline I}{R}, \qquad R=\frac{\overline I}{\overline T_{\mathrm{MLT}}}. \]
+
+Little’s original peer-reviewed proof established (L=\lambda W), while subsequent manufacturing research developed finite-horizon and continuous-production versions.A Proof for the Queuing Formula: (L=\lambda W)Mean Flowtime and Inventory in Production Systems: A Finite Time Analogue to Little’s LawLittle’s Law in a Continuous Setting
+
+### Layman definition
+
+**WIP is everything that has entered production but is not yet finished.**
+
+It includes items waiting in queues, being processed, being moved or waiting for inspection.
+
+------------------------------------------------------------------------
+
+# 3. Applying the measures to different production systems
+
+## 3.1 Job shop
+
+A job shop has different products following different machine routes.
+
+For product (j), let:
+
+- (q_j) = quantity;
+- (p\_{jk}) = unit processing time at work center (k);
+- (n\_{jk}) = number of setups;
+- (s\_{jk}) = setup time.
+
+### Core formulas
+
+**Workload at work center (k):**
+
+\[ \mathcal W_k = \sum*j(q_jp\*{jk}+n\_{jk}s\_{jk}). \]
+
+**Capacity condition:**
+
+\[ \mathcal W_k\le m_kHA_k \qquad\text{for every }k. \]
+
+**Utilization:**
+
+\[ \rho\_k= \frac{\mathcal W_k}{m_kHA_k}. \]
+
+**Lead time of job (j):**
+
+\[ T\_{\mathrm{MLT},j} = \sum*{o*\in\mathcal R_j} \left( t{q,o}+t\_{s,o}+t\_{p,o} +t\_{m,o}+t\_{i,o} \right), \]
+
+where (\mathcal R_j) is the job’s route.
+
+**Production time for a group of jobs—makespan:**
+
+\[ T\_{\mathrm{prod}} = \max\_j C_j-\min\_j S_j. \]
+
+**Actual production rate and cycle time:**
+
+\[ R_j=\frac{N_{g,j}}{H}, \qquad C_j=\frac{1}{R_j}. \]
+
+**Average WIP:**
+
+\[ \overline I=R,\overline T\_{\mathrm{MLT}}. \]
+
+### Interpretation
+
+In a job shop, one plant-wide “cycle time” can be misleading because products have different routes. Workload, capacity and cycle time should therefore normally be calculated:
+
+- by product family;
+- by work center;
+- by bottleneck;
+- and for the shop as a whole.
+
+Workload-control research is particularly relevant to this production type.Three Decades of Workload Control Research: A Systematic Review of the Literature
+
+------------------------------------------------------------------------
+
+## 3.2 Batch production
+
+Consider a serial-processing batch of (B) units with setup time (s), processing time (p) per unit, availability (A), and yield (y).
+
+### Core formulas
+
+**Batch workload or nominal batch-processing time:**
+
+\[ T_B=s+Bp. \]
+
+**Effective work content per started unit:**
+
+\[ a_B=p+\frac{s}{B}. \]
+
+**Approximate effective good production rate:**
+
+\[ \boxed{
+R_B
+\approx
+\frac{Ay}{p+s/B}
+}. \]
+
+**Effective cycle time:**
+
+\[ C_B \approx \frac{p+s/B}{Ay}. \]
+
+**Capacity during (H):**
+
+\[ K_B(H) \approx \frac{HAy}{p+s/B}. \]
+
+**Time to finish the last unit of one batch:**
+
+\[ T\_{\mathrm{last}}=s+Bp. \]
+
+If units finish sequentially, average completion time within the batch, measured from the beginning of setup, is
+
+\[ T\_{\mathrm{average\ unit}} = s+\frac{B+1}{2}p. \]
+
+**Production time for (n_B) consecutive batches:**
+
+\[ T\_{\mathrm{prod}} \approx \frac{n_B(s+Bp)}{A}. \]
+
+**Lead time:**
+
+\[ T\_{\mathrm{MLT}} = T\_{\mathrm{batch\ formation}} +T\_{\mathrm{queue}} +T\_{\mathrm{setup}} +T\_{\mathrm{batch\ processing}} +T\_{\mathrm{move}} +T\_{\mathrm{inspection}}. \]
+
+**WIP:**
+
+\[ \overline I=R_B\overline T\_{\mathrm{MLT}}. \]
+
+### Parallel batch equipment
+
+For an oven, furnace or autoclave that processes all (B) units simultaneously in (p_B) minutes,
+
+\[ R_B \approx \frac{AyB}{s+p_B}, \]
+
+not (Ay/(p+s/B)) based on serial unit processing.
+
+### Interpretation
+
+Increasing (B):
+
+- reduces setup time per unit (s/B);
+- may increase nominal capacity;
+- but can increase batch-formation waiting, queueing, WIP and lead time.
+
+This tradeoff is directly examined in peer-reviewed research on lot sizes, lead times and in-process inventory.Lot Sizes, Lead Times and In-Process Inventories
+
+
+## 3.3 Assembly line
+
+Suppose a line has (K) stations. Task (i) has time (t_i), and (x\_{is}=1) when task (i) is assigned to station (s).
+
+### Core formulas
+
+**Station workload:**
+
+\[ w_s=\sum*i x\*{is}t_i. \]
+
+**Nominal line cycle time:**
+
+\[ \boxed{
+C_0=\max_{s=1,\ldots,K}w_s
+}. \]
+
+Every station must satisfy
+
+\[ w_s\le C_0. \]
+
+**Nominal line rate:**
+
+\[ R_0=\frac{1}{C_0}. \]
+
+**Effective good production rate:**
+
+\[ R\_{\mathrm{line}} \approx \frac{A_{\mathrm{line}}y}{C_0}. \]
+
+**Capacity during (H):**
+
+\[ K\_{\mathrm{line}}(H) \approx \frac{HA_{\mathrm{line}}y}{C_0}. \]
+
+**Line-balancing efficiency:**
+
+\[ \eta\_{\mathrm{balance}} = \frac{\sum_i t_i}{KC_0}. \]
+
+**Production time from an empty (K)-station synchronous line:**
+
+If (Q_s=\lceil Q/y\rceil) units must be started to obtain approximately (Q) good units,
+
+\[ T\_{\mathrm{prod}} \approx \frac{(K+Q_s-1)C_0}{A_{\mathrm{line}}}. \]
+
+**Ideal first-unit manufacturing lead time:**
+
+\[ T\_{\mathrm{MLT,ideal}}\approx KC_0. \]
+
+More generally,
+
+\[ T\_{\mathrm{MLT}} = \sum*s t_s +\* \sum*s t\*{\mathrm{buffer},s} + T{\mathrm{stoppages}}. \]
+
+**WIP:**
+
+\[ \overline I = R\_{\mathrm{line}}\overline T\_{\mathrm{MLT}}. \]
+
+In an ideal single-piece paced line with no external buffers, WIP is approximately one unit per occupied station.
+
+### Availability of an unbuffered line
+
+If all stations must operate and station failures are independent,
+
+\[ A\_{\mathrm{line}} \approx \prod\_{s=1}\^K A_s. \]
+
+This product approximation should not be used blindly for buffered lines because buffers allow upstream or downstream stations to continue temporarily after a failure.
+
+Assembly-line balancing research formalizes cycle time as a constraint on station workloads and studies the assignment of tasks to stations.
+
+------------------------------------------------------------------------
+
+## 3.4 Continuous production
+
+Suppose a continuous process contains stages with nominal flow capacities (r_k), expressed in kilograms/hour, liters/minute or another flow unit.
+
+### Core formulas
+
+**Nominal bottleneck flow rate:**
+
+\[ r_0=\min\_k r_k. \]
+
+**Effective good-output rate:**
+
+\[ R\_{\mathrm{cont}} \approx A\_{\mathrm{line}}y,r_0. \]
+
+**Capacity during (H):**
+
+\[ K\_{\mathrm{cont}}(H) = HA\_{\mathrm{line}}y,r_0. \]
+
+**Production time for material quantity (Q):**
+
+\[ T\_{\mathrm{prod}} \approx T\_{\mathrm{startup}} + \frac{Q}{A_{\mathrm{line}}y\,r_0}. \]
+
+**Process loading:**
+
+\[ \rho = \frac{R_{\mathrm{input}}}{r_0}. \]
+
+**Residence or manufacturing lead time from material inventory:**
+
+\[ T\_{\mathrm{MLT}} = \frac{\overline I_{\mathrm{material}}} {R\_{\mathrm{material}}}. \]
+
+For ideal plug flow through volume (V) at volumetric flow (q),
+
+\[ T\_{\mathrm{residence}}=\frac{V}{q}. \]
+
+**Material WIP:**
+
+\[ \overline I\_{\mathrm{material}} = R\_{\mathrm{material}}T\_{\mathrm{residence}}. \]
+
+**Equivalent unit cycle time:**
+
+If an accounting unit contains mass (m_u),
+
+\[ C\_{\mathrm{equivalent}} = \frac{m_u}{R_{\mathrm{mass}}}. \]
+
+### Interpretation
+
+For a truly continuous process, “cycle time per piece” may not be physically meaningful. Flow rate, residence time and material inventory are usually better measures. A peer-reviewed continuous-setting extension confirms the applicability of the WIP–throughput–time relationship to continuous production.Little’s Law in a Continuous Setting
+
+
+
+# 4. Summary comparison
+
+| Measure | Job shop | Batch | Assembly line | Continuous |
+|---------------|---------------|---------------|---------------|---------------|
+| **Cycle time** | (H/N\_{g,j}), normally by product | ((p+s/B)/(Ay)) | (\max\_s w_s), then adjust for availability and yield | (m_u/R\_{\text{mass}}) for an equivalent unit |
+| **Rate** | (N\_{g,j}/H) | (Ay/(p+s/B)) | (A\_{\text{line}}y/C_0) | (A\_{\text{line}}yr_0) |
+| **Production time** | Makespan | (n_B(s+Bp)/A) | ((K+Q_s-1)C_0/A\_{\text{line}}) | (T\_{\text{startup}}+Q/R) |
+| **Workload** | By work center and route | Setup plus unit processing | Task time assigned to each station | Input flow relative to process limit |
+| **Capacity** | Minimum work-center capacity | (HAy/(p+s/B)) | (HA\_{\text{line}}y/C_0) | (HA\_{\text{line}}yr_0) |
+| **Lead time** | Processing plus substantial queueing | Batch formation plus queue and batch processing | Transit through stations and buffers | Material residence time |
+| **WIP** | Jobs in queues and processing | Waiting and active batches | Units at stations and in buffers | Mass or volume inside process |
+| **Primary constraint** | Loaded work center | Setup–batch-size tradeoff | Slowest station | Flow bottleneck |
+
+
+
+# 5. Essential cautions
+
+1.  **Do not use cycle time and lead time interchangeably.**\
+    Output cycle time measures the spacing between completions; lead time measures how long one item remains in the system.
+
+2.  **Rate and cycle time are reciprocals only when their boundaries match.**
+
+\[ R=\frac{1}{C} \]
+
+requires the same product, good-output definition and time basis.
+
+3.  **Availability is not utilization.**
+
+    - Availability: Can the equipment operate?
+    - Utilization: How much of available capacity is loaded or used?
+
+4.  **Capacity is not actual output.**\
+    Capacity is a feasible maximum under stated assumptions.
+
+5.  **MTTF should not automatically replace MTBF.**\
+    MTBF or mean uptime is normally the correct numerator for repairable equipment.
+
+6.  **Little’s Law requires consistent boundaries and long-run flow balance.**\
+    Count WIP, throughput and lead time over the same process boundary.
+
+7.  **Product mix matters in job shops.**\
+    Two product mixes with the same total number of units can impose very different workloads.
+
+
+
+# 6. Peer-reviewed references
+
+1.  Little, J. D. C. (1961). A Proof for the Queuing Formula: (L=\lambda W). *Operations Research, 9*(3), 383–387. https://doi.org/10.1287/opre.9.3.383
+
+2.  Kanet, J. J. (2004). Mean Flowtime and Inventory in Production Systems: A Finite Time Analogue to Little’s Law. *International Journal of Production Economics, 91*(1), 37–46.
+
+3.  Jodlbauer, H., & Stöcher, W. (2006). Little’s Law in a Continuous Setting. *International Journal of Production Economics, 103*(1), 10–16. https://doi.org/10.1016/j.ijpe.2005.04.006
+
+4.  Karmarkar, U. S. (1987). Lot Sizes, Lead Times and In-Process Inventories. *Management Science, 33*(3), 409–418. https://doi.org/10.1287/mnsc.33.3.409
+
+5.  Zijm, W. H. M., & Buitenhek, R. (1996). Capacity Planning and Lead Time Management. *International Journal of Production Economics, 46–47*, 165–179. https://doi.org/10.1016/0925-5273(95)00161-1
+
+6.  Thürer, M., Stevenson, M., & Silva, C. (2011). Three Decades of Workload Control Research: A Systematic Review of the Literature. *International Journal of Production Research, 49*(23), 6905–6935. https://doi.org/10.1080/00207543.2010.519000
+
+7.  Boysen, N., Fliedner, M., & Scholl, A. (2007). A Classification of Assembly Line Balancing Problems. *European Journal of Operational Research, 183*(2), 674–693. https://doi.org/10.1016/j.ejor.2006.10.010
+
+8.  de Ron, A. J., & Rooda, J. E. (2006). OEE and Equipment Effectiveness: An Evaluation. *International Journal of Production Research, 44*(23), 4987–5003. https://doi.org/10.1080/00207540600573402
+
+9.  Alavian, P., Eun, Y., Liu, K., Meerkov, S. M., & Zhang, L. (2021). The ((\alpha,\beta))-Precise Estimates of MTBF and MTTR: Definition, Calculation, and Observation Time. *IEEE Transactions on Automation Science and Engineering, 18*(3), 1469–1477. https://doi.org/10.1109/TASE.2020.3017134

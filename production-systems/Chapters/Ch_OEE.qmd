@@ -1,0 +1,764 @@
+# Overall Equipment Effectiveness {#sec-oee}
+
+::: {style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;"}
+```{=latex}
+\begin{flushright}\small
+```
+
+*Slow is smooth, smooth is fast.*\
+--- U.S. military marksmanship saying
+
+*Sat celeriter fieri quidquid fiat satis bene.*\
+(Whatever is done well enough is done quickly enough.)\
+--- Augustus, as reported by Suetonius, *Divus Augustus* 25.4 [@suetonius1914lives]
+
+```{=latex}
+\end{flushright}
+```
+:::
+
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+
+After this chapter you will be able to:
+
+1. **Define** Overall Equipment Effectiveness (OEE) and its three factors, Availability, Performance, and Quality, both formally and in plain language.
+2. **Classify** the losses of a production shift into the time model of OEE and the six big losses of Total Productive Maintenance (TPM).
+3. **Compute** OEE by the rapid method and by the factor method, and **prove** that both give the same result.
+4. **Distinguish** OEE from related measures such as inherent availability, utilization, and Total Effective Equipment Performance (TEEP).
+5. **Interpret** OEE values critically, including the limits of benchmarks and of single-machine measures inside a production line.
+6. **Design** a data-collection and improvement plan that uses OEE to set priorities.
+:::
+
+**Prerequisites:** basic algebra; ratios and percentages; cycle time and production rate; production-system types (@sec-intro).
+
+## Scope and notation {#sec-oee-notation}
+
+This chapter treats OEE as a measure of how effectively a single piece of equipment (a machine, a cell, or a bottleneck station) converts the time it is *planned* to produce into good output at its *ideal* rate. Extensions to complete lines and to calendar time are introduced at the end of the chapter. The treatment follows the original formulation in the Total Productive Maintenance literature [@nakajima1988introduction] and the subsequent academic reviews of its use and limitations [@muchiri2008performance; @deron2005equipment]. The worked examples of the ampoule-filling machine are adapted from the *OEE Brief* training material [@appaloosa2021oee].
+
+::: {.callout-warning}
+## Terminology alert
+
+The OEE literature uses several names for the same quantities. *Planned production time* is called *loading time* by Nakajima [-@nakajima1988introduction]. *Performance* is also called *performance efficiency* or *performance rate*, and *Quality* is also called *quality rate* or *rate of quality*. *Ideal cycle time* is also called *design*, *theoretical*, or *nameplate* cycle time. Finally, the *Availability* factor of OEE is **not** the same quantity as the inherent availability $A = \mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$ of reliability engineering: the OEE factor includes set-ups, changeovers, and material shortages, whereas inherent availability considers only failures and repairs.
+:::
+
+| Symbol | Meaning | Units |
+|:--|:--|:--|
+| $T_{\mathrm{cal}}$ | Calendar time (all time in the period) | min |
+| $T_{\mathrm{sched}}$ | Scheduled loss (breaks, meals, no orders, planned shutdowns) | min |
+| $T_{\mathrm{pp}}$ | Planned production time, $T_{\mathrm{pp}} = T_{\mathrm{shift}} - T_{\mathrm{sched}}$ | min |
+| $T_{\mathrm{down}}$ | Downtime loss (breakdowns, set-ups, changeovers, shortages) | min |
+| $T_{\mathrm{op}}$ | Operating time, $T_{\mathrm{op}} = T_{\mathrm{pp}} - T_{\mathrm{down}}$ | min |
+| $T_{\mathrm{net}}$ | Net operating time, $T_{\mathrm{net}} = t^{*} N$ | min |
+| $T_{\mathrm{fp}}$ | Fully productive (valuable) time, $T_{\mathrm{fp}} = t^{*} G$ | min |
+| $t^{*}$ | Ideal cycle time | min/unit |
+| $r^{*}$ | Ideal run rate, $r^{*} = 1/t^{*}$ | units/min |
+| $N$ | Total units produced (good + defective) | units |
+| $G$ | Good units (right first time) | units |
+| $A,\ P,\ Q$ | Availability, Performance, Quality | dimensionless, $[0,1]$ |
+| $U$ | Utilization (loading), $U = T_{\mathrm{pp}}/T_{\mathrm{cal}}$ | dimensionless |
+: Notation for @sec-oee {#tbl-oee-notation}
+
+## Overall Equipment Effectiveness {#sec-oee-oee}
+
+::: {.callout-note appearance="simple" icon=false}
+## Origin of the term
+
+OEE is generally credited to Seiichi Nakajima and the Japan Institute of Plant Maintenance, where it was developed as the central metric of Total Productive Maintenance. Its standard English-language source is Nakajima [-@nakajima1988introduction]. Later standardization efforts, notably ISO 22400-2 [@iso2014kpi], include OEE among the key performance indicators for manufacturing operations management.
+:::
+
+**In plain terms,** OEE answers one question: *of all the time we planned to make product on this machine, what fraction was spent making good product at the best possible speed?* An OEE of 100% means the machine never stopped, always ran at its ideal speed, and never made a defective part. An OEE of 58% means that, in effect, only 58 of every 100 planned minutes produced good output; the other 42 minutes were lost to stoppages, slow running, or defects.
+
+::: {#def-oee-oee}
+## Overall Equipment Effectiveness
+
+Let $T_{\mathrm{pp}}$ be the planned production time of a piece of equipment over a reporting period, $t^{*}$ its ideal cycle time, and $G$ the number of good units it produced in that period. The Overall Equipment Effectiveness is the ratio of the fully productive time to the planned production time:
+$$
+\boxed{\mathrm{OEE} = \frac{T_{\mathrm{fp}}}{T_{\mathrm{pp}}} = \frac{t^{*}\,G}{T_{\mathrm{pp}}} = \frac{G}{r^{*}\,T_{\mathrm{pp}}}}
+$$ {#eq-oee-rapid}
+where $0 \le \mathrm{OEE} \le 1$ whenever $t^{*}$ is a true lower bound on the cycle time. Equation @eq-oee-rapid is called the **rapid method** because it requires only three numbers [@appaloosa2021oee]. The denominator $r^{*} T_{\mathrm{pp}}$ is the maximum number of units the equipment could have produced in the planned time.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+OEE condenses the three ways in which equipment wastes capacity, stopping, running slowly, and making defects, into one dimensionless number that is comparable across shifts, products, and similar machines. It works both as a **baseline**, to track the effect of improvements on the same asset over time, and as a **benchmark**, to compare an asset with similar assets or with industry references [@appaloosa2021oee; @dal2000overall]. Because hidden capacity recovered through OEE improvement often costs far less than new equipment, OEE is a primary key performance indicator in TPM and lean programs [@nakajima1988introduction; @ljungberg1998measurement].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Capacity planning, line balancing, and investment decisions all depend on how much good output a machine *really* delivers. A capacity study that assumes nameplate speed and no stoppages overstates capacity by the factor $1/\mathrm{OEE}$; at $\mathrm{OEE}=0.60$, that is an overstatement of about 67%. The Industrial Engineer uses OEE to obtain realistic effective capacity, to locate the dominant loss, and to justify improvement projects before capital projects.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Define the equipment boundary (one machine, one cell, or the bottleneck of a line) and the reporting period (shift, day, week).
+2. Determine $T_{\mathrm{pp}}$ by subtracting scheduled losses (breaks, meals, planned shutdowns, periods without orders) from the shift length.
+3. Fix the ideal cycle time $t^{*}$ from the design specification or the best demonstrated rate, and document the choice.
+4. Count the good units $G$, meaning units that pass inspection the first time, without rework.
+5. Compute OEE with @eq-oee-rapid and record it alongside the raw data so that the factor analysis of @sec-oee-factors can follow.
+
+::: {#exm-oee-rapid}
+## Ampoule-filling machine: rapid method
+
+An ampoule-filling machine works one 8-hour shift (480 min) with three short breaks of 15 min each and a 30-min meal break. During the shift it was down for 47 min. Its ideal run rate is 200 ampoules/min. It produced 47,600 ampoules, of which 567 were rejected [@appaloosa2021oee]. Compute OEE with the rapid method.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Scheduled loss: $T_{\mathrm{sched}} = 3(15) + 30 = 75$ min, so $T_{\mathrm{pp}} = 480 - 75 = 405$ min.
+
+Good units: $G = 47{,}600 - 567 = 47{,}033$ ampoules.
+
+Ideal cycle time: $t^{*} = 1/200 = 0.005$ min/ampoule.
+
+$$
+\mathrm{OEE} = \frac{t^{*}G}{T_{\mathrm{pp}}} = \frac{0.005 \times 47{,}033}{405} = \frac{235.165}{405} = 0.5807 = 58.07\%
+$$
+
+Equivalently, the machine could have produced $r^{*}T_{\mathrm{pp}} = 200 \times 405 = 81{,}000$ ampoules in the planned time and delivered $47{,}033$ good ones: $47{,}033/81{,}000 = 58.07\%$. Note that the 47 min of downtime do **not** appear explicitly; the rapid method captures every loss through the shortfall in good output.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Using the shift length (480 min) instead of planned production time (405 min) in the denominator. Breaks are scheduled losses and are excluded from OEE; they appear in TEEP (@sec-oee-teep).
+- Counting total units $N$ instead of good units $G$.
+- Choosing $t^{*}$ as the *average* or *standard* cycle time. A cycle time that is slower than ideal hides speed losses and can even produce $\mathrm{OEE} > 1$.
+- Mixing units (seconds per unit with minutes of planned time).
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+1. Why does the rapid method not need the downtime value?
+2. If $t^{*}$ were overstated by 10%, by how much would OEE be overstated?
+3. A machine shows $\mathrm{OEE}=1.04$. Name the most likely data error.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+In three sentences, explain OEE from your current understanding to a production supervisor who has never heard the term, using the phrase "planned minutes". Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @nakajima1988introduction: the original presentation of OEE as the core metric of TPM.
+- @muchiri2008performance: a literature review of how OEE is defined and applied, and of its derived measures.
+- @appaloosa2021oee: the short training brief on which the ampoule examples are based.
+:::
+
+## The OEE time model and the six big losses {#sec-oee-timemodel}
+
+**In plain terms,** the time model is a "waterfall" that starts with the planned production time and removes, one layer at a time, the minutes lost to stopping, to slow running, and to defects. What is left at the bottom, the fully productive time, is the only time that created good product at full speed. Nakajima grouped the causes of these losses into six categories, the **six big losses**, two for each layer.
+
+::: {#def-oee-timemodel}
+## OEE time model
+
+Given $T_{\mathrm{pp}}$, $T_{\mathrm{down}}$, $t^{*}$, $N$, and $G$, define the nested times
+$$
+T_{\mathrm{pp}} \;\ge\; T_{\mathrm{op}} = T_{\mathrm{pp}} - T_{\mathrm{down}} \;\ge\; T_{\mathrm{net}} = t^{*}N \;\ge\; T_{\mathrm{fp}} = t^{*}G,
+$$ {#eq-oee-timemodel}
+and the three loss times
+$$
+L_{A} = T_{\mathrm{pp}} - T_{\mathrm{op}}, \qquad L_{P} = T_{\mathrm{op}} - T_{\mathrm{net}}, \qquad L_{Q} = T_{\mathrm{net}} - T_{\mathrm{fp}},
+$$
+so that $T_{\mathrm{pp}} = T_{\mathrm{fp}} + L_A + L_P + L_Q$. The losses $L_A$, $L_P$, and $L_Q$ are the *downtime*, *speed*, and *quality* losses, respectively.
+:::
+
+| Layer | Big loss [@nakajima1988introduction] | Typical examples | OEE factor |
+|:--|:--|:--|:--|
+| Downtime $L_A$ | 1. Equipment failure (breakdowns) | Motor failure, tooling breakage | Availability |
+| Downtime $L_A$ | 2. Set-up and adjustment | Changeovers, first-piece adjustment, material shortages | Availability |
+| Speed $L_P$ | 3. Idling and minor stoppages | Jams, sensor trips, blocked or starved conveyor | Performance |
+| Speed $L_P$ | 4. Reduced speed | Worn tooling, poor material, cautious operation | Performance |
+| Quality $L_Q$ | 5. Defects and rework | Scrap and reworked units in steady state | Quality |
+| Quality $L_Q$ | 6. Start-up (yield) losses | Scrap until the process stabilizes after start-up | Quality |
+: The six big losses and their place in the OEE time model {#tbl-oee-sixlosses}
+
+::: {.callout-important}
+## Why is it important?
+
+The time model turns a single percentage into a diagnosis. Two machines with the same OEE can have entirely different problems: one may lose most of its time to changeovers (a SMED project), the other to minor stoppages (a root-cause and autonomous-maintenance project). Without the loss structure, OEE says *how much* capacity is lost but not *where* [@ljungberg1998measurement; @muchiri2008performance].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The loss layers map directly to improvement tools the Industrial Engineer already uses: reliability engineering and preventive maintenance for breakdowns; set-up reduction for changeovers; work-method and equipment studies for speed losses; statistical process control and process capability for defects. A Pareto chart of the six losses, expressed in minutes, is the natural starting point for selecting projects.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Design a stoppage log with a reason code for each of the six big losses, and agree on a minimum duration for a "stop" (shorter events are minor stoppages and fall into $L_P$).
+2. Record $T_{\mathrm{down}}$ by reason; record $N$ and $G$ from counters and inspection.
+3. Compute $T_{\mathrm{op}}$, $T_{\mathrm{net}}$, and $T_{\mathrm{fp}}$ with @eq-oee-timemodel; obtain $L_P$ by difference, since minor stoppages and reduced speed are rarely measured directly.
+4. Verify that $T_{\mathrm{pp}} = T_{\mathrm{fp}} + L_A + L_P + L_Q$.
+5. Rank the losses in minutes and select the largest for improvement.
+
+::: {#exm-oee-timemodel}
+## CNC machining center: building the waterfall
+
+A CNC machining center has a 480-min shift with a 30-min meal break. During the shift it suffered 25 min of breakdowns and 35 min of changeover. The ideal cycle time is 1.2 min/part. It produced 270 parts, of which 9 were scrapped and 6 needed rework. Build the time model and identify the largest loss.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$T_{\mathrm{pp}} = 480 - 30 = 450$ min; $T_{\mathrm{down}} = 25 + 35 = 60$ min; $T_{\mathrm{op}} = 450 - 60 = 390$ min.
+
+$T_{\mathrm{net}} = t^{*}N = 1.2 \times 270 = 324$ min.
+
+Good units (right first time): $G = 270 - 9 - 6 = 255$, so $T_{\mathrm{fp}} = 1.2 \times 255 = 306$ min.
+
+Losses: $L_A = 60$ min, $L_P = 390 - 324 = 66$ min, $L_Q = 324 - 306 = 18$ min.
+
+Check: $306 + 60 + 66 + 18 = 450$ min.
+
+$\mathrm{OEE} = 306/450 = 0.680 = 68.0\%$.
+
+The largest single layer is the speed loss (66 min), closely followed by downtime (60 min, of which 35 min are changeover). A first project could target minor stoppages and speed; a second could apply set-up reduction to the changeover.
+
+@fig-oee-waterfall presents the time model for the CNC machining center.
+
+
+![OEE time model as a waterfall for the CNC machining center. Each bar removes one loss layer: the scheduled meal break (not part of OEE), then the availability, performance, and quality losses. Numbers 1–6 identify the six big losses of @tbl-oee-sixlosses; hatching separates changeover from breakdowns and rework from scrap. Light grey shows losses removed in earlier rows.](/Images/oee-waterfall.png){#fig-oee-waterfall fig-alt="Waterfall of five horizontal bars for the CNC machining center. Shift time is 480 minutes. Planned production time is 450 minutes after a 30-minute scheduled meal break, which is excluded from OEE. Operating time is 390 minutes after 60 minutes of availability loss: 25 minutes of breakdowns and 35 minutes of changeover. Net operating time is 324 minutes after 66 minutes of performance loss from minor stoppages and reduced speed, obtained by difference. Fully productive time is 306 minutes after 18 minutes of quality loss: 10.8 minutes for 9 scrapped parts and 7.2 minutes for 6 reworked parts, with no start-up loss. OEE equals 306 divided by 450, or 68 percent; 144 planned minutes are lost." width="100%"}
+
+
+
+
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Logging short stoppages as downtime in one shift and as speed loss in another. The threshold between a "stop" and a "minor stoppage" must be fixed and documented, or OEE components will not be comparable [@muchiri2008performance].
+- Treating reworked units as good units, which hides quality losses.
+- Forgetting that the time model must close: if the four parts do not add up to $T_{\mathrm{pp}}$, the data contain an error.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+1. To which of the six big losses does a conveyor jam of 40 seconds belong? And a 3-hour motor replacement?
+2. Why is the speed loss $L_P$ usually computed by difference rather than measured?
+3. In @exm-oee-timemodel, how many minutes would be recovered if the changeover were halved?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Using the image of a waterfall, explain in three sentences how 450 planned minutes become 306 fully productive minutes. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @nakajima1988introduction: the six big losses and their link to TPM activities.
+- @ljungberg1998measurement: how losses are measured in practice and why measurement systems often miss minor stoppages.
+- @jonsson1999evaluation: evaluation of manufacturing performance-measurement systems and the role of OEE within them.
+:::
+
+## The three factors of OEE {#sec-oee-factors}
+
+The three factors decompose the time model of @def-oee-timemodel into ratios between successive layers. Each factor is presented as a separate concept module.
+
+### Availability {#sec-oee-availability}
+
+**In plain terms,** Availability is the fraction of the planned time during which the machine was actually running. It is reduced by every event that stops production for a recordable length of time: breakdowns, changeovers, set-ups, and waiting for material [@appaloosa2021oee].
+
+::: {#def-oee-availability}
+## Availability (OEE)
+
+$$
+\boxed{A = \frac{T_{\mathrm{op}}}{T_{\mathrm{pp}}} = \frac{T_{\mathrm{pp}} - T_{\mathrm{down}}}{T_{\mathrm{pp}}}}
+$$ {#eq-oee-availability}
+with $0 \le A \le 1$.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+Downtime is usually the most visible loss and the one with the largest single events. Availability isolates it so that maintenance and set-up reduction can be evaluated independently of speed and quality.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The OEE availability factor includes losses that are not caused by the equipment itself, such as material shortages or lack of operators. De Ron and Rooda [-@deron2005equipment] argue that such *equipment-independent* states should be removed from the time base if the purpose is to judge the equipment, while they should remain if the purpose is to judge the production system around it. The Industrial Engineer must decide, and report, which purpose the measure serves.
+:::
+
+#### How to implement it? {.unnumbered .unlisted}
+
+1. Record each stop with start time, end time, and reason code.
+2. Sum all stops that exceed the agreed threshold to obtain $T_{\mathrm{down}}$.
+3. Compute $A$ with @eq-oee-availability, and also compute the share of $T_{\mathrm{down}}$ that is equipment-independent.
+
+::: {#exm-oee-availability}
+## Packaging machine: availability
+
+A packaging machine has $T_{\mathrm{pp}} = 450$ min. During the shift it had three breakdowns totalling 28 min, one changeover of 22 min, and waited 12 min for cartons. Compute $A$. Then compute an *equipment-only* availability that excludes the material shortage from both numerator losses and time base, in the spirit of de Ron and Rooda [-@deron2005equipment].
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$T_{\mathrm{down}} = 28 + 22 + 12 = 62$ min, so $T_{\mathrm{op}} = 450 - 62 = 388$ min and
+$$
+A = \frac{388}{450} = 0.8622 = 86.22\%.
+$$
+Excluding the 12-min shortage, the equipment was available for 438 min and ran for 388 min:
+$$
+A_{\mathrm{eq}} = \frac{388}{438} = 0.8858 = 88.58\%.
+$$
+The 2.4-point difference is a loss of the *system* (material supply), not of the machine.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Using inherent availability $\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$ in place of the OEE factor. Inherent availability ignores set-ups, changeovers, and shortages, and its time base is operating-plus-repair time rather than planned production time.
+- Subtracting breaks from $T_{\mathrm{op}}$ a second time after they were already removed from $T_{\mathrm{pp}}$.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Under what condition does the OEE availability factor equal $\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain to a maintenance technician why a machine with no breakdowns can still have an availability of 85%. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @deron2005equipment: the choice of time base and the distinction between equipment-dependent and equipment-independent states.
+:::
+
+### Performance {#sec-oee-performance}
+
+**In plain terms,** Performance compares how many units the machine made while it was running with how many it would have made at its ideal speed. It captures the "invisible" losses: short jams, idling, and running below rated speed [@appaloosa2021oee].
+
+::: {#def-oee-performance}
+## Performance
+
+$$
+\boxed{P = \frac{T_{\mathrm{net}}}{T_{\mathrm{op}}} = \frac{t^{*}N}{T_{\mathrm{op}}} = \frac{N}{r^{*}\,T_{\mathrm{op}}}}
+$$ {#eq-oee-performance}
+with $0 \le P \le 1$ when $t^{*}$ is a valid lower bound on the cycle time.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+Minor stoppages and reduced speed are rarely logged, so they are often the largest hidden loss. Performance is the only factor that reveals them.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Performance depends entirely on the choice of $t^{*}$. The Industrial Engineer is usually the person who sets, documents, and defends that value through time studies, equipment specifications, or best demonstrated rates. A poorly chosen $t^{*}$ invalidates every OEE comparison.
+:::
+
+#### How to implement it? {.unnumbered .unlisted}
+
+1. Establish $t^{*}$ for each product; for multi-product equipment compute $T_{\mathrm{net}} = \sum_i t^{*}_i N_i$.
+2. Read $N$ from the machine counter for the operating time.
+3. Compute $P$ with @eq-oee-performance and check that $P \le 1$.
+
+::: {#exm-oee-performance}
+## Packaging machine: performance
+
+Continuing @exm-oee-availability, the packaging machine ran for $T_{\mathrm{op}} = 388$ min. Its ideal cycle time is 0.5 min/pack, and it produced $N = 680$ packs. Compute $P$ and the speed loss in minutes.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$T_{\mathrm{net}} = 0.5 \times 680 = 340$ min, so
+$$
+P = \frac{340}{388} = 0.8763 = 87.63\%.
+$$
+Speed loss: $L_P = 388 - 340 = 48$ min. In 48 minutes the machine could have produced $48/0.5 = 96$ additional packs.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Using the planned production time $T_{\mathrm{pp}}$ instead of the operating time $T_{\mathrm{op}}$ in the denominator, which counts downtime twice.
+- Using a single $t^{*}$ for a machine that runs several products with different ideal cycle times.
+- Reporting $P > 1$ instead of correcting $t^{*}$.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+A machine with $t^{*} = 0.5$ min shows $P = 1.08$. Give two possible explanations and the corrective action for each.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain why a machine that "never stopped" can still have a Performance of 80%. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @muchiri2008performance: differences between theoretical and practical definitions of the performance factor.
+- @hansen2001overall: practitioner guidance on setting ideal rates and collecting counts.
+:::
+
+### Quality {#sec-oee-quality}
+
+**In plain terms,** Quality is the fraction of the units produced that were good the first time. Every defective unit consumed machine time that produced nothing of value; reworked units count as losses because the original machine time[^oee-original-time] did not create a good unit [@appaloosa2021oee].
+
+[^oee-original-time]: *Original machine time* is the time the machine spent making a unit on its first pass, that is, the ideal cycle time $t^{*}$ for that unit, before the unit was found to be defective. A reworked unit costs time twice. First, the machine spends $t^{*}$ on it and produces a defective unit, so that time is a quality loss. Second, additional time is spent repairing the unit, often on another station or by hand. The repair does not convert the first-pass time into productive time, because OEE counts only units that are right the first time. For example, in @exm-oee-timemodel each of the 6 reworked parts had already used $t^{*} = 1.2$ min, so rework accounts for $6 \times 1.2 = 7.2$ min of quality loss, and the 9 scrapped parts account for $9 \times 1.2 = 10.8$ min. If rework is done on the same machine, the repair also consumes operating time, and repaired units must not be added to the good-unit count $G$.
+
+::: {#def-oee-quality}
+## Quality
+
+$$
+\boxed{Q = \frac{T_{\mathrm{fp}}}{T_{\mathrm{net}}} = \frac{G}{N}}
+$$ {#eq-oee-quality}
+where $G$ includes only units that are right first time; scrapped units, reworked units, and start-up rejects are excluded.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+Quality links OEE with process capability: a process that is not capable produces defects that lower $Q$ and therefore OEE. Garza-Reyes et al. [-@garzareyes2010overall] analyse the relationship between OEE and process-capability measures.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+OEE measures quality losses in *time*, not in *money*. A 1% reject rate costs 1% of capacity, but its financial cost can be much larger when expensive material is scrapped. The Industrial Engineer should supplement $Q$ with a cost-of-quality analysis before ranking projects.
+:::
+
+#### How to implement it? {.unnumbered .unlisted}
+
+1. Count scrap, rework, and start-up rejects separately.
+2. Set $G = N - (\text{scrap} + \text{rework} + \text{start-up rejects})$.
+3. Compute $Q$ with @eq-oee-quality.
+
+::: {#exm-oee-quality}
+## Packaging machine: quality
+
+Of the $N = 680$ packs in @exm-oee-performance, 21 were scrapped and 14 were reworked. Compute $Q$ with the right-first-time rule, and compare it with the (incorrect) value obtained when reworked packs are counted as good.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$G = 680 - 21 - 14 = 645$ packs, so
+$$
+Q = \frac{645}{680} = 0.9485 = 94.85\%.
+$$
+If reworked packs were counted as good, $G' = 680 - 21 = 659$ and $Q' = 659/680 = 0.9691$, which overstates quality by about 2.1 percentage points.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Counting reworked units as good.
+- Ignoring start-up rejects because they are discarded before final inspection.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Show that $Q = T_{\mathrm{fp}}/T_{\mathrm{net}}$ and $Q = G/N$ are the same quantity.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain why a reworked unit lowers OEE even though it is eventually shipped. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @garzareyes2010overall: the relationship between OEE and process capability.
+:::
+
+## OEE as the product of its factors {#sec-oee-product}
+
+**In plain terms,** multiplying Availability, Performance, and Quality gives exactly the same OEE as the rapid method; the factor method simply shows *which* layer of the waterfall caused the loss.
+
+::: {#def-oee-product}
+## Factor form of OEE
+
+$$
+\boxed{\mathrm{OEE} = A \times P \times Q}
+$$ {#eq-oee-product}
+**Proof of equivalence with @eq-oee-rapid.** Substituting @eq-oee-availability, @eq-oee-performance, and @eq-oee-quality,
+$$
+A\,P\,Q = \frac{T_{\mathrm{op}}}{T_{\mathrm{pp}}} \cdot \frac{t^{*}N}{T_{\mathrm{op}}} \cdot \frac{G}{N} = \frac{t^{*}G}{T_{\mathrm{pp}}} = \frac{T_{\mathrm{fp}}}{T_{\mathrm{pp}}}.
+$$
+The intermediate quantities $T_{\mathrm{op}}$ and $N$ cancel, so the identity holds exactly for any data, provided the same $t^{*}$, $N$, and $G$ are used in all factors. $\blacksquare$
+:::
+
+| OEE range | Usual interpretation for discrete manufacturing [@appaloosa2021oee] |
+|:--|:--|
+| 100% | Ideal state: no downtime, ideal speed, zero defects |
+| about 85% | Commonly called "world class"; a challenging but attainable target |
+| about 60% | Focused improvement projects are needed |
+| below 50% | Substantial gains are required urgently |
+: Commonly used OEE reference levels {#tbl-oee-benchmarks}
+
+::: {.callout-important}
+## Why is it important?
+
+Because the product is exact, the factor method gives the same number as the rapid method *plus* a diagnosis. It also shows that OEE punishes combined losses: three factors of 90% each give only $0.9^3 = 72.9\%$.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The reference levels in @tbl-oee-benchmarks are heuristics, not universal standards. Achievable OEE depends on product mix, batch sizes, and industry, and published case studies show large differences between theoretical definitions and plant practice [@muchiri2008performance; @dal2000overall]. The Industrial Engineer should benchmark against the same asset over time, or against genuinely similar assets measured with the same rules, before comparing with a "world-class" figure.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Compute $A$, $P$, and $Q$ from the same shift data.
+2. Multiply them with @eq-oee-product and check the result against @eq-oee-rapid.
+3. Identify the lowest factor and, within it, the largest loss in minutes.
+
+::: {#exm-oee-product}
+## Ampoule-filling machine: factor method
+
+Using the data of @exm-oee-rapid, compute $A$, $P$, $Q$, and OEE, and verify the result of the rapid method [@appaloosa2021oee].
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$T_{\mathrm{pp}} = 405$ min; $T_{\mathrm{op}} = 405 - 47 = 358$ min; $N = 47{,}600$; $G = 47{,}033$; $r^{*} = 200$ ampoules/min.
+
+$$
+A = \frac{358}{405} = 0.8840, \qquad
+P = \frac{47{,}600}{200 \times 358} = \frac{47{,}600}{71{,}600} = 0.6648, \qquad
+Q = \frac{47{,}033}{47{,}600} = 0.9881.
+$$
+
+$$
+\mathrm{OEE} = 0.8840 \times 0.6648 \times 0.9881 = 0.5807 = 58.07\%,
+$$
+identical to the rapid method. The diagnosis is clear: Performance (66.5%) is the weakest factor. While running, the machine lost $358 - 47{,}600/200 = 358 - 238 = 120$ min to minor stoppages and reduced speed, more than twice the 47 min of downtime.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Rounding each factor to two digits before multiplying; the rounding error accumulates. Keep at least four significant digits until the final result.
+- Averaging OEE values of different shifts arithmetically. Aggregate the times and counts first, then compute OEE, which weights each shift by its planned time.
+- Treating an OEE of 85% as a target for every machine regardless of context.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+1. Machine X has $A=0.95$, $P=0.70$, $Q=0.99$; machine Y has $A=0.80$, $P=0.85$, $Q=0.97$. Which has the higher OEE, and which loss would you attack first on each?
+2. Why must OEE values of several shifts not be averaged directly?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain why the rapid method and the factor method must always agree, without using equations. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @dal2000overall: OEE as a measure of operational improvement in an industrial case.
+- @muchiri2008performance: the gap between theoretical OEE definitions and industrial practice.
+:::
+
+## Utilization, TEEP, and line-level extensions {#sec-oee-teep}
+
+**In plain terms,** OEE judges how well the equipment used the time it was *scheduled* to work. TEEP widens the view to *all* calendar time, so it also shows how much time was never scheduled at all. Line-level measures widen the view in a different direction: from one machine to a chain of machines that feed one another.
+
+::: {#def-oee-teep}
+## Utilization and TEEP
+
+Let $T_{\mathrm{cal}}$ be the calendar time of the period. The utilization (loading) and the Total Effective Equipment Performance are
+$$
+U = \frac{T_{\mathrm{pp}}}{T_{\mathrm{cal}}}, \qquad
+\boxed{\mathrm{TEEP} = U \times \mathrm{OEE} = \frac{t^{*}G}{T_{\mathrm{cal}}}}
+$$ {#eq-oee-teep}
+TEEP measures good output at ideal speed as a fraction of all the time in the period [@muchiri2008performance].
+:::
+
+| Measure | Time base | Answers the question |
+|:--|:--|:--|
+| Inherent availability | Uptime + repair time | How reliable and maintainable is the equipment? |
+| OEE | Planned production time | How well is scheduled time used? |
+| Equipment effectiveness $E$ [@deron2005equipment] | Equipment-dependent time only | How good is the equipment itself? |
+| TEEP | Calendar time | How much of all available time creates good output? |
+| OLE, OEEML [@nachiappan2006evaluation; @braglia2009overall] | Line time, bottleneck-based | How effective is the whole line? |
+: OEE and related effectiveness measures {#tbl-oee-related}
+
+::: {.callout-important}
+## Why is it important?
+
+A plant can show a high OEE while most of its equipment sits idle because only one shift is scheduled. TEEP exposes this unused capacity, which matters when the question is whether to buy a new machine or to add a shift. Line-level measures matter because in a line the OEE of one machine can be depressed by starving or blocking caused by its neighbours [@braglia2009overall].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The choice among OEE, TEEP, and line measures is a choice of system boundary and time base. Capacity expansion decisions need TEEP; maintenance decisions need equipment-focused measures; throughput decisions need the line view centred on the bottleneck [@huang2003manufacturing; @braglia2009overall].
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Record calendar time and the scheduled shifts to obtain $U$.
+2. Compute TEEP with @eq-oee-teep.
+3. For lines, compute OEE for every station, identify the bottleneck (lowest ideal rate or highest effective load), and read starving and blocking time separately from equipment losses.
+
+::: {#exm-oee-teep}
+## Packaging machine: TEEP for one week
+
+The packaging machine of @exm-oee-availability to @exm-oee-quality runs two shifts of 450 planned minutes, five days a week. Its OEE is $A P Q = 0.8622 \times 0.8763 \times 0.9485$. Compute OEE, $U$, and TEEP for a 7-day week.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$\mathrm{OEE} = 0.8622 \times 0.8763 \times 0.9485 = 0.7167$; check with the rapid method: $t^{*}G/T_{\mathrm{pp}} = 0.5 \times 645 / 450 = 322.5/450 = 0.7167$.
+
+$T_{\mathrm{cal}} = 7 \times 24 \times 60 = 10{,}080$ min; $T_{\mathrm{pp}} = 2 \times 5 \times 450 = 4{,}500$ min.
+
+$U = 4{,}500/10{,}080 = 0.4464$, so $\mathrm{TEEP} = 0.4464 \times 0.7167 = 0.3199 = 32.0\%$.
+
+The machine is used well when scheduled (71.7%), but more than half of the week is never scheduled. Before buying a second machine, the planner should consider adding a shift.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Comparing the OEE of one plant with the TEEP of another.
+- Concluding that the station with the lowest OEE in a line is the bottleneck. Its performance may be low only because it is starved by an upstream station (see @sec-oee-case).
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+If a third shift is added and OEE stays at 71.7%, what is the new TEEP for a five-day week of three 450-min shifts?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain to a plant manager the difference between "how well we use the machine when we run it" and "how much we use the machine at all". Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @nachiappan2006evaluation: Overall Line Effectiveness for continuous product lines.
+- @braglia2009overall: OEEML, a loss structure that separates equipment losses from losses spread across the line.
+- @huang2003manufacturing: effectiveness metrics for factory-level productivity, supported by simulation.
+:::
+
+## Integrated case: OEE in a three-station filling line {#sec-oee-case}
+
+A pharmaceutical line has three stations in series: a filler (M1), a capper (M2), and a labeller (M3). Each station has $T_{\mathrm{pp}} = 450$ min in the shift. Each downstream station receives only the good units of the station before it. The shift data are given in @tbl-oee-case-data.
+
+| Station | Ideal rate $r^{*}$ (units/min) | Downtime (min) | Units processed $N$ | Rejects |
+|:--|--:|--:|--:|--:|
+| M1 Filler | 60 | 40 | 22,000 | 330 |
+| M2 Capper | 70 | 15 | 21,670 | 110 |
+| M3 Labeller | 65 | 25 | 21,560 | 220 |
+: Shift data for the three-station line {#tbl-oee-case-data}
+
+**Step 1: station OEE.** Applying @eq-oee-availability, @eq-oee-performance, @eq-oee-quality, and @eq-oee-product to each station gives @tbl-oee-case-results.
+
+| Station | $T_{\mathrm{op}}$ (min) | $A$ | $P$ | $Q$ | OEE |
+|:--|--:|--:|--:|--:|--:|
+| M1 Filler | 410 | 0.9111 | 0.8943 | 0.9850 | 0.8026 |
+| M2 Capper | 435 | 0.9667 | 0.7117 | 0.9949 | 0.6844 |
+| M3 Labeller | 425 | 0.9444 | 0.7805 | 0.9898 | 0.7296 |
+: OEE by station {#tbl-oee-case-results}
+
+For example, for M1: $A = 410/450 = 0.9111$, $P = 22{,}000/(60 \times 410) = 22{,}000/24{,}600 = 0.8943$, $Q = 21{,}670/22{,}000 = 0.9850$, and $\mathrm{OEE} = 0.8026$.
+
+**Step 2: avoid the obvious but wrong conclusion.** The capper M2 has the lowest OEE, driven by a Performance of only 71%. However, M2 is the fastest station ($r^{*} = 70$ units/min) and it can process only what M1 sends it. Most of its "speed loss" is starvation, an equipment-independent condition in the sense of de Ron and Rooda [-@deron2005equipment]. Improving M2 would not increase line output.
+
+**Step 3: identify the bottleneck and the line effectiveness.** The filler has the lowest ideal rate (60 units/min) and governs the line. Line output is the good output of M3, $21{,}560 - 220 = 21{,}340$ units. Measured against the bottleneck's ideal capacity, $60 \times 450 = 27{,}000$ units, the line effectiveness is
+$$
+\frac{21{,}340}{27{,}000} = 0.7904 = 79.0\%.
+$$
+This bottleneck-based view follows the reasoning of line-level measures such as OEEML [@braglia2009overall].
+
+**Step 4: evaluate an improvement.** Suppose a preventive-maintenance project halves M1's downtime from 40 to 20 min, with Performance and Quality unchanged. Then $T_{\mathrm{op}} = 430$ min, $N \approx 0.8943 \times 60 \times 430 \approx 23{,}073$ units, and M1's good output rises to about $23{,}073 \times 0.985 \approx 22{,}727$ units, roughly 1,057 more than before (+4.9%). M1's OEE rises to $(430/450) \times 0.8943 \times 0.985 = 0.8417$. M2 and M3 have spare ideal capacity ($70 \times 435 = 30{,}450$ and $65 \times 425 = 27{,}625$ units), so the gain can flow through to line output.
+
+**Lesson.** OEE is a measure of a *station*; decisions about a *line* must be centered on the bottleneck, and low OEE at non-bottleneck stations must be read together with starving and blocking time.
+
+## Chapter summary {.unnumbered}
+
+::: {.callout-note appearance="simple"}
+## Key ideas
+
+- OEE is the fraction of planned production time that produces good units at the ideal rate.
+- The time model removes downtime, speed, and quality losses in turn; the six big losses classify their causes.
+- $\mathrm{OEE} = A \times P \times Q$ is an exact identity with the rapid method $t^{*}G/T_{\mathrm{pp}}$.
+- The ideal cycle time $t^{*}$ and the right-first-time rule for $G$ determine whether OEE is meaningful.
+- Benchmarks such as 85% are heuristics; compare like with like and track the same asset over time.
+- TEEP extends OEE to calendar time; line measures centre effectiveness on the bottleneck.
+:::
+
+**Key formulas:** @eq-oee-rapid, @eq-oee-timemodel, @eq-oee-availability, @eq-oee-performance, @eq-oee-quality, @eq-oee-product, @eq-oee-teep.
+
+## Exercises {.unnumbered}
+
+::: {#exr-oee-1}
+**Level 1 (Recall).** Define planned production time, operating time, net operating time, and fully productive time. State which of the six big losses separates each pair of consecutive times.
+:::
+
+::: {#exr-oee-2}
+**Level 1 (Recall).** Explain why the OEE availability factor and the inherent availability $\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$ generally differ. Give one loss that is included in the first and excluded from the second.
+:::
+
+::: {#exr-oee-3}
+**Level 2 (Apply).** An injection-moulding machine has a 480-min shift with two 10-min breaks and a 30-min meal. It had 32 min of breakdowns and a 45-min mould change. The ideal cycle time is 36 s/part. It produced 560 parts, of which 18 were scrapped and 7 reworked. Compute $A$, $P$, $Q$, and OEE, and verify the result with the rapid method.
+:::
+
+::: {#exr-oee-4}
+**Level 2 (Apply).** Two shifts on the same machine report: shift 1, $T_{\mathrm{pp}} = 450$ min, $\mathrm{OEE} = 0.80$; shift 2, $T_{\mathrm{pp}} = 300$ min, $\mathrm{OEE} = 0.50$. Compute the correct combined OEE and compare it with the simple average of the two values.
+:::
+
+::: {#exr-oee-5}
+**Level 3 (Analyze/Design).** For the ampoule-filling machine of @exm-oee-product, Performance is the weakest factor. Design a one-week data-collection plan that would separate minor stoppages from reduced speed, specifying reason codes, the stop-duration threshold, and the data that operators and counters must record.
+:::
+
+::: {#exr-oee-6}
+**Level 3 (Analyze/Design).** In the integrated case of @sec-oee-case, management proposes a project to raise the capper's (M2) OEE from 68% to 85%. Using the data of @tbl-oee-case-data, write a short technical memorandum that evaluates the effect of this project on line output, compares it with the filler-downtime project, and recommends one of them.
+:::
+
+## Further reading {.unnumbered}
+
+- @nakajima1988introduction: the original source of OEE and the six big losses within Total Productive Maintenance.
+- @muchiri2008performance: a literature review of OEE, its derived measures (TEEP, PEE, OFE, OPE, OAE), and the gap between theory and practice.
+- @ljungberg1998measurement: OEE measurement as the basis for TPM activities, with attention to data collection.
+- @jonsson1999evaluation: the role of OEE in evaluating and improving manufacturing performance-measurement systems.
+- @dal2000overall: OEE as a measure of operational improvement, with a practical industrial analysis.
+- @deron2005equipment: a critical revision of OEE's time base and the proposal of an equipment-only effectiveness measure.
+- @nachiappan2006evaluation: Overall Line Effectiveness for continuous product lines.
+- @braglia2009overall: OEEML, a line-level extension that separates equipment and line losses.
+- @garzareyes2010overall: the relationship between OEE and process capability.
+- @huang2003manufacturing: effectiveness metrics and simulation for factory-level productivity improvement.
+- @hansen2001overall: a practitioner's book on implementing OEE.
+- @iso2014kpi: the international standard that defines OEE among manufacturing-operations KPIs.
+- @appaloosa2021oee: the short training brief used as the basis for the ampoule-filling examples.

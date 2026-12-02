@@ -1,7 +1,100 @@
 
-# Manual Assembly Lines
+# Manual Assembly Lines {#sec-assembly}
 
-This is the chapter for manual assembly lines.
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+After this chapter you will be able to:
+1. **Define** cycle time and line balance efficiency.
+2. **Compute** the minimum number of workstations.
+3. **Design** a balanced line using the Largest Candidate Rule.
+:::
 
-## What is a manual assembly line?
-## What are the types of products and volumes to mak ein  a manual assembly lines
+**Prerequisites:** basic algebra; precedence diagrams (@sec-intro).
+
+## Cycle Time {#sec-cycle-time}
+
+### What is it?
+
+In plain terms, cycle time is how often a finished unit comes off the line.
+
+::: {#def-cycle-time}
+## Cycle time
+The cycle time $T_c$ is the time interval between successive units
+leaving the line:
+$$
+T_c = \frac{E\,T_{av}}{R_p}
+$$ {#eq-cycle-time}
+where $E$ is line efficiency, $T_{av}$ available time, and $R_p$ the required production rate.
+:::
+
+| Symbol | Meaning | Units |
+|:--|:--|:--|
+| $T_c$ | Cycle time | min/unit |
+| $R_p$ | Production rate | units/hr |
+: Notation for @sec-cycle-time {#tbl-notation-ct}
+
+### Why is it important?
+::: {.callout-important}
+Cycle time links customer demand to line design ...
+:::
+
+### Why does the Industrial Engineer care?
+::: {.ie-perspective}
+Every second of cycle time affects labor cost and capacity ...
+:::
+
+### How to implement it?
+1. Determine annual demand and available time.
+2. Compute $R_p$, then $T_c$ with @eq-cycle-time.
+3. Compare $T_c$ with the longest task time $T_{\max}$.
+
+::: {#exm-cycle-time}
+## Computing cycle time
+A line must produce 100,000 units/yr, 50 wk × 40 hr, $E = 0.96$ ...
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+$R_p = 50$ units/hr, so $T_c = 0.96(60)/50 = 1.152$ min.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Confusing cycle time with lead time or throughput time.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+If demand doubles, what happens to $T_c$?
+:::
+
+::: {.callout-note appearance="minimal"}
+## Explain it simply
+In three sentences, explain cycle time to a 12-year-old. Then ask an AI
+assistant to find gaps in your explanation and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- Groover (2015), Ch. 15: derivation and balancing algorithms.
+:::
+
+## Chapter summary
+::: {.callout-note appearance="simple"}
+- **Key idea 1:** ...
+- **Key formulas:** @eq-cycle-time
+:::
+
+## Exercises
+
+::: {#exr-ct-1}
+★ Compute $T_c$ for ...
+:::
+
+::: {#exr-ct-2}
+★★★ Design a line that ...
+:::
+
+## Further reading
+
+![Example of a manufacturing cell.](../vids/ManufCell.mp4){#fig-manufacturing-cell}

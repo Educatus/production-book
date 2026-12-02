@@ -1,0 +1,22 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$headings-font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$headings-font-weight: 600;
+$line-height-base: 1.6;
+
+/*-- scss:rules --*/
+body { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; }
+
+/* Long equations scroll instead of overflowing on phones */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+/* Wide tables scroll horizontally */
+main table {
+  display: block;
+  overflow-x: auto;
+  font-variant-numeric: tabular-nums;
+}
