@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Production Systems: Characteristics, Classification, and Evolution – Integrated Production Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Chapters/Ch_OEE.html" rel="next">
+<link href="../intro.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b4e0b1e3f832ff7edd43e226d1ee3942.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Source+Sans+3:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Production_Systems.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Integrated Production Systems</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Educatus/Production-Book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="../Integrated-Production-Systems.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Production_Systems.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-ps-notation" id="toc-sec-ps-notation" class="nav-link active" data-scroll-target="#sec-ps-notation"><span class="header-section-number">2.1</span> Scope and notation</a></li>
+  <li><a href="#sec-ps-system" id="toc-sec-ps-system" class="nav-link" data-scroll-target="#sec-ps-system"><span class="header-section-number">2.2</span> Production system</a></li>
+  <li><a href="#sec-ps-archetypes" id="toc-sec-ps-archetypes" class="nav-link" data-scroll-target="#sec-ps-archetypes"><span class="header-section-number">2.3</span> Process archetypes</a></li>
+  <li><a href="#sec-ps-position" id="toc-sec-ps-position" class="nav-link" data-scroll-target="#sec-ps-position"><span class="header-section-number">2.4</span> Operating position: volume, variety, customization, and fulfillment</a></li>
+  <li><a href="#sec-ps-multidimensional" id="toc-sec-ps-multidimensional" class="nav-link" data-scroll-target="#sec-ps-multidimensional"><span class="header-section-number">2.5</span> Multidimensional classification</a></li>
+  <li><a href="#sec-ps-evolution" id="toc-sec-ps-evolution" class="nav-link" data-scroll-target="#sec-ps-evolution"><span class="header-section-number">2.6</span> Evolution from Industry 1.0 to Industry 5.0</a></li>
+  <li><a href="#sec-ps-case" id="toc-sec-ps-case" class="nav-link" data-scroll-target="#sec-ps-case"><span class="header-section-number">2.7</span> Integrated case: Designing a resilient configured-products system</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ps" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After this chapter you will be able to:</p>
+<ol type="1">
+<li><strong>Define</strong> a production system and identify its product, process, resource, flow, control, and performance characteristics.</li>
+<li><strong>Distinguish</strong> project, job-shop, batch, repetitive/assembly-line, and continuous-flow process archetypes.</li>
+<li><strong>Classify</strong> a production system using volume, variety, customization, order fulfillment, repetitiveness, automation, layout, flow, assembly, and work-organization dimensions.</li>
+<li><strong>Explain</strong> how production systems evolved from Industry 1.0 through Industry 5.0.</li>
+<li><strong>Diagnose</strong> alignment and misalignment between market requirements, process structure, capabilities, and production strategy.</li>
+<li><strong>Design</strong> an evidence-based production-system profile for a real or proposed operation.</li>
+</ol>
+</div>
+</div>
+<p><strong>Prerequisites:</strong> Basic operations-management terminology; process mapping; capacity, throughput, work-in-process, and lead-time concepts; familiarity with competitive priorities such as cost, quality, delivery, flexibility, innovation, sustainability, and resilience.</p>
+<section id="sec-ps-notation" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-ps-notation"><span class="header-section-number">2.1</span> Scope and notation</h2>
+<p>This chapter treats a production system as a socio-technical system rather than as a machine arrangement alone. The scope includes manufacturing and project-based production; the logic also applies, with adaptation, to many service and construction operations. Classification is descriptive and diagnostic: it supports process choice, planning-and-control design, investment, and improvement. It is not a ranking from “primitive” to “advanced.”</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Terminology alert
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The literature uses overlapping labels. <em>Production system</em>, <em>manufacturing system</em>, and <em>operating system</em> may refer to different boundaries. <em>Flow shop</em> may mean a general product-oriented sequence, while <em>assembly line</em> is a more specific discrete-product configuration. <em>Mass customization</em> is a competitive strategy and capability, not a sixth process archetype. <em>Industry 5.0</em> complements the digital technologies of Industry 4.0 with human-centricity, sustainability, and resilience; it does not imply that every plant has passed through five cleanly separated stages <span class="citation" data-cites="jimenez2024towards breque2021industry">(<a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">Jiménez-Partearroyo et al. 2024</a>; <a href="../references.html#ref-breque2021industry" role="doc-biblioref">Breque et al. 2021</a>)</span>.</p>
+</div>
+</div>
+<table class="caption-top table">
+<caption>Notation for <a href="#sec-ps" class="quarto-xref"><span>Chapter 2</span></a></caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Units or scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Q\)</span></td>
+<td style="text-align: left;">Production volume over a stated horizon</td>
+<td style="text-align: left;">units/period</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(V\)</span></td>
+<td style="text-align: left;">Product variety under a stated counting rule</td>
+<td style="text-align: left;">active variants, families, or routing classes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">Degree of customer-specific differentiation</td>
+<td style="text-align: left;">index from 0 (standard) to 1 (fully customer-defined)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">Repetitiveness of demand and routing</td>
+<td style="text-align: left;">proportion or ordered category</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A\)</span></td>
+<td style="text-align: left;">Automation level</td>
+<td style="text-align: left;">categorical or index</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_r\)</span></td>
+<td style="text-align: left;">Customer response time</td>
+<td style="text-align: left;">time/order</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(W\)</span></td>
+<td style="text-align: left;">Work in process</td>
+<td style="text-align: left;">units or jobs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(TH\)</span></td>
+<td style="text-align: left;">Throughput</td>
+<td style="text-align: left;">units/time</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\boldsymbol{p}\)</span></td>
+<td style="text-align: left;">Performance vector</td>
+<td style="text-align: left;">cost, quality, delivery, flexibility, innovation, sustainability, resilience</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-ps-system" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-ps-system"><span class="header-section-number">2.2</span> Production system</h2>
+<p><strong>In plain terms,</strong> a production system is the organized way an enterprise turns inputs and customer requirements into outputs. It includes people, equipment, materials, information, energy, methods, suppliers, facilities, decision rules, and feedback. A factory is therefore more than its physical layout: its order-release rules, information flows, skills, maintenance practices, quality loops, and relationships with customers and suppliers are also part of the system.</p>
+<div id="def-ps-system" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.1 (Production system)</strong></span> A <strong>production system</strong> is a bounded socio-technical arrangement</p>
+<p><span id="eq-ps-system"><span class="math display">\[
+\boxed{\mathcal{P}=\langle X,R,\tau,S,C,Y,\boldsymbol{p}\rangle}
+\tag{2.1}\]</span></span></p>
+<p>where <span class="math inline">\(X\)</span> is the set of material, information, energy, and customer inputs; <span class="math inline">\(R\)</span> is the set of human, technical, and organizational resources; <span class="math inline">\(\tau\)</span> is the set of transformation and support processes; <span class="math inline">\(S\)</span> is the structural relationship among resources and flows; <span class="math inline">\(C\)</span> is the planning, control, and feedback logic; <span class="math inline">\(Y\)</span> is the set of intended and unintended outputs; and <span class="math inline">\(\boldsymbol{p}\)</span> is the performance vector used to judge the system.</p>
+<p>For a defined boundary and time horizon, the system is adequately described only when both its <strong>structure</strong> and <strong>control</strong> are specified. Structure determines feasible routes and relationships; control selects, sequences, authorizes, and adjusts work within that structure <span class="citation" data-cites="buzacott1999structure">(<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">Buzacott 1999</a>)</span>.</p>
+</div>
+<section id="characteristics-of-a-production-system" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="characteristics-of-a-production-system">Characteristics of a production system</h3>
+<table class="caption-top table">
+<caption>Characteristics that define a production system</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Characteristic</th>
+<th style="text-align: left;">Diagnostic question</th>
+<th style="text-align: left;">Typical descriptors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Output</td>
+<td style="text-align: left;">What is delivered, and to whom?</td>
+<td style="text-align: left;">goods, services, projects, by-products, information</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transformation</td>
+<td style="text-align: left;">What change creates value?</td>
+<td style="text-align: left;">fabrication, assembly, conversion, transport, inspection, customization</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resources</td>
+<td style="text-align: left;">What performs and supports the work?</td>
+<td style="text-align: left;">people, machines, tooling, software, facilities, suppliers, knowledge</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Material flow</td>
+<td style="text-align: left;">How do items move?</td>
+<td style="text-align: left;">fixed-position, multidirectional, cellular, line, continuous</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Information flow</td>
+<td style="text-align: left;">What authorizes and coordinates work?</td>
+<td style="text-align: left;">forecasts, orders, schedules, kanban, dispatching, digital instructions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Product architecture</td>
+<td style="text-align: left;">What must be made and assembled?</td>
+<td style="text-align: left;">single-level, multi-level, modular, platform-based</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Demand and fulfillment</td>
+<td style="text-align: left;">When does customer identity enter?</td>
+<td style="text-align: left;">make-to-stock, assemble-to-order, make-to-order, engineer-to-order</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Variability</td>
+<td style="text-align: left;">What changes unpredictably?</td>
+<td style="text-align: left;">arrivals, mix, routing, processing time, yield, rework, supply</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Technology</td>
+<td style="text-align: left;">How is work enabled?</td>
+<td style="text-align: left;">manual, mechanized, rigid automation, flexible automation, connected cyber-physical systems</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Work organization</td>
+<td style="text-align: left;">How are authority and tasks allocated?</td>
+<td style="text-align: left;">individual work, teams, self-managed groups, human-robot collaboration</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Performance</td>
+<td style="text-align: left;">What must the system achieve?</td>
+<td style="text-align: left;">safety, quality, delivery, cost, flexibility, innovation, sustainability, resilience</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A boundary that includes equipment but excludes information, people, variability, and control produces incomplete diagnoses. Two plants with identical machines can deliver different throughput, lead time, quality, and flexibility because their routing rules, skills, buffers, maintenance, and order policies differ. Structural choices also change how queues form and how variability propagates <span class="citation" data-cites="buzacott1999structure">(<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">Buzacott 1999</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Industrial Engineers translate strategy into system design. They decide which resources are needed, how work flows, where buffers belong, what information is required, how jobs are released, and which measures indicate improvement. The system definition in <a href="#eq-ps-system" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> prevents local optimization: a faster machine is not an improvement if it increases blocking, work in process, ergonomic risk, energy use, or late delivery elsewhere.</p>
+</div>
+</div>
+</section>
+<section id="how-to-implement-it" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it">How to implement it?</h3>
+<ol type="1">
+<li><strong>Set the boundary.</strong> State the product families, locations, suppliers, customers, and life-cycle stages included.</li>
+<li><strong>Map inputs and outputs.</strong> Include material, information, energy, emissions, defects, and learning.</li>
+<li><strong>Map structure.</strong> Record resources, precedence, routes, layout, buffers, and organizational relationships.</li>
+<li><strong>Map control.</strong> Identify forecasting, order acceptance, release, scheduling, dispatching, quality, maintenance, and escalation rules.</li>
+<li><strong>Characterize variability.</strong> Separate product-mix, arrival, processing-time, yield, rework, equipment, and supply variability.</li>
+<li><strong>Define the performance vector.</strong> Specify measures, units, boundaries, and time horizon.</li>
+<li><strong>Validate with stakeholders.</strong> Confirm that operators, planners, maintenance staff, suppliers, and customers recognize the description.</li>
+</ol>
+<div id="exm-ps-system" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.1 (Example: A configured pump operation)</strong></span> A plant assembles industrial pumps from stocked motors, housings, seals, and control modules. Customers choose capacity, material, seal, and controller. Orders are released daily; machining is shared across product families; final assembly uses two flexible cells; testing is mandatory; failed tests return to a diagnosis station. Define the production system using <a href="#eq-ps-system" class="quarto-xref">Equation&nbsp;<span>2.1</span></a>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">\(X\)</span>: customer configuration, demand forecast, purchased components, castings, energy, drawings, and quality data.</li>
+<li><span class="math inline">\(R\)</span>: machinists, assemblers, test technicians, CNC machines, assembly cells, fixtures, test stands, ERP/MES, and suppliers.</li>
+<li><span class="math inline">\(\tau\)</span>: order configuration, machining, kitting, assembly, testing, diagnosis, rework, and shipping.</li>
+<li><span class="math inline">\(S\)</span>: shared machining routes, parallel assembly cells, mandatory test, and a rework loop.</li>
+<li><span class="math inline">\(C\)</span>: daily order release, finite scheduling at machining, skill-based dispatching in assembly, test acceptance criteria, and rework priority rules.</li>
+<li><span class="math inline">\(Y\)</span>: configured pumps, delivery and traceability records, scrap, emissions, and process-learning data.</li>
+<li><span class="math inline">\(\boldsymbol{p}\)</span>: safety, first-pass yield, on-time delivery, response time, unit cost, configuration flexibility, energy per pump, and recovery time after disruptions.</li>
+</ul>
+<p>The operation cannot be described as “batch production” alone. Its hybrid structure, test/rework loop, customization point, and control rules materially affect performance.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Defining the system only by its dominant machine or layout.</li>
+<li>Omitting information flows, rework, maintenance, suppliers, or human decision making.</li>
+<li>Comparing measures with different boundaries or time horizons.</li>
+<li>Treating variability as synonymous with product variety; variability also arises from arrivals, processing times, quality, equipment, and supply.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For a hospital sterile-processing department, identify one element of each set in <a href="#eq-ps-system" class="quarto-xref">Equation&nbsp;<span>2.1</span></a>. Which output is intended, and which output is unintended?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In three sentences, explain why a production system is more than a set of machines. Then ask an AI assistant to identify any missing role for people, information, variability, or feedback, and revise your explanation yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="buzacott1999structure">Buzacott (<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">1999</a>)</span>: explains manufacturing structure as relationships among material, information, people, and control, with special attention to variability.</li>
+<li><span class="citation" data-cites="maccarthy2000multidimensional">MacCarthy and Fernandes (<a href="../references.html#ref-maccarthy2000multidimensional" role="doc-biblioref">2000</a>)</span>: provides a multidimensional description for analyzing real production systems and selecting planning-and-control approaches.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ps-archetypes" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-ps-archetypes"><span class="header-section-number">2.3</span> Process archetypes</h2>
+<p><strong>In plain terms,</strong> process archetypes describe the recurring pattern by which work and material are organized. At one extreme, resources move to a unique, fixed product. At the other, material flows almost without interruption through dedicated linked operations. Between these extremes lie job shops, batches, cells, and repetitive lines.</p>
+<div id="def-ps-archetypes" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.2 (Process archetype)</strong></span> A <strong>process archetype</strong> is a recurring structural pattern characterized by the tuple</p>
+<p><span id="eq-ps-archetype"><span class="math display">\[
+\boxed{\mathcal{A}=\langle L,F,B,R_p,D\rangle}
+\tag{2.2}\]</span></span></p>
+<p>where <span class="math inline">\(L\)</span> is layout, <span class="math inline">\(F\)</span> is flow-path structure, <span class="math inline">\(B\)</span> is lot/buffer behavior, <span class="math inline">\(R_p\)</span> is routing and task repetitiveness, and <span class="math inline">\(D\)</span> is the degree to which resources are dedicated to a product or family. The archetype is a structural descriptor; it does not, by itself, specify volume, profitability, technology generation, or competitive success.</p>
+</div>
+<table class="caption-top table">
+<caption>Structural process archetypes</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Archetype</th>
+<th style="text-align: left;">Defining structural characteristic</th>
+<th style="text-align: left;">Typical strengths</th>
+<th style="text-align: left;">Typical constraints</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Project</td>
+<td style="text-align: left;">A unique undertaking; resources often move to a fixed product</td>
+<td style="text-align: left;">maximum product scope flexibility; direct customer involvement</td>
+<td style="text-align: left;">long lead time; difficult coordination; limited repetition</td>
+<td style="text-align: left;">bridge construction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Job shop</td>
+<td style="text-align: left;">Different jobs follow different routes through shared general-purpose resources</td>
+<td style="text-align: left;">high routing and product flexibility; accommodates specialized work</td>
+<td style="text-align: left;">complex scheduling; queues; high unit cost</td>
+<td style="text-align: left;">custom machine shop</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Batch</td>
+<td style="text-align: left;">Finite lots move through a shared system, with setups between products</td>
+<td style="text-align: left;">balances variety and efficiency</td>
+<td style="text-align: left;">changeover losses; batch queues; inventory</td>
+<td style="text-align: left;">pharmaceutical batches</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cellular</td>
+<td style="text-align: left;">Resources are grouped around part families with similar processing needs</td>
+<td style="text-align: left;">shorter routes; lower WIP; team ownership</td>
+<td style="text-align: left;">family definition and balancing can be difficult</td>
+<td style="text-align: left;">machining cell</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Repetitive/assembly line</td>
+<td style="text-align: left;">Discrete products follow a recurring sequence, paced or unpaced</td>
+<td style="text-align: left;">high rate; visual control; low unit cost</td>
+<td style="text-align: left;">imbalance, disruption sensitivity, limited routing freedom</td>
+<td style="text-align: left;">automobile assembly</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Continuous flow</td>
+<td style="text-align: left;">Material moves nearly continuously through linked, often dedicated operations</td>
+<td style="text-align: left;">very high rate; stable quality; low unit cost at scale</td>
+<td style="text-align: left;">high capital intensity; inflexible shutdowns and changeovers</td>
+<td style="text-align: left;">petroleum refining</td>
+</tr>
+</tbody>
+</table>
+<p>The product-process matrix associates higher variety and lower volume with flexible, less repetitive structures, and lower variety and higher volume with line or continuous structures <span class="citation" data-cites="hayes1979linking">(<a href="../references.html#ref-hayes1979linking" role="doc-biblioref">Hayes and Wheelwright 1979</a>)</span>. This diagonal is a useful tendency, not a physical law. Flexible automation, modular product architecture, digital integration, additive manufacturing, and disciplined platforms can create viable off-diagonal positions <span class="citation" data-cites="jimenez2024towards">(<a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">Jiménez-Partearroyo et al. 2024</a>)</span>.</p>
+<div id="fig-ps-modern" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A three-part teaching graphic. Part 1 lists project, job shop, batch, repetitive or assembly line, and continuous process archetypes. Part 2 plots a typical downward relationship between product variety and production volume and notes that mass customization can support higher variety at scale. Part 3 lists flexible manufacturing, reconfigurable manufacturing, mass customization, and order-fulfillment descriptors.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ps-modern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/ps-modern-production-systems.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;2.1: Modern production systems: process archetypes, operating position, and strategic capabilities."><img src="../Images/ps-modern-production-systems.png" class="img-fluid figure-img" alt="A three-part teaching graphic. Part 1 lists project, job shop, batch, repetitive or assembly line, and continuous process archetypes. Part 2 plots a typical downward relationship between product variety and production volume and notes that mass customization can support higher variety at scale. Part 3 lists flexible manufacturing, reconfigurable manufacturing, mass customization, and order-fulfillment descriptors."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ps-modern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: Modern production systems: process archetypes, operating position, and strategic capabilities.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The archetype establishes the feasible routing, coordination burden, buffer behavior, skill requirements, and economics of the system. Misalignment can create persistent problems: a highly variable, low-volume mix forced through a rigid line creates changeover and imbalance losses, while a stable, high-volume product made in an unconstrained job shop sacrifices flow and cost.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Process choice affects layout, staffing, line balancing, scheduling, material handling, preventive maintenance, quality control, and capital investment. It also determines which variability-reduction and control methods are practical. General-purpose routing can absorb some uncertainty, but the information and scheduling required may be costly and fragile <span class="citation" data-cites="buzacott1999structure">(<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">Buzacott 1999</a>)</span>.</p>
+</div>
+</div>
+<section id="how-to-implement-it-1" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-1">How to implement it?</h3>
+<ol type="1">
+<li>Map the actual routes for representative products or orders.</li>
+<li>Determine whether the product moves, resources move, or both.</li>
+<li>Measure the recurrence of routes, tasks, and setups.</li>
+<li>Identify shared versus dedicated resources and parallel alternatives.</li>
+<li>Record lot formation, buffers, transfer rules, and rework paths.</li>
+<li>Assign the closest archetype, then document hybrid features rather than forcing a pure label.</li>
+<li>Test whether the archetype supports required cost, quality, delivery, flexibility, innovation, sustainability, and resilience.</li>
+</ol>
+<div id="exm-ps-archetypes" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.2 (Example: Classifying a medical-device plant)</strong></span> A plant produces 40 device models. Ten CNC machines are grouped by process; jobs take different routes. Most components then enter one of three product-family assembly cells. Sterilization is outsourced in weekly lots. Classify the process.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The plant is a <strong>hybrid</strong>:</p>
+<ul>
+<li>machining is job-shop-like because routes differ through shared process-focused resources;</li>
+<li>assembly is cellular because resources are grouped around device families;</li>
+<li>sterilization is batch because weekly lots are accumulated and processed together.</li>
+</ul>
+<p>Calling the entire plant a job shop would hide the family focus and batch interface. The useful classification identifies the dominant structure of each subsystem and the control points between them.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Assuming every operation in a facility shares one archetype.</li>
+<li>Equating cellular manufacturing with a low-technology layout.</li>
+<li>Treating “high volume” as the definition of a line; recurring sequence, pacing, and dedication also matter.</li>
+<li>Treating mass customization, lean, flexible manufacturing, or Industry 4.0 as mutually exclusive archetypes.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A custom yacht remains in one bay while trades and equipment move to it. Subassemblies are produced in a nearby cell. What are the two archetypes, and where is the coordination interface?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Use the metaphor of a restaurant to explain project, job-shop, batch, line, and continuous production. Identify where the metaphor breaks down, then revise it.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="hayes1979linking">Hayes and Wheelwright (<a href="../references.html#ref-hayes1979linking" role="doc-biblioref">1979</a>)</span>: introduces the product-process relationship and its strategic implications.</li>
+<li><span class="citation" data-cites="jonsson2014classification">Jonsson and Rudberg (<a href="../references.html#ref-jonsson2014classification" role="doc-biblioref">2014</a>)</span>: extends product-process reasoning to project-based and industrialized-building systems and links process choice to competitive outputs.</li>
+<li><span class="citation" data-cites="buzacott1999structure">Buzacott (<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">1999</a>)</span>: analyzes when flow lines, job shops, cells, and specialized structures cope differently with variability.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ps-position" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-ps-position"><span class="header-section-number">2.4</span> Operating position: volume, variety, customization, and fulfillment</h2>
+<p><strong>In plain terms,</strong> the process archetype says how work is organized; the operating position says what demand the system is expected to serve. A plant may use an assembly line, but that does not tell us whether it builds one standard model or thousands of configured combinations. Volume, variety, customization, and the point at which a customer order enters must therefore be described separately.</p>
+<div id="def-ps-position" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.3 (Operating position)</strong></span> For a stated product-family boundary and time horizon, the <strong>operating position</strong> is</p>
+<p><span id="eq-ps-position"><span class="math display">\[
+\boxed{\mathcal{O}=\langle Q,V,K,F,T_r\rangle}
+\tag{2.3}\]</span></span></p>
+<p>where <span class="math inline">\(Q\)</span> is volume, <span class="math inline">\(V\)</span> is measured variety, <span class="math inline">\(K\)</span> is the degree of customer-specific differentiation, <span class="math inline">\(F\)</span> is the order-fulfillment mode, and <span class="math inline">\(T_r\)</span> is promised customer response time. Every value must state its measurement basis; “low,” “medium,” and “high” are relative to a product, industry, and horizon.</p>
+</div>
+<section id="fulfillment-position" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="fulfillment-position">Fulfillment position</h3>
+<table class="caption-top table">
+<caption>Order-fulfillment modes and customer-order penetration</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Fulfillment mode</th>
+<th style="text-align: left;">Customer order triggers</th>
+<th style="text-align: left;">Main inventory exposure</th>
+<th style="text-align: left;">Main response-time component</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Make-to-stock (MTS)</td>
+<td style="text-align: left;">allocation and delivery of finished goods</td>
+<td style="text-align: left;">finished goods and forecast error</td>
+<td style="text-align: left;">delivery</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Assemble-to-order (ATO)</td>
+<td style="text-align: left;">final configuration and assembly</td>
+<td style="text-align: left;">modules/components</td>
+<td style="text-align: left;">assembly plus delivery</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Make-to-order (MTO)</td>
+<td style="text-align: left;">fabrication and assembly</td>
+<td style="text-align: left;">raw material and capacity</td>
+<td style="text-align: left;">production plus delivery</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Engineer-to-order (ETO)</td>
+<td style="text-align: left;">design, engineering, sourcing, production, and delivery</td>
+<td style="text-align: left;">engineering capacity and project risk</td>
+<td style="text-align: left;">design through delivery</td>
+</tr>
+</tbody>
+</table>
+<p>Customization is not identical to variety. A catalog may contain many standard variants but offer no customer-defined change. Conversely, an engineer-to-order firm may deliver few products, each highly customized. Mass customization seeks customer-specific differentiation with flexible, integrated processes at costs and volumes closer to mass production <span class="citation" data-cites="dasilveira2001mass">(<a href="../references.html#ref-dasilveira2001mass" role="doc-biblioref">Da Silveira et al. 2001</a>)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The same process may perform well in one operating position and poorly in another. Volume influences capacity and specialization; variety influences routing, setups, data, and inventory; customization determines when and how customer information changes the product; fulfillment determines response time and demand risk. The position must therefore be explicit before selecting technology or planning logic.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>These dimensions connect marketing promises to process reality. They determine postponement points, buffer locations, product architecture, staffing, setup-reduction priorities, master-data complexity, and the appropriate planning horizon. They also reveal whether a “mass customization” claim is supported by modular design, information integration, flexible processes, and a capable supply network <span class="citation" data-cites="dasilveira2001mass">(<a href="../references.html#ref-dasilveira2001mass" role="doc-biblioref">Da Silveira et al. 2001</a>)</span>.</p>
+</div>
+</div>
+</section>
+<section id="how-to-implement-it-2" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-2">How to implement it?</h3>
+<ol type="1">
+<li>Select a product family and an analysis horizon.</li>
+<li>Measure <span class="math inline">\(Q\)</span> in units per family per period; do not mix unit and revenue measures.</li>
+<li>Define <span class="math inline">\(V\)</span> as active sellable variants, product families, or distinct routing classes.</li>
+<li>Define a transparent customization scale for <span class="math inline">\(K\)</span> and identify who chooses each parameter.</li>
+<li>Locate the customer-order decoupling point and assign MTS, ATO, MTO, or ETO.</li>
+<li>Measure promised and actual <span class="math inline">\(T_r\)</span> using the same start and end events.</li>
+<li>Compare the operating position with the process archetype and required competitive priorities.</li>
+</ol>
+<div id="exm-ps-position" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.3 (Example: Configure-to-order computers)</strong></span> A manufacturer produces <span class="math inline">\(240{,}000\)</span> computers per year on a repetitive line. Customers choose processor, memory, storage, graphics, and software from validated modules. Standard modules are stocked; final configuration begins after the order. The promised response time is 3 days. Describe the operating position.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">\(Q=240{,}000\)</span> computers/year for the stated family.</li>
+<li><span class="math inline">\(V\)</span> should be reported as both the number of validated modules and the number of feasible configurations; the latter may be very large and should not be confused with the number actually sold.</li>
+<li><span class="math inline">\(K\)</span> is moderate: customers select among predefined modules but do not redesign the architecture.</li>
+<li><span class="math inline">\(F=\text{ATO}\)</span> because the order triggers final configuration and assembly from stocked modules.</li>
+<li><span class="math inline">\(T_r=3\)</span> days from order acceptance to the promised delivery event.</li>
+</ul>
+<p>The operation combines a repetitive-line archetype with high configuration variety, flexible resources, modular architecture, and an assemble-to-order strategy. This is a plausible mass-customization position, not a contradiction.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Reporting variety without saying whether it means options, combinations, active variants, or routing classes.</li>
+<li>Using annual company volume to classify a low-volume product family.</li>
+<li>Calling any option-rich catalog “mass customization.”</li>
+<li>Treating MTO and ETO as synonyms; ETO includes customer-specific design or engineering.</li>
+<li>Assuming low volume automatically means non-repetitive production.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Can a system have high variety but low customization? Can it have low variety but high customization? Give one example of each and state your counting rule.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain the difference among variety, customization, and fulfillment using a bicycle example. Ask an AI assistant to challenge your examples, then correct any ambiguity yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="dasilveira2001mass">Da Silveira et al. (<a href="../references.html#ref-dasilveira2001mass" role="doc-biblioref">2001</a>)</span>: defines mass customization, distinguishes levels of customization, and identifies market, technology, product, supply-network, and knowledge enablers.</li>
+<li><span class="citation" data-cites="jonsson2014classification">Jonsson and Rudberg (<a href="../references.html#ref-jonsson2014classification" role="doc-biblioref">2014</a>)</span>: shows how customer-order positioning, product standardization, offsite production, volume, and competitive outputs interact in industrialized building.</li>
+<li><span class="citation" data-cites="jimenez2024towards">Jiménez-Partearroyo et al. (<a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">2024</a>)</span>: traces how flexible and digital technologies expand feasible volume-variety-customization positions.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ps-multidimensional" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-ps-multidimensional"><span class="header-section-number">2.5</span> Multidimensional classification</h2>
+<p><strong>In plain terms,</strong> one label cannot capture a modern production system. A useful classification is a profile: it combines general system properties, product properties, processing structure, assembly, work organization, demand, and strategy. The profile can be applied at the plant, value-stream, product-family, or subsystem level, provided that the boundary is stated.</p>
+<div id="def-ps-multidimensional" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.4 (Multidimensional production-system profile)</strong></span> A <strong>multidimensional production-system profile</strong> is the ordered descriptor</p>
+<p><span id="eq-ps-profile"><span class="math display">\[
+\boxed{\mathcal{C}=\langle G,P,Pr,As,Dm,St\rangle}
+\tag{2.4}\]</span></span></p>
+<p>where <span class="math inline">\(G\)</span> is general characterization, <span class="math inline">\(P\)</span> is product characterization, <span class="math inline">\(Pr\)</span> is processing characterization, <span class="math inline">\(As\)</span> is assembly and work organization, <span class="math inline">\(Dm\)</span> is demand and fulfillment, and <span class="math inline">\(St\)</span> is strategy and capability. The profile is valid only for the stated boundary, product family, and horizon.</p>
+</div>
+<p>MacCarthy and Fernandes organize twelve variables into general, product, processing, and assembly groups <span class="citation" data-cites="maccarthy2000multidimensional">(<a href="../references.html#ref-maccarthy2000multidimensional" role="doc-biblioref">MacCarthy and Fernandes 2000</a>)</span>. <a href="#tbl-ps-dimensions" class="quarto-xref">Table&nbsp;<span>2.1</span></a> adapts that framework and adds demand, capability, strategy, and contemporary Industry 5.0 concerns.</p>
+<div id="tbl-ps-dimensions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ps-dimensions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: Dimensions for a multidimensional production-system profile
+</figcaption>
+<div aria-describedby="tbl-ps-dimensions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">Representative descriptors</th>
+<th style="text-align: left;">Planning or design implication</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">General</td>
+<td style="text-align: left;">Enterprise/system size</td>
+<td style="text-align: left;">employees, capacity, footprint, capital</td>
+<td style="text-align: left;">planning complexity and investment scale</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">General</td>
+<td style="text-align: left;">Response time</td>
+<td style="text-align: left;">sourcing, production, and delivery components</td>
+<td style="text-align: left;">fulfillment policy and customer promise</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">General</td>
+<td style="text-align: left;">Repetitiveness</td>
+<td style="text-align: left;">pure continuous to large project</td>
+<td style="text-align: left;">control logic, standard work, learning</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">General</td>
+<td style="text-align: left;">Automation</td>
+<td style="text-align: left;">manual/normal, flexible, rigid, mixed</td>
+<td style="text-align: left;">skill, maintenance, data, control</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Product</td>
+<td style="text-align: left;">Product structure</td>
+<td style="text-align: left;">single-level, multi-level, modular, platform</td>
+<td style="text-align: left;">bills of material and coordination</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Product</td>
+<td style="text-align: left;">Customization</td>
+<td style="text-align: left;">standard, postponed/modular, semi-custom, custom</td>
+<td style="text-align: left;">configuration and engineering load</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Product</td>
+<td style="text-align: left;">Number and variety</td>
+<td style="text-align: left;">single/multiple products; families; variants</td>
+<td style="text-align: left;">master data, setups, routing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Processing</td>
+<td style="text-align: left;">Layout</td>
+<td style="text-align: left;">fixed-position, functional, cellular/group, product</td>
+<td style="text-align: left;">movement, visibility, flexibility</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Processing</td>
+<td style="text-align: left;">Buffer pattern</td>
+<td style="text-align: left;">before, between, after stages; finite/unlimited</td>
+<td style="text-align: left;">decoupling, blocking, starvation, WIP</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Processing</td>
+<td style="text-align: left;">Flow/routing</td>
+<td style="text-align: left;">single-stage; unidirectional; skipped stages; multidirectional</td>
+<td style="text-align: left;">scheduling and material handling</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Assembly</td>
+<td style="text-align: left;">Assembly type</td>
+<td style="text-align: left;">mixing, fixed-position, workstation, paced, semi-paced, unpaced</td>
+<td style="text-align: left;">balance, pace, ergonomics</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Assembly</td>
+<td style="text-align: left;">Work organization</td>
+<td style="text-align: left;">individual, rotating, team, self-managed, human-robot</td>
+<td style="text-align: left;">skills, authority, coordination</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Demand</td>
+<td style="text-align: left;">Volume and mix</td>
+<td style="text-align: left;">stable/volatile; low/high; family shares</td>
+<td style="text-align: left;">capacity and inventory policy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fulfillment</td>
+<td style="text-align: left;">Customer-order penetration</td>
+<td style="text-align: left;">MTS, ATO, MTO, ETO</td>
+<td style="text-align: left;">forecast risk and response time</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Capability</td>
+<td style="text-align: left;">Flexibility and reconfigurability</td>
+<td style="text-align: left;">product, mix, route, volume, expansion</td>
+<td style="text-align: left;">response to planned and unplanned change</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Strategy</td>
+<td style="text-align: left;">Competitive priorities</td>
+<td style="text-align: left;">safety, quality, delivery, cost, flexibility, innovation</td>
+<td style="text-align: left;">process-market alignment</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Industry 5.0</td>
+<td style="text-align: left;">Human-centricity</td>
+<td style="text-align: left;">safety, inclusion, autonomy, learning, meaningful work</td>
+<td style="text-align: left;">work-system and technology design</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Industry 5.0</td>
+<td style="text-align: left;">Sustainability</td>
+<td style="text-align: left;">energy, materials, emissions, circularity</td>
+<td style="text-align: left;">life-cycle and resource decisions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Industry 5.0</td>
+<td style="text-align: left;">Resilience</td>
+<td style="text-align: left;">redundancy, visibility, recovery, adaptability</td>
+<td style="text-align: left;">disruption preparedness</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="variability-as-a-cross-cutting-dimension" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="variability-as-a-cross-cutting-dimension">Variability as a cross-cutting dimension</h3>
+<p>Variability is not confined to one row of <a href="#tbl-ps-dimensions" class="quarto-xref">Table&nbsp;<span>2.1</span></a>. It appears in arrivals, product mix, routes, task times, yield, rework, failures, supply, workforce availability, and information accuracy. The appropriate structure depends on both the <strong>source</strong> and <strong>magnitude</strong> of variability. A flexible route can pool work and absorb some disturbances, but it can also increase scheduling and information complexity. Specialized serial structures often perform well when variability is tightly controlled <span class="citation" data-cites="buzacott1999structure">(<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">Buzacott 1999</a>)</span>.</p>
+</section>
+<section id="production-strategy-and-fit" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="production-strategy-and-fit">Production strategy and fit</h3>
+<p>A profile should be evaluated against the manufacturing task. Traditional product-process logic proposes a diagonal fit between product volume/variety and layout/material flow <span class="citation" data-cites="hayes1979linking">(<a href="../references.html#ref-hayes1979linking" role="doc-biblioref">Hayes and Wheelwright 1979</a>)</span>. Extensions show that project-based systems, offsite production, modular platforms, flexible automation, and deliberate capabilities can support positions outside that diagonal, but capability and market fit must be demonstrated rather than assumed <span class="citation" data-cites="jonsson2014classification jimenez2024towards">(<a href="../references.html#ref-jonsson2014classification" role="doc-biblioref">Jonsson and Rudberg 2014</a>; <a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">Jiménez-Partearroyo et al. 2024</a>)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A multidimensional profile avoids category errors. It separates what the process <strong>is</strong> from the demand it serves, the capabilities it possesses, and the strategy it supports. It also exposes contradictions, such as a rigid dedicated line serving volatile engineer-to-order demand, or a highly automated system without the data quality, maintenance skills, cybersecurity, or workforce participation needed to sustain it.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The dimensions guide method selection. Repetitiveness influences whether rate-based control, kanban, periodic batch control, MRP, finite scheduling, or project-network methods are appropriate. Product structure affects bills of material; layout and routing affect dispatching; buffers affect WIP; assembly and work organization affect balancing and ergonomics; human-centricity, sustainability, and resilience affect the definition of an acceptable design.</p>
+</div>
+</div>
+</section>
+<section id="how-to-implement-it-3" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-3">How to implement it?</h3>
+<ol type="1">
+<li>Define the unit of analysis: enterprise, site, value stream, family, line, cell, or project.</li>
+<li>Collect evidence for every dimension in <a href="#tbl-ps-dimensions" class="quarto-xref">Table&nbsp;<span>2.1</span></a>; mark unknowns explicitly.</li>
+<li>Use measured ranges and distributions where a single category would hide important variation.</li>
+<li>Separate current state, designed state, and desired future state.</li>
+<li>Map each product family to its processing and assembly units; document hybrids.</li>
+<li>Compare the profile with the manufacturing task and customer promise.</li>
+<li>Identify mismatches, enabling capabilities, risks, and assumptions.</li>
+<li>Select planning, control, improvement, and investment methods that fit the complete profile.</li>
+</ol>
+<div id="exm-ps-multidimensional" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.4 (Example: A low-volume aerospace component family)</strong></span> A site produces 120 highly regulated components per year in 18 variants. Products are multi-level and made to order. CNC equipment is flexibly automated; routes differ; inspection is extensive; assembly occurs at fixed workstations in skilled teams. Demand is lumpy and supplier lead times are long. Build a concise profile.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>General:</strong> small volume, non-repetitive to semi-repetitive family; long response time; mixed human and flexible automation.</li>
+<li><strong>Product:</strong> multi-level; 18 active variants; high documentation content; semi-custom within a certified design envelope.</li>
+<li><strong>Processing:</strong> functional/group hybrid layout; multidirectional routing; buffers before constrained processes and inspection.</li>
+<li><strong>Assembly/work:</strong> fixed workstations; skilled team organization; high human judgment.</li>
+<li><strong>Demand/fulfillment:</strong> lumpy MTO demand; long purchased-material lead time; high schedule risk.</li>
+<li><strong>Strategy:</strong> quality, traceability, delivery reliability, and resilience dominate unit cost; flexibility is bounded by certification.</li>
+<li><strong>Control implication:</strong> detailed material planning and finite-capacity scheduling are more suitable than a pure rate-based kanban system. Supplier risk, inspection capacity, and rework loops require explicit planning.</li>
+</ul>
+<p>The phrase “low-volume job shop” is directionally correct but insufficient for choosing the planning-and-control system.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Creating a long checklist without identifying relationships among dimensions.</li>
+<li>Mixing data from different product families into one average profile.</li>
+<li>Treating an off-diagonal product-process position as automatically innovative or automatically wrong.</li>
+<li>Selecting software before understanding repetitiveness, product structure, routing, response time, and decision requirements.</li>
+<li>Treating sustainability or resilience as external reporting topics rather than design dimensions.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Which three dimensions in <a href="#tbl-ps-dimensions" class="quarto-xref">Table&nbsp;<span>2.1</span></a> most directly affect the choice between kanban, MRP, and project-network control? Explain why no single dimension is sufficient.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain a multidimensional classification as if you were describing a person without reducing them to height alone. Then translate the analogy back into production-system terms and remove any misleading comparison.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="maccarthy2000multidimensional">MacCarthy and Fernandes (<a href="../references.html#ref-maccarthy2000multidimensional" role="doc-biblioref">2000</a>)</span>: develops the four-group, eight-dimension classification and links descriptors to production planning and control.</li>
+<li><span class="citation" data-cites="buzacott1999structure">Buzacott (<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">1999</a>)</span>: explains how variability, specialization, routing, and control affect structural performance.</li>
+<li><span class="citation" data-cites="jonsson2014classification">Jonsson and Rudberg (<a href="../references.html#ref-jonsson2014classification" role="doc-biblioref">2014</a>)</span>: illustrates contingency, competitive outputs, and product-process positioning in industrialized building.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ps-evolution" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-ps-evolution"><span class="header-section-number">2.6</span> Evolution from Industry 1.0 to Industry 5.0</h2>
+<p><strong>In plain terms,</strong> the industrial eras describe changes in the dominant energy base, technology, connectivity, market logic, and role of people. They do not replace the process archetypes: a job shop, batch plant, line, or continuous process can exist in several eras. What changes is the capability with which that structure is designed, connected, controlled, and evaluated.</p>
+<div id="def-ps-evolution" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2.5 (Industrial-production era)</strong></span> An <strong>industrial-production era</strong> is a historically situated configuration</p>
+<p><span id="eq-ps-era"><span class="math display">\[
+\boxed{\mathcal{E}_i=\langle E_i,T_i,L_i,H_i,G_i\rangle}
+\tag{2.5}\]</span></span></p>
+<p>where <span class="math inline">\(E_i\)</span> is the dominant energy base, <span class="math inline">\(T_i\)</span> is the enabling technical system, <span class="math inline">\(L_i\)</span> is the prevailing production and market logic, <span class="math inline">\(H_i\)</span> is the role assigned to humans, and <span class="math inline">\(G_i\)</span> is the dominant goal or value orientation. The sequence describes a shift in emphasis; technologies and practices accumulate, overlap, and diffuse unevenly.</p>
+</div>
+<div id="tbl-ps-industry-evolution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ps-industry-evolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.2: Evolution of production systems from Industry 1.0 through Industry 5.0
+</figcaption>
+<div aria-describedby="tbl-ps-industry-evolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Era</th>
+<th style="text-align: left;">Enabling base</th>
+<th style="text-align: left;">Dominant production logic</th>
+<th style="text-align: left;">Role of people</th>
+<th style="text-align: left;">Strategic emphasis and limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Industry 1.0</td>
+<td style="text-align: left;">water and steam power; mechanization</td>
+<td style="text-align: left;">factory concentration; mechanized craft and early large-scale production</td>
+<td style="text-align: left;">operate and tend mechanized equipment; craft knowledge remains important</td>
+<td style="text-align: left;">output expansion and mechanization; limited standardization and information integration</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Industry 2.0</td>
+<td style="text-align: left;">electricity; machine tools; interchangeable parts; powered transport</td>
+<td style="text-align: left;">division of labor, dedicated lines, standard products, mass production</td>
+<td style="text-align: left;">specialized repetitive tasks; management separates planning from execution</td>
+<td style="text-align: left;">scale, throughput, and unit cost; low variety and rigid systems are common</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Industry 3.0</td>
+<td style="text-align: left;">electronics, numerical control, computers, PLCs, ERP, CAD/CAM/CIM, FMS</td>
+<td style="text-align: left;">automation plus flexible manufacturing; smaller batches; cells; mass customization emerges</td>
+<td style="text-align: left;">program, maintain, supervise, improve, and resolve exceptions</td>
+<td style="text-align: left;">quality, flexibility, and responsiveness join cost; systems remain partly isolated and customization is bounded</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Industry 4.0</td>
+<td style="text-align: left;">IoT, cloud/edge computing, cyber-physical systems, big data, AI, digital twins, advanced robotics</td>
+<td style="text-align: left;">connected smart factory; real-time visibility; decentralized and data-driven control; advanced customization</td>
+<td style="text-align: left;">interact with highly automated systems; interpret data; manage exceptions</td>
+<td style="text-align: left;">integration, optimization, traceability, and personalization; risks include cybersecurity, technocentrism, and skill displacement</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Industry 5.0</td>
+<td style="text-align: left;">Industry 4.0 digital base plus collaborative, adaptive, and value-oriented design</td>
+<td style="text-align: left;">human-machine collaboration; personalized value; circular and resilient networks</td>
+<td style="text-align: left;">central co-designer, decision maker, learner, and collaborator with intelligent and robotic systems</td>
+<td style="text-align: left;">human-centricity, sustainability, and resilience alongside productivity <span class="citation" data-cites="breque2021industry">(<a href="../references.html#ref-breque2021industry" role="doc-biblioref">Breque et al. 2021</a>)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="industry-1.0-mechanization-and-the-factory" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="industry-1.0-mechanization-and-the-factory">Industry 1.0: mechanization and the factory</h3>
+<p>Mechanized power expanded the feasible scale of transformation and encouraged concentration of workers and equipment in factories. The decisive system change was not only the steam engine; it was the reorganization of resources, timing, and material movement around powered equipment. Production moved away from dispersed craft arrangements toward more coordinated factory structures <span class="citation" data-cites="jimenez2024towards">(<a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">Jiménez-Partearroyo et al. 2024</a>)</span>.</p>
+</section>
+<section id="industry-2.0-electrification-standardization-and-mass-production" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="industry-2.0-electrification-standardization-and-mass-production">Industry 2.0: electrification, standardization, and mass production</h3>
+<p>Electric motors, machine tools, interchangeable parts, scientific management, and line production enabled high output of standardized goods. Dedicated equipment and repetitive flow reduced unit cost but strengthened the volume-variety trade-off. The classic product-process matrix was formulated to align market variety and volume with process structure <span class="citation" data-cites="hayes1979linking">(<a href="../references.html#ref-hayes1979linking" role="doc-biblioref">Hayes and Wheelwright 1979</a>)</span>.</p>
+</section>
+<section id="industry-3.0-electronics-automation-and-flexible-manufacturing" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="industry-3.0-electronics-automation-and-flexible-manufacturing">Industry 3.0: electronics, automation, and flexible manufacturing</h3>
+<p>Numerical control, programmable automation, computers, CAD/CAM, ERP, CIM, and flexible manufacturing systems allowed quicker change, smaller batches, and more complex coordination. Flexible automation weakened the assumption that efficiency required a single standardized product. Mass customization emerged as a system-level strategy supported by modular products, agile and lean methods, customer information, advanced manufacturing technology, supply-network integration, and organizational knowledge <span class="citation" data-cites="dasilveira2001mass">(<a href="../references.html#ref-dasilveira2001mass" role="doc-biblioref">Da Silveira et al. 2001</a>)</span>.</p>
+</section>
+<section id="industry-4.0-connected-and-data-driven-production" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="industry-4.0-connected-and-data-driven-production">Industry 4.0: connected and data-driven production</h3>
+<p>Cyber-physical systems connect machines, products, people, and enterprise systems. Sensors, digital twins, analytics, cloud/edge platforms, AI, and networked automation support real-time visibility, predictive control, traceability, and advanced personalization. These capabilities can expand feasible product-process positions, but connectivity does not eliminate the need for stable processes, good master data, cybersecurity, maintenance, worker participation, or sound economics <span class="citation" data-cites="jimenez2024towards">(<a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">Jiménez-Partearroyo et al. 2024</a>)</span>.</p>
+</section>
+<section id="industry-5.0-human-centric-sustainable-and-resilient-production" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="industry-5.0-human-centric-sustainable-and-resilient-production">Industry 5.0: human-centric, sustainable, and resilient production</h3>
+<p>Industry 5.0 reframes industrial success around stakeholder value. It retains Industry 4.0 technologies but asks three additional design questions: Does technology enhance human well-being and capability? Does the system operate within environmental limits across the life cycle? Can it anticipate, absorb, recover from, and adapt to disruption? Human-machine collaboration, including collaborative robotics and decision support, is therefore a means rather than the final objective <span class="citation" data-cites="breque2021industry jimenez2024towards">(<a href="../references.html#ref-breque2021industry" role="doc-biblioref">Breque et al. 2021</a>; <a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">Jiménez-Partearroyo et al. 2024</a>)</span>.</p>
+</section>
+<section id="what-evolves-and-what-remains" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="what-evolves-and-what-remains">What evolves, and what remains</h3>
+<table class="caption-top table">
+<caption>Persistent questions across industrial eras</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Persistent design question</th>
+<th style="text-align: left;">Industry 1.0-2.0 emphasis</th>
+<th style="text-align: left;">Industry 3.0-4.0 expansion</th>
+<th style="text-align: left;">Industry 5.0 expectation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">How should work flow?</td>
+<td style="text-align: left;">mechanize and specialize</td>
+<td style="text-align: left;">automate, integrate, and optimize</td>
+<td style="text-align: left;">adapt while preserving meaningful human control</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How should variety be handled?</td>
+<td style="text-align: left;">craft or costly changeover</td>
+<td style="text-align: left;">flexible automation and modularity</td>
+<td style="text-align: left;">collaborative personalization with responsible data use</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How should people contribute?</td>
+<td style="text-align: left;">labor and machine tending</td>
+<td style="text-align: left;">programming, supervision, analysis</td>
+<td style="text-align: left;">co-design, judgment, creativity, learning, and safe collaboration</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How should performance be judged?</td>
+<td style="text-align: left;">output, rate, and cost</td>
+<td style="text-align: left;">quality, speed, flexibility, data, and utilization</td>
+<td style="text-align: left;">stakeholder value, well-being, circularity, and resilience in addition to productivity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How should risk be managed?</td>
+<td style="text-align: left;">inventory and spare capacity</td>
+<td style="text-align: left;">visibility, prediction, and connected control</td>
+<td style="text-align: left;">robust networks, adaptation, cybersecurity, and just transition</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The era framework prevents technology-only histories. Each transition changes the relationship among product, process, information, people, and purpose. It also prevents a common error: assuming that adopting sensors, robots, or AI automatically changes strategy or performance. Industry 5.0 requires explicit human, environmental, and resilience outcomes, not only digital equipment.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Industrial Engineers must integrate legacy equipment with new technology, redesign work rather than merely automate it, quantify life-cycle and resilience effects, and establish governance for data and algorithms. They also determine whether a proposed technology expands the feasible operating region or simply adds complexity to a poorly aligned process.</p>
+</div>
+</div>
+</section>
+<section id="how-to-implement-it-4" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-4">How to implement it?</h3>
+<ol type="1">
+<li>Establish the current system profile with <a href="#eq-ps-profile" class="quarto-xref">Equation&nbsp;<span>2.4</span></a>; do not assign an era from one technology.</li>
+<li>Identify the strategic problem: safety, capacity, quality, responsiveness, personalization, sustainability, resilience, or workforce capability.</li>
+<li>Map the minimum technical and organizational capabilities required.</li>
+<li>Co-design changes with operators, engineers, maintenance, IT/OT security, supply partners, and affected communities.</li>
+<li>Evaluate alternatives against productivity, human, environmental, and resilience measures.</li>
+<li>Pilot at a bounded scale; verify data quality, usability, failure modes, recovery, and learning.</li>
+<li>Scale only when the socio-technical system, not just the device, demonstrates value.</li>
+</ol>
+<div id="exm-ps-evolution" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.5 (Example: Modernizing a manual mixed-model cell)</strong></span> A manual cell builds 12 variants. Demand is volatile, workers perform complex fitting, changeovers are frequent, and ergonomic risk is high. Management proposes a fully automated line because it is “Industry 4.0.” Evaluate the proposal from an Industry 5.0 perspective.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A fully automated dedicated line may conflict with the cell’s high mix and volatile volume. The first question is not the technology label but the required operating position and variability.</p>
+<p>A stronger concept could combine:</p>
+<ol type="1">
+<li>modular fixtures and standardized interfaces to reduce changeover;</li>
+<li>cobots for high-force or repetitive handling while workers retain fitting judgment;</li>
+<li>digital work instructions and error-proofing designed with operators;</li>
+<li>condition and quality sensing for rapid feedback;</li>
+<li>cross-training and job redesign to increase capability and meaningful control;</li>
+<li>energy and material tracking per conforming unit;</li>
+<li>fallback modes, manual overrides, spare-part plans, and cybersecurity controls.</li>
+</ol>
+<p>The decision should compare alternatives using safety and ergonomics, first-pass yield, changeover time, throughput, energy per good unit, worker learning, recovery time after failure, and total life-cycle cost. This is more consistent with Industry 5.0 because human-centricity, sustainability, and resilience constrain and shape the technical design.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Treating industrial eras as mutually exclusive maturity levels.</li>
+<li>Calling any automation Industry 4.0 or any cobot Industry 5.0.</li>
+<li>Assuming Industry 5.0 rejects automation; it reorients technology toward human and societal value.</li>
+<li>Ignoring data governance, cybersecurity, skills, maintenance, and recovery modes.</li>
+<li>Measuring sustainability by energy use alone or resilience by inventory alone.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Classify the following claim as correct, incomplete, or incorrect: “A connected robot makes a plant Industry 4.0, and adding a collaborative robot makes it Industry 5.0.” Defend your answer with the dimensions in <a href="#tbl-ps-industry-evolution" class="quarto-xref">Table&nbsp;<span>2.2</span></a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain the difference between Industry 4.0 and Industry 5.0 without using the words <em>smart</em>, <em>digital</em>, <em>human-centric</em>, <em>sustainable</em>, or <em>resilient</em>. Ask an AI assistant to test whether your explanation still captures all three Industry 5.0 values, then revise it yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="jimenez2024towards">Jiménez-Partearroyo et al. (<a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">2024</a>)</span>: reviews the evolution of the product-process matrix and proposes its transition toward Industry 5.0.</li>
+<li><span class="citation" data-cites="breque2021industry">Breque et al. (<a href="../references.html#ref-breque2021industry" role="doc-biblioref">2021</a>)</span>: official European Commission policy brief defining the human-centric, sustainable, and resilient orientation of Industry 5.0.</li>
+<li><span class="citation" data-cites="dasilveira2001mass">Da Silveira et al. (<a href="../references.html#ref-dasilveira2001mass" role="doc-biblioref">2001</a>)</span>: reviews mass-customization concepts, levels, success factors, and enabling technologies.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ps-case" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-ps-case"><span class="header-section-number">2.7</span> Integrated case: Designing a resilient configured-products system</h2>
+<p>A medium-sized manufacturer produces industrial control cabinets. Current demand is <span class="math inline">\(6{,}000\)</span> cabinets/year across 25 families. Customers select enclosure size, protection rating, controller, communication modules, wiring options, and documentation. About 15% of orders require application engineering. Fabrication is organized as a functional job shop; assembly is performed at eight general-purpose benches; testing is centralized; rework averages 12%; average customer response time is 18 working days. Demand varies by week, engineering data are sometimes late, and a recent controller shortage stopped production.</p>
+<p>Management proposes a connected mixed-model line with digital work instructions, automated wire preparation, cobots for handling, and real-time material visibility.</p>
+<table class="caption-top table">
+<caption>Initial profile for the integrated case</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">Current state</th>
+<th style="text-align: left;">Proposed design question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Archetype</td>
+<td style="text-align: left;">job-shop fabrication; bench assembly; centralized test</td>
+<td style="text-align: left;">which families have repeatable routes suitable for cells or a mixed-model line?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Volume/variety</td>
+<td style="text-align: left;">medium aggregate volume; 25 families; many configurations</td>
+<td style="text-align: left;">should volume be measured by family, route, or final configuration?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Customization</td>
+<td style="text-align: left;">configured modules plus 15% engineering</td>
+<td style="text-align: left;">where should standard configuration end and engineering begin?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fulfillment</td>
+<td style="text-align: left;">MTO with selected stocked modules</td>
+<td style="text-align: left;">which modules can move to ATO without unacceptable inventory risk?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variability</td>
+<td style="text-align: left;">mix, engineering release, component supply, rework</td>
+<td style="text-align: left;">which variation should be reduced, absorbed, postponed, or buffered?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Technology</td>
+<td style="text-align: left;">fragmented data and manual information transfer</td>
+<td style="text-align: left;">which digital capabilities solve a defined control problem?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Human system</td>
+<td style="text-align: left;">skilled bench assembly</td>
+<td style="text-align: left;">which tasks need judgment, collaboration, ergonomic assistance, or training?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sustainability</td>
+<td style="text-align: left;">not measured by product family</td>
+<td style="text-align: left;">how will energy, material loss, and rework be measured per good cabinet?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resilience</td>
+<td style="text-align: left;">single-source controller and low visibility</td>
+<td style="text-align: left;">what alternatives, buffers, substitution rules, and recovery plans are justified?</td>
+</tr>
+</tbody>
+</table>
+<div id="exm-ps-case" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2.6 (Develop a target production-system concept)</strong></span> Use the chapter framework to recommend a target design. State the process structure, operating position, planning-and-control implications, and Industry 5.0 safeguards.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A defensible target is a <strong>segmented hybrid</strong> rather than one universal line.</p>
+<ol type="1">
+<li><strong>Segment by family and routing.</strong> Use product-family analysis to identify repeatable cabinets suitable for a mixed-model assembly cell. Retain a flexible engineered-products area for the 15% requiring substantial design variation.</li>
+<li><strong>Standardize product architecture.</strong> Define validated enclosures, rails, controllers, communication modules, and wiring interfaces. Postpone final module selection and software loading until order receipt.</li>
+<li><strong>Change fulfillment selectively.</strong> Stock stable common modules, configure and assemble standard families to order, and keep application-engineered orders as ETO/MTO.</li>
+<li><strong>Redesign flow.</strong> Create cells with point-of-use kits, automated wire preparation, digital instructions, in-process verification, and a protected engineering-release gate. Keep specialized test capability but add early checks to prevent late defect discovery.</li>
+<li><strong>Control by segment.</strong> Use rate-based replenishment for stable common modules, finite scheduling for constrained fabrication and test, and milestone/project control for engineered orders.</li>
+<li><strong>Reduce variability at source.</strong> Improve engineering-data completeness, supplier quality, standardized work, first-pass verification, and change control before adding buffers.</li>
+<li><strong>Design for people.</strong> Use cobots for lifting and repetitive presentation; preserve worker authority for fit, diagnosis, exception management, and safe stop. Co-design interfaces and training with operators.</li>
+<li><strong>Design for sustainability.</strong> Measure copper and wire scrap, energy per conforming cabinet, rework, packaging, and recoverable modules. Include repairability and upgrade paths in product architecture.</li>
+<li><strong>Design for resilience.</strong> Qualify controller alternatives, maintain substitution rules in the product model, monitor supplier risk, define strategic buffers for long-lead common modules, and test manual/fallback operating modes.</li>
+<li><strong>Use a balanced performance vector.</strong> Track safety and ergonomic exposure, first-pass yield, response time by segment, schedule adherence, WIP, changeover, energy and material per good unit, worker proficiency, and time to recover from a material or digital disruption.</li>
+</ol>
+<p>The concept aligns process structure with family-level volume and variety while using digital technology to support, rather than replace, the socio-technical design.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-summary">Chapter summary</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Key ideas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>A production system comprises inputs, resources, transformations, structure, control, outputs, and performance measures.</li>
+<li>Process archetypes describe structural flow patterns; they do not fully describe volume, variety, customization, fulfillment, capability, or strategy.</li>
+<li>Project, job-shop, batch, cellular, repetitive-line, and continuous-flow systems represent useful reference patterns, but real systems are often hybrid.</li>
+<li>Volume and variety must be measured for a stated family and horizon. Customization measures customer-specific differentiation and must be distinguished from catalog variety.</li>
+<li>The customer-order penetration point separates make-to-stock, assemble-to-order, make-to-order, and engineer-to-order strategies.</li>
+<li>A multidimensional profile includes general, product, processing, assembly, work-organization, demand, capability, strategy, human, environmental, and resilience dimensions.</li>
+<li>Variability has multiple sources; its source and magnitude influence the best structure and control method.</li>
+<li>Industry 1.0 mechanized production; Industry 2.0 scaled standardized mass production; Industry 3.0 introduced programmable and flexible automation; Industry 4.0 connected physical and digital systems; Industry 5.0 orients advanced technology toward human well-being, sustainability, and resilience.</li>
+<li>Technologies expand feasible operating positions but do not remove the need for process-market alignment, capability, governance, or sound economics.</li>
+</ul>
+</div>
+</div>
+<p><strong>Key frameworks:</strong> <a href="#eq-ps-system" class="quarto-xref">Equation&nbsp;<span>2.1</span></a>, <a href="#eq-ps-archetype" class="quarto-xref">Equation&nbsp;<span>2.2</span></a>, <a href="#eq-ps-position" class="quarto-xref">Equation&nbsp;<span>2.3</span></a>, <a href="#eq-ps-profile" class="quarto-xref">Equation&nbsp;<span>2.4</span></a>, and <a href="#eq-ps-era" class="quarto-xref">Equation&nbsp;<span>2.5</span></a>.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="exr-ps-1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.1</strong></span> <strong>Level 1 (Recall).</strong> Define a production system. List the seven elements in <a href="#eq-ps-system" class="quarto-xref">Equation&nbsp;<span>2.1</span></a> and give one manufacturing example for each.</p>
+</div>
+<div id="exr-ps-2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.2</strong></span> <strong>Level 1 (Recall).</strong> Distinguish product variety from customization. Why can an operation have high variety but low customization?</p>
+</div>
+<div id="exr-ps-3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.3</strong></span> <strong>Level 1 (Recall).</strong> Describe the defining flow pattern of project, job-shop, batch, repetitive-line, and continuous-flow archetypes.</p>
+</div>
+<div id="exr-ps-4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.4</strong></span> <strong>Level 2 (Apply).</strong> A bakery produces bread continuously during two shifts, pastries in daily batches, and custom wedding cakes as projects. Build a subsystem classification and identify the interfaces that require planning and control.</p>
+</div>
+<div id="exr-ps-5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.5</strong></span> <strong>Level 2 (Apply).</strong> A firm sells 50 standard valve models, makes 20,000 units/year, and allows no product changes. Another firm sells two systems/year, each engineered for one customer. Assign qualitative values to <span class="math inline">\(Q\)</span>, <span class="math inline">\(V\)</span>, and <span class="math inline">\(K\)</span> for each firm and explain why the ranking depends on the measurement basis.</p>
+</div>
+<div id="exr-ps-6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.6</strong></span> <strong>Level 2 (Apply).</strong> Select a familiar production or service system. Complete every row in <a href="#tbl-ps-dimensions" class="quarto-xref">Table&nbsp;<span>2.1</span></a>. Mark any missing evidence and state how you would collect it.</p>
+</div>
+<div id="exr-ps-7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.7</strong></span> <strong>Level 2 (Apply).</strong> For a configured product, identify the customer-order decoupling point and propose one postponement action. Explain its likely effect on response time, inventory risk, and operational complexity.</p>
+</div>
+<div id="exr-ps-8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.8</strong></span> <strong>Level 3 (Analyze/Design).</strong> A high-mix job shop has long queues and frequent schedule changes. Management proposes a larger scheduling system. Develop two alternative structural responses and compare them with the software-only proposal using variability, information requirements, WIP, and flexibility.</p>
+</div>
+<div id="exr-ps-9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.9</strong></span> <strong>Level 3 (Analyze/Design).</strong> Choose an Industry 4.0 technology and design an Industry 5.0 implementation. Specify at least two human, two sustainability, and two resilience requirements in addition to the productivity objective.</p>
+</div>
+<div id="exr-ps-10" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2.10</strong></span> <strong>Level 3 (Analyze/Design).</strong> Find a production system that operates away from the traditional product-process diagonal. Determine whether the position is supported by real capabilities or reflects a strategic mismatch. Use evidence for product architecture, process flexibility, data, skills, volume, quality, and economics.</p>
+</div>
+</section>
+<section id="further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="maccarthy2000multidimensional">MacCarthy and Fernandes (<a href="../references.html#ref-maccarthy2000multidimensional" role="doc-biblioref">2000</a>)</span>: a foundational multidimensional production-system classification linked to planning and control.</li>
+<li><span class="citation" data-cites="hayes1979linking">Hayes and Wheelwright (<a href="../references.html#ref-hayes1979linking" role="doc-biblioref">1979</a>)</span>: the classic formulation connecting product life cycle and process choice.</li>
+<li><span class="citation" data-cites="buzacott1999structure">Buzacott (<a href="../references.html#ref-buzacott1999structure" role="doc-biblioref">1999</a>)</span>: analytical insight into structure, specialization, variability, routing, queues, and rework.</li>
+<li><span class="citation" data-cites="dasilveira2001mass">Da Silveira et al. (<a href="../references.html#ref-dasilveira2001mass" role="doc-biblioref">2001</a>)</span>: a review of mass customization, its levels, success factors, and enabling methods and technologies.</li>
+<li><span class="citation" data-cites="jonsson2014classification">Jonsson and Rudberg (<a href="../references.html#ref-jonsson2014classification" role="doc-biblioref">2014</a>)</span>: an application and extension of product-process logic to industrialized building and project production.</li>
+<li><span class="citation" data-cites="jimenez2024towards">Jiménez-Partearroyo et al. (<a href="../references.html#ref-jimenez2024towards" role="doc-biblioref">2024</a>)</span>: an account of the product-process matrix across industrial eras and a proposed Industry 5.0 transition.</li>
+<li><span class="citation" data-cites="breque2021industry">Breque et al. (<a href="../references.html#ref-breque2021industry" role="doc-biblioref">2021</a>)</span>: the European Commission policy brief framing Industry 5.0 around sustainability, human-centricity, and resilience.</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-breque2021industry" class="csl-entry" role="listitem">
+Breque, Maija, Lars De Nul, and Athanasios Petridis. 2021. <em>Industry 5.0: Towards a Sustainable, Human-Centric and Resilient European Industry</em>. European Commission, Directorate-General for Research; Innovation. <a href="https://doi.org/10.2777/308407">https://doi.org/10.2777/308407</a>.
+</div>
+<div id="ref-buzacott1999structure" class="csl-entry" role="listitem">
+Buzacott, John A. 1999. <span>“The Structure of Manufacturing Systems: Insights on the Impact of Variability.”</span> <em>International Journal of Flexible Manufacturing Systems</em> 11 (2): 127–46. <a href="https://doi.org/10.1023/A:1008050903708">https://doi.org/10.1023/A:1008050903708</a>.
+</div>
+<div id="ref-dasilveira2001mass" class="csl-entry" role="listitem">
+Da Silveira, Giovani, Denis Borenstein, and Flavio S. Fogliatto. 2001. <span>“Mass Customization: Literature Review and Research Directions.”</span> <em>International Journal of Production Economics</em> 72 (1): 1–13. <a href="https://doi.org/10.1016/S0925-5273(00)00079-7">https://doi.org/10.1016/S0925-5273(00)00079-7</a>.
+</div>
+<div id="ref-hayes1979linking" class="csl-entry" role="listitem">
+Hayes, Robert H., and Steven C. Wheelwright. 1979. <span>“Link Manufacturing Process and Product Life Cycles.”</span> <em>Harvard Business Review</em> 57 (1): 133–40.
+</div>
+<div id="ref-jimenez2024towards" class="csl-entry" role="listitem">
+Jiménez-Partearroyo, Montserrat, Ana Medina-López, and David Juárez-Varón. 2024. <span>“Towards Industry 5.0: Evolving the Product-Process Matrix in the New Paradigm.”</span> <em>The Journal of Technology Transfer</em> 49 (4): 1496–531. <a href="https://doi.org/10.1007/s10961-023-10053-7">https://doi.org/10.1007/s10961-023-10053-7</a>.
+</div>
+<div id="ref-jonsson2014classification" class="csl-entry" role="listitem">
+Jonsson, Henric, and Martin Rudberg. 2014. <span>“Classification of Production Systems for Industrialized Building: A Production Strategy Perspective.”</span> <em>Construction Management and Economics</em> 32 (1–2): 53–69. <a href="https://doi.org/10.1080/01446193.2013.812226">https://doi.org/10.1080/01446193.2013.812226</a>.
+</div>
+<div id="ref-maccarthy2000multidimensional" class="csl-entry" role="listitem">
+MacCarthy, Bart L., and Flavio C. F. Fernandes. 2000. <span>“A Multi-Dimensional Classification of Production Systems for the Design and Selection of Production Planning and Control Systems.”</span> <em>Production Planning &amp; Control</em> 11 (5): 481–96. <a href="https://doi.org/10.1080/09537280050051988">https://doi.org/10.1080/09537280050051988</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Educatus\.github\.io\/Production-Book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../intro.html" class="pagination-link" aria-label="Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Chapters/Ch_OEE.html" class="pagination-link" aria-label="Overall Equipment Effectiveness">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

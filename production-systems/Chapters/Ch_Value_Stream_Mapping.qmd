@@ -1,0 +1,1098 @@
+# Value Stream Mapping {#sec-vsm}
+
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+
+After this chapter you will be able to:
+
+1. **Define** a value stream and explain how value stream mapping (VSM)
+   represents material and information flow.
+2. **Select** a product family and establish defensible map boundaries.
+3. **Recognize** the principal VSM symbols, data boxes, and time ladder.
+4. **Collect and compute** takt time, cycle time, lead time, value-added
+   time, process-cycle efficiency, pitch, and an initial kanban quantity.
+5. **Construct and analyze** a current-state map using direct observation.
+6. **Design** a future-state map using flow, pull, a pacemaker, leveling,
+   and targeted process improvements.
+7. **Translate** a future-state design into an implementation plan with
+   measurable objectives and ownership.
+:::
+
+**Prerequisites:** production-system types and product families; basic
+capacity analysis; direct time study; the distinctions among value,
+waste, and necessary non-value-added work; and familiarity with takt time
+and overall equipment effectiveness.
+
+## Scope and notation {#sec-vsm-scope}
+
+This chapter treats VSM as a system-design and implementation method, not
+as a decorative flowchart. Its primary reference is *Learning to See*,
+which describes VSM as material-and-information-flow mapping for one
+product family, first in the current state and then in a deliberately
+designed future state [@rother1999learning]. The chapter concentrates on
+plant-level, door-to-door production flow. The method can be extended to
+services, healthcare, construction, product development, and supply
+networks, but the meaning of customer, work item, inventory, and flow must
+then be adapted to the setting.
+
+::: {.callout-warning}
+## Terminology alert
+
+A **value stream map** is not the same as a process flowchart, spaghetti
+diagram, layout, SIPOC, or discrete-event simulation. Those tools may
+support the analysis, but a VSM uniquely emphasizes the coupled flow of
+material (or work) and production information across a product family. A
+map should also distinguish observed facts from proposed design choices.
+:::
+
+| Symbol | Meaning | Typical units |
+|:--|:--|:--|
+| $D$ | Customer demand in the selected period | units/period |
+| $T_a$ | Net available production time in the same period | s/period or min/period |
+| $T_t$ | Takt time, the demand-imposed production rhythm | s/unit or min/unit |
+| $C_i$ | Observed cycle time of process $i$ | s/unit or min/unit |
+| $C_{o,i}$ | Changeover time at process $i$ | min/changeover |
+| $A_i$ | On-demand availability or uptime of process $i$ | proportion or percent |
+| $I_j$ | Inventory before or after process $j$ | units |
+| $d_j$ | Inventory expressed as days of demand | working days |
+| $T_{VA}$ | Total value-added time in the mapped stream | s or min |
+| $T_L$ | Production lead time through the mapped stream | min, h, or days |
+| PCE | Process-cycle efficiency, $T_{VA}/T_L$ | percent |
+| $q_p$ | Pack-out or standard transfer quantity | units/container |
+| $P$ | Pitch, the time represented by one pack-out quantity | min/container |
+| $N_k$ | Number of kanban containers or cards | cards |
+| $L_r$ | Replenishment lead time | periods |
+| $s$ | Safety allowance for kanban sizing | proportion |
+
+: Notation used in this chapter {#tbl-vsm-notation}
+
+## The value stream and the map {#sec-vsm-definition}
+
+**In plain terms,** a value stream map tells the story of how one family
+of products moves from customer demand back through the factory to its
+suppliers. It shows what happens to the product, where it waits, and how
+each process learns what to make next.
+
+::: {#def-vsm-value-stream}
+A **value stream** is the complete set of actions, both value-adding and
+non-value-adding, required to bring a product or product family through a
+specified flow. In the production context, the principal flow extends
+from raw material to delivery to the customer. A **value stream map** is a
+visual model of the current or intended material and information flows,
+process data, inventories, and timing relationships within defined
+boundaries [@rother1999learning].
+:::
+
+The definition contains four important characteristics.
+
+1. **It is end-to-end within a declared boundary.** A map may cover one
+   process, one facility, multiple facilities, or a supply network, but
+   the boundary must be explicit.
+2. **It follows a product family.** It does not attempt to place every
+   product and route on one unreadable sheet.
+3. **It joins material and information flow.** The map asks not only where
+   the product goes, but who authorizes production and movement.
+4. **It is future-oriented.** The current-state map is evidence; the
+   future-state map is a design hypothesis; implementation tests that
+   hypothesis.
+
+::: {.callout-important}
+## Why is it important?
+
+Local improvements can increase the performance of one department while
+making the total system worse. VSM directs attention to the whole flow,
+reveals the sources of waiting and overproduction, and creates a common
+language for designing connected processes. In *Learning to See*, the
+future-state map is explicitly treated as the more important map because
+it becomes the blueprint for change [@rother1999learning].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The map integrates several industrial-engineering responsibilities:
+customer-demand analysis, methods study, capacity, layout, inventory,
+production control, quality, ergonomics, maintenance, and improvement
+planning. It prevents these topics from being optimized independently.
+:::
+
+### How to use VSM? {.unnumbered .unlisted}
+
+1. Select a product family and name the customer.
+2. Declare the start and end points of the map.
+3. Observe and draw the current material and information flows.
+4. Quantify process behavior, inventories, and the time ladder.
+5. Diagnose the sources of interrupted flow and overproduction.
+6. Answer the future-state design questions.
+7. Draw the target condition and identify required kaizen.
+8. Convert the design into sequenced implementation loops.
+9. Review actual results and draw the next future state.
+
+::: {#exm-vsm-local-global}
+**Worked example - local efficiency versus value-stream performance.** A
+machining department increases batch size from 100 to 500 units to reduce
+the percentage of time spent on changeovers. Machine utilization rises,
+but downstream assembly consumes only 100 units per day.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+The department-level metric improves, but the larger batch creates four
+additional days of inventory each time the lot is produced. The value
+stream experiences longer lead time, more hidden defects, and slower
+response to demand changes. A VSM makes this tradeoff visible by linking
+the machine's data box, the inventory triangle, downstream demand, and
+the production-control signal.
+:::
+
+::: {.callout-warning}
+## Check your understanding
+
+Why can two factories with identical process cycle times have very
+different production lead times? Identify at least three map features
+that could explain the difference.
+:::
+
+## Selecting a product family and map boundary {#sec-vsm-family}
+
+**In plain terms,** map one meaningful flow. If everything is included,
+the map usually explains nothing.
+
+::: {#def-vsm-family}
+A **product family** is a group of products that passes through similar
+downstream processing steps and uses substantially common equipment. A
+**map boundary** identifies the customer-facing end, the upstream start,
+and the organizational or geographic span included in the analysis
+[@rother1999learning].
+:::
+
+Product families should be identified from the customer end. A
+product-process matrix is useful when the mix is complicated: products
+form the rows, major downstream steps form the columns, and marks identify
+shared routes. Natural clusters suggest candidate families. Volume,
+revenue, service risk, chronic delay, or strategic importance can then be
+used to choose which family to map first.
+
+::: {.callout-important}
+## Why is it important?
+
+A coherent family makes customer demand, takt, inventory coverage, and
+flow design interpretable. Mixing unrelated routes can produce a takt
+value that corresponds to no real process and inventory figures that
+cannot be converted into meaningful days of demand.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Family selection is a modeling decision. The engineer must balance
+fidelity and usability, document exclusions, and test whether the selected
+products actually share the downstream flow that the future state will
+redesign.
+:::
+
+### How to select the family and boundary? {.unnumbered .unlisted}
+
+1. Begin with the products or services delivered to a recognizable
+   customer.
+2. List the major downstream process steps and shared equipment.
+3. Build a product-process matrix when routes are not obvious.
+4. Group products with similar downstream paths.
+5. Record part numbers, demand, mix, pack size, and order frequency.
+6. Choose a boundary that the team can influence; a plant door-to-door
+   map is often the first practical level.
+7. State what is excluded, such as minor purchased components, product
+   development, or distribution beyond the immediate customer.
+
+::: {#exm-vsm-family}
+**Worked example - choosing a valve family.** A facility produces 18
+valve variants. Twelve variants share cutting, machining, washing,
+subassembly, and final assembly; six require a separate coating and test
+route. The 12 common-route variants represent 72% of demand.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+Map the 12 common-route variants as one family if their work content and
+pack sizes are sufficiently similar for a common takt and future-state
+design. Treat the six coated/tested variants as another family or show
+the shared upstream process as an external shared resource. Record the
+12 included part numbers and the 72% demand coverage in the map header.
+:::
+
+::: {.callout-caution icon=false}
+## Common mistake
+
+Do not define a family only because products share an upstream machine.
+A shared batch process may serve several otherwise unrelated flows. Start
+from the customer-facing route and work upstream.
+:::
+
+## Elements and visual grammar {#sec-vsm-elements}
+
+**In plain terms,** every mark on the page should answer a question about
+work, movement, control, waiting, or improvement.
+
+::: {#def-vsm-elements}
+The **visual grammar of VSM** consists of standardized or locally agreed
+symbols arranged in layers: external entities and information flow near
+the top; material flow and process data through the middle; and the time
+ladder and summary metrics at the bottom. Symbols are a language rather
+than an end in themselves [@rother1999learning].
+:::
+
+![The main layers of a value stream map. The figure is an original instructional diagram; it does not reproduce a published map.](/Images/vsm-map-anatomy.png){#fig-vsm-anatomy fig-alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder."}
+
+The principal symbol families are summarized in @fig-vsm-symbols and
+@tbl-vsm-elements. Exact artwork may vary, but a team should use symbols
+consistently and provide a legend for any local additions.
+
+![Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement.](/Images/vsm-symbols-overview.png){#fig-vsm-symbols fig-alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder."}
+
+| Element | Symbol | What it represents | Data or annotation commonly added |
+|---|:---:|---|---|
+| **Customer and supplier** | ![VSM customer or supplier factory icon](../Images/vsm-icon-customer-supplier.png){width=0.46in} | External demand and supply boundaries | Demand, mix, pack size, shipment frequency |
+| **Process box** | ![VSM shared process box icon](../Images/vsm-icon-shared-process-box.png){width=0.42in} | One area in which material flows | Process name and staffing |
+| **Data box** | ![VSM dedicated process box icon used as the closest source-sheet representation of a process data box](../Images/vsm-icon-dedicated-process-box.png){width=0.42in} | Measured operating condition | Cycle time, changeover, uptime, yield, batch, operators |
+| **Inventory triangle** | ![VSM queue-time icon used as the source-sheet representation of waiting inventory](../Images/vsm-icon-queue-time.png){width=0.38in} | Work waiting between processes | Pieces, containers, hours, or days of demand |
+| **Material arrow** | ![VSM push material-flow arrow](../Images/vsm-icon-push.png){width=0.55in} | Physical movement | Route, lot size, frequency, push or withdrawal |
+| **Production control** | ![VSM schedule icon representing production control](../Images/vsm-icon-schedule.png){width=0.42in} | Function that receives demand and directs work | Planning horizon, release frequency, system used |
+| **Information arrow** | ![VSM manual and electronic information-flow arrows](../Images/vsm-icon-information-flow.png){width=0.90in} | Manual or electronic instruction | Forecast, order, schedule, kanban, frequency |
+| **Supermarket** | ![VSM supermarket icon](../Images/vsm-icon-supermarket.png){width=0.42in} | Controlled inventory replenished by consumption | Maximum quantity, container size, replenishment rule |
+| **FIFO lane** | ![VSM first-in-first-out lane icon](../Images/vsm-icon-fifo.png){width=0.78in} | Sequence-preserving, WIP-limited connection | Maximum pieces or containers |
+| **Pacemaker** | ![Composite of the schedule and dedicated-process icons representing a scheduled pacemaker process](../Images/vsm-icon-pacemaker-proxy.png){width=0.90in} | Single process receiving the leveled schedule | Takt, pitch, sequence, attainment |
+| **Heijunka box** | ![VSM heijunka volume-and-variety box icon](../Images/vsm-icon-heijunka-box.png){width=0.55in} | Leveled mix and volume by pitch | Product rows and time columns |
+| **Kaizen burst** | ![VSM kaizen-focus burst icon](../Images/vsm-icon-kaizen-focus.png){width=0.62in} | Improvement required to realize the design | Owner, target, due date |
+| **Timeline** | ![Composite of queue-time and process icons representing waiting and processing on a lead-time timeline](../Images/vsm-icon-timeline-proxy.png){width=1.05in} | Waiting and processing components of lead time | Total lead time, value-added time, PCE |
+
+
+: Main elements of a value stream map {#tbl-vsm-elements}
+
+::: {.callout-important}
+## Why is it important?
+
+The map compresses a complex production system into one shared visual
+model. Standard symbols reduce explanation time, while the layered layout
+makes the relationship between an instruction and the resulting material
+behavior visible.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The map is a boundary object: operators, planners, engineers, maintenance,
+quality, logistics, and managers can all interrogate the same model. A
+data box should therefore contain observed decision-relevant data, not a
+collection of every available metric.
+:::
+
+::: {#exm-vsm-process-box}
+**Worked example - deciding how many process boxes to draw.** A machining
+line contains drilling, tapping, and deburring stations connected by an
+automatic transfer system with no deliberate buffer. The next inspection
+area is across the aisle and receives baskets in batches.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+Represent drilling, tapping, and deburring as one door-to-door process box
+because the work flows through the connected line. Draw inspection as a
+separate box and place an inventory triangle between the two. A later
+process-level map may expand the machining box if internal losses require
+study.
+:::
+
+## Data collection and lean measures {#sec-vsm-data}
+
+**In plain terms,** the map should show how the system actually behaves,
+not how the routing file says it ought to behave.
+
+::: {#def-vsm-current-data}
+**Current-state data** are measurements, counts, and verified operating
+rules collected at the place where work occurs. They describe customer
+requirements, process performance, inventory, material movement,
+information release, and working calendars at a consistent point in time.
+:::
+
+A practical data box may include the following:
+
+- observed cycle time and operator work content;
+- changeover time and changeover frequency;
+- on-demand uptime or availability;
+- first-pass yield, scrap, and rework;
+- number of operators and shifts;
+- net available working time after planned breaks;
+- batch size, pack size, and transfer quantity;
+- product variants and every-part-every-interval (EPEI);
+- queue quantity and age; and
+- planned versus actual production at the pacemaker.
+
+Direct observation is essential. *Learning to See* recommends walking the
+actual flow, beginning near shipping and moving upstream, using a
+stopwatch, and drawing in pencil while gaps in knowledge can still be
+investigated [@rother1999learning]. Empirical VSM studies similarly use
+shop-floor observation, time study, interviews, records, and cross-
+functional validation [@reda2022application; @alrifai2024mapping].
+
+### Core calculations {.unnumbered .unlisted}
+
+Takt time is calculated over one consistent period:
+
+$$
+T_t = \frac{T_a}{D}.
+$$ {#eq-vsm-takt}
+
+Takt is not an observed process time. It is the maximum average time per
+unit allowed by customer demand. A process whose effective cycle exceeds
+takt lacks demonstrated capacity under the stated conditions.
+
+Inventory can be converted to days of demand:
+
+$$
+d_j = \frac{I_j}{D_{day}}.
+$$ {#eq-vsm-inventory-days}
+
+A simple production lead-time estimate sums inventory coverage and other
+known waiting or transportation intervals:
+
+$$
+T_L \approx \sum_j d_j + \sum_k t_{wait,k}.
+$$ {#eq-vsm-lead-time}
+
+When all terms are converted to common time units, process-cycle
+efficiency is
+
+$$
+\mathrm{PCE} = \frac{T_{VA}}{T_L}\times 100\%.
+$$ {#eq-vsm-pce}
+
+Pitch links takt to a practical release or transfer quantity:
+
+$$
+P = T_t q_p.
+$$ {#eq-vsm-pitch}
+
+An initial number of kanban containers can be estimated as
+
+$$
+N_k = \left\lceil
+\frac{D L_r (1+s)}{C}
+\right\rceil,
+$$ {#eq-vsm-kanban}
+
+where $C$ is the number of units per container. The formula is a starting
+point, not a substitute for reducing replenishment time and variability.
+
+::: {.callout-important}
+## Why is it important?
+
+The calculations translate visual symptoms into comparable measures. A
+triangle labeled only "a lot" cannot support a design decision; the same
+triangle labeled "720 pieces = 3 days" immediately reveals the delay
+relative to customer demand.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Measurement definitions must be operational. Teams frequently confuse
+operator work content, process cycle time, throughput time, machine cycle,
+and takt. The engineer should define the observation point, sampling
+method, product mix, and denominator before comparing values.
+:::
+
+::: {#exm-vsm-metrics}
+**Worked example - demand, takt, pitch, and kanban.** A valve family has
+net available time of 420 minutes per day and demand of 240 units per day.
+The shipping container holds 20 units. An upstream supermarket has a
+0.5-day replenishment lead time and a 15% safety allowance.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+
+Convert available time to seconds:
+
+$$
+T_t=\frac{420(60)}{240}=105\ \text{s/unit}.
+$$
+
+The pitch for one 20-unit container is
+
+$$
+P=105(20)=2100\ \text{s}=35\ \text{min}.
+$$
+
+The initial kanban quantity is
+
+$$
+N_k=\left\lceil\frac{240(0.5)(1.15)}{20}\right\rceil
+=\lceil 6.9\rceil=7\ \text{containers}.
+$$
+
+The result means that, under the stated assumptions, the system begins
+with seven circulating containers or production authorizations. The team
+should then verify service performance and reduce the drivers of the
+allowance rather than treating seven as permanent.
+:::
+
+::: {.callout-caution icon=false}
+## Measurement cautions
+
+- Use net available time, not calendar time, in @eq-vsm-takt.
+- Do not subtract unplanned downtime from takt; expose reliability as a
+  process problem.
+- Convert every inventory to the demand rate of the same family.
+- Separate value-added transformation time from inspection, movement,
+  waiting, and rework.
+- Record distributions or ranges when variability is material; a single
+  average can conceal starvation, blocking, and unstable cycle times.
+:::
+
+## Constructing the current-state map {#sec-vsm-current}
+
+**In plain terms,** the current-state map is a verified snapshot of how
+orders, schedules, material, and work actually move today.
+
+::: {#def-vsm-current-map}
+A **current-state map** is an evidence-based representation of the
+existing value stream, drawn at a declared time and level of detail. It
+includes customer and supplier requirements, process sequence, material
+movement, inventories, production information, process data, and a timing
+summary.
+:::
+
+### How to construct it? {.unnumbered .unlisted}
+
+1. Write the family, boundary, date, team, and demand basis on the page.
+2. Place the customer at the upper right and record demand, mix, pack,
+   delivery frequency, and working pattern.
+3. Walk quickly from shipping to receiving to understand the whole path.
+4. Walk upstream again and observe each process, queue, and movement.
+5. Draw process boxes from left to right in processing order, not according
+   to the physical layout.
+6. Add data boxes and count inventory where flow stops.
+7. Add suppliers, transportation frequency, and principal incoming
+   materials.
+8. Trace forecasts, orders, schedules, informal expedites, electronic
+   messages, and manual signals.
+9. Show who schedules each process and how often instructions change.
+10. Build the time ladder and calculate lead time, value-added time, and
+    selected performance measures.
+11. Walk the map with operators and planners; correct facts before
+    designing the future state.
+
+![Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow.](/Images/vsm-current-state-valve.png){#fig-vsm-current-valve fig-alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time."}
+
+The map in @fig-vsm-current-valve is intentionally simplified. A real map
+would carry a revision date, data source notes, product mix, shift pattern,
+quality data, and any informal scheduling loops discovered at the gemba.
+
+::: {.callout-important}
+## Why is it important?
+
+A current-state map makes disconnections visible. The most consequential
+finding is often not a slow operation but the production-control logic
+that schedules every department independently and causes each process to
+push output into the next queue.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The map is a model that must be validated. Triangulate observations,
+operator explanations, transactions, and time studies. Record the date
+because demand, staffing, uptime, and inventory can change before the
+improvement event ends.
+:::
+
+::: {#exm-vsm-current-analysis}
+**Worked example - calculating the current-state timeline.** In
+@fig-vsm-current-valve, daily demand is 240 units. Inventories expressed
+as days of demand are 4, 2, 3, 1, 1.5, and 2 days. Observed value-added
+process times are 48, 72, 36, 84, and 96 seconds.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+
+$$
+T_L=4+2+3+1+1.5+2=13.5\ \text{working days}.
+$$
+
+$$
+T_{VA}=48+72+36+84+96=336\ \text{s}=5.6\ \text{min}.
+$$
+
+Using a 420-minute working day,
+
+$$
+\mathrm{PCE}=\frac{5.6}{13.5(420)}\times100\%=0.099\%\approx0.10\%.
+$$
+
+The dominant opportunity is not to shave a few seconds from cutting. It
+is to connect processes and remove days of waiting while protecting
+customer service.
+:::
+
+## Analyzing the current state {#sec-vsm-analysis}
+
+**In plain terms,** analysis asks why flow stops and why production occurs
+before the next customer needs it.
+
+::: {#def-vsm-analysis}
+**Value-stream analysis** is the systematic interpretation of map data to
+identify sources of overproduction, interruption, delay, variability,
+quality loss, and excess control complexity. The purpose is to reveal
+design causes and constraints, not merely to label visible waste.
+:::
+
+Use the following sequence.
+
+1. **Test demand alignment.** Compare each process cycle with takt, while
+   considering uptime, changeover, yield, staffing, and mix.
+2. **Locate stopped flow.** Large or aging queues reveal decoupled
+   processes, but the reason may be reliability, batch policy, distance,
+   quality, or independent schedules.
+3. **Trace every schedule.** Multiple scheduling points are a strong sign
+   of push production and conflicting priorities.
+4. **Separate bottlenecks from inventory symptoms.** The largest pile may
+   sit before the constrained resource, after an unreliable resource, or
+   where planners intentionally batch.
+5. **Compare lead time with processing time.** A very low PCE indicates
+   that waiting dominates transformation.
+6. **Expose mix and variability.** Averages must be supplemented when
+   product work content, arrivals, downtime, or rework are unstable.
+7. **Identify information latency.** Forecast revisions, manual
+   expediting, delayed transactions, and schedule changes often create
+   physical turbulence.
+8. **Form design hypotheses.** Examples include creating a cell,
+   establishing a FIFO limit, reducing changeover, or scheduling only one
+   pacemaker.
+
+![Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example.](/Images/vsm-analysis-valve.png){#fig-vsm-analysis-valve fig-alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent."}
+
+@fig-vsm-analysis-valve shows why a capacity chart alone is insufficient.
+Every observed cycle time is below takt, yet the current state still has
+13.5 days of lead time. The problem is the architecture of disconnected
+queues and schedules, not simply individual station speed.
+
+::: {.callout-important}
+## Why is it important?
+
+VSM redirects kaizen from isolated symptoms toward the operating design
+that produces them. Published case research finds VSM useful for system
+redesign, but also emphasizes the time, training, information, and
+management needed to turn a map into results
+[@serranolasa2008evaluation; @andreadis2017framework].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Static VSM has limits. It does not directly represent probability
+distributions, dynamic blocking and starvation, complex re-entrant
+routes, or transient demand. When those effects could reverse a decision,
+combine VSM with detailed time study, queueing analysis, optimization, or
+discrete-event simulation [@gurumurthy2011design].
+:::
+
+::: {#exm-vsm-diagnosis}
+**Worked example - apparent bottleneck.** A final assembly station has a
+96-second cycle against a 105-second takt and 97% uptime. A three-day
+queue sits before a machining station with a 72-second observed cycle and
+90% uptime.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+Final assembly is closest to takt and requires careful control, but the
+three-day queue does not prove that machining is capacity constrained.
+Investigate machining's changeover policy, downtime pattern, quality
+loss, product mix, and release schedule. The queue may be caused by large
+batches and independent scheduling. Effective capacity must be evaluated
+before declaring the bottleneck.
+:::
+
+## Designing the future state {#sec-vsm-future}
+
+**In plain terms,** the future state connects processes so each one makes
+what its next customer needs, at the rate the final customer needs it.
+
+::: {#def-vsm-future-map}
+A **future-state map** is a feasible target operating design intended for
+implementation within a defined horizon. It specifies how customer demand
+will set the production rhythm, where work will flow continuously, where
+pull or FIFO control is required, which process will be scheduled, how
+mix and volume will be leveled, and which improvements are prerequisites
+[@rother1999learning].
+:::
+
+*Learning to See* organizes future-state design around eight questions.
+The wording below preserves their logic while adapting it for engineering
+use [@rother1999learning].
+
+1. **What is takt time?** Use the net available time and customer demand
+   of the downstream processes closest to the customer.
+2. **Build to a finished-goods supermarket or directly to shipping?**
+   Consider demand pattern, product characteristics, process reliability,
+   and response time.
+3. **Where can continuous flow be used?** Place sequential operations
+   together when work can move one unit at a time with balanced work.
+4. **Where is supermarket pull required?** Use pull where flow cannot yet
+   be continuous because of shared equipment, distance, or batch
+   constraints.
+5. **Which single process is the pacemaker?** Schedule one point; all
+   downstream movement should occur in flow toward the customer.
+6. **How will product mix be leveled?** Avoid long campaigns that send
+   demand shocks upstream.
+7. **What consistent increment of work will be released and removed?**
+   Define pitch from takt and pack-out quantity.
+8. **Which process improvements are required?** Mark specific kaizen for
+   setup, uptime, quality, standard work, layout, or material handling.
+
+### Flow, FIFO, and supermarkets {.unnumbered .unlisted}
+
+Use **continuous flow** when adjacent operations can pass one unit at a
+time without planned inventory. Use a **FIFO lane** when sequence must be
+preserved and the connection can be controlled by a maximum WIP limit.
+Use a **supermarket** when an upstream process must replenish defined
+products consumed by a downstream process. A supermarket is controlled
+inventory, not permission to store unlimited stock.
+
+### Pacemaker, leveling, and pitch {.unnumbered .unlisted}
+
+The pacemaker is the only process that receives the leveled production
+schedule. Upstream processes respond to pull; downstream processes flow
+toward shipping. Mix leveling distributes product types more evenly,
+while volume leveling releases small, consistent increments. Pitch turns
+a theoretical takt into a practical management interval. At every pitch,
+the system should release one increment of work and verify the expected
+completion or withdrawal.
+
+![Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker.](/Images/vsm-future-state-valve.png){#fig-vsm-future-valve fig-alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days."}
+
+::: {.callout-important}
+## Why is it important?
+
+The future state translates lean principles into an explicit operating
+system. It states where inventory is allowed, who authorizes production,
+how often work is released, and which capabilities must improve. This is
+why a future-state VSM is more than a wish list of projects.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Future-state choices are engineering hypotheses. The design should be
+checked for capacity, staffing, ergonomics, quality, maintainability,
+material presentation, replenishment time, and failure response. When the
+system is highly variable or capital-intensive, simulation can test
+alternative supermarket sizes, staffing rules, and schedules before
+implementation [@gurumurthy2011design].
+:::
+
+::: {#exm-vsm-future}
+**Worked example - future-state effect.** The Orion team retains two days
+of raw material, creates a one-day machined-parts supermarket, limits a
+FIFO lane to 40 pieces, and retains two days of finished goods. Demand is
+240 units per day.
+:::
+
+::: {.callout-tip collapse="true" title="Solution"}
+The FIFO lane contains $40/240=0.167$ day. The target production lead time
+is therefore
+
+$$
+T_L=2+1+0.167+2=5.167\ \text{days}.
+$$
+
+If supplier development later reduces raw material to one day, and stable
+daily shipping reduces finished goods to two days while all other values
+remain the same, lead time becomes $4.167$ days. Relative to 13.5 days,
+this is a reduction of
+
+$$
+\frac{13.5-4.167}{13.5}\times100\%=69.1\%.
+$$
+
+The map must state which target is the first implementation horizon and
+which is a later maturity target.
+:::
+
+::: {.callout-caution icon=false}
+## Design cautions
+
+- Do not place a supermarket between processes that can flow directly.
+- Do not call a buffer a pull system unless withdrawal triggers controlled
+  replenishment.
+- Do not schedule upstream processes in addition to the pacemaker.
+- Do not reduce inventory without improving replenishment reliability.
+- Do not use takt as an incentive to overload people or ignore safe work.
+:::
+
+## Implementation and sustainment {#sec-vsm-implementation}
+
+**In plain terms,** a future-state map has no value until people change
+the way the value stream operates.
+
+::: {#def-vsm-plan}
+A **value stream implementation plan** is a time-phased set of actions,
+measurable target conditions, owners, resources, and review points that
+connects the current state to the future state. Actions are preferably
+organized by value-stream loops rather than by functional departments.
+:::
+
+The downstream **pacemaker loop** connects the customer, production
+control, pacemaker, finished goods, and shipping. Each supermarket
+upstream usually defines another loop. *Learning to See* recommends
+breaking implementation into such loops, often beginning downstream so
+the pacemaker becomes a stable internal customer for upstream
+improvement [@rother1999learning].
+
+### How to implement the future state? {.unnumbered .unlisted}
+
+1. Divide the map into the pacemaker, upstream replenishment, and supplier
+   loops.
+2. Define measurable target conditions for each loop: WIP, lead time,
+   cycle, changeover, uptime, first-pass yield, staffing, and schedule
+   attainment.
+3. Identify prerequisite safety, quality, maintenance, and training work.
+4. Assign one value stream manager and named owners for each action.
+5. Use short review intervals and observe actual flow at the gemba.
+6. Update the plan when experiments disprove assumptions, but preserve the
+   direction of the future-state design.
+7. Redraw the next future state after the target condition becomes the
+   current state.
+
+| Loop | Initial objective | Measure | Illustrative target |
+|:--|:--|:--|:--|
+| Pacemaker | Create a three-operation flow cell | WIP between cell operations | 0 planned pieces |
+| Pacemaker | Balance work to demand | cycle versus takt | cell cycle $\le 105$ s |
+| Pacemaker | Level release and withdrawal | pitch attainment | one 20-unit increment every 35 min |
+| Machining | Establish supermarket pull | maximum inventory | 240 pieces |
+| Machining | Improve reliability | on-demand uptime | at least 95% |
+| Cutting | Reduce setup and batch | changeover and EPEI | under 10 min; every part daily |
+| Supplier | Replenish more frequently | delivery interval | daily |
+| Management | Sustain the design | missed-pitch response | abnormality reviewed within one pitch |
+
+: Example implementation targets by value-stream loop {#tbl-vsm-plan}
+
+::: {.callout-important}
+## Why is it important?
+
+Research on VSM implementation consistently warns that mapping alone is
+insufficient. Management commitment, cross-functional participation,
+training, accurate information, follow-up, and integration with other
+lean methods shape whether the proposed state is realized
+[@serranolasa2008evaluation; @andreadis2017framework].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The implementation plan converts a systems model into experiments and
+control rules. Industrial engineers should define leading measures such
+as pitch attainment and WIP limits, not rely only on lagging monthly cost
+results.
+:::
+
+::: {#exm-vsm-evidence}
+**Worked example - interpreting published evidence.** A footwear case
+reported a 56.3% cycle-time reduction and a 69.7% lead-time reduction
+after current-state study, time and motion analysis, improvement design,
+and future-state mapping [@reda2022application]. An electronics case
+reported WIP reduction of 88.8% and production lead-time reduction from
+28.26 to 3.21 days after a staged VSM and lean implementation
+[@alrifai2024mapping].
+:::
+
+::: {.callout-tip collapse="true" title="Interpretation"}
+These results demonstrate possible outcomes in their specific contexts;
+they are not universal effect sizes. A defensible internal project should
+report the baseline, boundary, demand, calculation method, implementation
+period, and any concurrent changes. VSM may guide the redesign, while
+SMED, standard work, maintenance, quality-at-source, layout change, and
+material handling produce the operational effect. Studies also connect
+VSM improvements with equipment-effectiveness outcomes and complex
+assembly-line leanness [@dadashnejad2019oee; @sangwa2023leanness].
+:::
+
+## Integrated case: Orion valve family {#sec-vsm-case}
+
+::: {.callout-note appearance="simple" icon=false}
+## Source note
+
+The Orion valve family is an **author-developed instructional case**. The
+company name, scenario, and numerical values are hypothetical and are not
+data from a published facility. The logic of the method is grounded in
+*Learning to See* and the refereed VSM studies cited in this chapter.
+:::
+
+### Case description {.unnumbered .unlisted}
+
+Orion produces a family of 12 valve variants through cutting, machining,
+washing, subassembly, and final assembly. Customer demand is 240 valves
+per day. The plant operates one 480-minute shift with 60 minutes of
+planned breaks, meetings, and cleanup, leaving 420 minutes of net
+available time. The customer receives one daily shipment in containers of
+20 valves.
+
+| Process | Cycle time (s) | Changeover (min) | Uptime | Operators | Selected observation |
+|:--|--:|--:|--:|--:|:--|
+| Cut | 48 | 15 | 96% | 1 | large daily batches |
+| Machine | 72 | 25 | 90% | 1 | shared resource; queue varies widely |
+| Wash | 36 | 0 | 98% | 1 | physically separated from assembly |
+| Subassembly | 84 | 6 | 95% | 1 | frequent part searching |
+| Final assembly | 96 | 4 | 97% | 1 | closest process to customer |
+
+: Current process data for the Orion case {#tbl-vsm-case-process}
+
+Current inventories are 960 units of raw material, 480 after cutting,
+720 after machining, 240 after washing, 360 after subassembly, and 480
+finished units. Production control sends a weekly schedule to every
+process and revises priorities when shortages appear.
+
+### Step 1 - establish the demand rhythm {.unnumbered .unlisted}
+
+From @eq-vsm-takt, takt is 105 seconds per valve. Every observed nominal
+cycle is below takt, but machining and final assembly have limited margin
+when uptime, changeovers, and product mix are considered. The finding is
+not "capacity is adequate"; it is "nominal observed cycles do not by
+themselves explain the 13.5-day lead time."
+
+### Step 2 - read the current state {.unnumbered .unlisted}
+
+The current-state map in @fig-vsm-current-valve shows three systemic
+problems.
+
+1. **Multiple schedules:** every process attempts to satisfy an
+   independent weekly instruction.
+2. **Disconnected flow:** inventory separates all five operations.
+3. **Slow feedback:** shortages are discovered through expediting rather
+   than through a visible WIP limit or missed pitch.
+
+The 336 seconds of value-added work occupy only about 0.10% of the
+13.5-day production lead time. Reducing final-assembly cycle by 10 seconds
+would be useful but would not address the dominant delay.
+
+### Step 3 - answer the future-state questions {.unnumbered .unlisted}
+
+- **Takt:** 105 seconds per valve.
+- **Customer connection:** begin with a two-day finished-goods
+  supermarket because demand varies by variant and process reliability is
+  not yet sufficient for direct build-to-shipping.
+- **Continuous flow:** colocate washing, subassembly, and final assembly in
+  one cell. Total work content is $36+84+96=216$ seconds. The theoretical
+  staffing requirement is $216/105=2.06$, so begin with three trained
+  operators and rebalance work.
+- **Pull:** machining replenishes a one-day, 240-piece supermarket; a
+  WIP-limited FIFO connection is tested between cutting and machining.
+- **Pacemaker:** schedule the flow cell, the most downstream continuous
+  process.
+- **Mix leveling:** distribute variant production across the shift rather
+  than completing one variant campaign at a time.
+- **Pitch:** release and withdraw one 20-unit container every 35 minutes.
+- **Required kaizen:** reduce cutting setup below 10 minutes, improve
+  machining uptime to at least 95%, establish standard work in the cell,
+  provide point-of-use parts, and install quality-at-source checks.
+
+### Step 4 - quantify the target {.unnumbered .unlisted}
+
+The first target condition retains two days of raw material, one day of
+machined inventory, 0.167 day in the 40-piece FIFO limit, and two days of
+finished goods: 5.167 days. The second target condition uses daily
+supplier replenishment to reduce raw material to one day, giving 4.167
+days. With unchanged value-added time, PCE rises from about 0.10% to
+
+$$
+\mathrm{PCE}_{future}=\frac{5.6}{4.167(420)}\times100\%
+=0.32\%.
+$$
+
+The percentage remains small because even the future state contains days
+of deliberate protection. The useful result is not the absolute PCE
+alone; it is the explicit explanation of where time remains and why.
+
+### Step 5 - implement and learn {.unnumbered .unlisted}
+
+The team first establishes the cell and pitch board in the pacemaker loop,
+then introduces the machining supermarket, then improves cutting and
+supplier replenishment. At each 35-minute pitch, the team records planned
+versus completed containers, cause of any miss, and recovery action.
+Weekly review compares actual WIP with limits and verifies that inventory
+is not merely moved outside the mapped boundary.
+
+::: {.callout-warning}
+## Case decision
+
+Suppose machining uptime remains at 90% after the supermarket is reduced.
+Should the team add safety stock, restore a larger buffer, or stop the
+project? Justify a short-term containment and a long-term countermeasure.
+:::
+
+::: {.callout-tip collapse="true" title="Suggested response"}
+Use a temporary, explicitly calculated protection level if customer
+service is at risk, while maintaining the future-state direction. Record
+the abnormal condition, measure downtime modes, and implement focused
+maintenance and problem solving. Do not silently enlarge the supermarket;
+that would hide the failure and dissolve the designed pull rule.
+:::
+
+## Limitations and responsible use {#sec-vsm-limitations}
+
+VSM is powerful because it simplifies. That strength is also a
+limitation.
+
+- A static map may conceal variability, sequence dependence, and transient
+  congestion.
+- Conventional symbols are strongest for relatively stable product
+  families and may become difficult in re-entrant, engineer-to-order, or
+  highly customized flows.
+- Aggregated process boxes may hide ergonomic, quality, and task-level
+  problems.
+- A future state can reduce visible inventory while shifting risk to
+  suppliers, workers, or an unmapped area.
+- Digital mapping software can improve version control and data linkage,
+  but it does not replace observation or shared understanding.
+- Reported benefits should not be attributed to drawing the map alone;
+  operational changes and complementary lean methods create the result.
+
+Studies have extended VSM to job shops, complex assembly, low-technology
+production, equipment effectiveness, and electronically supported
+settings, often by combining the map with simulation, detailed metrics,
+or other lean tools [@gurumurthy2011design; @reda2022application;
+@dadashnejad2019oee; @sangwa2023leanness; @sekaninova2022advanced]. The
+appropriate response to complexity is not to abandon the value-stream
+perspective, but to supplement the map with the analysis required by the
+decision.
+
+::: {.callout-caution icon=false}
+## Ethical and human factors
+
+A future state must protect safety, quality, workload sustainability, and
+respect for people. Takt is a design input, not a justification for unsafe
+pace. Labor "savings" should be planned through attrition, reassignment,
+training, or growth whenever possible. Engage the people who perform the
+work; they possess information that no transaction log fully captures.
+:::
+
+## Chapter summary {.unnumbered}
+
+::: {.callout-note appearance="simple" icon=false}
+- A value stream includes all actions required to bring a selected product
+  family through a defined flow; VSM joins material and information on one
+  model.
+- Select one customer-relevant family and state the boundary before
+  collecting data.
+- A complete map contains external entities, process boxes, data boxes,
+  inventory, material movement, production information, pull controls,
+  and a time ladder.
+- Current-state data should be observed and validated at the gemba.
+- Key measures include takt, cycle time, inventory days, lead time,
+  value-added time, PCE, pitch, uptime, changeover, quality, and EPEI.
+- Current-state analysis searches for causes of interrupted flow and
+  overproduction, especially multiple schedules and uncontrolled queues.
+- Future-state design follows customer demand and uses continuous flow
+  first, pull where flow is not feasible, one pacemaker, leveled mix and
+  volume, and targeted kaizen.
+- Implementation should be organized by value-stream loops, with named
+  owners, measurable target conditions, frequent review, and repeated
+  future-state cycles.
+:::
+
+Key formulas:
+
+$$
+\boxed{T_t=\frac{T_a}{D}}
+\qquad
+\boxed{d_j=\frac{I_j}{D_{day}}}
+\qquad
+\boxed{\mathrm{PCE}=\frac{T_{VA}}{T_L}\times100\%}
+$$
+
+$$
+\boxed{P=T_tq_p}
+\qquad
+\boxed{N_k=\left\lceil\frac{DL_r(1+s)}{C}\right\rceil}
+$$
+
+## Exercises {.unnumbered}
+
+::: {#exr-vsm-1}
+**Level 1 (Recall).** Define a value stream, a product family, a
+pacemaker, a supermarket, a FIFO lane, takt, and pitch. For each term,
+state what question it answers on a map.
+:::
+
+::: {#exr-vsm-2}
+**Level 1 (Interpret).** Classify each item as material flow, information
+flow, process data, pull control, or analysis: electronic schedule,
+inventory triangle, changeover time, kanban, kaizen burst, truck shipment,
+cycle time, and heijunka box.
+:::
+
+::: {#exr-vsm-3}
+**Level 2 (Compute).** A family has 450 net available minutes per day and
+demand of 300 units. Compute takt. If pack size is 15, compute pitch. How
+many pitch intervals are required per day?
+:::
+
+::: {#exr-vsm-4}
+**Level 2 (Compute).** Inventories along a stream are 600, 150, 450, and
+300 units. Demand is 150 units per day. Value-added time is 12 minutes and
+the workday is 420 minutes. Estimate production lead time and PCE.
+:::
+
+::: {#exr-vsm-5}
+**Level 2 (Apply).** Build a product-process matrix for at least six
+products in a familiar manufacturing or service system. Identify two
+candidate families and justify which one should be mapped first.
+:::
+
+::: {#exr-vsm-6}
+**Level 2 (Analyze).** A process has a 70-second cycle against an
+80-second takt, 82% uptime, 20-minute changeover, and 4% scrap. Explain why
+cycle-versus-takt comparison is not enough to establish capacity. List the
+additional data and calculations required.
+:::
+
+::: {#exr-vsm-7}
+**Level 3 (Analyze).** Review @fig-vsm-current-valve. Identify at least
+five signs of push production or disconnected flow. Rank them by likely
+impact and explain your evidence.
+:::
+
+::: {#exr-vsm-8}
+**Level 3 (Design).** Redesign the Orion future state for direct
+build-to-shipping. State the reliability, response-time, and demand
+conditions that must be true, and explain how the information flow would
+change.
+:::
+
+::: {#exr-vsm-9}
+**Level 3 (Design).** A supermarket serves demand of 480 units per day,
+replenishment lead time is 0.25 day, container size is 20, and the initial
+safety allowance is 10%. Calculate the starting number of kanban. Then
+propose two actions that could reduce the required number without
+increasing stockout risk.
+:::
+
+::: {#exr-vsm-10}
+**Level 3 (Evaluate).** Choose one published case cited in this chapter.
+Separate (a) the mapping activity, (b) the operational changes, and (c)
+the reported outcomes. Discuss whether the evidence supports causality or
+only an association within the case context.
+:::
+
+## Where to learn more {.unnumbered}
+
+::: {.callout-note collapse="true"}
+- *Learning to See* remains the principal step-by-step source for product
+  family selection, current-state mapping, the future-state questions,
+  and loop-based implementation [@rother1999learning].
+- Serrano Lasa and colleagues evaluate practical strengths and conditions
+  for successful use [@serranolasa2008evaluation].
+- Gurumurthy and Kodali show why simulation can supplement a static map in
+  complex or variable systems [@gurumurthy2011design].
+- Reda and Dvivedi provide a low-technology footwear application with time
+  and motion study [@reda2022application].
+- Al-Rifai reports a recent electronics application that integrates VSM
+  with other lean interventions [@alrifai2024mapping].
+- Andreadis, Garza-Reyes, and Kumar examine managerial factors affecting
+  implementation [@andreadis2017framework].
+:::

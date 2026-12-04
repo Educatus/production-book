@@ -17,9 +17,11 @@ book:
   chapters:
     - index.qmd
     - intro.qmd
+    - Chapters/Ch_Production_Systems.qmd
     - Chapters/Ch_OEE.qmd
     - Chapters/Ch_Manual_Assy_Lines.qmd
     - Chapters/Ch_Manufacturing_System_Metrics_New.qmd
+    - Chapters/Ch_Value_Stream_Mapping.qmd
     - summary.qmd
     - references.qmd
 

@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Value Stream Mapping – Integrated Production Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../summary.html" rel="next">
+<link href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b4e0b1e3f832ff7edd43e226d1ee3942.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Source+Sans+3:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Value_Stream_Mapping.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Integrated Production Systems</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Educatus/Production-Book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="../Integrated-Production-Systems.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Production_Systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-vsm-scope" id="toc-sec-vsm-scope" class="nav-link active" data-scroll-target="#sec-vsm-scope"><span class="header-section-number">6.1</span> Scope and notation</a></li>
+  <li><a href="#sec-vsm-definition" id="toc-sec-vsm-definition" class="nav-link" data-scroll-target="#sec-vsm-definition"><span class="header-section-number">6.2</span> The value stream and the map</a></li>
+  <li><a href="#sec-vsm-family" id="toc-sec-vsm-family" class="nav-link" data-scroll-target="#sec-vsm-family"><span class="header-section-number">6.3</span> Selecting a product family and map boundary</a></li>
+  <li><a href="#sec-vsm-elements" id="toc-sec-vsm-elements" class="nav-link" data-scroll-target="#sec-vsm-elements"><span class="header-section-number">6.4</span> Elements and visual grammar</a></li>
+  <li><a href="#sec-vsm-data" id="toc-sec-vsm-data" class="nav-link" data-scroll-target="#sec-vsm-data"><span class="header-section-number">6.5</span> Data collection and lean measures</a></li>
+  <li><a href="#sec-vsm-current" id="toc-sec-vsm-current" class="nav-link" data-scroll-target="#sec-vsm-current"><span class="header-section-number">6.6</span> Constructing the current-state map</a></li>
+  <li><a href="#sec-vsm-analysis" id="toc-sec-vsm-analysis" class="nav-link" data-scroll-target="#sec-vsm-analysis"><span class="header-section-number">6.7</span> Analyzing the current state</a></li>
+  <li><a href="#sec-vsm-future" id="toc-sec-vsm-future" class="nav-link" data-scroll-target="#sec-vsm-future"><span class="header-section-number">6.8</span> Designing the future state</a></li>
+  <li><a href="#sec-vsm-implementation" id="toc-sec-vsm-implementation" class="nav-link" data-scroll-target="#sec-vsm-implementation"><span class="header-section-number">6.9</span> Implementation and sustainment</a></li>
+  <li><a href="#sec-vsm-case" id="toc-sec-vsm-case" class="nav-link" data-scroll-target="#sec-vsm-case"><span class="header-section-number">6.10</span> Integrated case: Orion valve family</a></li>
+  <li><a href="#sec-vsm-limitations" id="toc-sec-vsm-limitations" class="nav-link" data-scroll-target="#sec-vsm-limitations"><span class="header-section-number">6.11</span> Limitations and responsible use</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  <li><a href="#where-to-learn-more" id="toc-where-to-learn-more" class="nav-link" data-scroll-target="#where-to-learn-more">Where to learn more</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-vsm" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After this chapter you will be able to:</p>
+<ol type="1">
+<li><strong>Define</strong> a value stream and explain how value stream mapping (VSM) represents material and information flow.</li>
+<li><strong>Select</strong> a product family and establish defensible map boundaries.</li>
+<li><strong>Recognize</strong> the principal VSM symbols, data boxes, and time ladder.</li>
+<li><strong>Collect and compute</strong> takt time, cycle time, lead time, value-added time, process-cycle efficiency, pitch, and an initial kanban quantity.</li>
+<li><strong>Construct and analyze</strong> a current-state map using direct observation.</li>
+<li><strong>Design</strong> a future-state map using flow, pull, a pacemaker, leveling, and targeted process improvements.</li>
+<li><strong>Translate</strong> a future-state design into an implementation plan with measurable objectives and ownership.</li>
+</ol>
+</div>
+</div>
+<p><strong>Prerequisites:</strong> production-system types and product families; basic capacity analysis; direct time study; the distinctions among value, waste, and necessary non-value-added work; and familiarity with takt time and overall equipment effectiveness.</p>
+<section id="sec-vsm-scope" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-vsm-scope"><span class="header-section-number">6.1</span> Scope and notation</h2>
+<p>This chapter treats VSM as a system-design and implementation method, not as a decorative flowchart. Its primary reference is <em>Learning to See</em>, which describes VSM as material-and-information-flow mapping for one product family, first in the current state and then in a deliberately designed future state <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>. The chapter concentrates on plant-level, door-to-door production flow. The method can be extended to services, healthcare, construction, product development, and supply networks, but the meaning of customer, work item, inventory, and flow must then be adapted to the setting.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Terminology alert
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>value stream map</strong> is not the same as a process flowchart, spaghetti diagram, layout, SIPOC, or discrete-event simulation. Those tools may support the analysis, but a VSM uniquely emphasizes the coupled flow of material (or work) and production information across a product family. A map should also distinguish observed facts from proposed design choices.</p>
+</div>
+</div>
+<div id="tbl-vsm-notation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.1: Notation used in this chapter
+</figcaption>
+<div aria-describedby="tbl-vsm-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Typical units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;">Customer demand in the selected period</td>
+<td style="text-align: left;">units/period</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_a\)</span></td>
+<td style="text-align: left;">Net available production time in the same period</td>
+<td style="text-align: left;">s/period or min/period</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T_t\)</span></td>
+<td style="text-align: left;">Takt time, the demand-imposed production rhythm</td>
+<td style="text-align: left;">s/unit or min/unit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(C_i\)</span></td>
+<td style="text-align: left;">Observed cycle time of process <span class="math inline">\(i\)</span></td>
+<td style="text-align: left;">s/unit or min/unit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(C_{o,i}\)</span></td>
+<td style="text-align: left;">Changeover time at process <span class="math inline">\(i\)</span></td>
+<td style="text-align: left;">min/changeover</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A_i\)</span></td>
+<td style="text-align: left;">On-demand availability or uptime of process <span class="math inline">\(i\)</span></td>
+<td style="text-align: left;">proportion or percent</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(I_j\)</span></td>
+<td style="text-align: left;">Inventory before or after process <span class="math inline">\(j\)</span></td>
+<td style="text-align: left;">units</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(d_j\)</span></td>
+<td style="text-align: left;">Inventory expressed as days of demand</td>
+<td style="text-align: left;">working days</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T_{VA}\)</span></td>
+<td style="text-align: left;">Total value-added time in the mapped stream</td>
+<td style="text-align: left;">s or min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_L\)</span></td>
+<td style="text-align: left;">Production lead time through the mapped stream</td>
+<td style="text-align: left;">min, h, or days</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PCE</td>
+<td style="text-align: left;">Process-cycle efficiency, <span class="math inline">\(T_{VA}/T_L\)</span></td>
+<td style="text-align: left;">percent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(q_p\)</span></td>
+<td style="text-align: left;">Pack-out or standard transfer quantity</td>
+<td style="text-align: left;">units/container</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">Pitch, the time represented by one pack-out quantity</td>
+<td style="text-align: left;">min/container</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(N_k\)</span></td>
+<td style="text-align: left;">Number of kanban containers or cards</td>
+<td style="text-align: left;">cards</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(L_r\)</span></td>
+<td style="text-align: left;">Replenishment lead time</td>
+<td style="text-align: left;">periods</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s\)</span></td>
+<td style="text-align: left;">Safety allowance for kanban sizing</td>
+<td style="text-align: left;">proportion</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-vsm-definition" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-vsm-definition"><span class="header-section-number">6.2</span> The value stream and the map</h2>
+<p><strong>In plain terms,</strong> a value stream map tells the story of how one family of products moves from customer demand back through the factory to its suppliers. It shows what happens to the product, where it waits, and how each process learns what to make next.</p>
+<div id="def-vsm-value-stream" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.1</strong></span> A <strong>value stream</strong> is the complete set of actions, both value-adding and non-value-adding, required to bring a product or product family through a specified flow. In the production context, the principal flow extends from raw material to delivery to the customer. A <strong>value stream map</strong> is a visual model of the current or intended material and information flows, process data, inventories, and timing relationships within defined boundaries <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+</div>
+<p>The definition contains four important characteristics.</p>
+<ol type="1">
+<li><strong>It is end-to-end within a declared boundary.</strong> A map may cover one process, one facility, multiple facilities, or a supply network, but the boundary must be explicit.</li>
+<li><strong>It follows a product family.</strong> It does not attempt to place every product and route on one unreadable sheet.</li>
+<li><strong>It joins material and information flow.</strong> The map asks not only where the product goes, but who authorizes production and movement.</li>
+<li><strong>It is future-oriented.</strong> The current-state map is evidence; the future-state map is a design hypothesis; implementation tests that hypothesis.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Local improvements can increase the performance of one department while making the total system worse. VSM directs attention to the whole flow, reveals the sources of waiting and overproduction, and creates a common language for designing connected processes. In <em>Learning to See</em>, the future-state map is explicitly treated as the more important map because it becomes the blueprint for change <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The map integrates several industrial-engineering responsibilities: customer-demand analysis, methods study, capacity, layout, inventory, production control, quality, ergonomics, maintenance, and improvement planning. It prevents these topics from being optimized independently.</p>
+</div>
+</div>
+<section id="how-to-use-vsm" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-use-vsm">How to use VSM?</h3>
+<ol type="1">
+<li>Select a product family and name the customer.</li>
+<li>Declare the start and end points of the map.</li>
+<li>Observe and draw the current material and information flows.</li>
+<li>Quantify process behavior, inventories, and the time ladder.</li>
+<li>Diagnose the sources of interrupted flow and overproduction.</li>
+<li>Answer the future-state design questions.</li>
+<li>Draw the target condition and identify required kaizen.</li>
+<li>Convert the design into sequenced implementation loops.</li>
+<li>Review actual results and draw the next future state.</li>
+</ol>
+<div id="exm-vsm-local-global" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.1</strong></span> <strong>Worked example - local efficiency versus value-stream performance.</strong> A machining department increases batch size from 100 to 500 units to reduce the percentage of time spent on changeovers. Machine utilization rises, but downstream assembly consumes only 100 units per day.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The department-level metric improves, but the larger batch creates four additional days of inventory each time the lot is produced. The value stream experiences longer lead time, more hidden defects, and slower response to demand changes. A VSM makes this tradeoff visible by linking the machine’s data box, the inventory triangle, downstream demand, and the production-control signal.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Why can two factories with identical process cycle times have very different production lead times? Identify at least three map features that could explain the difference.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-vsm-family" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-vsm-family"><span class="header-section-number">6.3</span> Selecting a product family and map boundary</h2>
+<p><strong>In plain terms,</strong> map one meaningful flow. If everything is included, the map usually explains nothing.</p>
+<div id="def-vsm-family" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.2</strong></span> A <strong>product family</strong> is a group of products that passes through similar downstream processing steps and uses substantially common equipment. A <strong>map boundary</strong> identifies the customer-facing end, the upstream start, and the organizational or geographic span included in the analysis <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+</div>
+<p>Product families should be identified from the customer end. A product-process matrix is useful when the mix is complicated: products form the rows, major downstream steps form the columns, and marks identify shared routes. Natural clusters suggest candidate families. Volume, revenue, service risk, chronic delay, or strategic importance can then be used to choose which family to map first.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A coherent family makes customer demand, takt, inventory coverage, and flow design interpretable. Mixing unrelated routes can produce a takt value that corresponds to no real process and inventory figures that cannot be converted into meaningful days of demand.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Family selection is a modeling decision. The engineer must balance fidelity and usability, document exclusions, and test whether the selected products actually share the downstream flow that the future state will redesign.</p>
+</div>
+</div>
+<section id="how-to-select-the-family-and-boundary" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-select-the-family-and-boundary">How to select the family and boundary?</h3>
+<ol type="1">
+<li>Begin with the products or services delivered to a recognizable customer.</li>
+<li>List the major downstream process steps and shared equipment.</li>
+<li>Build a product-process matrix when routes are not obvious.</li>
+<li>Group products with similar downstream paths.</li>
+<li>Record part numbers, demand, mix, pack size, and order frequency.</li>
+<li>Choose a boundary that the team can influence; a plant door-to-door map is often the first practical level.</li>
+<li>State what is excluded, such as minor purchased components, product development, or distribution beyond the immediate customer.</li>
+</ol>
+<div id="exm-vsm-family" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.2</strong></span> <strong>Worked example - choosing a valve family.</strong> A facility produces 18 valve variants. Twelve variants share cutting, machining, washing, subassembly, and final assembly; six require a separate coating and test route. The 12 common-route variants represent 72% of demand.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Map the 12 common-route variants as one family if their work content and pack sizes are sufficiently similar for a common takt and future-state design. Treat the six coated/tested variants as another family or show the shared upstream process as an external shared resource. Record the 12 included part numbers and the 72% demand coverage in the map header.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Common mistake
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not define a family only because products share an upstream machine. A shared batch process may serve several otherwise unrelated flows. Start from the customer-facing route and work upstream.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-vsm-elements" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-vsm-elements"><span class="header-section-number">6.4</span> Elements and visual grammar</h2>
+<p><strong>In plain terms,</strong> every mark on the page should answer a question about work, movement, control, waiting, or improvement.</p>
+<div id="def-vsm-elements" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.3</strong></span> The <strong>visual grammar of VSM</strong> consists of standardized or locally agreed symbols arranged in layers: external entities and information flow near the top; material flow and process data through the middle; and the time ladder and summary metrics at the bottom. Symbols are a language rather than an end in themselves <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+</div>
+<div id="fig-vsm-anatomy" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vsm-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/vsm-map-anatomy.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;6.1: The main layers of a value stream map. The figure is an original instructional diagram; it does not reproduce a published map."><img src="../Images/vsm-map-anatomy.png" class="img-fluid figure-img" alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: The main layers of a value stream map. The figure is an original instructional diagram; it does not reproduce a published map.
+</figcaption>
+</figure>
+</div>
+<p>The principal symbol families are summarized in <a href="#fig-vsm-symbols" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> and <a href="#tbl-vsm-elements" class="quarto-xref">Table&nbsp;<span>6.2</span></a>. Exact artwork may vary, but a team should use symbols consistently and provide a legend for any local additions.</p>
+<div id="fig-vsm-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vsm-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/vsm-symbols-overview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;6.2: Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement."><img src="../Images/vsm-symbols-overview.png" class="img-fluid figure-img" alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-vsm-elements" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.2: Main elements of a value stream map
+</figcaption>
+<div aria-describedby="tbl-vsm-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 35%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th style="text-align: center;">Symbol</th>
+<th>What it represents</th>
+<th>Data or annotation commonly added</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Customer and supplier</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-customer-supplier.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-customer-supplier.png" class="img-fluid figure-img" style="width:0.46in"></a></td>
+<td>External demand and supply boundaries</td>
+<td>Demand, mix, pack size, shipment frequency</td>
+</tr>
+<tr class="even">
+<td><strong>Process box</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-shared-process-box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-shared-process-box.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
+<td>One area in which material flows</td>
+<td>Process name and staffing</td>
+</tr>
+<tr class="odd">
+<td><strong>Data box</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-dedicated-process-box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-dedicated-process-box.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
+<td>Measured operating condition</td>
+<td>Cycle time, changeover, uptime, yield, batch, operators</td>
+</tr>
+<tr class="even">
+<td><strong>Inventory triangle</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-queue-time.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-queue-time.png" class="img-fluid figure-img" style="width:0.38in"></a></td>
+<td>Work waiting between processes</td>
+<td>Pieces, containers, hours, or days of demand</td>
+</tr>
+<tr class="odd">
+<td><strong>Material arrow</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-push.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-push.png" class="img-fluid figure-img" style="width:0.55in"></a></td>
+<td>Physical movement</td>
+<td>Route, lot size, frequency, push or withdrawal</td>
+</tr>
+<tr class="even">
+<td><strong>Production control</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-schedule.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-schedule.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
+<td>Function that receives demand and directs work</td>
+<td>Planning horizon, release frequency, system used</td>
+</tr>
+<tr class="odd">
+<td><strong>Information arrow</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-information-flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-information-flow.png" class="img-fluid figure-img" style="width:0.9in"></a></td>
+<td>Manual or electronic instruction</td>
+<td>Forecast, order, schedule, kanban, frequency</td>
+</tr>
+<tr class="even">
+<td><strong>Supermarket</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-supermarket.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-supermarket.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
+<td>Controlled inventory replenished by consumption</td>
+<td>Maximum quantity, container size, replenishment rule</td>
+</tr>
+<tr class="odd">
+<td><strong>FIFO lane</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-fifo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-fifo.png" class="img-fluid figure-img" style="width:0.78in"></a></td>
+<td>Sequence-preserving, WIP-limited connection</td>
+<td>Maximum pieces or containers</td>
+</tr>
+<tr class="even">
+<td><strong>Pacemaker</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-pacemaker-proxy.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-pacemaker-proxy.png" class="img-fluid figure-img" style="width:0.9in"></a></td>
+<td>Single process receiving the leveled schedule</td>
+<td>Takt, pitch, sequence, attainment</td>
+</tr>
+<tr class="odd">
+<td><strong>Heijunka box</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-heijunka-box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-heijunka-box.png" class="img-fluid figure-img" style="width:0.55in"></a></td>
+<td>Leveled mix and volume by pitch</td>
+<td>Product rows and time columns</td>
+</tr>
+<tr class="even">
+<td><strong>Kaizen burst</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-kaizen-focus.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-kaizen-focus.png" class="img-fluid figure-img" style="width:0.62in"></a></td>
+<td>Improvement required to realize the design</td>
+<td>Owner, target, due date</td>
+</tr>
+<tr class="odd">
+<td><strong>Timeline</strong></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-timeline-proxy.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-timeline-proxy.png" class="img-fluid figure-img" style="width:1.05in"></a></td>
+<td>Waiting and processing components of lead time</td>
+<td>Total lead time, value-added time, PCE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The map compresses a complex production system into one shared visual model. Standard symbols reduce explanation time, while the layered layout makes the relationship between an instruction and the resulting material behavior visible.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The map is a boundary object: operators, planners, engineers, maintenance, quality, logistics, and managers can all interrogate the same model. A data box should therefore contain observed decision-relevant data, not a collection of every available metric.</p>
+</div>
+</div>
+<div id="exm-vsm-process-box" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.3</strong></span> <strong>Worked example - deciding how many process boxes to draw.</strong> A machining line contains drilling, tapping, and deburring stations connected by an automatic transfer system with no deliberate buffer. The next inspection area is across the aisle and receives baskets in batches.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Represent drilling, tapping, and deburring as one door-to-door process box because the work flows through the connected line. Draw inspection as a separate box and place an inventory triangle between the two. A later process-level map may expand the machining box if internal losses require study.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-vsm-data" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-vsm-data"><span class="header-section-number">6.5</span> Data collection and lean measures</h2>
+<p><strong>In plain terms,</strong> the map should show how the system actually behaves, not how the routing file says it ought to behave.</p>
+<div id="def-vsm-current-data" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.4</strong></span> <strong>Current-state data</strong> are measurements, counts, and verified operating rules collected at the place where work occurs. They describe customer requirements, process performance, inventory, material movement, information release, and working calendars at a consistent point in time.</p>
+</div>
+<p>A practical data box may include the following:</p>
+<ul>
+<li>observed cycle time and operator work content;</li>
+<li>changeover time and changeover frequency;</li>
+<li>on-demand uptime or availability;</li>
+<li>first-pass yield, scrap, and rework;</li>
+<li>number of operators and shifts;</li>
+<li>net available working time after planned breaks;</li>
+<li>batch size, pack size, and transfer quantity;</li>
+<li>product variants and every-part-every-interval (EPEI);</li>
+<li>queue quantity and age; and</li>
+<li>planned versus actual production at the pacemaker.</li>
+</ul>
+<p>Direct observation is essential. <em>Learning to See</em> recommends walking the actual flow, beginning near shipping and moving upstream, using a stopwatch, and drawing in pencil while gaps in knowledge can still be investigated <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>. Empirical VSM studies similarly use shop-floor observation, time study, interviews, records, and cross- functional validation <span class="citation" data-cites="reda2022application alrifai2024mapping">(<a href="../references.html#ref-reda2022application" role="doc-biblioref">Reda and Dvivedi 2022</a>; <a href="../references.html#ref-alrifai2024mapping" role="doc-biblioref">Al-Rifai 2024</a>)</span>.</p>
+<section id="core-calculations" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="core-calculations">Core calculations</h3>
+<p>Takt time is calculated over one consistent period:</p>
+<p><span id="eq-vsm-takt"><span class="math display">\[
+T_t = \frac{T_a}{D}.
+\tag{6.1}\]</span></span></p>
+<p>Takt is not an observed process time. It is the maximum average time per unit allowed by customer demand. A process whose effective cycle exceeds takt lacks demonstrated capacity under the stated conditions.</p>
+<p>Inventory can be converted to days of demand:</p>
+<p><span id="eq-vsm-inventory-days"><span class="math display">\[
+d_j = \frac{I_j}{D_{day}}.
+\tag{6.2}\]</span></span></p>
+<p>A simple production lead-time estimate sums inventory coverage and other known waiting or transportation intervals:</p>
+<p><span id="eq-vsm-lead-time"><span class="math display">\[
+T_L \approx \sum_j d_j + \sum_k t_{wait,k}.
+\tag{6.3}\]</span></span></p>
+<p>When all terms are converted to common time units, process-cycle efficiency is</p>
+<p><span id="eq-vsm-pce"><span class="math display">\[
+\mathrm{PCE} = \frac{T_{VA}}{T_L}\times 100\%.
+\tag{6.4}\]</span></span></p>
+<p>Pitch links takt to a practical release or transfer quantity:</p>
+<p><span id="eq-vsm-pitch"><span class="math display">\[
+P = T_t q_p.
+\tag{6.5}\]</span></span></p>
+<p>An initial number of kanban containers can be estimated as</p>
+<p><span id="eq-vsm-kanban"><span class="math display">\[
+N_k = \left\lceil
+\frac{D L_r (1+s)}{C}
+\right\rceil,
+\tag{6.6}\]</span></span></p>
+<p>where <span class="math inline">\(C\)</span> is the number of units per container. The formula is a starting point, not a substitute for reducing replenishment time and variability.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The calculations translate visual symptoms into comparable measures. A triangle labeled only “a lot” cannot support a design decision; the same triangle labeled “720 pieces = 3 days” immediately reveals the delay relative to customer demand.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Measurement definitions must be operational. Teams frequently confuse operator work content, process cycle time, throughput time, machine cycle, and takt. The engineer should define the observation point, sampling method, product mix, and denominator before comparing values.</p>
+</div>
+</div>
+<div id="exm-vsm-metrics" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.4</strong></span> <strong>Worked example - demand, takt, pitch, and kanban.</strong> A valve family has net available time of 420 minutes per day and demand of 240 units per day. The shipping container holds 20 units. An upstream supermarket has a 0.5-day replenishment lead time and a 15% safety allowance.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Convert available time to seconds:</p>
+<p><span class="math display">\[
+T_t=\frac{420(60)}{240}=105\ \text{s/unit}.
+\]</span></p>
+<p>The pitch for one 20-unit container is</p>
+<p><span class="math display">\[
+P=105(20)=2100\ \text{s}=35\ \text{min}.
+\]</span></p>
+<p>The initial kanban quantity is</p>
+<p><span class="math display">\[
+N_k=\left\lceil\frac{240(0.5)(1.15)}{20}\right\rceil
+=\lceil 6.9\rceil=7\ \text{containers}.
+\]</span></p>
+<p>The result means that, under the stated assumptions, the system begins with seven circulating containers or production authorizations. The team should then verify service performance and reduce the drivers of the allowance rather than treating seven as permanent.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Measurement cautions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Use net available time, not calendar time, in <a href="#eq-vsm-takt" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>.</li>
+<li>Do not subtract unplanned downtime from takt; expose reliability as a process problem.</li>
+<li>Convert every inventory to the demand rate of the same family.</li>
+<li>Separate value-added transformation time from inspection, movement, waiting, and rework.</li>
+<li>Record distributions or ranges when variability is material; a single average can conceal starvation, blocking, and unstable cycle times.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-vsm-current" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-vsm-current"><span class="header-section-number">6.6</span> Constructing the current-state map</h2>
+<p><strong>In plain terms,</strong> the current-state map is a verified snapshot of how orders, schedules, material, and work actually move today.</p>
+<div id="def-vsm-current-map" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.5</strong></span> A <strong>current-state map</strong> is an evidence-based representation of the existing value stream, drawn at a declared time and level of detail. It includes customer and supplier requirements, process sequence, material movement, inventories, production information, process data, and a timing summary.</p>
+</div>
+<section id="how-to-construct-it" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-construct-it">How to construct it?</h3>
+<ol type="1">
+<li>Write the family, boundary, date, team, and demand basis on the page.</li>
+<li>Place the customer at the upper right and record demand, mix, pack, delivery frequency, and working pattern.</li>
+<li>Walk quickly from shipping to receiving to understand the whole path.</li>
+<li>Walk upstream again and observe each process, queue, and movement.</li>
+<li>Draw process boxes from left to right in processing order, not according to the physical layout.</li>
+<li>Add data boxes and count inventory where flow stops.</li>
+<li>Add suppliers, transportation frequency, and principal incoming materials.</li>
+<li>Trace forecasts, orders, schedules, informal expedites, electronic messages, and manual signals.</li>
+<li>Show who schedules each process and how often instructions change.</li>
+<li>Build the time ladder and calculate lead time, value-added time, and selected performance measures.</li>
+<li>Walk the map with operators and planners; correct facts before designing the future state.</li>
+</ol>
+<div id="fig-vsm-current-valve" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vsm-current-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/vsm-current-state-valve.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;6.3: Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow."><img src="../Images/vsm-current-state-valve.png" class="img-fluid figure-img" alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-current-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow.
+</figcaption>
+</figure>
+</div>
+<p>The map in <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> is intentionally simplified. A real map would carry a revision date, data source notes, product mix, shift pattern, quality data, and any informal scheduling loops discovered at the gemba.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A current-state map makes disconnections visible. The most consequential finding is often not a slow operation but the production-control logic that schedules every department independently and causes each process to push output into the next queue.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The map is a model that must be validated. Triangulate observations, operator explanations, transactions, and time studies. Record the date because demand, staffing, uptime, and inventory can change before the improvement event ends.</p>
+</div>
+</div>
+<div id="exm-vsm-current-analysis" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.5</strong></span> <strong>Worked example - calculating the current-state timeline.</strong> In <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>, daily demand is 240 units. Inventories expressed as days of demand are 4, 2, 3, 1, 1.5, and 2 days. Observed value-added process times are 48, 72, 36, 84, and 96 seconds.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math display">\[
+T_L=4+2+3+1+1.5+2=13.5\ \text{working days}.
+\]</span></p>
+<p><span class="math display">\[
+T_{VA}=48+72+36+84+96=336\ \text{s}=5.6\ \text{min}.
+\]</span></p>
+<p>Using a 420-minute working day,</p>
+<p><span class="math display">\[
+\mathrm{PCE}=\frac{5.6}{13.5(420)}\times100\%=0.099\%\approx0.10\%.
+\]</span></p>
+<p>The dominant opportunity is not to shave a few seconds from cutting. It is to connect processes and remove days of waiting while protecting customer service.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-vsm-analysis" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-vsm-analysis"><span class="header-section-number">6.7</span> Analyzing the current state</h2>
+<p><strong>In plain terms,</strong> analysis asks why flow stops and why production occurs before the next customer needs it.</p>
+<div id="def-vsm-analysis" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.6</strong></span> <strong>Value-stream analysis</strong> is the systematic interpretation of map data to identify sources of overproduction, interruption, delay, variability, quality loss, and excess control complexity. The purpose is to reveal design causes and constraints, not merely to label visible waste.</p>
+</div>
+<p>Use the following sequence.</p>
+<ol type="1">
+<li><strong>Test demand alignment.</strong> Compare each process cycle with takt, while considering uptime, changeover, yield, staffing, and mix.</li>
+<li><strong>Locate stopped flow.</strong> Large or aging queues reveal decoupled processes, but the reason may be reliability, batch policy, distance, quality, or independent schedules.</li>
+<li><strong>Trace every schedule.</strong> Multiple scheduling points are a strong sign of push production and conflicting priorities.</li>
+<li><strong>Separate bottlenecks from inventory symptoms.</strong> The largest pile may sit before the constrained resource, after an unreliable resource, or where planners intentionally batch.</li>
+<li><strong>Compare lead time with processing time.</strong> A very low PCE indicates that waiting dominates transformation.</li>
+<li><strong>Expose mix and variability.</strong> Averages must be supplemented when product work content, arrivals, downtime, or rework are unstable.</li>
+<li><strong>Identify information latency.</strong> Forecast revisions, manual expediting, delayed transactions, and schedule changes often create physical turbulence.</li>
+<li><strong>Form design hypotheses.</strong> Examples include creating a cell, establishing a FIFO limit, reducing changeover, or scheduling only one pacemaker.</li>
+</ol>
+<div id="fig-vsm-analysis-valve" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vsm-analysis-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/vsm-analysis-valve.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;6.4: Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example."><img src="../Images/vsm-analysis-valve.png" class="img-fluid figure-img" alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-analysis-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-vsm-analysis-valve" class="quarto-xref">Figure&nbsp;<span>6.4</span></a> shows why a capacity chart alone is insufficient. Every observed cycle time is below takt, yet the current state still has 13.5 days of lead time. The problem is the architecture of disconnected queues and schedules, not simply individual station speed.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>VSM redirects kaizen from isolated symptoms toward the operating design that produces them. Published case research finds VSM useful for system redesign, but also emphasizes the time, training, information, and management needed to turn a map into results <span class="citation" data-cites="serranolasa2008evaluation andreadis2017framework">(<a href="../references.html#ref-serranolasa2008evaluation" role="doc-biblioref">Serrano Lasa et al. 2008</a>; <a href="../references.html#ref-andreadis2017framework" role="doc-biblioref">Andreadis et al. 2017</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Static VSM has limits. It does not directly represent probability distributions, dynamic blocking and starvation, complex re-entrant routes, or transient demand. When those effects could reverse a decision, combine VSM with detailed time study, queueing analysis, optimization, or discrete-event simulation <span class="citation" data-cites="gurumurthy2011design">(<a href="../references.html#ref-gurumurthy2011design" role="doc-biblioref">Gurumurthy and Kodali 2011</a>)</span>.</p>
+</div>
+</div>
+<div id="exm-vsm-diagnosis" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.6</strong></span> <strong>Worked example - apparent bottleneck.</strong> A final assembly station has a 96-second cycle against a 105-second takt and 97% uptime. A three-day queue sits before a machining station with a 72-second observed cycle and 90% uptime.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Final assembly is closest to takt and requires careful control, but the three-day queue does not prove that machining is capacity constrained. Investigate machining’s changeover policy, downtime pattern, quality loss, product mix, and release schedule. The queue may be caused by large batches and independent scheduling. Effective capacity must be evaluated before declaring the bottleneck.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-vsm-future" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-vsm-future"><span class="header-section-number">6.8</span> Designing the future state</h2>
+<p><strong>In plain terms,</strong> the future state connects processes so each one makes what its next customer needs, at the rate the final customer needs it.</p>
+<div id="def-vsm-future-map" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.7</strong></span> A <strong>future-state map</strong> is a feasible target operating design intended for implementation within a defined horizon. It specifies how customer demand will set the production rhythm, where work will flow continuously, where pull or FIFO control is required, which process will be scheduled, how mix and volume will be leveled, and which improvements are prerequisites <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+</div>
+<p><em>Learning to See</em> organizes future-state design around eight questions. The wording below preserves their logic while adapting it for engineering use <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+<ol type="1">
+<li><strong>What is takt time?</strong> Use the net available time and customer demand of the downstream processes closest to the customer.</li>
+<li><strong>Build to a finished-goods supermarket or directly to shipping?</strong> Consider demand pattern, product characteristics, process reliability, and response time.</li>
+<li><strong>Where can continuous flow be used?</strong> Place sequential operations together when work can move one unit at a time with balanced work.</li>
+<li><strong>Where is supermarket pull required?</strong> Use pull where flow cannot yet be continuous because of shared equipment, distance, or batch constraints.</li>
+<li><strong>Which single process is the pacemaker?</strong> Schedule one point; all downstream movement should occur in flow toward the customer.</li>
+<li><strong>How will product mix be leveled?</strong> Avoid long campaigns that send demand shocks upstream.</li>
+<li><strong>What consistent increment of work will be released and removed?</strong> Define pitch from takt and pack-out quantity.</li>
+<li><strong>Which process improvements are required?</strong> Mark specific kaizen for setup, uptime, quality, standard work, layout, or material handling.</li>
+</ol>
+<section id="flow-fifo-and-supermarkets" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="flow-fifo-and-supermarkets">Flow, FIFO, and supermarkets</h3>
+<p>Use <strong>continuous flow</strong> when adjacent operations can pass one unit at a time without planned inventory. Use a <strong>FIFO lane</strong> when sequence must be preserved and the connection can be controlled by a maximum WIP limit. Use a <strong>supermarket</strong> when an upstream process must replenish defined products consumed by a downstream process. A supermarket is controlled inventory, not permission to store unlimited stock.</p>
+</section>
+<section id="pacemaker-leveling-and-pitch" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="pacemaker-leveling-and-pitch">Pacemaker, leveling, and pitch</h3>
+<p>The pacemaker is the only process that receives the leveled production schedule. Upstream processes respond to pull; downstream processes flow toward shipping. Mix leveling distributes product types more evenly, while volume leveling releases small, consistent increments. Pitch turns a theoretical takt into a practical management interval. At every pitch, the system should release one increment of work and verify the expected completion or withdrawal.</p>
+<div id="fig-vsm-future-valve" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vsm-future-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/vsm-future-state-valve.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;6.5: Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker."><img src="../Images/vsm-future-state-valve.png" class="img-fluid figure-img" alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-future-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.5: Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The future state translates lean principles into an explicit operating system. It states where inventory is allowed, who authorizes production, how often work is released, and which capabilities must improve. This is why a future-state VSM is more than a wish list of projects.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Future-state choices are engineering hypotheses. The design should be checked for capacity, staffing, ergonomics, quality, maintainability, material presentation, replenishment time, and failure response. When the system is highly variable or capital-intensive, simulation can test alternative supermarket sizes, staffing rules, and schedules before implementation <span class="citation" data-cites="gurumurthy2011design">(<a href="../references.html#ref-gurumurthy2011design" role="doc-biblioref">Gurumurthy and Kodali 2011</a>)</span>.</p>
+</div>
+</div>
+<div id="exm-vsm-future" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.7</strong></span> <strong>Worked example - future-state effect.</strong> The Orion team retains two days of raw material, creates a one-day machined-parts supermarket, limits a FIFO lane to 40 pieces, and retains two days of finished goods. Demand is 240 units per day.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The FIFO lane contains <span class="math inline">\(40/240=0.167\)</span> day. The target production lead time is therefore</p>
+<p><span class="math display">\[
+T_L=2+1+0.167+2=5.167\ \text{days}.
+\]</span></p>
+<p>If supplier development later reduces raw material to one day, and stable daily shipping reduces finished goods to two days while all other values remain the same, lead time becomes <span class="math inline">\(4.167\)</span> days. Relative to 13.5 days, this is a reduction of</p>
+<p><span class="math display">\[
+\frac{13.5-4.167}{13.5}\times100\%=69.1\%.
+\]</span></p>
+<p>The map must state which target is the first implementation horizon and which is a later maturity target.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Design cautions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Do not place a supermarket between processes that can flow directly.</li>
+<li>Do not call a buffer a pull system unless withdrawal triggers controlled replenishment.</li>
+<li>Do not schedule upstream processes in addition to the pacemaker.</li>
+<li>Do not reduce inventory without improving replenishment reliability.</li>
+<li>Do not use takt as an incentive to overload people or ignore safe work.</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-vsm-implementation" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-vsm-implementation"><span class="header-section-number">6.9</span> Implementation and sustainment</h2>
+<p><strong>In plain terms,</strong> a future-state map has no value until people change the way the value stream operates.</p>
+<div id="def-vsm-plan" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6.8</strong></span> A <strong>value stream implementation plan</strong> is a time-phased set of actions, measurable target conditions, owners, resources, and review points that connects the current state to the future state. Actions are preferably organized by value-stream loops rather than by functional departments.</p>
+</div>
+<p>The downstream <strong>pacemaker loop</strong> connects the customer, production control, pacemaker, finished goods, and shipping. Each supermarket upstream usually defines another loop. <em>Learning to See</em> recommends breaking implementation into such loops, often beginning downstream so the pacemaker becomes a stable internal customer for upstream improvement <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+<section id="how-to-implement-the-future-state" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-the-future-state">How to implement the future state?</h3>
+<ol type="1">
+<li>Divide the map into the pacemaker, upstream replenishment, and supplier loops.</li>
+<li>Define measurable target conditions for each loop: WIP, lead time, cycle, changeover, uptime, first-pass yield, staffing, and schedule attainment.</li>
+<li>Identify prerequisite safety, quality, maintenance, and training work.</li>
+<li>Assign one value stream manager and named owners for each action.</li>
+<li>Use short review intervals and observe actual flow at the gemba.</li>
+<li>Update the plan when experiments disprove assumptions, but preserve the direction of the future-state design.</li>
+<li>Redraw the next future state after the target condition becomes the current state.</li>
+</ol>
+<div id="tbl-vsm-plan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.3: Example implementation targets by value-stream loop
+</figcaption>
+<div aria-describedby="tbl-vsm-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Loop</th>
+<th style="text-align: left;">Initial objective</th>
+<th style="text-align: left;">Measure</th>
+<th style="text-align: left;">Illustrative target</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pacemaker</td>
+<td style="text-align: left;">Create a three-operation flow cell</td>
+<td style="text-align: left;">WIP between cell operations</td>
+<td style="text-align: left;">0 planned pieces</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pacemaker</td>
+<td style="text-align: left;">Balance work to demand</td>
+<td style="text-align: left;">cycle versus takt</td>
+<td style="text-align: left;">cell cycle <span class="math inline">\(\le 105\)</span> s</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pacemaker</td>
+<td style="text-align: left;">Level release and withdrawal</td>
+<td style="text-align: left;">pitch attainment</td>
+<td style="text-align: left;">one 20-unit increment every 35 min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Machining</td>
+<td style="text-align: left;">Establish supermarket pull</td>
+<td style="text-align: left;">maximum inventory</td>
+<td style="text-align: left;">240 pieces</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Machining</td>
+<td style="text-align: left;">Improve reliability</td>
+<td style="text-align: left;">on-demand uptime</td>
+<td style="text-align: left;">at least 95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cutting</td>
+<td style="text-align: left;">Reduce setup and batch</td>
+<td style="text-align: left;">changeover and EPEI</td>
+<td style="text-align: left;">under 10 min; every part daily</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Supplier</td>
+<td style="text-align: left;">Replenish more frequently</td>
+<td style="text-align: left;">delivery interval</td>
+<td style="text-align: left;">daily</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Management</td>
+<td style="text-align: left;">Sustain the design</td>
+<td style="text-align: left;">missed-pitch response</td>
+<td style="text-align: left;">abnormality reviewed within one pitch</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Research on VSM implementation consistently warns that mapping alone is insufficient. Management commitment, cross-functional participation, training, accurate information, follow-up, and integration with other lean methods shape whether the proposed state is realized <span class="citation" data-cites="serranolasa2008evaluation andreadis2017framework">(<a href="../references.html#ref-serranolasa2008evaluation" role="doc-biblioref">Serrano Lasa et al. 2008</a>; <a href="../references.html#ref-andreadis2017framework" role="doc-biblioref">Andreadis et al. 2017</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The implementation plan converts a systems model into experiments and control rules. Industrial engineers should define leading measures such as pitch attainment and WIP limits, not rely only on lagging monthly cost results.</p>
+</div>
+</div>
+<div id="exm-vsm-evidence" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6.8</strong></span> <strong>Worked example - interpreting published evidence.</strong> A footwear case reported a 56.3% cycle-time reduction and a 69.7% lead-time reduction after current-state study, time and motion analysis, improvement design, and future-state mapping <span class="citation" data-cites="reda2022application">(<a href="../references.html#ref-reda2022application" role="doc-biblioref">Reda and Dvivedi 2022</a>)</span>. An electronics case reported WIP reduction of 88.8% and production lead-time reduction from 28.26 to 3.21 days after a staged VSM and lean implementation <span class="citation" data-cites="alrifai2024mapping">(<a href="../references.html#ref-alrifai2024mapping" role="doc-biblioref">Al-Rifai 2024</a>)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Interpretation">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Interpretation
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>These results demonstrate possible outcomes in their specific contexts; they are not universal effect sizes. A defensible internal project should report the baseline, boundary, demand, calculation method, implementation period, and any concurrent changes. VSM may guide the redesign, while SMED, standard work, maintenance, quality-at-source, layout change, and material handling produce the operational effect. Studies also connect VSM improvements with equipment-effectiveness outcomes and complex assembly-line leanness <span class="citation" data-cites="dadashnejad2019oee sangwa2023leanness">(<a href="../references.html#ref-dadashnejad2019oee" role="doc-biblioref">Dadashnejad and Valmohammadi 2019</a>; <a href="../references.html#ref-sangwa2023leanness" role="doc-biblioref">Sangwa and Sangwan 2023</a>)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-vsm-case" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="sec-vsm-case"><span class="header-section-number">6.10</span> Integrated case: Orion valve family</h2>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Source note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Orion valve family is an <strong>author-developed instructional case</strong>. The company name, scenario, and numerical values are hypothetical and are not data from a published facility. The logic of the method is grounded in <em>Learning to See</em> and the refereed VSM studies cited in this chapter.</p>
+</div>
+</div>
+<section id="case-description" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="case-description">Case description</h3>
+<p>Orion produces a family of 12 valve variants through cutting, machining, washing, subassembly, and final assembly. Customer demand is 240 valves per day. The plant operates one 480-minute shift with 60 minutes of planned breaks, meetings, and cleanup, leaving 420 minutes of net available time. The customer receives one daily shipment in containers of 20 valves.</p>
+<div id="tbl-vsm-case-process" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-case-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.4: Current process data for the Orion case
+</figcaption>
+<div aria-describedby="tbl-vsm-case-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Process</th>
+<th style="text-align: right;">Cycle time (s)</th>
+<th style="text-align: right;">Changeover (min)</th>
+<th style="text-align: right;">Uptime</th>
+<th style="text-align: right;">Operators</th>
+<th style="text-align: left;">Selected observation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cut</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">96%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">large daily batches</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Machine</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">shared resource; queue varies widely</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wash</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">98%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">physically separated from assembly</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Subassembly</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">95%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">frequent part searching</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Final assembly</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">97%</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">closest process to customer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Current inventories are 960 units of raw material, 480 after cutting, 720 after machining, 240 after washing, 360 after subassembly, and 480 finished units. Production control sends a weekly schedule to every process and revises priorities when shortages appear.</p>
+</section>
+<section id="step-1---establish-the-demand-rhythm" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-1---establish-the-demand-rhythm">Step 1 - establish the demand rhythm</h3>
+<p>From <a href="#eq-vsm-takt" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>, takt is 105 seconds per valve. Every observed nominal cycle is below takt, but machining and final assembly have limited margin when uptime, changeovers, and product mix are considered. The finding is not “capacity is adequate”; it is “nominal observed cycles do not by themselves explain the 13.5-day lead time.”</p>
+</section>
+<section id="step-2---read-the-current-state" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-2---read-the-current-state">Step 2 - read the current state</h3>
+<p>The current-state map in <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> shows three systemic problems.</p>
+<ol type="1">
+<li><strong>Multiple schedules:</strong> every process attempts to satisfy an independent weekly instruction.</li>
+<li><strong>Disconnected flow:</strong> inventory separates all five operations.</li>
+<li><strong>Slow feedback:</strong> shortages are discovered through expediting rather than through a visible WIP limit or missed pitch.</li>
+</ol>
+<p>The 336 seconds of value-added work occupy only about 0.10% of the 13.5-day production lead time. Reducing final-assembly cycle by 10 seconds would be useful but would not address the dominant delay.</p>
+</section>
+<section id="step-3---answer-the-future-state-questions" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-3---answer-the-future-state-questions">Step 3 - answer the future-state questions</h3>
+<ul>
+<li><strong>Takt:</strong> 105 seconds per valve.</li>
+<li><strong>Customer connection:</strong> begin with a two-day finished-goods supermarket because demand varies by variant and process reliability is not yet sufficient for direct build-to-shipping.</li>
+<li><strong>Continuous flow:</strong> colocate washing, subassembly, and final assembly in one cell. Total work content is <span class="math inline">\(36+84+96=216\)</span> seconds. The theoretical staffing requirement is <span class="math inline">\(216/105=2.06\)</span>, so begin with three trained operators and rebalance work.</li>
+<li><strong>Pull:</strong> machining replenishes a one-day, 240-piece supermarket; a WIP-limited FIFO connection is tested between cutting and machining.</li>
+<li><strong>Pacemaker:</strong> schedule the flow cell, the most downstream continuous process.</li>
+<li><strong>Mix leveling:</strong> distribute variant production across the shift rather than completing one variant campaign at a time.</li>
+<li><strong>Pitch:</strong> release and withdraw one 20-unit container every 35 minutes.</li>
+<li><strong>Required kaizen:</strong> reduce cutting setup below 10 minutes, improve machining uptime to at least 95%, establish standard work in the cell, provide point-of-use parts, and install quality-at-source checks.</li>
+</ul>
+</section>
+<section id="step-4---quantify-the-target" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-4---quantify-the-target">Step 4 - quantify the target</h3>
+<p>The first target condition retains two days of raw material, one day of machined inventory, 0.167 day in the 40-piece FIFO limit, and two days of finished goods: 5.167 days. The second target condition uses daily supplier replenishment to reduce raw material to one day, giving 4.167 days. With unchanged value-added time, PCE rises from about 0.10% to</p>
+<p><span class="math display">\[
+\mathrm{PCE}_{future}=\frac{5.6}{4.167(420)}\times100\%
+=0.32\%.
+\]</span></p>
+<p>The percentage remains small because even the future state contains days of deliberate protection. The useful result is not the absolute PCE alone; it is the explicit explanation of where time remains and why.</p>
+</section>
+<section id="step-5---implement-and-learn" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-5---implement-and-learn">Step 5 - implement and learn</h3>
+<p>The team first establishes the cell and pitch board in the pacemaker loop, then introduces the machining supermarket, then improves cutting and supplier replenishment. At each 35-minute pitch, the team records planned versus completed containers, cause of any miss, and recovery action. Weekly review compares actual WIP with limits and verifies that inventory is not merely moved outside the mapped boundary.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Case decision
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose machining uptime remains at 90% after the supermarket is reduced. Should the team add safety stock, restore a larger buffer, or stop the project? Justify a short-term containment and a long-term countermeasure.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Suggested response">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Suggested response
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use a temporary, explicitly calculated protection level if customer service is at risk, while maintaining the future-state direction. Record the abnormal condition, measure downtime modes, and implement focused maintenance and problem solving. Do not silently enlarge the supermarket; that would hide the failure and dissolve the designed pull rule.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-vsm-limitations" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="sec-vsm-limitations"><span class="header-section-number">6.11</span> Limitations and responsible use</h2>
+<p>VSM is powerful because it simplifies. That strength is also a limitation.</p>
+<ul>
+<li>A static map may conceal variability, sequence dependence, and transient congestion.</li>
+<li>Conventional symbols are strongest for relatively stable product families and may become difficult in re-entrant, engineer-to-order, or highly customized flows.</li>
+<li>Aggregated process boxes may hide ergonomic, quality, and task-level problems.</li>
+<li>A future state can reduce visible inventory while shifting risk to suppliers, workers, or an unmapped area.</li>
+<li>Digital mapping software can improve version control and data linkage, but it does not replace observation or shared understanding.</li>
+<li>Reported benefits should not be attributed to drawing the map alone; operational changes and complementary lean methods create the result.</li>
+</ul>
+<p>Studies have extended VSM to job shops, complex assembly, low-technology production, equipment effectiveness, and electronically supported settings, often by combining the map with simulation, detailed metrics, or other lean tools <span class="citation" data-cites="gurumurthy2011design reda2022application dadashnejad2019oee sangwa2023leanness sekaninova2022advanced">(<a href="../references.html#ref-gurumurthy2011design" role="doc-biblioref">Gurumurthy and Kodali 2011</a>; <a href="../references.html#ref-reda2022application" role="doc-biblioref">Reda and Dvivedi 2022</a>; <a href="../references.html#ref-dadashnejad2019oee" role="doc-biblioref">Dadashnejad and Valmohammadi 2019</a>; <a href="../references.html#ref-sangwa2023leanness" role="doc-biblioref">Sangwa and Sangwan 2023</a>; <a href="../references.html#ref-sekaninova2022advanced" role="doc-biblioref">Sekaninová 2022</a>)</span>. The appropriate response to complexity is not to abandon the value-stream perspective, but to supplement the map with the analysis required by the decision.</p>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Ethical and human factors
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A future state must protect safety, quality, workload sustainability, and respect for people. Takt is a design input, not a justification for unsafe pace. Labor “savings” should be planned through attrition, reassignment, training, or growth whenever possible. Engage the people who perform the work; they possess information that no transaction log fully captures.</p>
+</div>
+</div>
+</section>
+<section id="chapter-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-summary">Chapter summary</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<ul>
+<li>A value stream includes all actions required to bring a selected product family through a defined flow; VSM joins material and information on one model.</li>
+<li>Select one customer-relevant family and state the boundary before collecting data.</li>
+<li>A complete map contains external entities, process boxes, data boxes, inventory, material movement, production information, pull controls, and a time ladder.</li>
+<li>Current-state data should be observed and validated at the gemba.</li>
+<li>Key measures include takt, cycle time, inventory days, lead time, value-added time, PCE, pitch, uptime, changeover, quality, and EPEI.</li>
+<li>Current-state analysis searches for causes of interrupted flow and overproduction, especially multiple schedules and uncontrolled queues.</li>
+<li>Future-state design follows customer demand and uses continuous flow first, pull where flow is not feasible, one pacemaker, leveled mix and volume, and targeted kaizen.</li>
+<li>Implementation should be organized by value-stream loops, with named owners, measurable target conditions, frequent review, and repeated future-state cycles.</li>
+</ul>
+</div>
+</div>
+</div>
+<p>Key formulas:</p>
+<p><span class="math display">\[
+\boxed{T_t=\frac{T_a}{D}}
+\qquad
+\boxed{d_j=\frac{I_j}{D_{day}}}
+\qquad
+\boxed{\mathrm{PCE}=\frac{T_{VA}}{T_L}\times100\%}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{P=T_tq_p}
+\qquad
+\boxed{N_k=\left\lceil\frac{DL_r(1+s)}{C}\right\rceil}
+\]</span></p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="exr-vsm-1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.1</strong></span> <strong>Level 1 (Recall).</strong> Define a value stream, a product family, a pacemaker, a supermarket, a FIFO lane, takt, and pitch. For each term, state what question it answers on a map.</p>
+</div>
+<div id="exr-vsm-2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.2</strong></span> <strong>Level 1 (Interpret).</strong> Classify each item as material flow, information flow, process data, pull control, or analysis: electronic schedule, inventory triangle, changeover time, kanban, kaizen burst, truck shipment, cycle time, and heijunka box.</p>
+</div>
+<div id="exr-vsm-3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.3</strong></span> <strong>Level 2 (Compute).</strong> A family has 450 net available minutes per day and demand of 300 units. Compute takt. If pack size is 15, compute pitch. How many pitch intervals are required per day?</p>
+</div>
+<div id="exr-vsm-4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.4</strong></span> <strong>Level 2 (Compute).</strong> Inventories along a stream are 600, 150, 450, and 300 units. Demand is 150 units per day. Value-added time is 12 minutes and the workday is 420 minutes. Estimate production lead time and PCE.</p>
+</div>
+<div id="exr-vsm-5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.5</strong></span> <strong>Level 2 (Apply).</strong> Build a product-process matrix for at least six products in a familiar manufacturing or service system. Identify two candidate families and justify which one should be mapped first.</p>
+</div>
+<div id="exr-vsm-6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.6</strong></span> <strong>Level 2 (Analyze).</strong> A process has a 70-second cycle against an 80-second takt, 82% uptime, 20-minute changeover, and 4% scrap. Explain why cycle-versus-takt comparison is not enough to establish capacity. List the additional data and calculations required.</p>
+</div>
+<div id="exr-vsm-7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.7</strong></span> <strong>Level 3 (Analyze).</strong> Review <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>. Identify at least five signs of push production or disconnected flow. Rank them by likely impact and explain your evidence.</p>
+</div>
+<div id="exr-vsm-8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.8</strong></span> <strong>Level 3 (Design).</strong> Redesign the Orion future state for direct build-to-shipping. State the reliability, response-time, and demand conditions that must be true, and explain how the information flow would change.</p>
+</div>
+<div id="exr-vsm-9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.9</strong></span> <strong>Level 3 (Design).</strong> A supermarket serves demand of 480 units per day, replenishment lead time is 0.25 day, container size is 20, and the initial safety allowance is 10%. Calculate the starting number of kanban. Then propose two actions that could reduce the required number without increasing stockout risk.</p>
+</div>
+<div id="exr-vsm-10" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.10</strong></span> <strong>Level 3 (Evaluate).</strong> Choose one published case cited in this chapter. Separate (a) the mapping activity, (b) the operational changes, and (c) the reported outcomes. Discuss whether the evidence supports causality or only an association within the case context.</p>
+</div>
+</section>
+<section id="where-to-learn-more" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="where-to-learn-more">Where to learn more</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><em>Learning to See</em> remains the principal step-by-step source for product family selection, current-state mapping, the future-state questions, and loop-based implementation <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</li>
+<li>Serrano Lasa and colleagues evaluate practical strengths and conditions for successful use <span class="citation" data-cites="serranolasa2008evaluation">(<a href="../references.html#ref-serranolasa2008evaluation" role="doc-biblioref">Serrano Lasa et al. 2008</a>)</span>.</li>
+<li>Gurumurthy and Kodali show why simulation can supplement a static map in complex or variable systems <span class="citation" data-cites="gurumurthy2011design">(<a href="../references.html#ref-gurumurthy2011design" role="doc-biblioref">Gurumurthy and Kodali 2011</a>)</span>.</li>
+<li>Reda and Dvivedi provide a low-technology footwear application with time and motion study <span class="citation" data-cites="reda2022application">(<a href="../references.html#ref-reda2022application" role="doc-biblioref">Reda and Dvivedi 2022</a>)</span>.</li>
+<li>Al-Rifai reports a recent electronics application that integrates VSM with other lean interventions <span class="citation" data-cites="alrifai2024mapping">(<a href="../references.html#ref-alrifai2024mapping" role="doc-biblioref">Al-Rifai 2024</a>)</span>.</li>
+<li>Andreadis, Garza-Reyes, and Kumar examine managerial factors affecting implementation <span class="citation" data-cites="andreadis2017framework">(<a href="../references.html#ref-andreadis2017framework" role="doc-biblioref">Andreadis et al. 2017</a>)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-alrifai2024mapping" class="csl-entry" role="listitem">
+Al-Rifai, Mohammad. 2024. <span>“Mapping the Path to Efficiency: Harnessing Value Stream Mapping (<span>VSM</span>) and Lean Tools for Streamlined Electronic Device Manufacturing.”</span> <em>Measuring Business Excellence</em> 28 (3–4): 396–414. <a href="https://doi.org/10.1108/MBE-06-2024-0087">https://doi.org/10.1108/MBE-06-2024-0087</a>.
+</div>
+<div id="ref-andreadis2017framework" class="csl-entry" role="listitem">
+Andreadis, Eleftherios, Jose Arturo Garza-Reyes, and Vikas Kumar. 2017. <span>“Towards a Conceptual Framework for Value Stream Mapping (<span>VSM</span>) Implementation: An Investigation of Managerial Factors.”</span> <em>International Journal of Production Research</em> 55 (23): 7073–95. <a href="https://doi.org/10.1080/00207543.2017.1347302">https://doi.org/10.1080/00207543.2017.1347302</a>.
+</div>
+<div id="ref-dadashnejad2019oee" class="csl-entry" role="listitem">
+Dadashnejad, Ali-Asghar, and Changiz Valmohammadi. 2019. <span>“Investigating the Effect of Value Stream Mapping on Overall Equipment Effectiveness: A Case Study.”</span> <em>Total Quality Management &amp; Business Excellence</em> 30 (3–4): 466–82. <a href="https://doi.org/10.1080/14783363.2017.1308821">https://doi.org/10.1080/14783363.2017.1308821</a>.
+</div>
+<div id="ref-gurumurthy2011design" class="csl-entry" role="listitem">
+Gurumurthy, Anand, and Rambabu Kodali. 2011. <span>“Design of Lean Manufacturing Systems Using Value Stream Mapping with Simulation: A Case Study.”</span> <em>Journal of Manufacturing Technology Management</em> 22 (4): 444–73. <a href="https://doi.org/10.1108/17410381111126409">https://doi.org/10.1108/17410381111126409</a>.
+</div>
+<div id="ref-reda2022application" class="csl-entry" role="listitem">
+Reda, Hiluf, and Akshay Dvivedi. 2022. <span>“Application of Value Stream Mapping (<span>VSM</span>) in Low-Level Technology Organizations: A Case Study.”</span> <em>International Journal of Productivity and Performance Management</em> 71 (6): 2393–409. <a href="https://doi.org/10.1108/IJPPM-03-2021-0118">https://doi.org/10.1108/IJPPM-03-2021-0118</a>.
+</div>
+<div id="ref-rother1999learning" class="csl-entry" role="listitem">
+Rother, Mike, and John Shook. 1999. <em>Learning to See: Value Stream Mapping to Create Value and Eliminate Muda</em>. Lean Enterprise Institute.
+</div>
+<div id="ref-sangwa2023leanness" class="csl-entry" role="listitem">
+Sangwa, Narpat Ram, and Kuldip Singh Sangwan. 2023. <span>“Leanness Assessment of a Complex Assembly Line Using Integrated Value Stream Mapping: A Case Study.”</span> <em>The TQM Journal</em> 35 (4): 893–923. <a href="https://doi.org/10.1108/TQM-12-2021-0369">https://doi.org/10.1108/TQM-12-2021-0369</a>.
+</div>
+<div id="ref-sekaninova2022advanced" class="csl-entry" role="listitem">
+Sekaninová, Monika. 2022. <span>“A Value Stream Mapping in Advanced Management Systems.”</span> <em>International Journal of Entrepreneurial Knowledge</em> 10 (2): 68–79. <a href="https://doi.org/10.37335/ijek.v10i2.170">https://doi.org/10.37335/ijek.v10i2.170</a>.
+</div>
+<div id="ref-serranolasa2008evaluation" class="csl-entry" role="listitem">
+Serrano Lasa, Ibon, Carlos Ochoa Laburu, and Rodolfo de Castro Vila. 2008. <span>“An Evaluation of the Value Stream Mapping Tool.”</span> <em>Business Process Management Journal</em> 14 (1): 39–52. <a href="https://doi.org/10.1108/14637150810849391">https://doi.org/10.1108/14637150810849391</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Educatus\.github\.io\/Production-Book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="pagination-link" aria-label="Manufacturing System Metrics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../summary.html" class="pagination-link" aria-label="Summary">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
