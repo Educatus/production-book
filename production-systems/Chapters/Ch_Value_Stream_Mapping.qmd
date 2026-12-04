@@ -250,18 +250,17 @@ consistently and provide a legend for any local additions.
 | Element | Symbol | What it represents | Data or annotation commonly added |
 |---|:---:|---|---|
 | **Customer and supplier** | ![VSM customer or supplier factory icon](../Images/vsm-icon-customer-supplier.png){width=0.46in} | External demand and supply boundaries | Demand, mix, pack size, shipment frequency |
-| **Process box** | ![VSM shared process box icon](../Images/vsm-icon-shared-process-box.png){width=0.42in} | One area in which material flows | Process name and staffing |
-| **Data box** | ![VSM dedicated process box icon used as the closest source-sheet representation of a process data box](../Images/vsm-icon-dedicated-process-box.png){width=0.42in} | Measured operating condition | Cycle time, changeover, uptime, yield, batch, operators |
-| **Inventory triangle** | ![VSM queue-time icon used as the source-sheet representation of waiting inventory](../Images/vsm-icon-queue-time.png){width=0.38in} | Work waiting between processes | Pieces, containers, hours, or days of demand |
-| **Material arrow** | ![VSM push material-flow arrow](../Images/vsm-icon-push.png){width=0.55in} | Physical movement | Route, lot size, frequency, push or withdrawal |
+| **Process box** | ![VSM shared process box icon](../Images/process_box.png){width=1.0in} | One area in which material flows | Process name and staffing |
+| **Data box** | ![VSM dedicated process box icon used as the closest source-sheet representation of a process data box](../Images/Data_box.png){width=1.0in} | Measured operating condition | Cycle time, changeover, uptime, yield, batch, operators |
+| **Inventory triangle** | ![VSM queue-time icon used as the source-sheet representation of waiting inventory](../Images/Inventory.png){width=0.8in} | Work waiting between processes | Pieces, containers, hours, or days of demand |
+| **Material arrow** | ![VSM push material-flow arrow](../Images/Push_arrow.png){width=0.65in} | Physical movement | Route, lot size, frequency, push or withdrawal |
 | **Production control** | ![VSM schedule icon representing production control](../Images/vsm-icon-schedule.png){width=0.42in} | Function that receives demand and directs work | Planning horizon, release frequency, system used |
 | **Information arrow** | ![VSM manual and electronic information-flow arrows](../Images/vsm-icon-information-flow.png){width=0.90in} | Manual or electronic instruction | Forecast, order, schedule, kanban, frequency |
 | **Supermarket** | ![VSM supermarket icon](../Images/vsm-icon-supermarket.png){width=0.42in} | Controlled inventory replenished by consumption | Maximum quantity, container size, replenishment rule |
 | **FIFO lane** | ![VSM first-in-first-out lane icon](../Images/vsm-icon-fifo.png){width=0.78in} | Sequence-preserving, WIP-limited connection | Maximum pieces or containers |
-| **Pacemaker** | ![Composite of the schedule and dedicated-process icons representing a scheduled pacemaker process](../Images/vsm-icon-pacemaker-proxy.png){width=0.90in} | Single process receiving the leveled schedule | Takt, pitch, sequence, attainment |
 | **Heijunka box** | ![VSM heijunka volume-and-variety box icon](../Images/vsm-icon-heijunka-box.png){width=0.55in} | Leveled mix and volume by pitch | Product rows and time columns |
 | **Kaizen burst** | ![VSM kaizen-focus burst icon](../Images/vsm-icon-kaizen-focus.png){width=0.62in} | Improvement required to realize the design | Owner, target, due date |
-| **Timeline** | ![Composite of queue-time and process icons representing waiting and processing on a lead-time timeline](../Images/vsm-icon-timeline-proxy.png){width=1.05in} | Waiting and processing components of lead time | Total lead time, value-added time, PCE |
+| **Timeline** | ![Composite of queue-time and process icons representing waiting and processing on a lead-time timeline](../Images/timeline.png){width=2.0in} | Waiting and processing components of lead time | Total lead time, value-added time, PCE |
 
 
 : Main elements of a value stream map {#tbl-vsm-elements}
