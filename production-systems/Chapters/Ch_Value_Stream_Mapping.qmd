@@ -239,13 +239,13 @@ ladder and summary metrics at the bottom. Symbols are a language rather
 than an end in themselves [@rother1999learning].
 :::
 
-![The main layers of a value stream map. The figure is an original instructional diagram; it does not reproduce a published map.](/Images/vsm-map-anatomy.png){#fig-vsm-anatomy fig-alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder."}
+![The main layers of a value stream map.](/Images/VSM_Anatomy.png){#fig-vsm-anatomy fig-alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder."}
 
 The principal symbol families are summarized in @fig-vsm-symbols and
 @tbl-vsm-elements. Exact artwork may vary, but a team should use symbols
 consistently and provide a legend for any local additions.
 
-![Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement.](/Images/vsm-symbols-overview.png){#fig-vsm-symbols fig-alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder."}
+![Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement.](/Images/VSM_Symbols_Overview.png){#fig-vsm-symbols fig-alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder."}
 
 | Element | Symbol | What it represents | Data or annotation commonly added |
 |---|:---:|---|---|
@@ -477,7 +477,7 @@ summary.
 11. Walk the map with operators and planners; correct facts before
     designing the future state.
 
-![Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow.](/Images/vsm-current-state-valve.png){#fig-vsm-current-valve fig-alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time."}
+![Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow.](/Images/currentVSM.png){#fig-vsm-current-valve fig-alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time."}
 
 The map in @fig-vsm-current-valve is intentionally simplified. A real map
 would carry a revision date, data source notes, product mix, shift pattern,
@@ -564,7 +564,7 @@ Use the following sequence.
    establishing a FIFO limit, reducing changeover, or scheduling only one
    pacemaker.
 
-![Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example.](/Images/vsm-analysis-valve.png){#fig-vsm-analysis-valve fig-alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent."}
+![Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example.](/Images/vsm_analysis.png){#fig-vsm-analysis-valve fig-alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent."}
 
 @fig-vsm-analysis-valve shows why a capacity chart alone is insufficient.
 Every observed cycle time is below takt, yet the current state still has
@@ -663,7 +663,7 @@ a theoretical takt into a practical management interval. At every pitch,
 the system should release one increment of work and verify the expected
 completion or withdrawal.
 
-![Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker.](/Images/vsm-future-state-valve.png){#fig-vsm-future-valve fig-alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days."}
+![Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker.](/Images/FutureVSM.png){#fig-vsm-future-valve fig-alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days."}
 
 ::: {.callout-important}
 ## Why is it important?
@@ -813,17 +813,6 @@ assembly-line leanness [@dadashnejad2019oee; @sangwa2023leanness].
 
 ## Integrated case: Orion valve family {#sec-vsm-case}
 
-::: {.callout-note appearance="simple" icon=false}
-## Source note
-
-The Orion valve family is an **author-developed instructional case**. The
-company name, scenario, and numerical values are hypothetical and are not
-data from a published facility. The logic of the method is grounded in
-*Learning to See* and the refereed VSM studies cited in this chapter.
-:::
-
-### Case description {.unnumbered .unlisted}
-
 Orion produces a family of 12 valve variants through cutting, machining,
 washing, subassembly, and final assembly. Customer demand is 240 valves
 per day. The plant operates one 480-minute shift with 60 minutes of
@@ -934,31 +923,219 @@ that would hide the failure and dissolve the designed pull rule.
 
 ## Limitations and responsible use {#sec-vsm-limitations}
 
-VSM is powerful because it simplifies. That strength is also a
-limitation.
+**VSM is powerful because it simplifies. That strength is also a
+limitation.** A value stream map deliberately compresses a complex
+production system into a small set of processes, inventories, information
+flows, and performance measures. This abstraction allows a team to step
+back from individual operations and see the system as a whole. Excess
+inventory, long waiting times, disconnected schedules, inappropriate batch
+sizes, and poorly coordinated flows can become visible in a way that they
+may not be when each department is examined separately.
 
-- A static map may conceal variability, sequence dependence, and transient
-  congestion.
-- Conventional symbols are strongest for relatively stable product
-  families and may become difficult in re-entrant, engineer-to-order, or
-  highly customized flows.
-- Aggregated process boxes may hide ergonomic, quality, and task-level
-  problems.
-- A future state can reduce visible inventory while shifting risk to
-  suppliers, workers, or an unmapped area.
-- Digital mapping software can improve version control and data linkage,
-  but it does not replace observation or shared understanding.
-- Reported benefits should not be attributed to drawing the map alone;
-  operational changes and complementary lean methods create the result.
+The map, however, is **not the production system itself**. It is a model of
+selected aspects of that system. Every decision about what to aggregate
+into a process box, what data to display, where to establish the
+value-stream boundary, and which product family to map determines what the
+map reveals and what it conceals. Consequently, a VSM should be treated as
+a tool for developing and testing an understanding of a production system,
+not as a complete representation of reality.
 
-Studies have extended VSM to job shops, complex assembly, low-technology
-production, equipment effectiveness, and electronically supported
-settings, often by combining the map with simulation, detailed metrics,
-or other lean tools [@gurumurthy2011design; @reda2022application;
-@dadashnejad2019oee; @sangwa2023leanness; @sekaninova2022advanced]. The
-appropriate response to complexity is not to abandon the value-stream
-perspective, but to supplement the map with the analysis required by the
-decision.
+### Variability and dynamic behavior
+
+A conventional VSM is essentially a **static representation of a dynamic
+system**. Cycle times, inventories, and lead times are commonly represented
+by single values, yet actual operations experience variation in processing
+times, arrivals, changeovers, equipment failures, quality losses,
+absenteeism, and product mix.
+
+For example, suppose two consecutive processes have average cycle times
+below takt time. From the VSM, both appear to have sufficient capacity.
+Nevertheless, high variability in the upstream process can periodically
+starve the downstream process and, at other times, create a queue between
+them. The average cycle times alone may reveal neither behavior.
+
+This limitation becomes important when variability, sequence dependence,
+resource contention, or transient congestion determines system
+performance. In these situations, VSM can identify **where a problem
+deserves investigation**, but statistical analysis, queueing analysis,
+time-series observations, or discrete-event simulation may be required to
+understand why the observed behavior occurs.
+
+::: {.callout-note title="The map shows structure, not all system behavior"}
+A process with an average cycle time below takt is not necessarily capable
+of meeting demand consistently. Variability, downtime, blocking, starvation,
+changeovers, and product mix can produce poor flow even when average cycle
+times appear satisfactory.
+:::
+
+### Product families and complex routings
+
+Traditional VSM works especially well when products can be organized into
+reasonably stable **product families** that follow similar processing
+sequences. The representation becomes more difficult when flows contain
+extensive rework loops, re-entrant operations, alternative routings,
+shared resources, highly variable bills of material, or engineer-to-order
+activities.
+
+Consider a high-mix job shop in which different orders visit milling,
+turning, grinding, inspection, heat treatment, and assembly in different
+sequences. A single linear value stream may create the impression that the
+system has a dominant routing when no such routing actually exists. Forcing
+this environment into a simple sequence can therefore remove precisely the
+routing and resource-sharing complexity that explains its congestion.
+
+The problem does not necessarily mean that the value-stream perspective
+should be abandoned. Instead, the representation can be complemented by
+multiple family-specific maps, product-process or route matrices, from-to
+charts, spaghetti diagrams, production-flow analysis, queueing models, or
+simulation, depending on the decision being investigated.
+
+### Aggregation can conceal local problems
+
+A process box is intentionally an **aggregation**. An assembly operation
+represented by one box may contain several operators, workstations,
+inspections, material movements, ergonomic demands, and opportunities for
+defects.
+
+Consequently, a process box with an acceptable average cycle time may still
+contain:
+
+- substantial operator imbalance;
+- ergonomic or safety problems;
+- rework and inspection loops;
+- excessive walking or material handling;
+- work-content variation;
+- quality problems concentrated at a particular task; or
+- differences in workload among operators.
+
+The correct response is not to make every VSM increasingly detailed. Doing
+so eventually defeats the purpose of value stream mapping. Instead, the VSM
+should identify **where deeper analysis is warranted**. More specialized
+methods can then be applied at the process level, such as time and motion
+study, standardized-work analysis, ergonomic assessment, quality analysis,
+or detailed process mapping.
+
+### Improvement can shift rather than eliminate waste
+
+A future-state map should be evaluated beyond the visual objective of
+reducing inventory.
+
+Suppose, for example, that a future-state design reduces an internal buffer
+from two days of demand to two hours. The map would show a substantial
+reduction in production lead time. The apparent improvement becomes less
+convincing, however, if achieving it requires the supplier to hold two
+additional days of inventory, operators to work frequent overtime,
+additional expedited transportation, or material to be staged in an area
+outside the value-stream boundary.
+
+This illustrates an important systems principle:
+
+> **Waste that disappears from the map has not necessarily disappeared
+> from the system.**
+
+Future-state design should therefore ask whether inventory, variability,
+cost, risk, environmental burden, and workload have been **eliminated,
+reduced, or merely transferred**. The process boundary deserves particular
+attention whenever an improvement appears unusually beneficial because
+important consequences may simply fall outside the portion of the system
+being mapped.
+
+### Digital VSM does not replace going to the gemba
+
+Digital VSM tools can improve documentation, revision control,
+collaboration, data linkage, and access to operational information.
+Digitalization can also allow some values on a map to be updated from
+manufacturing information systems rather than collected and transferred
+manually.
+
+These capabilities may improve the representation of the value stream, but
+they do not eliminate the need to **observe the actual process**.
+
+A precisely constructed digital map based entirely on ERP, MES, or other
+information systems can still misrepresent how work is actually performed.
+Electronic records may not reveal informal queues, operator workarounds,
+unrecorded rework, material staged in aisles, waiting for approval, or other
+conditions that become apparent only through direct observation.
+
+Digital VSM should therefore extend rather than replace the Lean practice
+of **going to the gemba**: observing the work where it occurs, speaking with
+the people who perform it, and reconciling recorded data with actual
+operating conditions.
+
+### A map does not create improvement
+
+Improvements reported after a VSM exercise should not automatically be
+attributed to **drawing the map itself**. The map is primarily a diagnostic
+and design device. Performance changes arise from the actions that follow.
+
+A future-state design may require, for example, setup reduction through
+SMED, standardized work, cellular flow, supermarkets and kanban, improved
+maintenance, quality at the source, production leveling, supplier
+coordination, or changes in staffing and layout. These interventions,
+rather than the diagram alone, produce the operational result.
+
+A useful distinction is therefore:
+
+> **The value stream map makes the system discussable; improvement comes
+> from changing the system.**
+
+Responsible VSM practice can consequently be viewed as an iterative cycle:
+
+**map → question → investigate → redesign → implement → measure → revise**
+
+The current-state and future-state maps should remain representations of
+the team's current understanding rather than becoming static artifacts that
+acquire authority simply because they have been drawn.
+
+### Extending VSM when the problem requires more analysis
+
+The limitations of conventional VSM do not imply that the technique is
+restricted to simple production lines. Studies have extended VSM to job
+shops, complex assembly, low-technology production, equipment-effectiveness
+analysis, and electronically supported environments. These applications
+frequently combine VSM with simulation, detailed performance measures, OEE,
+or other Lean methods
+[@gurumurthy2011design; @reda2022application; @dadashnejad2019oee;
+@sangwa2023leanness; @sekaninova2022advanced].
+
+The important principle is that **the analytical method should follow the
+question**. If the question concerns the structure of material and
+information flow, VSM may be sufficient. If the question concerns
+variability and congestion, queueing or simulation may be necessary. If it
+concerns work content, detailed time study may be appropriate. If it
+concerns equipment losses, OEE and reliability analysis may provide the
+required resolution. If it concerns ergonomics, quality, sustainability,
+or cost, corresponding specialized measures should supplement the map.
+
+In this sense, the appropriate response to complexity is not necessarily to
+abandon the value-stream perspective, but to **supplement the map with the
+analysis required by the decision**.
+
+### Practical implication
+
+Use VSM primarily to answer a system-level question:
+
+> **Where should we look, and how should the value stream operate
+> differently?**
+
+Then use more specialized methods to answer questions that the VSM
+intentionally leaves unresolved. Time studies and standardized-work
+analysis can examine work content; statistical methods can characterize
+variation; queueing models and discrete-event simulation can evaluate
+congestion; ergonomic methods can examine human workload; quality methods
+can investigate defects; OEE can expose equipment-related losses; and
+economic or sustainability analysis can test whether an apparent
+improvement has merely shifted cost or burden elsewhere.
+
+::: {.callout-important title="Responsible use of VSM"}
+The objective is **not to make the value stream map contain everything**.
+
+A useful VSM contains enough information to reveal the structure of the
+flow, expose important problems, and guide the next level of analysis. Its
+simplicity is valuable precisely because it suppresses detail. Responsible
+use requires recognizing when those suppressed details become important
+enough to investigate with another method.
+:::
 
 ::: {.callout-caution icon=false}
 ## Ethical and human factors

@@ -25,7 +25,7 @@ The file name starts with an underscore (`_`), so Quarto ignores it when renderi
 
 Upload or paste this file at the start of a conversation, then use a prompt such as:
 
-```text
+``` text
 Use the attached _Book_Design_Reference.qmd as the binding design specification.
 Create the chapter "<CHAPTER TITLE>" as a .qmd file following the Concept Module
 template exactly (Section 6), the labeling rules (Section 7), and the writing
@@ -43,7 +43,7 @@ Requirements:
 # Project facts {#sec-ref-facts}
 
 | Item | Value |
-|:--|:--|
+|:---|:---|
 | Book title | Integrated Production Systems |
 | Author | Dr. Ernesto Garcia |
 | Website | https://Educatus.github.io/Production-Book/ |
@@ -56,11 +56,12 @@ Requirements:
 | Fonts installed | Libertinus Serif/Sans/Math (TeX Live); JetBrains Mono (system) |
 | Web fonts | Source Serif 4, Source Sans 3, JetBrains Mono (Google Fonts) |
 | PDF page size | 6.25 × 9.5 in |
-: Project facts {#tbl-ref-facts}
+
+: Project facts
 
 # Folder structure {#sec-ref-structure}
 
-```text
+``` text
 Production-Book/                      (project root; contains _quarto.yml)
 ├── _quarto.yml
 ├── _Book_Design_Reference.qmd        ← this file (ignored by Quarto)
@@ -84,7 +85,7 @@ Production-Book/                      (project root; contains _quarto.yml)
 
 `.gitignore` must contain:
 
-```text
+``` text
 /_book/
 /.quarto/
 ```
@@ -95,7 +96,7 @@ Production-Book/                      (project root; contains _quarto.yml)
 
 Use spaces only (never tabs). Two spaces per indentation level.
 
-```yaml
+``` yaml
 project:
   type: book
   output-dir: _book
@@ -172,7 +173,7 @@ format:
 
 Optional addition (top level, not under `format:`) to stop RStudio's Visual editor from inserting an `editor:` block into chapter files:
 
-```yaml
+``` yaml
 editor:
   markdown:
     wrap: 72
@@ -182,7 +183,7 @@ editor:
 
 Path is relative to `_quarto.yml`. The marker comments are required. The SCSS affects the website only; the PDF takes its fonts from the `pdf:` block.
 
-```scss
+``` scss
 /*-- scss:defaults --*/
 $font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 $headings-font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -210,7 +211,7 @@ main table {
 ## Typography summary {#sec-ref-typography}
 
 | Element | HTML | PDF |
-|:--|:--|:--|
+|:---|:---|:---|
 | Body text | Source Serif 4, line-height 1.6 | Libertinus Serif, 10.5 pt |
 | Headings | Source Sans 3, semibold (600) | Libertinus Sans |
 | Mathematics | MathJax | Libertinus Math |
@@ -218,7 +219,8 @@ main table {
 | Theme | `united` (light) / `darkly` (dark) + `custom.scss` | KOMA-Script `scrbook` |
 | Tables | Caption above; horizontal rules only | Same (booktabs style) |
 | Figures | Caption below; alt text required | Same |
-: Typography and theme {#tbl-ref-typography}
+
+: Typography and theme
 
 # Chapter design: the Concept Module format {#sec-ref-design}
 
@@ -227,7 +229,7 @@ Every chapter answers the same questions for every concept, always in the same o
 ## Chapter anatomy (appears once per chapter) {#sec-ref-anatomy}
 
 | Order | Section | Quarto element |
-|:--|:--|:--|
+|:---|:---|:---|
 | 1 | Chapter heading with label | `# Title {#sec-<key>}` |
 | 2 | Learning objectives (Bloom verbs: define, compute, compare, design) | `callout-note`, `appearance="simple"`, `icon=false` |
 | 3 | Prerequisites | Bold lead-in paragraph with cross-references |
@@ -237,12 +239,13 @@ Every chapter answers the same questions for every concept, always in the same o
 | 7 | Chapter summary | `## ... {.unnumbered}` + `callout-note appearance="simple"` + key formulas |
 | 8 | Exercises (Level 1 Recall, Level 2 Apply, Level 3 Analyze/Design) | `#exr-` environments |
 | 9 | Further reading (annotated) | `## ... {.unnumbered}` bulleted citations |
-: Chapter-level structure {#tbl-ref-anatomy}
+
+: Chapter-level structure
 
 ## Concept module (repeats for each concept) {#sec-ref-module}
 
-| # | Question / item | Quarto element |
-|:--|:--|:--|
+| \# | Question / item | Quarto element |
+|:---|:---|:---|
 | 1 | **What is it?** — plain language first | Paragraph starting with **In plain terms,** |
 | 2 | **What is it?** — formal statement | `::: {#def-<key>-<concept>}` with labeled equations |
 | 3 | Notation, distinctions, comparisons (when needed) | Table with `{#tbl-...}` |
@@ -255,7 +258,8 @@ Every chapter answers the same questions for every concept, always in the same o
 | 10 | **Check your understanding** (retrieval practice) | `callout-tip` |
 | 11 | **Explain it simply** (Feynman–AI approach) | `callout-caution`, `icon=false` |
 | 12 | **Where to learn more?** | `callout-note`, `collapse="true"`, citations |
-: Concept-module structure {#tbl-ref-module}
+
+: Concept-module structure
 
 Optional items, used only when relevant:
 
@@ -265,7 +269,7 @@ Optional items, used only when relevant:
 Callout meaning is fixed across the book:
 
 | Callout | Meaning — use only for this |
-|:--|:--|
+|:---|:---|
 | `callout-note` (simple, no icon) | Learning objectives, chapter key ideas, term origin |
 | `callout-important` | Why is it important? |
 | `callout-note` (icon=false) | Why does the Industrial Engineer care? |
@@ -274,7 +278,8 @@ Callout meaning is fixed across the book:
 | `callout-warning` | Common mistakes; terminology alerts |
 | `callout-caution` (icon=false) | Explain it simply |
 | `callout-note` (collapsed) | Where to learn more |
-: Fixed callout semantics {#tbl-ref-callouts}
+
+: Fixed callout semantics
 
 # Labels and file names {#sec-ref-labels}
 
@@ -287,17 +292,18 @@ Callout meaning is fixed across the book:
 
 **Chapter key.** Each chapter has a short key used in all of its labels, for example `mal` (manual assembly lines), `msm` (manufacturing system metrics), `takt`.
 
-| Object | Label pattern | Example | Renders as |
-|:--|:--|:--|:--|
-| Chapter | `{#sec-<key>}` | `{#sec-msm}` | Chapter 4 |
-| Section | `{#sec-<key>-<topic>}` | `{#sec-msm-wip}` | Section 4.10 |
-| Definition | `#def-<key>-<concept>` | `#def-msm-wip` | Definition 4.10 |
-| Example | `#exm-<key>-<concept>` | `#exm-msm-wip` | Example 4.10 |
-| Exercise | `#exr-<key>-<n>` | `#exr-msm-3` | Exercise 4.3 |
-| Equation | `{#eq-<key>-<name>}` | `{#eq-msm-little}` | (4.12) |
-| Table | `{#tbl-<key>-<name>}` | `{#tbl-msm-notation}` | Table 4.1 |
-| Figure | `{#fig-<key>-<name>}` | `{#fig-msm-flow}` | Figure 4.1 |
-: Label conventions {#tbl-ref-labels}
+| Object     | Label pattern          | Example               | Renders as      |
+|:-----------|:-----------------------|:----------------------|:----------------|
+| Chapter    | `{#sec-<key>}`         | `{#sec-msm}`          | Chapter 4       |
+| Section    | `{#sec-<key>-<topic>}` | `{#sec-msm-wip}`      | Section 4.10    |
+| Definition | `#def-<key>-<concept>` | `#def-msm-wip`        | Definition 4.10 |
+| Example    | `#exm-<key>-<concept>` | `#exm-msm-wip`        | Example 4.10    |
+| Exercise   | `#exr-<key>-<n>`       | `#exr-msm-3`          | Exercise 4.3    |
+| Equation   | `{#eq-<key>-<name>}`   | `{#eq-msm-little}`    | (4.12)          |
+| Table      | `{#tbl-<key>-<name>}`  | `{#tbl-msm-notation}` | Table 4.1       |
+| Figure     | `{#fig-<key>-<name>}`  | `{#fig-msm-flow}`     | Figure 4.1      |
+
+: Label conventions
 
 Rules:
 
@@ -327,7 +333,7 @@ Rules:
 
 ## Tables {#sec-ref-tables}
 
-```markdown
+``` markdown
 | Symbol | Meaning | Units |
 |:--|:--|:--|
 | $T_c$ | Cycle time | min/unit |
@@ -338,7 +344,7 @@ Caption above (set in YAML), left-aligned text columns, no vertical rules, numbe
 
 ## Figures {#sec-ref-figures}
 
-```markdown
+``` markdown
 ![Precedence diagram for the example product.](figures/msm-precedence.png){#fig-msm-precedence fig-alt="Network of 8 assembly tasks; arrows show which tasks must finish before others start."}
 ```
 
@@ -348,7 +354,7 @@ Every figure needs a caption **and** `fig-alt`. Tufte-style: direct labels inste
 
 Write the level in words (screen readers read stars badly):
 
-```markdown
+``` markdown
 ::: {#exr-msm-1}
 **Level 1 (Recall).** ...
 :::
@@ -370,7 +376,7 @@ Write the level in words (screen readers read stars badly):
 - Prefer refereed journal articles, academic books, and official documentation. Verify volume, pages, and DOI before publishing.
 - Before appending new entries, check for duplicate keys:
 
-```bash
+``` bash
 grep -o "^@[a-z]*{[^,]*" references.bib | sort | uniq -d
 ```
 
@@ -378,7 +384,7 @@ grep -o "^@[a-z]*{[^,]*" references.bib | sort | uniq -d
 
 Copy this into `Chapters/Ch_<Topic>.qmd`, replace `<key>` and the placeholders, and repeat the concept module for each concept.
 
-```markdown
+``` markdown
 # Chapter Title {#sec-<key>}
 
 ::: {.callout-note appearance="simple" icon=false}
@@ -512,7 +518,7 @@ Then ask an AI assistant to find gaps in your explanation, and fix them yourself
 
 From the project root (RStudio Terminal or VS Code terminal):
 
-```bash
+``` bash
 cd ~/Documents/SharedFolderVBW11/OneDrive/production-systems/production-systems
 
 quarto preview                 # live HTML preview while writing
@@ -530,7 +536,7 @@ In RStudio use **Build → Render Book → All Formats**, not the **Render** but
 # Known problems and fixes {#sec-ref-troubleshooting}
 
 | Symptom | Cause | Fix |
-|:--|:--|:--|
+|:---|:---|:---|
 | `?sec-intro` (or any `?@label`) in output | Label missing, single chapter rendered, or stale cache | Add `{#sec-intro}` to the heading; `rm -rf _book .quarto`; `quarto render` |
 | `editor: markdown: wrap: 72 —` printed under the title | Misplaced `editor:` YAML in a chapter | Delete it from the chapter; set `editor:` once in `_quarto.yml` |
 | "Validation of YAML front matter failed" | `---` block not on line 1, or tabs | Remove YAML from chapters; use spaces only |
@@ -539,7 +545,8 @@ In RStudio use **Build → Render Book → All Formats**, not the **Render** but
 | `?knuth84` or `?<key>` citation | Entry missing from `references.bib` | Add the BibTeX entry, or remove the citation |
 | PDF font error | Font not found by LuaLaTeX | `kpsewhich LibertinusSerif-Regular.otf`; `fc-list \| grep -i jetbrains` |
 | SCSS not applied | Wrong path or missing marker line | Path `styles/custom.scss`; keep `/*-- scss:defaults --*/` |
-: Troubleshooting {#tbl-ref-troubleshooting}
+
+: Troubleshooting
 
 # Pre-publication checklist {#sec-ref-checklist}
 
@@ -569,7 +576,7 @@ The chapter design draws on the following sources. Verify editions against libra
 - Quarto documentation: books, callouts, cross-references, HTML themes, PDF, publishing (https://quarto.org/docs/).
 - W3C WCAG 2.2: accessibility success criteria.
 
-```bibtex
+``` bibtex
 @book{anderson2001taxonomy, author={Anderson, Lorin W. and Krathwohl, David R.}, title={A Taxonomy for Learning, Teaching, and Assessing: A Revision of {Bloom's} Taxonomy of Educational Objectives}, publisher={Longman}, year={2001}}
 @book{wiggins2005ubd, author={Wiggins, Grant and McTighe, Jay}, title={Understanding by Design}, edition={2}, publisher={ASCD}, year={2005}}
 @article{sweller1988cognitive, author={Sweller, John}, title={Cognitive Load During Problem Solving: Effects on Learning}, journal={Cognitive Science}, volume={12}, number={2}, pages={257--285}, year={1988}}

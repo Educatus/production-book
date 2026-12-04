@@ -373,8 +373,14 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -474,13 +480,8 @@ window.Quarto = {
 <p>The OEE literature uses several names for the same quantities. <em>Planned production time</em> is called <em>loading time</em> by Nakajima <span class="citation" data-cites="nakajima1988introduction">(<a href="../references.html#ref-nakajima1988introduction" role="doc-biblioref">1988</a>)</span>. <em>Performance</em> is also called <em>performance efficiency</em> or <em>performance rate</em>, and <em>Quality</em> is also called <em>quality rate</em> or <em>rate of quality</em>. <em>Ideal cycle time</em> is also called <em>design</em>, <em>theoretical</em>, or <em>nameplate</em> cycle time. Finally, the <em>Availability</em> factor of OEE is <strong>not</strong> the same quantity as the inherent availability <span class="math inline">\(A = \mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})\)</span> of reliability engineering: the OEE factor includes set-ups, changeovers, and material shortages, whereas inherent availability considers only failures and repairs.</p>
 </div>
 </div>
-<div id="tbl-oee-notation" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-oee-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.1: Notation for <a href="#sec-oee" class="quarto-xref"><span>Chapter 3</span></a>
-</figcaption>
-<div aria-describedby="tbl-oee-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<caption>Notation for <a href="#sec-oee" class="quarto-xref"><span>Chapter 3</span></a></caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -561,9 +562,6 @@ Table&nbsp;3.1: Notation for <a href="#sec-oee" class="quarto-xref"><span>Chapte
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 </section>
 <section id="sec-oee-oee" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="sec-oee-oee"><span class="header-section-number">3.2</span> Overall Equipment Effectiveness</h2>
@@ -726,13 +724,8 @@ T_{\mathrm{pp}} \;\ge\; T_{\mathrm{op}} = T_{\mathrm{pp}} - T_{\mathrm{down}} \;
 L_{A} = T_{\mathrm{pp}} - T_{\mathrm{op}}, \qquad L_{P} = T_{\mathrm{op}} - T_{\mathrm{net}}, \qquad L_{Q} = T_{\mathrm{net}} - T_{\mathrm{fp}},
 \]</span> so that <span class="math inline">\(T_{\mathrm{pp}} = T_{\mathrm{fp}} + L_A + L_P + L_Q\)</span>. The losses <span class="math inline">\(L_A\)</span>, <span class="math inline">\(L_P\)</span>, and <span class="math inline">\(L_Q\)</span> are the <em>downtime</em>, <em>speed</em>, and <em>quality</em> losses, respectively.</p>
 </div>
-<div id="tbl-oee-sixlosses" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-oee-sixlosses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.2: The six big losses and their place in the OEE time model
-</figcaption>
-<div aria-describedby="tbl-oee-sixlosses-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<caption>The six big losses and their place in the OEE time model</caption>
 <colgroup>
 <col style="width: 25%">
 <col style="width: 25%">
@@ -786,9 +779,6 @@ Table&nbsp;3.2: The six big losses and their place in the OEE time model
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -853,7 +843,7 @@ Table&nbsp;3.2: The six big losses and their place in the OEE time model
 <a href="../Images/oee-waterfall.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;3.1: OEE time model as a waterfall for the CNC machining center. Each bar removes one loss layer: the scheduled meal break (not part of OEE), then the availability, performance, and quality losses. Numbers 1–6 identify the six big losses of Table&nbsp;tbl-oee-sixlosses; hatching separates changeover from breakdowns and rework from scrap. Light grey shows losses removed in earlier rows."><img src="../Images/oee-waterfall.png" class="img-fluid figure-img" style="width:100.0%" alt="Waterfall of five horizontal bars for the CNC machining center. Shift time is 480 minutes. Planned production time is 450 minutes after a 30-minute scheduled meal break, which is excluded from OEE. Operating time is 390 minutes after 60 minutes of availability loss: 25 minutes of breakdowns and 35 minutes of changeover. Net operating time is 324 minutes after 66 minutes of performance loss from minor stoppages and reduced speed, obtained by difference. Fully productive time is 306 minutes after 18 minutes of quality loss: 10.8 minutes for 9 scrapped parts and 7.2 minutes for 6 reworked parts, with no start-up loss. OEE equals 306 divided by 450, or 68 percent; 144 planned minutes are lost."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-oee-waterfall-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: OEE time model as a waterfall for the CNC machining center. Each bar removes one loss layer: the scheduled meal break (not part of OEE), then the availability, performance, and quality losses. Numbers 1–6 identify the six big losses of <a href="#tbl-oee-sixlosses" class="quarto-xref">Table&nbsp;<span>3.2</span></a>; hatching separates changeover from breakdowns and rework from scrap. Light grey shows losses removed in earlier rows.
+Figure&nbsp;3.1: OEE time model as a waterfall for the CNC machining center. Each bar removes one loss layer: the scheduled meal break (not part of OEE), then the availability, performance, and quality losses. Numbers 1–6 identify the six big losses of <span class="quarto-unresolved-ref">?tbl-oee-sixlosses</span>; hatching separates changeover from breakdowns and rework from scrap. Light grey shows losses removed in earlier rows.
 </figcaption>
 </figure>
 </div>
@@ -1319,13 +1309,8 @@ Q = \frac{645}{680} = 0.9485 = 94.85\%.
 A\,P\,Q = \frac{T_{\mathrm{op}}}{T_{\mathrm{pp}}} \cdot \frac{t^{*}N}{T_{\mathrm{op}}} \cdot \frac{G}{N} = \frac{t^{*}G}{T_{\mathrm{pp}}} = \frac{T_{\mathrm{fp}}}{T_{\mathrm{pp}}}.
 \]</span> The intermediate quantities <span class="math inline">\(T_{\mathrm{op}}\)</span> and <span class="math inline">\(N\)</span> cancel, so the identity holds exactly for any data, provided the same <span class="math inline">\(t^{*}\)</span>, <span class="math inline">\(N\)</span>, and <span class="math inline">\(G\)</span> are used in all factors. <span class="math inline">\(\blacksquare\)</span></p>
 </div>
-<div id="tbl-oee-benchmarks" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-oee-benchmarks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.3: Commonly used OEE reference levels
-</figcaption>
-<div aria-describedby="tbl-oee-benchmarks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<caption>Commonly used OEE reference levels</caption>
 <colgroup>
 <col style="width: 50%">
 <col style="width: 50%">
@@ -1355,9 +1340,6 @@ Table&nbsp;3.3: Commonly used OEE reference levels
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1381,7 +1363,7 @@ Table&nbsp;3.3: Commonly used OEE reference levels
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The reference levels in <a href="#tbl-oee-benchmarks" class="quarto-xref">Table&nbsp;<span>3.3</span></a> are heuristics, not universal standards. Achievable OEE depends on product mix, batch sizes, and industry, and published case studies show large differences between theoretical definitions and plant practice <span class="citation" data-cites="muchiri2008performance dal2000overall">(<a href="../references.html#ref-muchiri2008performance" role="doc-biblioref">Muchiri and Pintelon 2008</a>; <a href="../references.html#ref-dal2000overall" role="doc-biblioref">Dal et al. 2000</a>)</span>. The Industrial Engineer should benchmark against the same asset over time, or against genuinely similar assets measured with the same rules, before comparing with a “world-class” figure.</p>
+<p>The reference levels in <span class="quarto-unresolved-ref">?tbl-oee-benchmarks</span> are heuristics, not universal standards. Achievable OEE depends on product mix, batch sizes, and industry, and published case studies show large differences between theoretical definitions and plant practice <span class="citation" data-cites="muchiri2008performance dal2000overall">(<a href="../references.html#ref-muchiri2008performance" role="doc-biblioref">Muchiri and Pintelon 2008</a>; <a href="../references.html#ref-dal2000overall" role="doc-biblioref">Dal et al. 2000</a>)</span>. The Industrial Engineer should benchmark against the same asset over time, or against genuinely similar assets measured with the same rules, before comparing with a “world-class” figure.</p>
 </div>
 </div>
 <section id="how-to-implement-it-5" class="level3 unnumbered unlisted">
@@ -1494,13 +1476,8 @@ U = \frac{T_{\mathrm{pp}}}{T_{\mathrm{cal}}}, \qquad
 \boxed{\mathrm{TEEP} = U \times \mathrm{OEE} = \frac{t^{*}G}{T_{\mathrm{cal}}}}
 \tag{3.7}\]</span></span> TEEP measures good output at ideal speed as a fraction of all the time in the period <span class="citation" data-cites="muchiri2008performance">(<a href="../references.html#ref-muchiri2008performance" role="doc-biblioref">Muchiri and Pintelon 2008</a>)</span>.</p>
 </div>
-<div id="tbl-oee-related" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-oee-related-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.4: OEE and related effectiveness measures
-</figcaption>
-<div aria-describedby="tbl-oee-related-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
+<caption>OEE and related effectiveness measures</caption>
 <colgroup>
 <col style="width: 33%">
 <col style="width: 33%">
@@ -1541,9 +1518,6 @@ Table&nbsp;3.4: OEE and related effectiveness measures
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1665,14 +1639,9 @@ Table&nbsp;3.4: OEE and related effectiveness measures
 </section>
 <section id="sec-oee-case" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="sec-oee-case"><span class="header-section-number">3.7</span> Integrated case: OEE in a three-station filling line</h2>
-<p>A pharmaceutical line has three stations in series: a filler (M1), a capper (M2), and a labeller (M3). Each station has <span class="math inline">\(T_{\mathrm{pp}} = 450\)</span> min in the shift. Each downstream station receives only the good units of the station before it. The shift data are given in <a href="#tbl-oee-case-data" class="quarto-xref">Table&nbsp;<span>3.5</span></a>.</p>
-<div id="tbl-oee-case-data" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-oee-case-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.5: Shift data for the three-station line
-</figcaption>
-<div aria-describedby="tbl-oee-case-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>A pharmaceutical line has three stations in series: a filler (M1), a capper (M2), and a labeller (M3). Each station has <span class="math inline">\(T_{\mathrm{pp}} = 450\)</span> min in the shift. Each downstream station receives only the good units of the station before it. The shift data are given in <span class="quarto-unresolved-ref">?tbl-oee-case-data</span>.</p>
 <table class="caption-top table">
+<caption>Shift data for the three-station line</caption>
 <colgroup>
 <col style="width: 20%">
 <col style="width: 20%">
@@ -1713,17 +1682,17 @@ Table&nbsp;3.5: Shift data for the three-station line
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
-<p><strong>Step 1: station OEE.</strong> Applying <a href="#eq-oee-availability" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>, <a href="#eq-oee-performance" class="quarto-xref">Equation&nbsp;<span>3.4</span></a>, <a href="#eq-oee-quality" class="quarto-xref">Equation&nbsp;<span>3.5</span></a>, and <a href="#eq-oee-product" class="quarto-xref">Equation&nbsp;<span>3.6</span></a> to each station gives <a href="#tbl-oee-case-results" class="quarto-xref">Table&nbsp;<span>3.6</span></a>.</p>
-<div id="tbl-oee-case-results" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-oee-case-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;3.6: OEE by station
-</figcaption>
-<div aria-describedby="tbl-oee-case-results-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><strong>Step 1: station OEE.</strong> Applying <a href="#eq-oee-availability" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>, <a href="#eq-oee-performance" class="quarto-xref">Equation&nbsp;<span>3.4</span></a>, <a href="#eq-oee-quality" class="quarto-xref">Equation&nbsp;<span>3.5</span></a>, and <a href="#eq-oee-product" class="quarto-xref">Equation&nbsp;<span>3.6</span></a> to each station gives <span class="quarto-unresolved-ref">?tbl-oee-case-results</span>.</p>
 <table class="caption-top table">
+<caption>OEE by station</caption>
+<colgroup>
+<col style="width: 18%">
+<col style="width: 35%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Station</th>
@@ -1761,9 +1730,6 @@ Table&nbsp;3.6: OEE by station
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
 <p>For example, for M1: <span class="math inline">\(A = 410/450 = 0.9111\)</span>, <span class="math inline">\(P = 22{,}000/(60 \times 410) = 22{,}000/24{,}600 = 0.8943\)</span>, <span class="math inline">\(Q = 21{,}670/22{,}000 = 0.9850\)</span>, and <span class="math inline">\(\mathrm{OEE} = 0.8026\)</span>.</p>
 <p><strong>Step 2: avoid the obvious but wrong conclusion.</strong> The capper M2 has the lowest OEE, driven by a Performance of only 71%. However, M2 is the fastest station (<span class="math inline">\(r^{*} = 70\)</span> units/min) and it can process only what M1 sends it. Most of its “speed loss” is starvation, an equipment-independent condition in the sense of de Ron and Rooda <span class="citation" data-cites="deron2005equipment">(<a href="../references.html#ref-deron2005equipment" role="doc-biblioref">2005</a>)</span>. Improving M2 would not increase line output.</p>
 <p><strong>Step 3: identify the bottleneck and the line effectiveness.</strong> The filler has the lowest ideal rate (60 units/min) and governs the line. Line output is the good output of M3, <span class="math inline">\(21{,}560 - 220 = 21{,}340\)</span> units. Measured against the bottleneck’s ideal capacity, <span class="math inline">\(60 \times 450 = 27{,}000\)</span> units, the line effectiveness is <span class="math display">\[
@@ -1814,7 +1780,7 @@ Table&nbsp;3.6: OEE by station
 <p><span class="theorem-title"><strong>Exercise 3.5</strong></span> <strong>Level 3 (Analyze/Design).</strong> For the ampoule-filling machine of <a href="#exm-oee-product" class="quarto-xref">Example&nbsp;<span>3.6</span></a>, Performance is the weakest factor. Design a one-week data-collection plan that would separate minor stoppages from reduced speed, specifying reason codes, the stop-duration threshold, and the data that operators and counters must record.</p>
 </div>
 <div id="exr-oee-6" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3.6</strong></span> <strong>Level 3 (Analyze/Design).</strong> In the integrated case of <a href="#sec-oee-case" class="quarto-xref"><span>Section 3.7</span></a>, management proposes a project to raise the capper’s (M2) OEE from 68% to 85%. Using the data of <a href="#tbl-oee-case-data" class="quarto-xref">Table&nbsp;<span>3.5</span></a>, write a short technical memorandum that evaluates the effect of this project on line output, compares it with the filler-downtime project, and recommends one of them.</p>
+<p><span class="theorem-title"><strong>Exercise 3.6</strong></span> <strong>Level 3 (Analyze/Design).</strong> In the integrated case of <a href="#sec-oee-case" class="quarto-xref"><span>Section 3.7</span></a>, management proposes a project to raise the capper’s (M2) OEE from 68% to 85%. Using the data of <span class="quarto-unresolved-ref">?tbl-oee-case-data</span>, write a short technical memorandum that evaluates the effect of this project on line output, compares it with the filler-downtime project, and recommends one of them.</p>
 </div>
 </section>
 <section id="further-reading" class="level2 unnumbered">
