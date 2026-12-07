@@ -1,0 +1,108 @@
+## Case: Repetitive mixed-model production at Toyota Texas {#sec-case-toyota-texas}
+
+This case uses the Hagerty video *INSIDE Toyota Texas Plant: Raw Metal to Road-Ready in 2 Days, 1 Every 67sec | Capturing Car Culture* to examine a high-volume automotive production system in San Antonio, Texas.[^video-source]
+
+{{< video https://www.youtube.com/watch?v=En0Ft5GY-DU >}}
+
+[^video-source]: Hagerty. *INSIDE Toyota Texas Plant: Raw Metal to Road-Ready in 2 Days, 1 Every 67sec | Capturing Car Culture*. YouTube. The video description states that a Toyota Tundra or Sequoia leaves the assembly line approximately every 67 seconds and that raw materials are transformed into a road-ready vehicle in approximately two days at the San Antonio plant. https://www.youtube.com/watch?v=En0Ft5GY-DU. Accessed December 4, 2026.
+
+### Production-system interpretation
+
+The operation is best characterized as **high-volume repetitive production organized as a mixed-model assembly system**. Vehicles move through a highly structured sequence of fabrication and assembly activities, while production resources, material delivery, work content, and information are synchronized to a recurring production cadence.
+
+The video description provides two useful system-level observations: a **Toyota Tundra or Sequoia is completed approximately every 67 seconds**, while the transformation from incoming raw material to a road-ready vehicle takes approximately **two days**.[^video-source] These two measures describe different aspects of the production system and should not be confused.
+
+- The approximately **67-second interval** describes the output cadence at the end of the line.
+- The approximately **two-day duration** describes the elapsed manufacturing flow time reported for a vehicle moving through the broader plant system.
+
+Consequently, the plant can have a vehicle leave the line roughly every 67 seconds even though any particular vehicle spends far longer than 67 seconds moving through the complete manufacturing process.
+
+### Repetitive and mixed-model production
+
+Automotive assembly is a classic **repetitive-production archetype**. Similar products follow essentially the same major routing and move through dedicated or highly coordinated processing stages. Work is divided among stations so that each cycle contributes a defined portion of the total transformation.
+
+The Toyota Texas example adds an important qualification: the line produces both the **Tundra** and **Sequoia**.[^video-source] The most useful interpretation is therefore **mixed-model repetitive production** rather than a line dedicated to one completely identical product.
+
+At a conceptual level, the flow can be represented as:
+
+**Raw material → fabrication/body processes → paint and finishing processes → final assembly → inspection/testing → completed Tundra or Sequoia**
+
+Individual vehicles may differ in model, trim, options, or configuration while still using a common production architecture. The system therefore combines high repetition with controlled product variety.
+
+::: {.callout-note title="Repetition does not require identical products"}
+A repetitive production system does not require every unit to be identical. A **mixed-model line** can produce different models or configurations while preserving a common process sequence and a controlled production cadence.
+
+The production-system question is therefore not *Are all vehicles identical?* but rather *Can product variety be processed through a standardized, synchronized flow?*
+:::
+
+### Output cadence, cycle time, and flow time
+
+The reported **one vehicle every 67 seconds** provides an opportunity to distinguish output cadence from total flow time.[^video-source]
+
+If the line sustains that cadence, the corresponding theoretical output rate is approximately:
+
+$$
+R = \frac{3600\ \text{s/h}}{67\ \text{s/vehicle}} \approx 53.7\ \text{vehicles/h}
+$$
+
+This calculation is an idealized conversion of the reported cadence, not a claim about actual hourly production after accounting for breaks, downtime, model mix, planned stops, or other losses.
+
+By contrast, the reported **two-day raw-material-to-road-ready duration** is a lead-time or flow-time concept.[^video-source] A production system can therefore simultaneously exhibit:
+
+- a short interval between completed units;
+- a much longer elapsed time for an individual unit to traverse the system; and
+- many vehicles occupying different stages of the process at the same time.
+
+This distinction is fundamental when analyzing assembly systems. **Production rate is not the inverse of total manufacturing lead time.**
+
+### Operating position and customer-order decoupling
+
+The video establishes the physical production system more clearly than the exact customer-order policy. For instructional purposes, the operation should therefore be described cautiously as a **forecast-driven repetitive system with configurable products**, while recognizing that individual vehicles may be associated with dealer or customer demand at different points in the planning and distribution process.
+
+The physical flow is consistent with an automotive system in which substantial capacity, material planning, tooling, supplier coordination, and line sequencing must be established **before final customer demand is realized at the individual-unit level**. Finished vehicles can subsequently satisfy dealer or customer demand.
+
+Accordingly, this case is most useful for teaching the distinction between:
+
+- a **production archetype**, which is clearly repetitive/mixed-model assembly; and
+- an **operating position**, which requires information about where a specific customer order becomes linked to a particular vehicle.
+
+The video alone does not provide sufficient evidence to assign every vehicle unambiguously to pure Make-to-Stock, Assemble-to-Order, or Make-to-Order operation.
+
+### Synchronization and line balance
+
+A production cadence near 67 seconds requires substantial synchronization among workstations.[^video-source] If one station consistently requires more work than the available production interval, that station can restrict the entire line unless work is redistributed, parallel capacity is provided, or the process is redesigned.
+
+For a simplified paced line, a fundamental relationship is:
+
+$$
+C_i \leq C_{line}
+$$
+
+where $C_i$ is the effective work time assigned to station $i$ and $C_{line}$ is the allowable line cycle or production interval, assuming one equivalent station and no parallelization. In real automotive systems, parallel stations, variable work content, buffers, automation, relief operators, and model-dependent task times make the analysis more complex.
+
+The case therefore provides a natural connection to **line balancing, standardized work, takt time, mixed-model sequencing, equipment availability, material replenishment, quality at the source, and bottleneck management**.
+
+### Observational analysis
+
+While viewing the video, identify evidence for each of the following:
+
+1. **Routing.** What evidence indicates that vehicles follow a standardized major process sequence?
+2. **Repetition.** Which operations repeat in approximately the same manner from one vehicle to the next?
+3. **Mixed-model production.** How can two vehicle families share production resources while preserving flow?
+4. **Cadence.** What production-system requirements are implied by an output interval of approximately 67 seconds?
+5. **Flow time.** Why can a vehicle require approximately two days to move from raw material to road-ready condition while completed vehicles leave the line much more frequently?
+6. **Work-in-process.** Where are multiple vehicles simultaneously present in the production system, and what functions do these buffers serve?
+7. **Line balance.** Which visible operations appear most difficult to complete within a common production cadence?
+8. **Automation and labor.** Which activities appear automated and which rely primarily on human work? How does that division affect flexibility and capital intensity?
+9. **Material supply.** What evidence shows that parts and materials must arrive at the correct place, time, sequence, and quantity?
+10. **Quality.** Where does the process attempt to detect or prevent defects before a vehicle advances downstream?
+11. **Operating position.** What additional information would be needed to determine precisely whether an individual vehicle is produced to stock, to a dealer order, or to a named customer's order?
+12. **System vulnerability.** What would happen downstream if one highly utilized station stopped for several minutes?
+
+### Teaching takeaway
+
+The Toyota Texas case illustrates the defining characteristics of **repetitive mixed-model production**: a standardized major routing, substantial specialization of resources, repeated work cycles, synchronized stations, and a high output rate combined with controlled product variety.
+
+It also demonstrates why **cycle, cadence, and lead time must not be treated as synonyms**. The reported completion of approximately one vehicle every 67 seconds describes the spacing between outputs, while the approximately two-day raw-material-to-road-ready period describes a much broader flow-time measure.[^video-source] Many vehicles can therefore be progressing through different stages simultaneously.
+
+Finally, the case reinforces the distinction between **production archetype and operating position**. The physical organization of Toyota Texas can be classified confidently from the observed flow as repetitive/mixed-model production. Determining the exact customer-order decoupling point requires additional order-management information that is not established by the manufacturing footage alone.

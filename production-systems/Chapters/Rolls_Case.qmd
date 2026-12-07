@@ -1,0 +1,56 @@
+## Case: Batch production in a Korean cinnamon-roll shop {#sec-case-korean-cinnamon-rolls}
+
+This case uses the video *Sold out the moment they open! 4 years of lines for popular cinnamon rolls - Korean street food*, published by Yummy Yammy, to examine how a small food-production operation can combine more than one production logic within the same system.[^video-source]
+
+{{< video https://www.youtube.com/watch?v=7SdNfjffK9c >}}
+
+[^video-source]: Yummy Yammy. *Sold out the moment they open! 4 years of lines for popular cinnamon rolls - Korean street food*. YouTube. Location identified in the video description as Kanelbulle 23, Jungang-ro 128beon-gil, Nam-gu, Ulsan, Korea. https://www.youtube.com/watch?v=7SdNfjffK9c. Accessed December 4, 2026.
+
+### Production-system interpretation
+
+The operation is best characterized as **batch production with repetitive processing within each batch**. The important distinction is between the way work is released through the system and the repeated actions performed on individual units.
+
+At the system level, ingredients and dough are handled in finite quantities. A quantity of material is prepared and processed together before the next quantity advances through the same resources. This is the defining logic of **batch production**. Batch organization is particularly appropriate when shared labor and equipment perform the same sequence for a finite lot and then repeat the sequence for another lot.
+
+Within a batch, however, the work performed on the individual cinnamon rolls is highly repetitive. Similar units undergo essentially the same forming, arranging, baking, and finishing operations. The repetitive nature of these tasks does not by itself make the entire operation a repetitive or assembly-line system. It means that **repetitive work is nested within a batch-production system**.
+
+A useful conceptual representation is:
+
+**Ingredients → batch dough preparation → batch processing/proofing → repetitive forming of individual units → batch baking → finishing → finished-goods inventory → customer sale**
+
+This distinction illustrates an important production-systems principle: **an operation does not need to belong exclusively to one archetype**. The dominant archetype describes the overall organization of flow, while individual stages may exhibit characteristics of another archetype.
+
+### Customer-order decoupling point and operating position
+
+The video description emphasizes that the product sells out when the shop opens and describes sustained customer lines.[^video-source] The finished cinnamon rolls therefore provide a useful example of a **Make-to-Stock (MTS)** operating position: production is completed before an individual customer's order is received, and customers select from finished product that has already been produced.
+
+The corresponding order-fulfillment logic is:
+
+**Expected demand → production → finished-goods inventory → customer order → sale**
+
+The **customer-order decoupling point (CODP)** is therefore located at finished-goods inventory. Upstream activities are primarily forecast- or expectation-driven rather than triggered by a specific customer's order.
+
+::: {.callout-note title="Archetype versus operating position"}
+**Production archetype** and **operating position** answer different questions.
+
+- **Production archetype:** How are resources and material flow organized? In this case, primarily **batch production**, with repetitive operations inside the batch.
+- **Operating position:** Where does the customer order enter the production flow? In this case, primarily **Make-to-Stock (MTS)** because finished cinnamon rolls exist before individual customer orders are received.
+
+High demand or high sales volume alone does not convert a batch process into mass or repetitive production. Classification depends on how work, resources, material, and orders are organized.
+:::
+
+### Observational analysis
+
+When viewing the video, identify evidence for each of the following:
+
+1. **Batch size.** What visual evidence indicates that multiple units are released or processed together?
+2. **Shared resources.** Which equipment or work areas serve an entire batch rather than a single customer order?
+3. **Repetition.** Which tasks are repeated in approximately the same way for individual cinnamon rolls?
+4. **Buffers and WIP.** Where does material wait between operations?
+5. **Capacity constraints.** Which resource appears most likely to limit output during a production cycle?
+6. **Customer-order decoupling point.** At what point does a specific customer's demand become associated with a physical product?
+7. **Finished-goods risk.** What happens if actual customer demand is lower than the quantity produced?
+
+### Teaching takeaway
+
+This case demonstrates why production-system classification should be based on **flow and resource organization rather than on the product itself**. The same product could be produced one at a time to individual orders, in finite batches, or on a highly automated repetitive line. In the operation shown here, the most useful system-level classification is **batch production with repetitive operations within each batch and a primarily Make-to-Stock fulfillment position**.

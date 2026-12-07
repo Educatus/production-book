@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Manual Assembly Lines: Analysis, Balancing, and Design – Integrated Production Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../summary.html" rel="next">
+<link href="../Chapters/Ch_Value_Stream_Mapping.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b4e0b1e3f832ff7edd43e226d1ee3942.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-280669c23ea271899d042019ea3f4542.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Source+Sans+3:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Manualk_Assembly_lines.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Manual Assembly Lines: Analysis, Balancing, and Design</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Integrated Production Systems</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Educatus/Production-Book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="../Integrated-Production-Systems.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Production_Systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manualk_Assembly_lines.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Manual Assembly Lines: Analysis, Balancing, and Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-mal-scope" id="toc-sec-mal-scope" class="nav-link active" data-scroll-target="#sec-mal-scope"><span class="header-section-number">6.1</span> Scope and evidence base</a></li>
+  <li><a href="#sec-mal-demand" id="toc-sec-mal-demand" class="nav-link" data-scroll-target="#sec-mal-demand"><span class="header-section-number">6.2</span> From average demand to the design cycle</a></li>
+  <li><a href="#sec-mal-graphics" id="toc-sec-mal-graphics" class="nav-link" data-scroll-target="#sec-mal-graphics"><span class="header-section-number">6.3</span> Graphical representations</a></li>
+  <li><a href="#sec-mal-metrics" id="toc-sec-mal-metrics" class="nav-link" data-scroll-target="#sec-mal-metrics"><span class="header-section-number">6.4</span> Effectiveness and efficiency metrics</a></li>
+  <li><a href="#sec-mal-lpt" id="toc-sec-mal-lpt" class="nav-link" data-scroll-target="#sec-mal-lpt"><span class="header-section-number">6.5</span> A simple longest-processing-time heuristic</a></li>
+  <li><a href="#sec-mal-milp" id="toc-sec-mal-milp" class="nav-link" data-scroll-target="#sec-mal-milp"><span class="header-section-number">6.6</span> MILP optimization</a></li>
+  <li><a href="#sec-mal-meta" id="toc-sec-mal-meta" class="nav-link" data-scroll-target="#sec-mal-meta"><span class="header-section-number">6.7</span> Metaheuristic and matheuristic approaches</a></li>
+  <li><a href="#sec-mal-selection" id="toc-sec-mal-selection" class="nav-link" data-scroll-target="#sec-mal-selection"><span class="header-section-number">6.8</span> Choosing the solution method</a></li>
+  <li><a href="#sec-mal-monte-carlo" id="toc-sec-mal-monte-carlo" class="nav-link" data-scroll-target="#sec-mal-monte-carlo"><span class="header-section-number">6.9</span> Monte Carlo simulation for variable manual times</a></li>
+  <li><a href="#sec-mal-workflow" id="toc-sec-mal-workflow" class="nav-link" data-scroll-target="#sec-mal-workflow"><span class="header-section-number">6.10</span> Integrated design workflow</a></li>
+  <li><a href="#sec-mal-failures" id="toc-sec-mal-failures" class="nav-link" data-scroll-target="#sec-mal-failures"><span class="header-section-number">6.11</span> Common failure modes</a></li>
+  <li><a href="#sec-mal-limitations" id="toc-sec-mal-limitations" class="nav-link" data-scroll-target="#sec-mal-limitations"><span class="header-section-number">6.12</span> Limitations and responsible use</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  <li><a href="#where-to-learn-more" id="toc-where-to-learn-more" class="nav-link" data-scroll-target="#where-to-learn-more">Where to learn more</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-mal" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Manual Assembly Lines: Analysis, Balancing, and Design</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After this chapter you will be able to:</p>
+<ol type="1">
+<li><strong>Translate</strong> average demand and net available time into takt time and a defensible design cycle time.</li>
+<li><strong>Build</strong> a complete elemental-time model that includes assembly, walking, transportation, handover, inspection, allowances, and other necessary time.</li>
+<li><strong>Represent</strong> precedence and station loading with a precedence diagram, a workstation-assignment table, and a Yamazumi chart.</li>
+<li><strong>Measure</strong> line effectiveness, balance efficiency, labor productivity, smoothness, utilization, throughput, WIP, lead time, quality, and ergonomic risk.</li>
+<li><strong>Construct</strong> a precedence-feasible longest-processing-time heuristic solution.</li>
+<li><strong>Formulate</strong> the simple assembly-line balancing problem as a mixed-integer linear program (MILP).</li>
+<li><strong>Select</strong> among a simple heuristic, exact optimization, and a metaheuristic based on model burden, required evidence, and computing time.</li>
+<li><strong>Use</strong> Monte Carlo discrete-event simulation to estimate the workstation count and finite interstation WIP needed to satisfy average demand when processing times vary.</li>
+</ol>
+</div>
+</div>
+<p><strong>Prerequisites:</strong> process mapping; time study and standard time; elementary probability; precedence relations; basic linear and integer programming; throughput, WIP, and lead-time concepts.</p>
+<section id="sec-mal-scope" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-mal-scope"><span class="header-section-number">6.1</span> Scope and evidence base</h2>
+<p>This chapter addresses a serial <strong>manual assembly line</strong> for one product or a stable product family. Each unit requires a set of indivisible work elements whose precedence relations are known. The base deterministic model is the simple assembly-line balancing problem (SALBP): task times are deterministic, every task is assigned once, stations are ordered, precedence is respected, and each station’s assigned work does not exceed the design cycle time. SALBP-1 minimizes the number of stations for a fixed cycle time; SALBP-2 minimizes cycle time for a fixed number of stations <span class="citation" data-cites="baybars1986survey erel1998survey scholl2006state">(<a href="../references.html#ref-baybars1986survey" role="doc-biblioref">Baybars 1986</a>; <a href="../references.html#ref-erel1998survey" role="doc-biblioref">Erel and Sarin 1998</a>; <a href="../references.html#ref-scholl2006state" role="doc-biblioref">Scholl and Becker 2006</a>)</span>.</p>
+<p>Real manual lines commonly violate one or more simple-model assumptions. Walking distance can depend on the assignment; workers differ in skill; products differ in work content; tasks may require both sides of a product, parallel operators, zoning, tools, or ergonomic limits; and times vary. The literature traces these design, balancing, and scheduling concerns and classifies modern extensions, emphasizing selection of a model that represents the actual decision rather than forcing every case into SALBP <span class="citation" data-cites="ghosh1989comprehensive becker2006survey boysen2007classification boysen2008which">(<a href="../references.html#ref-ghosh1989comprehensive" role="doc-biblioref">Ghosh and Gagnon 1989</a>; <a href="../references.html#ref-becker2006survey" role="doc-biblioref">Becker and Scholl 2006</a>; <a href="../references.html#ref-boysen2007classification" role="doc-biblioref">Boysen et al. 2007</a>, <a href="../references.html#ref-boysen2008which" role="doc-biblioref">2008</a>)</span>.</p>
+<p>The chapter therefore uses a <strong>two-layer design</strong>:</p>
+<ol type="1">
+<li>create and solve a deterministic balancing model using valid standard or mean times; and</li>
+<li>when variability matters, validate candidate station and buffer designs by Monte Carlo discrete-event simulation.</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Terminology alert
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Takt time</strong> is the average production rhythm required by demand; it is not automatically the observed time of any station.</li>
+<li><strong>Cycle time</strong> can mean the allowed design time per unit, a station’s realized completion interval, or the line’s output interval. State which meaning is intended.</li>
+<li><strong>Station time</strong> is the sum of work content assigned to a station for one unit under the deterministic model.</li>
+<li><strong>Yamazumi</strong> is the usual romanization of the Japanese word for “pile” or “stack.” “Yamazume” is also seen in practice. This chapter uses <strong>Yamazumi chart</strong> consistently.</li>
+<li>A deterministic line balance is a workload allocation. It is not proof that a variable manual line will meet demand.</li>
+</ul>
+</div>
+</div>
+<div id="tbl-mal-notation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mal-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.1: Notation used in this chapter
+</figcaption>
+<div aria-describedby="tbl-mal-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;">stated average demand over the planning period</td>
+<td style="text-align: left;">units/period</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_s\)</span></td>
+<td style="text-align: left;">scheduled time in the same period</td>
+<td style="text-align: left;">time/period</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T_n\)</span></td>
+<td style="text-align: left;">net available production time after planned exclusions</td>
+<td style="text-align: left;">time/period</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_t\)</span></td>
+<td style="text-align: left;">takt time, <span class="math inline">\(T_n/D\)</span></td>
+<td style="text-align: left;">time/unit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(C\)</span></td>
+<td style="text-align: left;">design cycle time used for balancing</td>
+<td style="text-align: left;">time/unit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(i\in\mathcal I\)</span></td>
+<td style="text-align: left;">task or work element</td>
+<td style="text-align: left;">index</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t_i\)</span></td>
+<td style="text-align: left;">deterministic task time used in the balance</td>
+<td style="text-align: left;">time/unit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">set of immediate precedence arcs <span class="math inline">\((i,k)\)</span></td>
+<td style="text-align: left;">pairs of tasks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(j\in\mathcal J\)</span></td>
+<td style="text-align: left;">workstation position</td>
+<td style="text-align: left;">index</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(S_j\)</span></td>
+<td style="text-align: left;">deterministic station load, <span class="math inline">\(\sum_i t_i x_{ij}\)</span></td>
+<td style="text-align: left;">time/unit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;">number of staffed workstations</td>
+<td style="text-align: left;">stations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(E_b\)</span></td>
+<td style="text-align: left;">line-balance efficiency</td>
+<td style="text-align: left;">proportion or percent</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(BD\)</span></td>
+<td style="text-align: left;">balance delay</td>
+<td style="text-align: left;">proportion or percent</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(SI\)</span></td>
+<td style="text-align: left;">smoothness index</td>
+<td style="text-align: left;">time/unit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(TH\)</span></td>
+<td style="text-align: left;">realized throughput</td>
+<td style="text-align: left;">units/time</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(WIP\)</span></td>
+<td style="text-align: left;">average work in process within the stated boundary</td>
+<td style="text-align: left;">units</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(CT_f\)</span></td>
+<td style="text-align: left;">average flow time through the stated boundary</td>
+<td style="text-align: left;">time/unit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(B_j\)</span></td>
+<td style="text-align: left;">capacity of the buffer after station <span class="math inline">\(j\)</span></td>
+<td style="text-align: left;">units</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(X_i\)</span></td>
+<td style="text-align: left;">random processing time of task <span class="math inline">\(i\)</span></td>
+<td style="text-align: left;">time/unit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">number of independent simulation replications</td>
+<td style="text-align: left;">replications</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-mal-demand" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-mal-demand"><span class="header-section-number">6.2</span> From average demand to the design cycle</h2>
+<p><strong>In plain terms,</strong> divide the time that the line is truly scheduled to produce by the average number of good units required in that same period.</p>
+<section id="net-available-time-and-takt" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="net-available-time-and-takt">Net available time and takt</h3>
+<p>For one planning period,</p>
+<p><span id="eq-mal-takt"><span class="math display">\[
+\boxed{T_t=\frac{T_n}{D}}
+\tag{6.1}\]</span></span></p>
+<p>where the numerator and denominator must use the same period. Net available time normally excludes planned breaks, planned meetings, and planned nonproduction time. Unplanned failures, random absenteeism, minor stops, rework, and task-time variation should not be silently subtracted as arbitrary “efficiency factors” if they will be modeled explicitly later.</p>
+<p>A practical time-accounting identity is</p>
+<p><span id="eq-mal-nettime"><span class="math display">\[
+T_n=T_s-T_{\text{planned breaks}}-T_{\text{planned maintenance}}
+-T_{\text{planned changeovers}}-T_{\text{other planned loss}}.
+\tag{6.2}\]</span></span></p>
+<p>If the product yield before shipment is <span class="math inline">\(Y\)</span> and <span class="math inline">\(D_g\)</span> is demand for good units, the required launch rate may be approximated by <span class="math inline">\(D_g/Y\)</span> only when yield loss is stable and rework logic is simple. Otherwise, quality and rework belong in the simulation.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Average-demand scope
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The requirement in this chapter is <strong>average demand satisfaction</strong>. A design is therefore judged by whether its estimated long-run mean throughput is at least the stated average demand rate. This is weaker than requiring a daily service level, a probability of on-time completion, or a percentile guarantee. If management later requires “meet demand on at least 95% of days,” the criterion and model must change to a chance, service-level, or quantile constraint.</p>
+</div>
+</div>
+</section>
+<section id="work-content-includes-more-than-touch-labor" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="work-content-includes-more-than-touch-labor">Work content includes more than touch labor</h3>
+<p>For a manual task <span class="math inline">\(i\)</span>, define its time boundary explicitly:</p>
+<p><span id="eq-mal-tasktime"><span class="math display">\[
+t_i=t_i^{\text{touch}}+t_i^{\text{walk}}+t_i^{\text{transport}}
++t_i^{\text{handover}}+t_i^{\text{inspect}}+t_i^{\text{other}}.
+\tag{6.3}\]</span></span></p>
+<p>The components should be included only once. For example, a transfer can be assigned to the sending station, the receiving station, or represented as its own task node; mixing conventions double counts or omits work. If transfer time changes with station separation or layout, it is assignment-dependent and must be represented by explicit transfer tasks, station-dependent coefficients, or a richer facility-layout/balancing model.</p>
+<div id="tbl-mal-time-accounting" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mal-time-accounting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.2: Time-accounting rules for manual line design
+</figcaption>
+<div aria-describedby="tbl-mal-time-accounting-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Time element</th>
+<th style="text-align: left;">Include when</th>
+<th style="text-align: left;">Modeling note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct assembly</td>
+<td style="text-align: left;">the operator transforms or joins the product</td>
+<td style="text-align: left;">measure at elemental level</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Walking/reaching</td>
+<td style="text-align: left;">required by the proposed workplace method</td>
+<td style="text-align: left;">redesign layout before accepting avoidable travel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Transportation</td>
+<td style="text-align: left;">the operator moves the unit, tote, or component</td>
+<td style="text-align: left;">declare origin, destination, and batch size</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Handover</td>
+<td style="text-align: left;">the product or information must be exchanged</td>
+<td style="text-align: left;">define which station owns it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Inspection/test</td>
+<td style="text-align: left;">required at that point in the process</td>
+<td style="text-align: left;">include test duration and operator attendance separately</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tool change/adjustment</td>
+<td style="text-align: left;">repeated per unit or per known batch</td>
+<td style="text-align: left;">convert batch time to a per-unit equivalent only when justified</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Personal-fatigue-delay allowance</td>
+<td style="text-align: left;">part of the approved standard-time system</td>
+<td style="text-align: left;">do not add again in simulation if the fitted distribution already contains it</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Random waiting</td>
+<td style="text-align: left;">caused by stochastic starvation, blocking, failure, or congestion</td>
+<td style="text-align: left;">do <strong>not</strong> bury it in <span class="math inline">\(t_i\)</span>; simulate it</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Observed times, normal times, and standard times should not be mixed. A defensible study records the method, operator qualification, sample size, rating method if used, allowance policy, units, product variant, and data-cleaning decisions. Before balancing, check that every task time satisfies <span class="math inline">\(t_i\le C\)</span>; otherwise split the task if technically possible, redesign the method, add parallel capacity, or revise the cycle-time decision.</p>
+</section>
+<section id="running-example" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="running-example">Running example</h3>
+<p>A line has 420 net minutes per shift and stated average demand of 210 good units per shift. Therefore,</p>
+<p><span class="math display">\[
+T_t=\frac{420(60)}{210}=120\ \text{s/unit}.
+\]</span></p>
+<p>The design adopts <span class="math inline">\(C=120\)</span> seconds. Twelve tasks have total work content</p>
+<p><span class="math display">\[
+W=\sum_i t_i=475\ \text{s/unit},
+\]</span></p>
+<p>so the workload lower bound is</p>
+<p><span id="eq-mal-lowerbound"><span class="math display">\[
+\boxed{m_{LB}=\left\lceil\frac{W}{C}\right\rceil
+=\left\lceil\frac{475}{120}\right\rceil=4.}
+\tag{6.4}\]</span></span></p>
+<p>The lower bound is not necessarily attainable because precedence and indivisible tasks can force an additional station.</p>
+<div id="tbl-mal-example-tasks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mal-example-tasks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.3: Running-example task data
+</figcaption>
+<div aria-describedby="tbl-mal-example-tasks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Task</th>
+<th style="text-align: right;">Time (s)</th>
+<th style="text-align: left;">Immediate predecessors</th>
+<th style="text-align: left;">Included work</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">pick base, orient, initial fit</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">install bracket and hand tool onward</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">route cable and move unit within fixture</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">fasten bracket and inspect torque mark</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">install cover</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">terminate cable and transfer unit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">G</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: left;">D, E</td>
+<td style="text-align: left;">join subassemblies and visual check</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">H</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: left;">E</td>
+<td style="text-align: left;">apply label and record serial number</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">I</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: left;">F, H</td>
+<td style="text-align: left;">functional connection test</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">J</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">install guard</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">K</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: left;">G, I</td>
+<td style="text-align: left;">final adjustment</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">L</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: left;">J, K</td>
+<td style="text-align: left;">final inspection, pack, and handover</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-mal-precedence" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Black-and-white directed acyclic graph of twelve tasks A through L. Each circular node shows its task time in seconds, and arrows show assembly precedence.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mal-precedence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/manual-line-precedence.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;6.1: Precedence diagram for the running example. Each node gives the task identifier and deterministic time; an arrow means the upstream task must be completed before the downstream task."><img src="../Images/manual-line-precedence.png" class="img-fluid figure-img" style="width:100.0%" alt="Black-and-white directed acyclic graph of twelve tasks A through L. Each circular node shows its task time in seconds, and arrows show assembly precedence."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mal-precedence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Precedence diagram for the running example. Each node gives the task identifier and deterministic time; an arrow means the upstream task must be completed before the downstream task.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-mal-graphics" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-mal-graphics"><span class="header-section-number">6.3</span> Graphical representations</h2>
+<section id="precedence-diagram" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="precedence-diagram">Precedence diagram</h3>
+<p>The precedence diagram is the primary feasibility graph. A node is a task; an arc <span class="math inline">\((i,k)\)</span> means task <span class="math inline">\(i\)</span> must precede task <span class="math inline">\(k\)</span>. Use <strong>immediate</strong> precedence arcs in the input data. Transitive arcs may be shown for explanation but are usually unnecessary in the model. A valid station assignment satisfies</p>
+<p><span id="eq-mal-precedence"><span class="math display">\[
+\operatorname{station}(i)\le \operatorname{station}(k)
+\qquad \forall(i,k)\in P.
+\tag{6.5}\]</span></span></p>
+<p>Tasks assigned to the same station can satisfy precedence through their internal work sequence. The station standard work must show that sequence.</p>
+</section>
+<section id="yamazumi-chart" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="yamazumi-chart">Yamazumi chart</h3>
+<p>A Yamazumi chart is a stacked bar chart of work elements by operator or station. The horizontal axis lists stations; bar height is work content per unit; a horizontal reference line shows takt or the adopted design cycle. Segments may distinguish value-added, necessary non-value-added, and non-value-added work. The chart is especially useful for moving work elements between adjacent stations while preserving precedence.</p>
+<p><strong>Procedure</strong></p>
+<ol type="1">
+<li>Use one time unit and one product basis.</li>
+<li>Put each indivisible work element in exactly one station stack.</li>
+<li>Stack elements in their standard-work sequence.</li>
+<li>Draw and label takt; if <span class="math inline">\(C\ne T_t\)</span>, draw both and explain why.</li>
+<li>Distinguish work categories with patterns, direct labels, or accessible colors.</li>
+<li>Mark task IDs so the chart can be reconciled to the precedence diagram.</li>
+<li>Review all movement, handover, inspection, and allowance elements.</li>
+<li>After rebalancing, validate the method at the workplace rather than treating the graphic as proof.</li>
+</ol>
+<div id="fig-mal-yamazumi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Monochrome stacked bar chart for stations S1 through S5. Their loads are 112, 105, 97, 93, and 68 seconds, all below a dashed 120-second design-cycle line. Segments identify tasks and distinguish value-added, necessary non-value-added, and non-value-added time.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mal-yamazumi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/manual-line-yamazumi.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;6.2: Yamazumi chart for the precedence-feasible longest-processing-time solution. Bar height is deterministic station work content; hatch patterns distinguish work categories; the dashed line is the 120-second design cycle."><img src="../Images/manual-line-yamazumi.png" class="img-fluid figure-img" style="width:100.0%" alt="Monochrome stacked bar chart for stations S1 through S5. Their loads are 112, 105, 97, 93, and 68 seconds, all below a dashed 120-second design-cycle line. Segments identify tasks and distinguish value-added, necessary non-value-added, and non-value-added time."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mal-yamazumi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Yamazumi chart for the precedence-feasible longest-processing-time solution. Bar height is deterministic station work content; hatch patterns distinguish work categories; the dashed line is the 120-second design cycle.
+</figcaption>
+</figure>
+</div>
+<p>A Yamazumi chart does <strong>not</strong> show all precedence relations, walking paths, operator interference, stochastic queues, or ergonomic exposure. Pair it with a precedence diagram, standard-work combination sheet, layout or spaghetti diagram, and—when needed—simulation.</p>
+</section>
+<section id="complementary-graphics" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="complementary-graphics">Complementary graphics</h3>
+<div id="tbl-mal-graphics" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mal-graphics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.4: Complementary graphical procedures
+</figcaption>
+<div aria-describedby="tbl-mal-graphics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Graphic</th>
+<th style="text-align: left;">Best use</th>
+<th style="text-align: left;">Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Workstation-assignment table</td>
+<td style="text-align: left;">auditable task-to-station record</td>
+<td style="text-align: left;">weak visual sense of imbalance</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Precedence diagram</td>
+<td style="text-align: left;">technical feasibility and eligible-task logic</td>
+<td style="text-align: left;">does not show station loading by itself</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Yamazumi chart</td>
+<td style="text-align: left;">balance, task movement, and work-category visibility</td>
+<td style="text-align: left;">static; may hide variability</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Standard-work combination sheet</td>
+<td style="text-align: left;">manual, machine, and walking time over the cycle</td>
+<td style="text-align: left;">usually one operator/station at a time</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Operator balance chart</td>
+<td style="text-align: left;">compare operator workloads</td>
+<td style="text-align: left;">often less task-level detail</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spaghetti diagram</td>
+<td style="text-align: left;">expose travel and poor point-of-use layout</td>
+<td style="text-align: left;">does not establish precedence or capacity</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cumulative flow/WIP plot</td>
+<td style="text-align: left;">expose queue growth and transients</td>
+<td style="text-align: left;">requires time-based data or simulation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-mal-metrics" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-mal-metrics"><span class="header-section-number">6.4</span> Effectiveness and efficiency metrics</h2>
+<p><strong>Effectiveness asks whether the line delivers the required outcome. Efficiency asks how economically it uses resources while doing so.</strong> A line can be balanced efficiently at the wrong rate, and it can meet demand through overtime, excess WIP, or unsafe work.</p>
+<section id="effectiveness-measures" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="effectiveness-measures">Effectiveness measures</h3>
+<ol type="1">
+<li><strong>Average-demand attainment</strong></li>
+</ol>
+<p><span id="eq-mal-demand-attainment"><span class="math display">\[
+A_D=\frac{TH}{D/T_n}.
+\tag{6.6}\]</span></span></p>
+<p>The average-demand criterion is <span class="math inline">\(A_D\ge1\)</span>. State whether <span class="math inline">\(TH\)</span> counts all completions or good completions only.</p>
+<ol start="2" type="1">
+<li><strong>Capacity margin</strong></li>
+</ol>
+<p><span id="eq-mal-capacity-margin"><span class="math display">\[
+M_C=\frac{TH-D/T_n}{D/T_n}.
+\tag{6.7}\]</span></span></p>
+<p>A small positive deterministic margin can disappear under variability; simulation estimates realized margin.</p>
+<ol start="3" type="1">
+<li><p><strong>Good first-pass throughput</strong>, first-pass yield, rework rate, and defect rate. A line that meets gross output while producing rework is not necessarily effective.</p></li>
+<li><p><strong>Average flow time and WIP</strong> within a defined boundary. For a stable system,</p></li>
+</ol>
+<p><span id="eq-mal-little"><span class="math display">\[
+\boxed{WIP=TH\times CT_f}
+\tag{6.8}\]</span></span></p>
+<p>which is Little’s Law <span class="citation" data-cites="little1961proof">(<a href="../references.html#ref-little1961proof" role="doc-biblioref">Little 1961</a>)</span>. Use consistent long-run averages and boundary definitions.</p>
+<ol start="5" type="1">
+<li><strong>Safety and ergonomic acceptability.</strong> These are design constraints, not optional efficiency tradeoffs. Manual-line balancing can incorporate ergonomic risk measures explicitly <span class="citation" data-cites="otto2011ergonomic">(<a href="../references.html#ref-otto2011ergonomic" role="doc-biblioref">Otto and Scholl 2011</a>)</span>.</li>
+</ol>
+</section>
+<section id="deterministic-balance-efficiency-measures" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="deterministic-balance-efficiency-measures">Deterministic balance-efficiency measures</h3>
+<p>For <span class="math inline">\(m\)</span> stations and design cycle <span class="math inline">\(C\)</span>,</p>
+<p><span id="eq-mal-efficiency"><span class="math display">\[
+\boxed{E_b=\frac{\sum_i t_i}{mC}}
+\qquad
+\boxed{BD=1-E_b}
+\tag{6.9}\]</span></span></p>
+<p>and total idle capacity per cycle is</p>
+<p><span id="eq-mal-idle"><span class="math display">\[
+I_{tot}=mC-\sum_i t_i.
+\tag{6.10}\]</span></span></p>
+<p>A common smoothness index is</p>
+<p><span id="eq-mal-smoothness"><span class="math display">\[
+SI = \sqrt{\sum_{j=1}^{m}\left(S_{\max}-S_j\right)^2},
+\qquad
+S_{\max} = \max_{1 \leq j \leq m} S_j
+\tag{6.11}\]</span></span></p>
+<p>Some organizations replace <span class="math inline">\(S_{max}\)</span> with <span class="math inline">\(C\)</span>. Either convention is acceptable if it is stated and comparisons use the same definition. Balance delay, efficiency, and smoothness are established line-balancing measures <span class="citation" data-cites="erel1998survey">(<a href="../references.html#ref-erel1998survey" role="doc-biblioref">Erel and Sarin 1998</a>)</span>.</p>
+<p>For the LPT solution in <a href="#fig-mal-yamazumi" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>,</p>
+<p><span class="math display">\[
+E_b=\frac{475}{5(120)}=0.7917=79.17\%,
+\qquad BD=20.83\%,
+\]</span></p>
+<p>and <span class="math inline">\(I_{tot}=125\)</span> seconds per line cycle. Deterministic direct-labor productivity at the required pace is</p>
+<p><span class="math display">\[
+LP=\frac{3600}{mC}=\frac{3600}{5(120)}=6.0\ \text{units/labor-hour},
+\]</span></p>
+<p>before supervisors, material handlers, relief labor, rework, absenteeism, and losses outside the boundary are added.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Do not optimize one metric alone
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Maximizing <span class="math inline">\(E_b\)</span> can create a line with unacceptable ergonomic concentration, fragile task coupling, poor skill coverage, excessive walking, or no recovery capacity. Report a performance vector: demand attainment, station count, balance efficiency, maximum station load, WIP, flow time, first-pass yield, labor productivity, ergonomic risk, and the assumptions behind each measure.</p>
+</div>
+</div>
+</section>
+<section id="stochastic-operating-measures" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="stochastic-operating-measures">Stochastic operating measures</h3>
+<p>When times vary, estimate from time-based observation or simulation:</p>
+<ul>
+<li>mean good throughput and its confidence interval;</li>
+<li>station utilization and operator busy fraction;</li>
+<li>starvation fraction and blocking fraction;</li>
+<li>average and maximum observed buffer occupancy;</li>
+<li>time-average WIP and flow time;</li>
+<li>overtime or unfinished work at the horizon;</li>
+<li>probability of exceeding a local cycle target, if later required;</li>
+<li>sensitivity to distribution, dependence, absenteeism, failures, rework, and learning.</li>
+</ul>
+</section>
+</section>
+<section id="sec-mal-lpt" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-mal-lpt"><span class="header-section-number">6.5</span> A simple longest-processing-time heuristic</h2>
+<p>A naive “sort all tasks by descending time and fill stations” can violate precedence. The appropriate rule is <strong>precedence-feasible longest processing time (LPT)</strong>: at each decision, rank only tasks whose predecessors have already been assigned to the current or an earlier station.</p>
+<div id="alg-mal-lpt" class="theorem algorithm">
+<p><span class="theorem-title"><strong>Algorithm 6.1 (Algorithm: precedence-feasible LPT)</strong></span> <strong>Input:</strong> tasks <span class="math inline">\(\mathcal I\)</span>, times <span class="math inline">\(t_i\)</span>, precedence arcs <span class="math inline">\(P\)</span>, and cycle time <span class="math inline">\(C\)</span>.</p>
+<ol type="1">
+<li>Open station <span class="math inline">\(j=1\)</span> with remaining capacity <span class="math inline">\(r=C\)</span>.</li>
+<li>Form the eligible set of unassigned tasks whose predecessors are assigned.</li>
+<li>Sort eligible tasks by descending <span class="math inline">\(t_i\)</span>; use a declared tie-breaker such as greater number of followers, greater positional weight, then task ID.</li>
+<li>Assign the first eligible task that fits <span class="math inline">\(r\)</span>.</li>
+<li>Reduce <span class="math inline">\(r\)</span> by its time and update the eligible set.</li>
+<li>If no eligible task fits, close station <span class="math inline">\(j\)</span>, open <span class="math inline">\(j+1\)</span>, reset <span class="math inline">\(r=C\)</span>, and continue.</li>
+<li>Stop when every task is assigned.</li>
+<li>Verify capacity, precedence, zoning, skill, tooling, ergonomic, and accessibility constraints.</li>
+</ol>
+</div>
+<p>A compact implementation is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> defaultdict</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> precedence_feasible_lpt(times, predecessors, cycle):</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    unassigned <span class="op">=</span> <span class="bu">set</span>(times)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    assigned_station <span class="op">=</span> {}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    stations <span class="op">=</span> []</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> unassigned:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        load <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        contents <span class="op">=</span> []</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>            eligible <span class="op">=</span> [i <span class="cf">for</span> i <span class="kw">in</span> unassigned</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>                        <span class="cf">if</span> <span class="bu">all</span>(p <span class="kw">in</span> assigned_station <span class="kw">or</span> p <span class="kw">in</span> contents</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                               <span class="cf">for</span> p <span class="kw">in</span> predecessors[i])]</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>            eligible.sort(key<span class="op">=</span><span class="kw">lambda</span> i: (<span class="op">-</span>times[i], i))</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>            fitting <span class="op">=</span> [i <span class="cf">for</span> i <span class="kw">in</span> eligible <span class="cf">if</span> load <span class="op">+</span> times[i] <span class="op">&lt;=</span> cycle]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> fitting:</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">break</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>            i <span class="op">=</span> fitting[<span class="dv">0</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>            contents.append(i)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>            unassigned.remove(i)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>            load <span class="op">+=</span> times[i]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> contents:</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"No eligible task fits: check task times and precedence"</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        j <span class="op">=</span> <span class="bu">len</span>(stations) <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> contents:</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>            assigned_station[i] <span class="op">=</span> j</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        stations.append((contents, load))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> stations</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For the running example, the rule gives:</p>
+<div id="tbl-mal-lpt-result" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mal-lpt-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.5: Precedence-feasible LPT result
+</figcaption>
+<div aria-describedby="tbl-mal-lpt-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Station</th>
+<th style="text-align: left;">Tasks in heuristic sequence</th>
+<th style="text-align: right;">Load (s)</th>
+<th style="text-align: right;">Idle to <span class="math inline">\(C\)</span> (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">A, B, E</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">D, C, H</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">G, J</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">F, I</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">K, L</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">52</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The method is fast, transparent, and useful during workshops. It has no general optimality guarantee. Comparative studies show that heuristic performance depends on problem structure, so a single priority rule should not be treated as universally best <span class="citation" data-cites="erel1998survey ponnambalam1999comparative">(<a href="../references.html#ref-erel1998survey" role="doc-biblioref">Erel and Sarin 1998</a>; <a href="../references.html#ref-ponnambalam1999comparative" role="doc-biblioref">Ponnambalam et al. 1999</a>)</span>. A practical improvement is to run several rules—LPT, ranked positional weight, most followers, and random tie-breaks—then retain the best feasible result.</p>
+</section>
+<section id="sec-mal-milp" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-mal-milp"><span class="header-section-number">6.6</span> MILP optimization</h2>
+<section id="salbp-1-minimize-stations-for-a-fixed-cycle" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="salbp-1-minimize-stations-for-a-fixed-cycle">SALBP-1: minimize stations for a fixed cycle</h3>
+<p>Let <span class="math inline">\(M\)</span> be a valid upper bound on the number of stations, such as the number returned by LPT. Define</p>
+<p><span class="math display">\[
+x_{ij}=\begin{cases}
+1,&amp;\text{if task }i\text{ is assigned to station }j,\\
+0,&amp;\text{otherwise,}
+\end{cases}
+\qquad
+y_j=\begin{cases}
+1,&amp;\text{if station }j\text{ is used,}\\
+0,&amp;\text{otherwise.}
+\end{cases}
+\]</span></p>
+<p>The classical assignment-indexed formulation is</p>
+<p><span id="eq-mal-milp-objective"><span class="math display">\[
+\min\ \sum_{j=1}^{M}y_j
+\tag{6.12}\]</span></span></p>
+<p>subject to</p>
+<p><span id="eq-mal-milp-assign"><span class="math display">\[
+\sum_{j=1}^{M}x_{ij}=1
+\qquad \forall i\in\mathcal I,
+\tag{6.13}\]</span></span></p>
+<p><span id="eq-mal-milp-capacity"><span class="math display">\[
+\sum_{i\in\mathcal I}t_i x_{ij}\le C y_j
+\qquad \forall j=1,\ldots,M,
+\tag{6.14}\]</span></span></p>
+<p><span id="eq-mal-milp-precedence"><span class="math display">\[
+\sum_{j=1}^{M}j x_{ij}\le
+\sum_{j=1}^{M}j x_{kj}
+\qquad \forall(i,k)\in P,
+\tag{6.15}\]</span></span></p>
+<p><span id="eq-mal-milp-link"><span class="math display">\[
+x_{ij}\le y_j
+\qquad \forall i,j,
+\tag{6.16}\]</span></span></p>
+<p><span id="eq-mal-milp-symmetry"><span class="math display">\[
+y_j\ge y_{j+1}
+\qquad j=1,\ldots,M-1,
+\tag{6.17}\]</span></span></p>
+<p><span id="eq-mal-milp-domain"><span class="math display">\[
+x_{ij},y_j\in\{0,1\}.
+\tag{6.18}\]</span></span></p>
+<p>The assignment constraints place every task once; capacity limits each used station; the weighted-station inequalities enforce precedence; linking prevents assignment to an unused station; and the contiguity constraints remove solutions with gaps in station numbering. Exact formulations and specialized algorithms are reviewed by Baybars and by Scholl and Becker <span class="citation" data-cites="baybars1986survey scholl2006state">(<a href="../references.html#ref-baybars1986survey" role="doc-biblioref">Baybars 1986</a>; <a href="../references.html#ref-scholl2006state" role="doc-biblioref">Scholl and Becker 2006</a>)</span>.</p>
+<p>For the running example, a MILP can prove that four stations are infeasible at <span class="math inline">\(C=120\)</span> seconds and that five stations are optimal. This distinction matters: <span class="math inline">\(m_{LB}=4\)</span> is only a workload bound.</p>
+</section>
+<section id="salbp-2-and-useful-extensions" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="salbp-2-and-useful-extensions">SALBP-2 and useful extensions</h3>
+<p>With a fixed <span class="math inline">\(m\)</span>, SALBP-2 minimizes a continuous variable <span class="math inline">\(C\)</span> subject to</p>
+<p><span class="math display">\[
+\sum_i t_i x_{ij}\le C \qquad \forall j=1,\ldots,m,
+\]</span></p>
+<p>plus assignment, precedence, and binary constraints. Common extensions add:</p>
+<ul>
+<li>worker-skill compatibility <span class="math inline">\(x_{ij}\le a_{ij}\)</span>;</li>
+<li>required or forbidden task pairs;</li>
+<li>left/right-side restrictions;</li>
+<li>equipment or tool duplication cost;</li>
+<li>ergonomic exposure limits;</li>
+<li>station-dependent task times;</li>
+<li>parallel stations or multi-manned stations;</li>
+<li>mixed models and sequence-dependent work;</li>
+<li>explicit transfer or handover task nodes.</li>
+</ul>
+<p>Represent transport or handover as explicit work elements whenever practical. If its duration depends on whether two tasks are separated, introduce assignment-dependent transfer variables or integrate balancing with layout. Generalized models grow rapidly because they combine assignment, sequencing, resource, and sometimes layout decisions <span class="citation" data-cites="becker2006survey boysen2007classification">(<a href="../references.html#ref-becker2006survey" role="doc-biblioref">Becker and Scholl 2006</a>; <a href="../references.html#ref-boysen2007classification" role="doc-biblioref">Boysen et al. 2007</a>)</span>.</p>
+</section>
+<section id="reporting-an-optimization-result" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="reporting-an-optimization-result">Reporting an optimization result</h3>
+<p>Do not report only the final station count. Record:</p>
+<ul>
+<li>solver and version;</li>
+<li>formulation and preprocessing;</li>
+<li>hardware and wall-clock limit;</li>
+<li>incumbent objective and best bound;</li>
+<li>relative optimality gap;</li>
+<li>whether optimality was proved;</li>
+<li>all constraint violations checked independently;</li>
+<li>the station assignment and within-station sequence;</li>
+<li>sensitivity to cycle time and task-time assumptions.</li>
+</ul>
+</section>
+</section>
+<section id="sec-mal-meta" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="sec-mal-meta"><span class="header-section-number">6.7</span> Metaheuristic and matheuristic approaches</h2>
+<p>Assembly-line balancing is combinatorial, and richer variants can make exact optimization impractical within a decision deadline. Metaheuristics search broadly for high-quality feasible solutions without guaranteeing optimality. Published approaches include genetic algorithms and simulated annealing <span class="citation" data-cites="goncalves2002hybrid suresh1994stochastic mcmullen1998annealing">(<a href="../references.html#ref-goncalves2002hybrid" role="doc-biblioref">Gonçalves and Almeida 2002</a>; <a href="../references.html#ref-suresh1994stochastic" role="doc-biblioref">Suresh and Sahu 1994</a>; <a href="../references.html#ref-mcmullen1998annealing" role="doc-biblioref">McMullen and Frazier 1998</a>)</span>.</p>
+<section id="recommended-solution-representation" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="recommended-solution-representation">Recommended solution representation</h3>
+<p>Use a priority vector or precedence-feasible task permutation, then apply a deterministic <strong>decoder</strong> that builds stations without violating precedence or capacity. This separates the search mechanism from feasibility.</p>
+<p>A robust metaheuristic design contains:</p>
+<ol type="1">
+<li><strong>Representation:</strong> priority keys, a precedence-feasible sequence, or station assignments.</li>
+<li><strong>Decoder/repair:</strong> creates a feasible balance and repairs precedence, capacity, zoning, and resource violations.</li>
+<li><strong>Neighborhood:</strong> relocate a task, swap two tasks, split/merge adjacent station contents, or change priority keys.</li>
+<li><strong>Objective:</strong> lexicographic minimization of station count, then maximum load or smoothness, then secondary cost and ergonomic penalties.</li>
+<li><strong>Diversification:</strong> mutation, tabu tenure, reheating, restart, or elite recombination.</li>
+<li><strong>Intensification:</strong> local search or a small MILP over a subset of stations.</li>
+<li><strong>Validation:</strong> compare with lower bounds, LPT, and exact results on smaller instances.</li>
+<li><strong>Replication:</strong> use multiple random seeds and report best, median, dispersion, and runtime.</li>
+</ol>
+<p>A <strong>matheuristic</strong> combines both worlds: LPT creates a warm start; a metaheuristic explores assignments; a MILP repairs or optimizes a neighborhood; and exact lower bounds quantify remaining uncertainty.</p>
+</section>
+</section>
+<section id="sec-mal-selection" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="sec-mal-selection"><span class="header-section-number">6.8</span> Choosing the solution method</h2>
+<p>There is no universal task-count threshold at which MILP “stops working.” Runtime depends on precedence density, cycle tightness, the number of candidate stations, side constraints, symmetry, formulation strength, and solver implementation. The correct trigger is therefore <strong>model burden under a declared time limit</strong>, not <span class="math inline">\(n\)</span> alone.</p>
+<div id="fig-mal-method-selection" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Black-and-white flow diagram. A defined model branches to a simple deterministic case solved by precedence-feasible LPT, a moderate tractable case solved by MILP, and a large or rich case solved by a metaheuristic or matheuristic. All paths end in engineering and Monte Carlo validation.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mal-method-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/manual-line-method-selection.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;6.3: Decision framework for selecting LPT, MILP, or a metaheuristic/matheuristic. All candidate balances remain subject to engineering and stochastic validation."><img src="../Images/manual-line-method-selection.png" class="img-fluid figure-img" style="width:100.0%" alt="Black-and-white flow diagram. A defined model branches to a simple deterministic case solved by precedence-feasible LPT, a moderate tractable case solved by MILP, and a large or rich case solved by a metaheuristic or matheuristic. All paths end in engineering and Monte Carlo validation."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mal-method-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Decision framework for selecting LPT, MILP, or a metaheuristic/matheuristic. All candidate balances remain subject to engineering and stochastic validation.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-mal-method-selection" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mal-method-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.6: Practical method-selection rules
+</figcaption>
+<div aria-describedby="tbl-mal-method-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Regime</th>
+<th style="text-align: left;">Practical indicators</th>
+<th style="text-align: left;">Default approach</th>
+<th style="text-align: left;">Evidence to report</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Simple / immediate</td>
+<td style="text-align: left;">deterministic single model; few side constraints; solution needed during a workshop</td>
+<td style="text-align: left;">LPT plus several tie-breaks; manual Yamazumi review</td>
+<td style="text-align: left;">feasible assignment, metrics, lower bound, gap to bound</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Small exact model</td>
+<td style="text-align: left;">roughly <span class="math inline">\(n\le25\)</span> or <span class="math inline">\(nM\le2{,}500\)</span> binary assignments; exactness valuable</td>
+<td style="text-align: left;">MILP, seeded with LPT</td>
+<td style="text-align: left;">proof of optimum or solver gap</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Moderate model</td>
+<td style="text-align: left;">roughly <span class="math inline">\(25&lt;n\le100\)</span> or up to about <span class="math inline">\(20{,}000\)</span> assignment binaries; limited side constraints</td>
+<td style="text-align: left;">MILP first with preprocessing and time limit; hybrid if gap remains</td>
+<td style="text-align: left;">incumbent, lower bound, gap, runtime, sensitivity</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Large or rich model</td>
+<td style="text-align: left;"><span class="math inline">\(n&gt;100\)</span>, many models/workers, assignment-dependent times, two-sided/multi-manned structure, many resources, or <span class="math inline">\(nM&gt;20{,}000\)</span></td>
+<td style="text-align: left;">metaheuristic or matheuristic; MILP for bounds and neighborhoods</td>
+<td style="text-align: left;">multiple seeds, distribution of results, benchmark against bounds</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stochastic validation</td>
+<td style="text-align: left;">any size where variability, blocking, starvation, failures, rework, or finite buffers can affect throughput</td>
+<td style="text-align: left;">deterministic balance plus Monte Carlo discrete-event simulation</td>
+<td style="text-align: left;">mean throughput CI, WIP, flow time, utilization, blocking/starvation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The numerical bands are <strong>starting rules for classroom and preliminary industrial work, not complexity theorems</strong>. A plain 200-task SALBP instance may solve quickly, while a 30-task model with worker assignment, equipment, alternative processes, and zoning may be difficult. Use this escalation rule:</p>
+<ol type="1">
+<li>run LPT in seconds;</li>
+<li>pass its station count to the MILP as <span class="math inline">\(M\)</span> and its solution as a warm start;</li>
+<li>give the MILP the organization’s actual decision-time budget;</li>
+<li>if the gap is acceptable, stop;</li>
+<li>if the model has no useful incumbent or the gap remains material, activate a metaheuristic/matheuristic;</li>
+<li>preserve the MILP bound and validate the final candidate independently.</li>
+</ol>
+</section>
+<section id="sec-mal-monte-carlo" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-mal-monte-carlo"><span class="header-section-number">6.9</span> Monte Carlo simulation for variable manual times</h2>
+<p>Deterministic task means do not predict starvation, blocking, queueing, or the throughput loss produced by variable station completion times. Manufacturing-systems analysis and research on stochastic assembly-line balancing show why variability must be considered explicitly <span class="citation" data-cites="hopp2011factory suresh1994stochastic moncayo2023simulation li2024chance">(<a href="../references.html#ref-hopp2011factory" role="doc-biblioref">Hopp and Spearman 2011</a>; <a href="../references.html#ref-suresh1994stochastic" role="doc-biblioref">Suresh and Sahu 1994</a>; <a href="../references.html#ref-moncayo2023simulation" role="doc-biblioref">Moncayo-Martínez and Arias-Nava 2023</a>; <a href="../references.html#ref-li2024chance" role="doc-biblioref">Li et al. 2024</a>)</span>. The method here uses simulation only to satisfy <strong>average demand</strong>, not a percentile service requirement.</p>
+<section id="step-1-define-probability-distributions" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-1-define-probability-distributions">Step 1: define probability distributions</h3>
+<p>For every task or station time, select a nonnegative distribution from evidence:</p>
+<div id="tbl-mal-distributions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mal-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.7: Distribution choices for manual processing times
+</figcaption>
+<div aria-describedby="tbl-mal-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Available evidence</th>
+<th style="text-align: left;">Suggested model</th>
+<th style="text-align: left;">Caution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Raw repeated observations</td>
+<td style="text-align: left;">empirical bootstrap distribution</td>
+<td style="text-align: left;">preserve product and operator context</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Positive, right-skewed observations</td>
+<td style="text-align: left;">lognormal or gamma</td>
+<td style="text-align: left;">fit and check tail behavior</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Only minimum, most likely, maximum</td>
+<td style="text-align: left;">triangular or beta-PERT</td>
+<td style="text-align: left;">expert ranges are assumptions, not measured facts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Nearly symmetric with hard practical limits</td>
+<td style="text-align: left;">truncated normal</td>
+<td style="text-align: left;">never permit negative processing time</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Several product variants</td>
+<td style="text-align: left;">conditional or mixture distribution</td>
+<td style="text-align: left;">sample product mix consistently</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Use goodness-of-fit diagnostics, Q-Q plots, residual review, and sensitivity analysis. If several task times rise together because of operator fatigue, product difficulty, or a shared disturbance, independent sampling understates risk; model the dependence or sample a common factor. Avoid double counting allowances: if observed data already contain ordinary fatigue and minor delays, do not multiply each draw by an additional allowance factor.</p>
+</section>
+<section id="step-2-model-the-line-as-a-discrete-event-system" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-2-model-the-line-as-a-discrete-event-system">Step 2: model the line as a discrete-event system</h3>
+<p>A serial line with finite buffers needs these events and rules:</p>
+<ul>
+<li>a station starts when it is free, an input unit is available, and downstream release logic permits work;</li>
+<li>processing duration is sampled from the station’s task-time model;</li>
+<li>on completion, the unit moves to the next buffer if space exists;</li>
+<li>if the downstream buffer is full, the upstream station is <strong>blocked</strong>;</li>
+<li>if no input is available, the downstream station is <strong>starved</strong>;</li>
+<li>the last station completion increments throughput;</li>
+<li>time-integrated queue lengths provide average WIP.</li>
+</ul>
+<p>State whether blocking occurs <strong>before service</strong> or <strong>after service</strong>, whether operators can begin the next unit while transfer is blocked, how breakdowns and rework behave, and whether workers are dedicated or shared.</p>
+</section>
+<section id="step-3-search-candidate-stations-and-buffer-capacities" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-3-search-candidate-stations-and-buffer-capacities">Step 3: search candidate stations and buffer capacities</h3>
+<p>Begin at <span class="math inline">\(m_{LB}\)</span>. For each candidate station count <span class="math inline">\(m\)</span>:</p>
+<ol type="1">
+<li>generate one or more feasible balances by LPT, MILP, or a metaheuristic;</li>
+<li>choose a buffer vector <span class="math inline">\(\mathbf B=(B_1,\ldots,B_{m-1})\)</span>;</li>
+<li>run a warm-up and production horizon for <span class="math inline">\(R\)</span> independent replications;</li>
+<li>estimate mean good throughput <span class="math inline">\(\bar{TH}\)</span> and its confidence interval;</li>
+<li>if <span class="math inline">\(\bar{TH}&lt;D/T_n\)</span>, rebalance, add a station, or increase a carefully selected buffer;</li>
+<li>if <span class="math inline">\(\bar{TH}\ge D/T_n\)</span>, reduce buffers systematically while maintaining the criterion;</li>
+<li>among feasible designs, minimize the declared cost, for example labor plus WIP space and handling cost.</li>
+</ol>
+<div id="fig-mal-monte-carlo" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Black-and-white flow chart: fit task-time distributions, choose a station assignment, choose finite buffers, run warm-up and production horizon, replicate, estimate mean throughput, compare with average demand, revise if short, and report stations, buffers, WIP, and confidence interval if feasible.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mal-monte-carlo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Images/manual-line-monte-carlo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;6.4: Monte Carlo design loop for estimating workstation count and finite interstation WIP buffers under variable processing times."><img src="../Images/manual-line-monte-carlo.png" class="img-fluid figure-img" style="width:100.0%" alt="Black-and-white flow chart: fit task-time distributions, choose a station assignment, choose finite buffers, run warm-up and production horizon, replicate, estimate mean throughput, compare with average demand, revise if short, and report stations, buffers, WIP, and confidence interval if feasible."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mal-monte-carlo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: Monte Carlo design loop for estimating workstation count and finite interstation WIP buffers under variable processing times.
+</figcaption>
+</figure>
+</div>
+<p>The sample mean over <span class="math inline">\(R\)</span> replications is</p>
+<p><span class="math display">\[
+\bar{TH}=\frac{1}{R}\sum_{r=1}^{R}TH_r,
+\]</span></p>
+<p>and an approximate two-sided confidence interval is</p>
+<p><span id="eq-mal-throughput-ci"><span class="math display">\[
+\bar{TH}\pm t_{1-\alpha/2,R-1}\frac{s_{TH}}{\sqrt R}.
+\tag{6.19}\]</span></span></p>
+<p>Because the design requirement concerns the mean, the decision statistic is the estimated mean. The confidence interval quantifies simulation error; using its lower bound as the acceptance test is a conservative analysis choice, not a customer service-level requirement.</p>
+</section>
+<section id="step-4-estimate-wip-and-buffer-occupancy" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="step-4-estimate-wip-and-buffer-occupancy">Step 4: estimate WIP and buffer occupancy</h3>
+<p>For each buffer <span class="math inline">\(j\)</span>, compute the time-average occupancy</p>
+<p><span id="eq-mal-buffer-wip"><span class="math display">\[
+\bar{Q}_j=\frac{1}{H}\int_0^H Q_j(t)\,dt,
+\tag{6.20}\]</span></span></p>
+<p>and total WIP as the sum of units in buffers and, under the declared convention, units being processed. Cross-check steady-state averages using Little’s Law in <a href="#eq-mal-little" class="quarto-xref">Equation&nbsp;<span>6.8</span></a>. A buffer capacity is not the same as average WIP: <span class="math inline">\(B_j=5\)</span> only means at most five waiting units can occupy that buffer.</p>
+</section>
+<section id="experimental-design-safeguards" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="experimental-design-safeguards">Experimental-design safeguards</h3>
+<ul>
+<li>Use a warm-up period or regenerative design so empty-start bias does not inflate performance.</li>
+<li>Use a horizon long enough to include the relevant shift, product mix, and disturbance cycles.</li>
+<li>Use independent random-number streams across replications and common random numbers when comparing designs.</li>
+<li>Increase <span class="math inline">\(R\)</span> until the confidence-interval half-width meets a declared precision target.</li>
+<li>Verify the simulator on deterministic special cases and conservation checks.</li>
+<li>Validate logic with operators: animation is useful, but event traces and balance equations are stronger evidence.</li>
+<li>Conduct sensitivity analysis for distribution shape, coefficient of variation, correlation, rework, and buffer policy.</li>
+<li>Do not claim a globally minimum workstation or buffer design unless the outer search method establishes it.</li>
+</ul>
+</section>
+<section id="reference-simulation-skeleton" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="reference-simulation-skeleton">Reference simulation skeleton</h3>
+<p>The following pseudocode shows the experiment structure. A production implementation should use a tested discrete-event framework or an equivalently verified event calendar.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> candidate_station_counts:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    balances <span class="op">=</span> generate_feasible_balances(tasks, precedence, m)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> balance <span class="kw">in</span> balances:</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> B <span class="kw">in</span> candidate_buffer_vectors(m <span class="op">-</span> <span class="dv">1</span>):</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            outputs <span class="op">=</span> []</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>            wip_time_averages <span class="op">=</span> []</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> r <span class="kw">in</span> <span class="bu">range</span>(R):</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                rng <span class="op">=</span> independent_stream(seed<span class="op">=</span>r)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                model <span class="op">=</span> SerialLine(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                    station_tasks<span class="op">=</span>balance,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                    time_distributions<span class="op">=</span>task_distributions,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                    buffer_capacities<span class="op">=</span>B,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                    blocking_rule<span class="op">=</span><span class="st">"after_service"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                    count_good_units_only<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                )</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> model.run(warmup<span class="op">=</span>warmup, horizon<span class="op">=</span>horizon, rng<span class="op">=</span>rng)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>                outputs.append(result.good_throughput)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>                wip_time_averages.append(result.mean_wip)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>            mean_throughput <span class="op">=</span> mean(outputs)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>            ci <span class="op">=</span> confidence_interval(outputs)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>            mean_wip <span class="op">=</span> mean(wip_time_averages)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> mean_throughput <span class="op">&gt;=</span> average_demand_rate:</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>                store_feasible(m, balance, B, mean_throughput, ci, mean_wip)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>select_lowest_cost_feasible_design()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Interpreting the result
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose five stations with zero intermediate storage average 205 units per shift, while buffers <span class="math inline">\((1,1,1,1)\)</span> raise mean output to 212. The second design satisfies average demand of 210; it does not imply that every shift produces at least 210. Report the replication mean, confidence interval, average WIP, flow time, and the fraction of time each station is starved or blocked. If a “210 every shift with 95% confidence” requirement is later introduced, rerun the study under that new criterion.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-mal-workflow" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="sec-mal-workflow"><span class="header-section-number">6.10</span> Integrated design workflow</h2>
+<ol type="1">
+<li><strong>Define scope.</strong> Product family, average demand, time horizon, good-unit definition, line boundary, and staffing policy.</li>
+<li><strong>Measure net time.</strong> Separate planned exclusions from stochastic losses.</li>
+<li><strong>Define work elements.</strong> Include assembly, movement, transport, handover, inspection, and other required work once.</li>
+<li><strong>Validate precedence.</strong> Create an acyclic precedence diagram and confirm it with operators and engineering.</li>
+<li><strong>Set takt and design cycle.</strong> Calculate <a href="#eq-mal-takt" class="quarto-xref">Equation&nbsp;<span>6.1</span></a> and document any deliberate difference between <span class="math inline">\(C\)</span> and <span class="math inline">\(T_t\)</span>.</li>
+<li><strong>Screen feasibility.</strong> Check <span class="math inline">\(t_i\le C\)</span>, compute <span class="math inline">\(m_{LB}\)</span>, and identify indivisible or restricted tasks.</li>
+<li><strong>Build a baseline.</strong> Run precedence-feasible LPT and draw the Yamazumi chart.</li>
+<li><strong>Optimize as warranted.</strong> Use MILP for proof or bounded gaps; escalate to a metaheuristic/matheuristic for large or rich variants.</li>
+<li><strong>Engineer the workplace.</strong> Verify reach, motion, walking, handover, material presentation, tools, safety, quality, and standard work.</li>
+<li><strong>Model variability.</strong> Fit task-time distributions and dependence from data.</li>
+<li><strong>Simulate stations and buffers.</strong> Search for the lowest-cost design whose mean good throughput meets average demand.</li>
+<li><strong>Pilot and audit.</strong> Compare actual throughput, WIP, station utilization, blocking, starvation, quality, and ergonomic exposure with the model.</li>
+<li><strong>Control change.</strong> Update times and assignments after method, mix, tooling, learning, or demand changes.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Manual line design links demand planning, methods engineering, ergonomics, layout, operations research, simulation, quality, and workforce design. The engineer’s job is not merely to fit task bars under a line. It is to build a traceable model, select a solution method proportionate to the decision, and verify that the physical system can deliver good units safely with controlled WIP.</p>
+</div>
+</div>
+</section>
+<section id="sec-mal-failures" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="sec-mal-failures"><span class="header-section-number">6.11</span> Common failure modes</h2>
+<ul>
+<li>Using scheduled time rather than net available production time.</li>
+<li>Mixing daily demand with weekly or per-shift time.</li>
+<li>Omitting walking, transport, handover, inspection, or packaging.</li>
+<li>Counting the same allowance in both standard time and stochastic simulation.</li>
+<li>Sorting tasks by time without enforcing precedence.</li>
+<li>Treating <span class="math inline">\(\lceil W/C\rceil\)</span> as the guaranteed station count.</li>
+<li>Calling a heuristic result “optimal” without proof.</li>
+<li>Selecting metaheuristics only because a task count seems large.</li>
+<li>Reporting a MILP incumbent without its best bound and gap.</li>
+<li>Using normal distributions that generate impossible negative times.</li>
+<li>Simulating infinite buffers when floor space is finite.</li>
+<li>Using average buffer capacity as though it were average WIP.</li>
+<li>Validating throughput but ignoring quality, ergonomics, and labor feasibility.</li>
+<li>Confusing satisfaction of average demand with a daily service guarantee.</li>
+</ul>
+</section>
+<section id="sec-mal-limitations" class="level2" data-number="6.12">
+<h2 data-number="6.12" class="anchored" data-anchor-id="sec-mal-limitations"><span class="header-section-number">6.12</span> Limitations and responsible use</h2>
+<p>The classical balance assumes a stable product definition and repeatable method. Results can become obsolete when product mix, task content, staffing, learning, fatigue, material presentation, or quality changes. A mathematically efficient solution may also concentrate repetitive motion or high-force work. Ergonomic risk should therefore enter as a constraint or explicit objective, and workers should participate in method and standard-work design <span class="citation" data-cites="otto2011ergonomic">(<a href="../references.html#ref-otto2011ergonomic" role="doc-biblioref">Otto and Scholl 2011</a>)</span>.</p>
+<p>Simulation is an experiment on a model, not an oracle. Its output inherits errors in distributions, dependence, routing, failure logic, warm-up, and boundary definitions. Good practice includes verification, validation, sensitivity analysis, replication, and transparent reporting <span class="citation" data-cites="law2015simulation">(<a href="../references.html#ref-law2015simulation" role="doc-biblioref">Law 2015</a>)</span>.</p>
+</section>
+<section id="chapter-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-summary">Chapter summary</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<ul>
+<li>Convert stated average demand to takt using net available time in the same period.</li>
+<li>Build task times from all required elemental work, including movement, transport, handover, inspection, and approved allowances, without double counting.</li>
+<li>Use a precedence diagram to establish feasibility and a Yamazumi chart to expose station loading and work categories.</li>
+<li>Separate effectiveness—good throughput, demand attainment, quality, safety—from efficiency—balance, labor, idle capacity, WIP, and smoothness.</li>
+<li>Precedence-feasible LPT is fast and transparent but not guaranteed optimal.</li>
+<li>MILP can minimize stations or cycle time and can prove optimality or quantify a gap.</li>
+<li>Metaheuristics are appropriate when model richness or time limits defeat exact solution; they require bounds, multiple seeds, and feasible decoding.</li>
+<li>Do not choose the method from task count alone; use binary-variable count, side constraints, required proof, and decision-time budget.</li>
+<li>Under variable processing times, use Monte Carlo discrete-event simulation with finite buffers, warm-up, replication, and confidence intervals.</li>
+<li>For the scope of this chapter, feasibility requires mean good throughput at least equal to average demand; this is not a percentile service guarantee.</li>
+</ul>
+</div>
+</div>
+</div>
+<p>Key formulas:</p>
+<p><span class="math display">\[
+\boxed{T_t=\frac{T_n}{D}}
+\qquad
+\boxed{m_{LB}=\left\lceil\frac{\sum_i t_i}{C}\right\rceil}
+\qquad
+\boxed{E_b=\frac{\sum_i t_i}{mC}}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{BD=1-E_b}
+\qquad
+\boxed{SI=\sqrt{\sum_j(S_{max}-S_j)^2}}
+\qquad
+\boxed{WIP=TH\times CT_f}
+\]</span></p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="exr-mal-1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.1</strong></span> <strong>Level 1 (Compute).</strong> A line has two 15-minute breaks, a 30-minute meal, and 20 minutes of planned daily meetings in an 8-hour shift. Average demand is 205 good units per shift. Compute net available time and takt. State every exclusion.</p>
+</div>
+<div id="exr-mal-2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.2</strong></span> <strong>Level 1 (Audit).</strong> A time standard lists 40 seconds of assembly, 8 seconds of walking, 5 seconds of handover, and a 15% allowance. A second analyst fits a distribution to observed total times that already include ordinary walking and minor delays, then multiplies every simulated draw by 1.15. Identify the double-counting risk and propose a consistent convention.</p>
+</div>
+<div id="exr-mal-3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.3</strong></span> <strong>Level 2 (Represent).</strong> Using <a href="#tbl-mal-example-tasks" class="quarto-xref">Table&nbsp;<span>6.3</span></a>, reproduce <a href="#fig-mal-precedence" class="quarto-xref">Figure&nbsp;<span>6.1</span></a> and list the eligible tasks immediately after A, after A and B, and after A, B, and E are complete.</p>
+</div>
+<div id="exr-mal-4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.4</strong></span> <strong>Level 2 (Heuristic).</strong> Apply precedence-feasible LPT to the running example using the tie-breaker “most downstream followers, then alphabetical order.” Compare your result with <a href="#tbl-mal-lpt-result" class="quarto-xref">Table&nbsp;<span>6.5</span></a>.</p>
+</div>
+<div id="exr-mal-5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.5</strong></span> <strong>Level 2 (Metrics).</strong> For station loads <span class="math inline">\((118,116,109,92,40)\)</span> seconds and <span class="math inline">\(C=120\)</span> seconds, compute balance efficiency, balance delay, total idle capacity, both smoothness-index conventions, and deterministic units per labor-hour.</p>
+</div>
+<div id="exr-mal-6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.6</strong></span> <strong>Level 3 (MILP).</strong> Extend the formulation from <a href="#eq-mal-milp-objective" class="quarto-xref">Equation&nbsp;<span>6.12</span></a> through <a href="#eq-mal-milp-domain" class="quarto-xref">Equation&nbsp;<span>6.18</span></a> so task <span class="math inline">\(i\)</span> can be assigned to station <span class="math inline">\(j\)</span> only if worker skill compatibility <span class="math inline">\(a_{ij}=1\)</span>. Add a cost for opening each station and a cost for a duplicated tool.</p>
+</div>
+<div id="exr-mal-7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.7</strong></span> <strong>Level 3 (Method selection).</strong> Compare two cases: (a) 140 tasks, one model, deterministic times, and no side constraints; (b) 32 tasks, four worker skill classes, two-sided access, tool limits, and alternative processes. Explain why task count alone may recommend the wrong method.</p>
+</div>
+<div id="exr-mal-8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.8</strong></span> <strong>Level 3 (Monte Carlo).</strong> Fit triangular distributions to three stations with <span class="math inline">\((\min,\text{mode},\max)\)</span> times of <span class="math inline">\((80,95,125)\)</span>, <span class="math inline">\((78,100,135)\)</span>, and <span class="math inline">\((82,98,128)\)</span> seconds. Simulate a serial line with buffer capacities <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,1)\)</span>, and <span class="math inline">\((3,3)\)</span>. Estimate mean throughput, 95% confidence intervals, average WIP, starvation, and blocking. Determine the least-WIP design that meets average demand of 250 units in 420 minutes.</p>
+</div>
+<div id="exr-mal-9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.9</strong></span> <strong>Level 3 (Interpret).</strong> A simulation estimates 213 units per shift with a 95% confidence interval of 207 to 219 when average demand is 210. Explain three defensible acceptance policies and why none of them is equivalent to “at least 210 units on 95% of shifts.”</p>
+</div>
+<div id="exr-mal-10" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6.10</strong></span> <strong>Level 3 (Design).</strong> Observe or invent a 10–20 task manual assembly process. Produce a complete package: task definitions and time boundaries, precedence graph, takt, LPT balance, Yamazumi chart, MILP formulation, method-selection justification, distribution assumptions, simulation experiment, and a final recommendation with limitations.</p>
+</div>
+</section>
+<section id="where-to-learn-more" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="where-to-learn-more">Where to learn more</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Salveson’s paper is an early analytical statement of the assembly-line balancing problem <span class="citation" data-cites="salveson1955assembly">(<a href="../references.html#ref-salveson1955assembly" role="doc-biblioref">Salveson 1955</a>)</span>.</li>
+<li>Baybars surveys exact approaches for SALBP <span class="citation" data-cites="baybars1986survey">(<a href="../references.html#ref-baybars1986survey" role="doc-biblioref">Baybars 1986</a>)</span>.</li>
+<li>Erel and Sarin review heuristic procedures and classical balance measures <span class="citation" data-cites="erel1998survey">(<a href="../references.html#ref-erel1998survey" role="doc-biblioref">Erel and Sarin 1998</a>)</span>.</li>
+<li>Scholl and Becker review exact and heuristic SALBP solution procedures <span class="citation" data-cites="scholl2006state">(<a href="../references.html#ref-scholl2006state" role="doc-biblioref">Scholl and Becker 2006</a>)</span>.</li>
+<li>Becker and Scholl cover generalized balancing variants <span class="citation" data-cites="becker2006survey">(<a href="../references.html#ref-becker2006survey" role="doc-biblioref">Becker and Scholl 2006</a>)</span>.</li>
+<li>Boysen, Fliedner, and Scholl provide a classification and model-selection guidance <span class="citation" data-cites="boysen2007classification boysen2008which">(<a href="../references.html#ref-boysen2007classification" role="doc-biblioref">Boysen et al. 2007</a>, <a href="../references.html#ref-boysen2008which" role="doc-biblioref">2008</a>)</span>.</li>
+<li>Ponnambalam, Aravindan, and Naidu compare established balancing heuristics <span class="citation" data-cites="ponnambalam1999comparative">(<a href="../references.html#ref-ponnambalam1999comparative" role="doc-biblioref">Ponnambalam et al. 1999</a>)</span>.</li>
+<li>Gonçalves and de Almeida, Suresh and Sahu, and McMullen and Frazier illustrate genetic and simulated-annealing approaches <span class="citation" data-cites="goncalves2002hybrid suresh1994stochastic mcmullen1998annealing">(<a href="../references.html#ref-goncalves2002hybrid" role="doc-biblioref">Gonçalves and Almeida 2002</a>; <a href="../references.html#ref-suresh1994stochastic" role="doc-biblioref">Suresh and Sahu 1994</a>; <a href="../references.html#ref-mcmullen1998annealing" role="doc-biblioref">McMullen and Frazier 1998</a>)</span>.</li>
+<li>Otto and Scholl integrate ergonomic risk with balancing <span class="citation" data-cites="otto2011ergonomic">(<a href="../references.html#ref-otto2011ergonomic" role="doc-biblioref">Otto and Scholl 2011</a>)</span>.</li>
+<li>Moncayo-Martínez and Arias-Nava demonstrate simulation-based analysis of processing-time variability <span class="citation" data-cites="moncayo2023simulation">(<a href="../references.html#ref-moncayo2023simulation" role="doc-biblioref">Moncayo-Martínez and Arias-Nava 2023</a>)</span>.</li>
+<li>Li, Sikora, and Kucukkoc provide a recent chance-constrained stochastic exact approach <span class="citation" data-cites="li2024chance">(<a href="../references.html#ref-li2024chance" role="doc-biblioref">Li et al. 2024</a>)</span>.</li>
+<li>Little’s Law supports the WIP-throughput-flow-time cross-check <span class="citation" data-cites="little1961proof">(<a href="../references.html#ref-little1961proof" role="doc-biblioref">Little 1961</a>)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-baybars1986survey" class="csl-entry" role="listitem">
+Baybars, Ilker. 1986. <span>“A Survey of Exact Algorithms for the Simple Assembly Line Balancing Problem.”</span> <em>Management Science</em> 32 (8): 909–32. <a href="https://doi.org/10.1287/mnsc.32.8.909">https://doi.org/10.1287/mnsc.32.8.909</a>.
+</div>
+<div id="ref-becker2006survey" class="csl-entry" role="listitem">
+Becker, Christian, and Armin Scholl. 2006. <span>“A Survey on Problems and Methods in Generalized Assembly Line Balancing.”</span> <em>European Journal of Operational Research</em> 168 (3): 694–715. <a href="https://doi.org/10.1016/j.ejor.2004.07.023">https://doi.org/10.1016/j.ejor.2004.07.023</a>.
+</div>
+<div id="ref-boysen2007classification" class="csl-entry" role="listitem">
+Boysen, Nils, Malte Fliedner, and Armin Scholl. 2007. <span>“A Classification of Assembly Line Balancing Problems.”</span> <em>European Journal of Operational Research</em> 183 (2): 674–93. <a href="https://doi.org/10.1016/j.ejor.2006.10.010">https://doi.org/10.1016/j.ejor.2006.10.010</a>.
+</div>
+<div id="ref-boysen2008which" class="csl-entry" role="listitem">
+Boysen, Nils, Malte Fliedner, and Armin Scholl. 2008. <span>“Assembly Line Balancing: Which Model to Use When?”</span> <em>International Journal of Production Economics</em> 111 (2): 509–28. <a href="https://doi.org/10.1016/j.ijpe.2007.02.026">https://doi.org/10.1016/j.ijpe.2007.02.026</a>.
+</div>
+<div id="ref-erel1998survey" class="csl-entry" role="listitem">
+Erel, Erdal, and Subhash C. Sarin. 1998. <span>“A Survey of the Assembly Line Balancing Procedures.”</span> <em>Production Planning &amp; Control</em> 9 (5): 414–34. <a href="https://doi.org/10.1080/095372898233902">https://doi.org/10.1080/095372898233902</a>.
+</div>
+<div id="ref-ghosh1989comprehensive" class="csl-entry" role="listitem">
+Ghosh, Soumen, and Roger J. Gagnon. 1989. <span>“A Comprehensive Literature Review and Analysis of the Design, Balancing and Scheduling of Assembly Systems.”</span> <em>International Journal of Production Research</em> 27 (4): 637–70. <a href="https://doi.org/10.1080/00207548908942574">https://doi.org/10.1080/00207548908942574</a>.
+</div>
+<div id="ref-goncalves2002hybrid" class="csl-entry" role="listitem">
+Gonçalves, José Fernando, and Jorge R. de Almeida. 2002. <span>“A Hybrid Genetic Algorithm for Assembly Line Balancing.”</span> <em>Journal of Heuristics</em> 8 (6): 629–42. <a href="https://doi.org/10.1023/A:1020377910258">https://doi.org/10.1023/A:1020377910258</a>.
+</div>
+<div id="ref-hopp2011factory" class="csl-entry" role="listitem">
+Hopp, Wallace J., and Mark L. Spearman. 2011. <em>Factory Physics</em>. 3rd ed. Waveland Press.
+</div>
+<div id="ref-law2015simulation" class="csl-entry" role="listitem">
+Law, Averill M. 2015. <em>Simulation Modeling and Analysis</em>. 5th ed. McGraw-Hill Education.
+</div>
+<div id="ref-li2024chance" class="csl-entry" role="listitem">
+Li, Zixiang, Celso Gustavo Stall Sikora, and Ibrahim Kucukkoc. 2024. <span>“Chance-Constrained Stochastic Assembly Line Balancing with Branch, Bound and Remember Algorithm.”</span> <em>Annals of Operations Research</em> 335: 491–516. <a href="https://doi.org/10.1007/s10479-023-05809-1">https://doi.org/10.1007/s10479-023-05809-1</a>.
+</div>
+<div id="ref-little1961proof" class="csl-entry" role="listitem">
+Little, John D. C. 1961. <span>“A Proof for the Queuing Formula: <span class="math inline">\(L = \lambda W\)</span>.”</span> <em>Operations Research</em> 9 (3): 383–87. <a href="https://doi.org/10.1287/opre.9.3.383">https://doi.org/10.1287/opre.9.3.383</a>.
+</div>
+<div id="ref-mcmullen1998annealing" class="csl-entry" role="listitem">
+McMullen, Patrick R., and Gregory V. Frazier. 1998. <span>“Using Simulated Annealing to Solve a Multiobjective Assembly Line Balancing Problem with Parallel Workstations.”</span> <em>International Journal of Production Research</em> 36 (10): 2717–41.
+</div>
+<div id="ref-moncayo2023simulation" class="csl-entry" role="listitem">
+Moncayo-Martínez, Luis A., and Elias H. Arias-Nava. 2023. <span>“Assessing by Simulation the Effect of Process Variability in the <span>SALB-1</span> Problem.”</span> <em>AppliedMath</em> 3 (3): 563–81. <a href="https://doi.org/10.3390/appliedmath3030030">https://doi.org/10.3390/appliedmath3030030</a>.
+</div>
+<div id="ref-otto2011ergonomic" class="csl-entry" role="listitem">
+Otto, Alena, and Armin Scholl. 2011. <span>“Incorporating Ergonomic Risks into Assembly Line Balancing.”</span> <em>European Journal of Operational Research</em> 212 (2): 277–86. <a href="https://doi.org/10.1016/j.ejor.2011.01.056">https://doi.org/10.1016/j.ejor.2011.01.056</a>.
+</div>
+<div id="ref-ponnambalam1999comparative" class="csl-entry" role="listitem">
+Ponnambalam, S. G., P. Aravindan, and G. Mogileeswar Naidu. 1999. <span>“A Comparative Evaluation of Assembly Line Balancing Heuristics.”</span> <em>The International Journal of Advanced Manufacturing Technology</em> 15 (8): 577–86. <a href="https://doi.org/10.1007/s001700050105">https://doi.org/10.1007/s001700050105</a>.
+</div>
+<div id="ref-salveson1955assembly" class="csl-entry" role="listitem">
+Salveson, Marvin E. 1955. <span>“The Assembly-Line Balancing Problem.”</span> <em>Transactions of the American Society of Mechanical Engineers</em> 77 (6): 939–47. <a href="https://asmedigitalcollection.asme.org/fluidsengineering/article/77/6/939/1142873/The-Assembly-Line-Balancing-Problem">https://asmedigitalcollection.asme.org/fluidsengineering/article/77/6/939/1142873/The-Assembly-Line-Balancing-Problem</a>.
+</div>
+<div id="ref-scholl2006state" class="csl-entry" role="listitem">
+Scholl, Armin, and Christian Becker. 2006. <span>“State-of-the-Art Exact and Heuristic Solution Procedures for Simple Assembly Line Balancing.”</span> <em>European Journal of Operational Research</em> 168 (3): 666–93. <a href="https://doi.org/10.1016/j.ejor.2004.07.022">https://doi.org/10.1016/j.ejor.2004.07.022</a>.
+</div>
+<div id="ref-suresh1994stochastic" class="csl-entry" role="listitem">
+Suresh, G., and S. Sahu. 1994. <span>“Stochastic Assembly Line Balancing Using Simulated Annealing.”</span> <em>International Journal of Production Research</em> 32 (8): 1801–10. <a href="https://doi.org/10.1080/00207549408957042">https://doi.org/10.1080/00207549408957042</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Educatus\.github\.io\/Production-Book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="pagination-link" aria-label="Value Stream Mapping">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../summary.html" class="pagination-link" aria-label="Summary">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

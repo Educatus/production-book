@@ -1,0 +1,99 @@
+## Case: A hybrid production system at Birria-Landia {#sec-case-birria-landia}
+
+This case uses the video *NYC's #1 Food Truck Makes $10.5 Million A Year | Small Business*, published by Insider Food and Business Insider, to examine how a food-service operation can combine batch production, repetitive final assembly, centralized preparation, point-of-use inventory, and customer-order-driven fulfillment within the same production system.[^video-source]
+
+{{< video https://www.youtube.com/watch?v=7v9TuvkOX9U >}}
+
+[^video-source]: Insider Food and Business Insider. *NYC's #1 Food Truck Makes $10.5 Million A Year | Small Business*. YouTube. The video description reports that Birria-Landia operates seven locations in New York City, processes approximately 8,000 lb of beef per week, and generated $10.5 million in gross sales in 2025. The video includes ingredient preparation, meat delivery, finishing birria, truck cleaning, and final taco production. https://www.youtube.com/watch?v=7v9TuvkOX9U. Accessed December 4, 2026.
+
+### Production-system interpretation
+
+Birria-Landia is best understood as a **hybrid production system** rather than as a single production archetype. The video separates activities that occur before customer demand from those that occur when a customer order is fulfilled. This separation makes it possible to identify different production logics within the same value stream.
+
+The video documents upstream ingredient preparation and meat processing before showing taco production at the food truck. The description reports that the business processes approximately **8,000 lb of beef per week** across **seven New York City locations**.[^video-source] At that scale, the upstream preparation activities are naturally interpreted as **batch production**: quantities of meat, onions, peppers, spices, and other components are prepared in lots and subsequently made available to downstream service locations.
+
+The video chapters make this structure especially visible: ingredient preparation begins at approximately 1:10, preparation of onions, guajillo peppers, and spices at 2:19, meat delivery at 6:05, finishing the birria at 7:28, and final taco production at approximately 10:26.[^video-source]
+
+A simplified representation is:
+
+**Raw ingredients → batch preparation → batch cooking/finishing → prepared-component inventory → distribution to food truck → customer order → repetitive taco assembly → customer**
+
+This configuration demonstrates an important production-systems principle: **different portions of one value stream can exhibit different production archetypes**.
+
+### Batch production upstream
+
+The preparation of birria and associated ingredients is most appropriately characterized as **batch production**. Finite quantities of raw material are prepared and transformed together using shared labor and equipment. A batch can then supply many individual customer orders.
+
+The batch-production portion of the system provides economies of scale and separates relatively time-consuming food preparation from the rapid response required at the truck. Instead of beginning with raw beef, dried peppers, onions, and spices after receiving each customer's taco order, the operation performs much of this work in advance.
+
+From an operations perspective, this creates a **decoupling buffer of prepared components**. The buffer allows the customer-facing operation to respond rapidly, but it also creates planning questions involving batch size, freshness, yield, storage capacity, replenishment frequency, and the risk of shortages or excess preparation.
+
+### Repetitive final assembly
+
+The final taco-production stage has strong characteristics of **repetitive production**. Once the required ingredients have been prepared and positioned at the food truck, individual tacos follow a relatively standardized sequence of operations.
+
+Conceptually, the flow is:
+
+**Customer order → tortilla → prepared birria → finishing/components → completed taco → customer**
+
+The same basic sequence is repeated many times. Standardized work, workstation arrangement, point-of-use ingredient placement, and coordination among workers can therefore strongly affect throughput.
+
+The presence of repetitive final assembly does not mean that the entire company should be classified as a repetitive-production system. Repetition describes the downstream assembly activity, while **batch production remains important upstream**.
+
+### Customer-order decoupling point and operating position
+
+The most useful order-fulfillment interpretation is **Assemble-to-Order (ATO)** at the customer-facing stage, supported by upstream batch preparation.
+
+Much of the product has already been transformed before a specific customer orders a taco: meat has been delivered, seasoned and cooked; ingredients have been prepared; and components are available at the point of use. The final taco, however, is completed in response to a customer order.
+
+The order-fulfillment logic can therefore be represented as:
+
+**Expected demand → batch preparation → prepared-component inventory | customer order → final assembly → customer**
+
+The vertical bar represents the approximate **customer-order decoupling point (CODP)**. Upstream activities are primarily driven by anticipated aggregate demand, while downstream final assembly is triggered by individual customer demand.
+
+::: {.callout-note title="A hybrid archetype with an ATO operating position"}
+The case illustrates why **production archetype** and **operating position** should be analyzed separately.
+
+- **Upstream production archetype:** primarily **batch production** for birria and prepared ingredients.
+- **Downstream production archetype:** **repetitive assembly** for individual tacos.
+- **Operating position:** primarily **Assemble-to-Order (ATO)** at the food truck, because components are prepared before the order but the final taco is completed after the customer order is received.
+- **Inventory position:** the strategically important buffer is prepared-component inventory rather than finished-taco inventory.
+
+The overall operation is therefore better described as a **hybrid batch/repetitive system with ATO final fulfillment** than by assigning the entire organization a single archetype.
+:::
+
+### Scale, capacity, and synchronization
+
+The video reports approximately **8,000 lb of beef processed per week across seven locations**.[^video-source] These figures make the case particularly useful for examining synchronization between centralized or upstream preparation and decentralized customer-facing operations.
+
+If upstream preparation produces too little, a food truck can experience a stockout even when the taco-assembly station has adequate labor capacity. If upstream preparation produces too much, the system may incur excess inventory, freshness losses, storage requirements, or waste. The relevant capacity question therefore extends beyond the speed at which an individual taco can be assembled.
+
+The system must coordinate at least three capacity layers:
+
+1. **Preparation capacity** — the rate at which ingredients and birria can be prepared.
+2. **Distribution/replenishment capacity** — the ability to supply prepared components to the operating locations.
+3. **Point-of-sale assembly capacity** — the rate at which customer orders can be converted into completed tacos.
+
+A bottleneck at any one of these layers can constrain sales even if the other stages have unused capacity.
+
+### Observational analysis
+
+While viewing the video, identify evidence for each of the following:
+
+1. **Batch definition.** What evidence indicates that meat and other ingredients are prepared in quantities serving multiple future customer orders?
+2. **Process boundary.** How would the interpretation change if the system boundary included only the food truck rather than upstream preparation and delivery?
+3. **Prepared-component inventory.** Which items function as buffers between upstream batch processing and final taco assembly?
+4. **Repetitive work.** Which downstream tasks are repeated for individual customer orders?
+5. **Customer-order decoupling point.** At what point does a specific customer order become associated with physical components?
+6. **Capacity.** Which resources could constrain throughput during peak demand: upstream cooking, replenishment, point-of-use storage, assembly labor, cooking/finishing equipment, or order taking?
+7. **Synchronization.** What information must move upstream from the food trucks to preparation operations to avoid shortages and excess production?
+8. **Variability.** How could differences in demand by location or time of day complicate batch-size and replenishment decisions?
+9. **Waste.** Where could waiting, excess inventory, motion, overproduction, transportation, defects, or unused capacity occur?
+10. **Scalability.** Which aspects of the process become more important when supplying seven locations rather than one food truck?
+
+### Teaching takeaway
+
+Birria-Landia demonstrates that a production system is often better understood by **decomposing the value stream into stages** than by applying a single label to an entire business. Upstream work has the characteristics of batch production, while the customer-facing operation repeatedly assembles standardized products from prepared components. Individual customer demand triggers the final transformation into a finished taco, producing an operating position that is most naturally interpreted as **Assemble-to-Order**.
+
+The case also shows the importance of the **system boundary**. Looking only at the food truck may suggest a simple repetitive service operation. Expanding the boundary to include ingredient preparation, meat processing, replenishment, and multiple locations reveals a more complex hybrid production system in which batch size, buffers, capacity, information flow, and synchronization jointly determine performance.

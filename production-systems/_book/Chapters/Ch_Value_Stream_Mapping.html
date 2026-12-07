@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6&nbsp; Value Stream Mapping – Integrated Production Systems</title>
+<title>5&nbsp; Value Stream Mapping – Integrated Production Systems</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -52,8 +52,8 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../summary.html" rel="next">
-<link href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" rel="prev">
+<link href="../Chapters/Ch_Manualk_Assembly_lines.html" rel="next">
+<link href="../Chapters/Ch_OEE.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -305,7 +305,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Value_Stream_Mapping.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Value_Stream_Mapping.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -355,26 +355,26 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manualk_Assembly_lines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Manual Assembly Lines: Analysis, Balancing, and Design</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -399,17 +399,17 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#sec-vsm-scope" id="toc-sec-vsm-scope" class="nav-link active" data-scroll-target="#sec-vsm-scope"><span class="header-section-number">6.1</span> Scope and notation</a></li>
-  <li><a href="#sec-vsm-definition" id="toc-sec-vsm-definition" class="nav-link" data-scroll-target="#sec-vsm-definition"><span class="header-section-number">6.2</span> The value stream and the map</a></li>
-  <li><a href="#sec-vsm-family" id="toc-sec-vsm-family" class="nav-link" data-scroll-target="#sec-vsm-family"><span class="header-section-number">6.3</span> Selecting a product family and map boundary</a></li>
-  <li><a href="#sec-vsm-elements" id="toc-sec-vsm-elements" class="nav-link" data-scroll-target="#sec-vsm-elements"><span class="header-section-number">6.4</span> Elements and visual grammar</a></li>
-  <li><a href="#sec-vsm-data" id="toc-sec-vsm-data" class="nav-link" data-scroll-target="#sec-vsm-data"><span class="header-section-number">6.5</span> Data collection and lean measures</a></li>
-  <li><a href="#sec-vsm-current" id="toc-sec-vsm-current" class="nav-link" data-scroll-target="#sec-vsm-current"><span class="header-section-number">6.6</span> Constructing the current-state map</a></li>
-  <li><a href="#sec-vsm-analysis" id="toc-sec-vsm-analysis" class="nav-link" data-scroll-target="#sec-vsm-analysis"><span class="header-section-number">6.7</span> Analyzing the current state</a></li>
-  <li><a href="#sec-vsm-future" id="toc-sec-vsm-future" class="nav-link" data-scroll-target="#sec-vsm-future"><span class="header-section-number">6.8</span> Designing the future state</a></li>
-  <li><a href="#sec-vsm-implementation" id="toc-sec-vsm-implementation" class="nav-link" data-scroll-target="#sec-vsm-implementation"><span class="header-section-number">6.9</span> Implementation and sustainment</a></li>
-  <li><a href="#sec-vsm-case" id="toc-sec-vsm-case" class="nav-link" data-scroll-target="#sec-vsm-case"><span class="header-section-number">6.10</span> Integrated case: Orion valve family</a></li>
-  <li><a href="#sec-vsm-limitations" id="toc-sec-vsm-limitations" class="nav-link" data-scroll-target="#sec-vsm-limitations"><span class="header-section-number">6.11</span> Limitations and responsible use</a></li>
+  <li><a href="#sec-vsm-scope" id="toc-sec-vsm-scope" class="nav-link active" data-scroll-target="#sec-vsm-scope"><span class="header-section-number">5.1</span> Scope and notation</a></li>
+  <li><a href="#sec-vsm-definition" id="toc-sec-vsm-definition" class="nav-link" data-scroll-target="#sec-vsm-definition"><span class="header-section-number">5.2</span> The value stream and the map</a></li>
+  <li><a href="#sec-vsm-family" id="toc-sec-vsm-family" class="nav-link" data-scroll-target="#sec-vsm-family"><span class="header-section-number">5.3</span> Selecting a product family and map boundary</a></li>
+  <li><a href="#sec-vsm-elements" id="toc-sec-vsm-elements" class="nav-link" data-scroll-target="#sec-vsm-elements"><span class="header-section-number">5.4</span> Elements and visual grammar</a></li>
+  <li><a href="#sec-vsm-data" id="toc-sec-vsm-data" class="nav-link" data-scroll-target="#sec-vsm-data"><span class="header-section-number">5.5</span> Data collection and lean measures</a></li>
+  <li><a href="#sec-vsm-current" id="toc-sec-vsm-current" class="nav-link" data-scroll-target="#sec-vsm-current"><span class="header-section-number">5.6</span> Constructing the current-state map</a></li>
+  <li><a href="#sec-vsm-analysis" id="toc-sec-vsm-analysis" class="nav-link" data-scroll-target="#sec-vsm-analysis"><span class="header-section-number">5.7</span> Analyzing the current state</a></li>
+  <li><a href="#sec-vsm-future" id="toc-sec-vsm-future" class="nav-link" data-scroll-target="#sec-vsm-future"><span class="header-section-number">5.8</span> Designing the future state</a></li>
+  <li><a href="#sec-vsm-implementation" id="toc-sec-vsm-implementation" class="nav-link" data-scroll-target="#sec-vsm-implementation"><span class="header-section-number">5.9</span> Implementation and sustainment</a></li>
+  <li><a href="#sec-vsm-case" id="toc-sec-vsm-case" class="nav-link" data-scroll-target="#sec-vsm-case"><span class="header-section-number">5.10</span> Integrated case: Orion valve family</a></li>
+  <li><a href="#sec-vsm-limitations" id="toc-sec-vsm-limitations" class="nav-link" data-scroll-target="#sec-vsm-limitations"><span class="header-section-number">5.11</span> Limitations and responsible use</a></li>
   <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter summary</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#where-to-learn-more" id="toc-where-to-learn-more" class="nav-link" data-scroll-target="#where-to-learn-more">Where to learn more</a></li>
@@ -422,7 +422,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-vsm" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></h1>
+<h1 class="title"><span id="sec-vsm" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></h1>
 </div>
 
 
@@ -462,8 +462,8 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>Prerequisites:</strong> production-system types and product families; basic capacity analysis; direct time study; the distinctions among value, waste, and necessary non-value-added work; and familiarity with takt time and overall equipment effectiveness.</p>
-<section id="sec-vsm-scope" class="level2" data-number="6.1">
-<h2 data-number="6.1" class="anchored" data-anchor-id="sec-vsm-scope"><span class="header-section-number">6.1</span> Scope and notation</h2>
+<section id="sec-vsm-scope" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-vsm-scope"><span class="header-section-number">5.1</span> Scope and notation</h2>
 <p>This chapter treats VSM as a system-design and implementation method, not as a decorative flowchart. Its primary reference is <em>Learning to See</em>, which describes VSM as material-and-information-flow mapping for one product family, first in the current state and then in a deliberately designed future state <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>. The chapter concentrates on plant-level, door-to-door production flow. The method can be extended to services, healthcare, construction, product development, and supply networks, but the meaning of customer, work item, inventory, and flow must then be adapted to the setting.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -481,7 +481,7 @@ window.Quarto = {
 <div id="tbl-vsm-notation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.1: Notation used in this chapter
+Table&nbsp;5.1: Notation used in this chapter
 </figcaption>
 <div aria-describedby="tbl-vsm-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -584,11 +584,11 @@ Table&nbsp;6.1: Notation used in this chapter
 </figure>
 </div>
 </section>
-<section id="sec-vsm-definition" class="level2" data-number="6.2">
-<h2 data-number="6.2" class="anchored" data-anchor-id="sec-vsm-definition"><span class="header-section-number">6.2</span> The value stream and the map</h2>
+<section id="sec-vsm-definition" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-vsm-definition"><span class="header-section-number">5.2</span> The value stream and the map</h2>
 <p><strong>In plain terms,</strong> a value stream map tells the story of how one family of products moves from customer demand back through the factory to its suppliers. It shows what happens to the product, where it waits, and how each process learns what to make next.</p>
 <div id="def-vsm-value-stream" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.1</strong></span> A <strong>value stream</strong> is the complete set of actions, both value-adding and non-value-adding, required to bring a product or product family through a specified flow. In the production context, the principal flow extends from raw material to delivery to the customer. A <strong>value stream map</strong> is a visual model of the current or intended material and information flows, process data, inventories, and timing relationships within defined boundaries <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 5.1</strong></span> A <strong>value stream</strong> is the complete set of actions, both value-adding and non-value-adding, required to bring a product or product family through a specified flow. In the production context, the principal flow extends from raw material to delivery to the customer. A <strong>value stream map</strong> is a visual model of the current or intended material and information flows, process data, inventories, and timing relationships within defined boundaries <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
 </div>
 <p>The definition contains four important characteristics.</p>
 <ol type="1">
@@ -637,7 +637,7 @@ Table&nbsp;6.1: Notation used in this chapter
 <li>Review actual results and draw the next future state.</li>
 </ol>
 <div id="exm-vsm-local-global" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.1</strong></span> <strong>Worked example - local efficiency versus value-stream performance.</strong> A machining department increases batch size from 100 to 500 units to reduce the percentage of time spent on changeovers. Machine utilization rises, but downstream assembly consumes only 100 units per day.</p>
+<p><span class="theorem-title"><strong>Example 5.1</strong></span> <strong>Worked example - local efficiency versus value-stream performance.</strong> A machining department increases batch size from 100 to 500 units to reduce the percentage of time spent on changeovers. Machine utilization rises, but downstream assembly consumes only 100 units per day.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -670,11 +670,11 @@ Table&nbsp;6.1: Notation used in this chapter
 </div>
 </section>
 </section>
-<section id="sec-vsm-family" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="sec-vsm-family"><span class="header-section-number">6.3</span> Selecting a product family and map boundary</h2>
+<section id="sec-vsm-family" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-vsm-family"><span class="header-section-number">5.3</span> Selecting a product family and map boundary</h2>
 <p><strong>In plain terms,</strong> map one meaningful flow. If everything is included, the map usually explains nothing.</p>
 <div id="def-vsm-family" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.2</strong></span> A <strong>product family</strong> is a group of products that passes through similar downstream processing steps and uses substantially common equipment. A <strong>map boundary</strong> identifies the customer-facing end, the upstream start, and the organizational or geographic span included in the analysis <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 5.2</strong></span> A <strong>product family</strong> is a group of products that passes through similar downstream processing steps and uses substantially common equipment. A <strong>map boundary</strong> identifies the customer-facing end, the upstream start, and the organizational or geographic span included in the analysis <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
 </div>
 <p>Product families should be identified from the customer end. A product-process matrix is useful when the mix is complicated: products form the rows, major downstream steps form the columns, and marks identify shared routes. Natural clusters suggest candidate families. Volume, revenue, service risk, chronic delay, or strategic importance can then be used to choose which family to map first.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -715,7 +715,7 @@ Table&nbsp;6.1: Notation used in this chapter
 <li>State what is excluded, such as minor purchased components, product development, or distribution beyond the immediate customer.</li>
 </ol>
 <div id="exm-vsm-family" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.2</strong></span> <strong>Worked example - choosing a valve family.</strong> A facility produces 18 valve variants. Twelve variants share cutting, machining, washing, subassembly, and final assembly; six require a separate coating and test route. The 12 common-route variants represent 72% of demand.</p>
+<p><span class="theorem-title"><strong>Example 5.2</strong></span> <strong>Worked example - choosing a valve family.</strong> A facility produces 18 valve variants. Twelve variants share cutting, machining, washing, subassembly, and final assembly; six require a separate coating and test route. The 12 common-route variants represent 72% of demand.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
@@ -748,37 +748,37 @@ Table&nbsp;6.1: Notation used in this chapter
 </div>
 </section>
 </section>
-<section id="sec-vsm-elements" class="level2" data-number="6.4">
-<h2 data-number="6.4" class="anchored" data-anchor-id="sec-vsm-elements"><span class="header-section-number">6.4</span> Elements and visual grammar</h2>
+<section id="sec-vsm-elements" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-vsm-elements"><span class="header-section-number">5.4</span> Elements and visual grammar</h2>
 <p><strong>In plain terms,</strong> every mark on the page should answer a question about work, movement, control, waiting, or improvement.</p>
 <div id="def-vsm-elements" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.3</strong></span> The <strong>visual grammar of VSM</strong> consists of standardized or locally agreed symbols arranged in layers: external entities and information flow near the top; material flow and process data through the middle; and the time ladder and summary metrics at the bottom. Symbols are a language rather than an end in themselves <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 5.3</strong></span> The <strong>visual grammar of VSM</strong> consists of standardized or locally agreed symbols arranged in layers: external entities and information flow near the top; material flow and process data through the middle; and the time ladder and summary metrics at the bottom. Symbols are a language rather than an end in themselves <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
 </div>
 <div id="fig-vsm-anatomy" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vsm-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Images/VSM_Anatomy.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;6.1: The main layers of a value stream map."><img src="../Images/VSM_Anatomy.png" class="img-fluid figure-img" alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder."></a>
+<a href="../Images/VSM_Anatomy.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;5.1: The main layers of a value stream map."><img src="../Images/VSM_Anatomy.png" class="img-fluid figure-img" alt="A layered value stream map with supplier, production control, customer, two processes, an inventory point, a supermarket, a highlighted pacemaker, information arrows, material arrows, data boxes, and a time ladder."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-anatomy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.1: The main layers of a value stream map.
+Figure&nbsp;5.1: The main layers of a value stream map.
 </figcaption>
 </figure>
 </div>
-<p>The principal symbol families are summarized in <a href="#fig-vsm-symbols" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> and <a href="#tbl-vsm-elements" class="quarto-xref">Table&nbsp;<span>6.2</span></a>. Exact artwork may vary, but a team should use symbols consistently and provide a legend for any local additions.</p>
+<p>The principal symbol families are summarized in <a href="#fig-vsm-symbols" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> and <a href="#tbl-vsm-elements" class="quarto-xref">Table&nbsp;<span>5.2</span></a>. Exact artwork may vary, but a team should use symbols consistently and provide a legend for any local additions.</p>
 <div id="fig-vsm-symbols" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vsm-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Images/VSM_Symbols_Overview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;6.2: Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement."><img src="../Images/VSM_Symbols_Overview.png" class="img-fluid figure-img" alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder."></a>
+<a href="../Images/VSM_Symbols_Overview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;5.2: Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement."><img src="../Images/VSM_Symbols_Overview.png" class="img-fluid figure-img" alt="Five labeled cards showing a process box, inventory and material arrow, production-control box and schedule arrow, supermarket and kanban, and kaizen burst with time ladder."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-symbols-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.2: Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement.
+Figure&nbsp;5.2: Five groups of value stream mapping symbols: process and external entities, material flow, information flow, pull control, and analysis and improvement.
 </figcaption>
 </figure>
 </div>
 <div id="tbl-vsm-elements" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.2: Main elements of a value stream map
+Table&nbsp;5.2: Main elements of a value stream map
 </figcaption>
 <div aria-describedby="tbl-vsm-elements-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -799,73 +799,73 @@ Table&nbsp;6.2: Main elements of a value stream map
 <tbody>
 <tr class="odd">
 <td><strong>Customer and supplier</strong></td>
-<td style="text-align: center;"><a href="../Images/vsm-icon-customer-supplier.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-customer-supplier.png" class="img-fluid figure-img" style="width:0.46in"></a></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-customer-supplier.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/vsm-icon-customer-supplier.png" class="img-fluid figure-img" style="width:0.46in"></a></td>
 <td>External demand and supply boundaries</td>
 <td>Demand, mix, pack size, shipment frequency</td>
 </tr>
 <tr class="even">
 <td><strong>Process box</strong></td>
-<td style="text-align: center;"><a href="../Images/process_box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/process_box.png" class="img-fluid figure-img" style="width:1in"></a></td>
+<td style="text-align: center;"><a href="../Images/process_box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/process_box.png" class="img-fluid figure-img" style="width:1in"></a></td>
 <td>One area in which material flows</td>
 <td>Process name and staffing</td>
 </tr>
 <tr class="odd">
 <td><strong>Data box</strong></td>
-<td style="text-align: center;"><a href="../Images/Data_box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/Data_box.png" class="img-fluid figure-img" style="width:1in"></a></td>
+<td style="text-align: center;"><a href="../Images/Data_box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/Data_box.png" class="img-fluid figure-img" style="width:1in"></a></td>
 <td>Measured operating condition</td>
 <td>Cycle time, changeover, uptime, yield, batch, operators</td>
 </tr>
 <tr class="even">
 <td><strong>Inventory triangle</strong></td>
-<td style="text-align: center;"><a href="../Images/Inventory.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/Inventory.png" class="img-fluid figure-img" style="width:0.8in"></a></td>
+<td style="text-align: center;"><a href="../Images/Inventory.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/Inventory.png" class="img-fluid figure-img" style="width:0.8in"></a></td>
 <td>Work waiting between processes</td>
 <td>Pieces, containers, hours, or days of demand</td>
 </tr>
 <tr class="odd">
 <td><strong>Material arrow</strong></td>
-<td style="text-align: center;"><a href="../Images/Push_arrow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/Push_arrow.png" class="img-fluid figure-img" style="width:0.65in"></a></td>
+<td style="text-align: center;"><a href="../Images/Push_arrow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/Push_arrow.png" class="img-fluid figure-img" style="width:0.65in"></a></td>
 <td>Physical movement</td>
 <td>Route, lot size, frequency, push or withdrawal</td>
 </tr>
 <tr class="even">
 <td><strong>Production control</strong></td>
-<td style="text-align: center;"><a href="../Images/vsm-icon-schedule.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-schedule.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-schedule.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/vsm-icon-schedule.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
 <td>Function that receives demand and directs work</td>
 <td>Planning horizon, release frequency, system used</td>
 </tr>
 <tr class="odd">
 <td><strong>Information arrow</strong></td>
-<td style="text-align: center;"><a href="../Images/vsm-icon-information-flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-information-flow.png" class="img-fluid figure-img" style="width:0.9in"></a></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-information-flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/vsm-icon-information-flow.png" class="img-fluid figure-img" style="width:0.9in"></a></td>
 <td>Manual or electronic instruction</td>
 <td>Forecast, order, schedule, kanban, frequency</td>
 </tr>
 <tr class="even">
 <td><strong>Supermarket</strong></td>
-<td style="text-align: center;"><a href="../Images/vsm-icon-supermarket.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-supermarket.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-supermarket.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/vsm-icon-supermarket.png" class="img-fluid figure-img" style="width:0.42in"></a></td>
 <td>Controlled inventory replenished by consumption</td>
 <td>Maximum quantity, container size, replenishment rule</td>
 </tr>
 <tr class="odd">
 <td><strong>FIFO lane</strong></td>
-<td style="text-align: center;"><a href="../Images/vsm-icon-fifo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-fifo.png" class="img-fluid figure-img" style="width:0.78in"></a></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-fifo.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/vsm-icon-fifo.png" class="img-fluid figure-img" style="width:0.78in"></a></td>
 <td>Sequence-preserving, WIP-limited connection</td>
 <td>Maximum pieces or containers</td>
 </tr>
 <tr class="even">
 <td><strong>Heijunka box</strong></td>
-<td style="text-align: center;"><a href="../Images/vsm-icon-heijunka-box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-heijunka-box.png" class="img-fluid figure-img" style="width:0.55in"></a></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-heijunka-box.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/vsm-icon-heijunka-box.png" class="img-fluid figure-img" style="width:0.55in"></a></td>
 <td>Leveled mix and volume by pitch</td>
 <td>Product rows and time columns</td>
 </tr>
 <tr class="odd">
 <td><strong>Kaizen burst</strong></td>
-<td style="text-align: center;"><a href="../Images/vsm-icon-kaizen-focus.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/vsm-icon-kaizen-focus.png" class="img-fluid figure-img" style="width:0.62in"></a></td>
+<td style="text-align: center;"><a href="../Images/vsm-icon-kaizen-focus.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/vsm-icon-kaizen-focus.png" class="img-fluid figure-img" style="width:0.62in"></a></td>
 <td>Improvement required to realize the design</td>
 <td>Owner, target, due date</td>
 </tr>
 <tr class="even">
 <td><strong>Timeline</strong></td>
-<td style="text-align: center;"><a href="../Images/timeline.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Table&nbsp;6.2: Main elements of a value stream map"><img src="../Images/timeline.png" class="img-fluid figure-img" style="width:2in"></a></td>
+<td style="text-align: center;"><a href="../Images/timeline.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Table&nbsp;5.2: Main elements of a value stream map"><img src="../Images/timeline.png" class="img-fluid figure-img" style="width:2in"></a></td>
 <td>Waiting and processing components of lead time</td>
 <td>Total lead time, value-added time, PCE</td>
 </tr>
@@ -901,7 +901,7 @@ Table&nbsp;6.2: Main elements of a value stream map
 </div>
 </div>
 <div id="exm-vsm-process-box" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.3</strong></span> <strong>Worked example - deciding how many process boxes to draw.</strong> A machining line contains drilling, tapping, and deburring stations connected by an automatic transfer system with no deliberate buffer. The next inspection area is across the aisle and receives baskets in batches.</p>
+<p><span class="theorem-title"><strong>Example 5.3</strong></span> <strong>Worked example - deciding how many process boxes to draw.</strong> A machining line contains drilling, tapping, and deburring stations connected by an automatic transfer system with no deliberate buffer. The next inspection area is across the aisle and receives baskets in batches.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
@@ -920,11 +920,11 @@ Table&nbsp;6.2: Main elements of a value stream map
 </div>
 </div>
 </section>
-<section id="sec-vsm-data" class="level2" data-number="6.5">
-<h2 data-number="6.5" class="anchored" data-anchor-id="sec-vsm-data"><span class="header-section-number">6.5</span> Data collection and lean measures</h2>
+<section id="sec-vsm-data" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-vsm-data"><span class="header-section-number">5.5</span> Data collection and lean measures</h2>
 <p><strong>In plain terms,</strong> the map should show how the system actually behaves, not how the routing file says it ought to behave.</p>
 <div id="def-vsm-current-data" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.4</strong></span> <strong>Current-state data</strong> are measurements, counts, and verified operating rules collected at the place where work occurs. They describe customer requirements, process performance, inventory, material movement, information release, and working calendars at a consistent point in time.</p>
+<p><span class="theorem-title"><strong>Definition 5.4</strong></span> <strong>Current-state data</strong> are measurements, counts, and verified operating rules collected at the place where work occurs. They describe customer requirements, process performance, inventory, material movement, information release, and working calendars at a consistent point in time.</p>
 </div>
 <p>A practical data box may include the following:</p>
 <ul>
@@ -945,30 +945,30 @@ Table&nbsp;6.2: Main elements of a value stream map
 <p>Takt time is calculated over one consistent period:</p>
 <p><span id="eq-vsm-takt"><span class="math display">\[
 T_t = \frac{T_a}{D}.
-\tag{6.1}\]</span></span></p>
+\tag{5.1}\]</span></span></p>
 <p>Takt is not an observed process time. It is the maximum average time per unit allowed by customer demand. A process whose effective cycle exceeds takt lacks demonstrated capacity under the stated conditions.</p>
 <p>Inventory can be converted to days of demand:</p>
 <p><span id="eq-vsm-inventory-days"><span class="math display">\[
 d_j = \frac{I_j}{D_{day}}.
-\tag{6.2}\]</span></span></p>
+\tag{5.2}\]</span></span></p>
 <p>A simple production lead-time estimate sums inventory coverage and other known waiting or transportation intervals:</p>
 <p><span id="eq-vsm-lead-time"><span class="math display">\[
 T_L \approx \sum_j d_j + \sum_k t_{wait,k}.
-\tag{6.3}\]</span></span></p>
+\tag{5.3}\]</span></span></p>
 <p>When all terms are converted to common time units, process-cycle efficiency is</p>
 <p><span id="eq-vsm-pce"><span class="math display">\[
 \mathrm{PCE} = \frac{T_{VA}}{T_L}\times 100\%.
-\tag{6.4}\]</span></span></p>
+\tag{5.4}\]</span></span></p>
 <p>Pitch links takt to a practical release or transfer quantity:</p>
 <p><span id="eq-vsm-pitch"><span class="math display">\[
 P = T_t q_p.
-\tag{6.5}\]</span></span></p>
+\tag{5.5}\]</span></span></p>
 <p>An initial number of kanban containers can be estimated as</p>
 <p><span id="eq-vsm-kanban"><span class="math display">\[
 N_k = \left\lceil
 \frac{D L_r (1+s)}{C}
 \right\rceil,
-\tag{6.6}\]</span></span></p>
+\tag{5.6}\]</span></span></p>
 <p>where <span class="math inline">\(C\)</span> is the number of units per container. The formula is a starting point, not a substitute for reducing replenishment time and variability.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -997,7 +997,7 @@ N_k = \left\lceil
 </div>
 </div>
 <div id="exm-vsm-metrics" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.4</strong></span> <strong>Worked example - demand, takt, pitch, and kanban.</strong> A valve family has net available time of 420 minutes per day and demand of 240 units per day. The shipping container holds 20 units. An upstream supermarket has a 0.5-day replenishment lead time and a 15% safety allowance.</p>
+<p><span class="theorem-title"><strong>Example 5.4</strong></span> <strong>Worked example - demand, takt, pitch, and kanban.</strong> A valve family has net available time of 420 minutes per day and demand of 240 units per day. The shipping container holds 20 units. An upstream supermarket has a 0.5-day replenishment lead time and a 15% safety allowance.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
@@ -1039,7 +1039,7 @@ N_k=\left\lceil\frac{240(0.5)(1.15)}{20}\right\rceil
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Use net available time, not calendar time, in <a href="#eq-vsm-takt" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>.</li>
+<li>Use net available time, not calendar time, in <a href="#eq-vsm-takt" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>.</li>
 <li>Do not subtract unplanned downtime from takt; expose reliability as a process problem.</li>
 <li>Convert every inventory to the demand rate of the same family.</li>
 <li>Separate value-added transformation time from inspection, movement, waiting, and rework.</li>
@@ -1049,11 +1049,11 @@ N_k=\left\lceil\frac{240(0.5)(1.15)}{20}\right\rceil
 </div>
 </section>
 </section>
-<section id="sec-vsm-current" class="level2" data-number="6.6">
-<h2 data-number="6.6" class="anchored" data-anchor-id="sec-vsm-current"><span class="header-section-number">6.6</span> Constructing the current-state map</h2>
+<section id="sec-vsm-current" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-vsm-current"><span class="header-section-number">5.6</span> Constructing the current-state map</h2>
 <p><strong>In plain terms,</strong> the current-state map is a verified snapshot of how orders, schedules, material, and work actually move today.</p>
 <div id="def-vsm-current-map" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.5</strong></span> A <strong>current-state map</strong> is an evidence-based representation of the existing value stream, drawn at a declared time and level of detail. It includes customer and supplier requirements, process sequence, material movement, inventories, production information, process data, and a timing summary.</p>
+<p><span class="theorem-title"><strong>Definition 5.5</strong></span> A <strong>current-state map</strong> is an evidence-based representation of the existing value stream, drawn at a declared time and level of detail. It includes customer and supplier requirements, process sequence, material movement, inventories, production information, process data, and a timing summary.</p>
 </div>
 <section id="how-to-construct-it" class="level3 unnumbered unlisted">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-construct-it">How to construct it?</h3>
@@ -1073,14 +1073,14 @@ N_k=\left\lceil\frac{240(0.5)(1.15)}{20}\right\rceil
 <div id="fig-vsm-current-valve" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vsm-current-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Images/currentVSM.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;6.3: Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow."><img src="../Images/currentVSM.png" class="img-fluid figure-img" alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time."></a>
+<a href="../Images/currentVSM.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;5.3: Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow."><img src="../Images/currentVSM.png" class="img-fluid figure-img" alt="Current-state map for a five-process valve family. Production control sends weekly schedules to all processes. Inventory triangles between processes total 13.5 days of lead time, while process data boxes total 336 seconds of value-added time."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-current-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.3: Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow.
+Figure&nbsp;5.3: Current-state map for the author-developed Orion valve example. Each process receives a weekly schedule, and large queues interrupt the material flow.
 </figcaption>
 </figure>
 </div>
-<p>The map in <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> is intentionally simplified. A real map would carry a revision date, data source notes, product mix, shift pattern, quality data, and any informal scheduling loops discovered at the gemba.</p>
+<p>The map in <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> is intentionally simplified. A real map would carry a revision date, data source notes, product mix, shift pattern, quality data, and any informal scheduling loops discovered at the gemba.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1108,7 +1108,7 @@ Figure&nbsp;6.3: Current-state map for the author-developed Orion valve example.
 </div>
 </div>
 <div id="exm-vsm-current-analysis" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.5</strong></span> <strong>Worked example - calculating the current-state timeline.</strong> In <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>, daily demand is 240 units. Inventories expressed as days of demand are 4, 2, 3, 1, 1.5, and 2 days. Observed value-added process times are 48, 72, 36, 84, and 96 seconds.</p>
+<p><span class="theorem-title"><strong>Example 5.5</strong></span> <strong>Worked example - calculating the current-state timeline.</strong> In <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>, daily demand is 240 units. Inventories expressed as days of demand are 4, 2, 3, 1, 1.5, and 2 days. Observed value-added process times are 48, 72, 36, 84, and 96 seconds.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
@@ -1138,11 +1138,11 @@ T_{VA}=48+72+36+84+96=336\ \text{s}=5.6\ \text{min}.
 </div>
 </section>
 </section>
-<section id="sec-vsm-analysis" class="level2" data-number="6.7">
-<h2 data-number="6.7" class="anchored" data-anchor-id="sec-vsm-analysis"><span class="header-section-number">6.7</span> Analyzing the current state</h2>
+<section id="sec-vsm-analysis" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-vsm-analysis"><span class="header-section-number">5.7</span> Analyzing the current state</h2>
 <p><strong>In plain terms,</strong> analysis asks why flow stops and why production occurs before the next customer needs it.</p>
 <div id="def-vsm-analysis" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.6</strong></span> <strong>Value-stream analysis</strong> is the systematic interpretation of map data to identify sources of overproduction, interruption, delay, variability, quality loss, and excess control complexity. The purpose is to reveal design causes and constraints, not merely to label visible waste.</p>
+<p><span class="theorem-title"><strong>Definition 5.6</strong></span> <strong>Value-stream analysis</strong> is the systematic interpretation of map data to identify sources of overproduction, interruption, delay, variability, quality loss, and excess control complexity. The purpose is to reveal design causes and constraints, not merely to label visible waste.</p>
 </div>
 <p>Use the following sequence.</p>
 <ol type="1">
@@ -1158,14 +1158,14 @@ T_{VA}=48+72+36+84+96=336\ \text{s}=5.6\ \text{min}.
 <div id="fig-vsm-analysis-valve" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vsm-analysis-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Images/vsm_analysis.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;6.4: Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example."><img src="../Images/vsm_analysis.png" class="img-fluid figure-img" alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent."></a>
+<a href="../Images/vsm_analysis.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;5.4: Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example."><img src="../Images/vsm_analysis.png" class="img-fluid figure-img" alt="Three charts. All five cycle times are below a 105-second takt line; lead time falls from 13.5 to 4.17 days; process-cycle efficiency rises from 0.10 to 0.32 percent."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-analysis-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.4: Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example.
+Figure&nbsp;5.4: Cycle-time, lead-time, and process-cycle-efficiency analysis for the Orion valve example.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-vsm-analysis-valve" class="quarto-xref">Figure&nbsp;<span>6.4</span></a> shows why a capacity chart alone is insufficient. Every observed cycle time is below takt, yet the current state still has 13.5 days of lead time. The problem is the architecture of disconnected queues and schedules, not simply individual station speed.</p>
+<p><a href="#fig-vsm-analysis-valve" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> shows why a capacity chart alone is insufficient. Every observed cycle time is below takt, yet the current state still has 13.5 days of lead time. The problem is the architecture of disconnected queues and schedules, not simply individual station speed.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1193,7 +1193,7 @@ Figure&nbsp;6.4: Cycle-time, lead-time, and process-cycle-efficiency analysis fo
 </div>
 </div>
 <div id="exm-vsm-diagnosis" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.6</strong></span> <strong>Worked example - apparent bottleneck.</strong> A final assembly station has a 96-second cycle against a 105-second takt and 97% uptime. A three-day queue sits before a machining station with a 72-second observed cycle and 90% uptime.</p>
+<p><span class="theorem-title"><strong>Example 5.6</strong></span> <strong>Worked example - apparent bottleneck.</strong> A final assembly station has a 96-second cycle against a 105-second takt and 97% uptime. A three-day queue sits before a machining station with a 72-second observed cycle and 90% uptime.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
@@ -1212,11 +1212,11 @@ Figure&nbsp;6.4: Cycle-time, lead-time, and process-cycle-efficiency analysis fo
 </div>
 </div>
 </section>
-<section id="sec-vsm-future" class="level2" data-number="6.8">
-<h2 data-number="6.8" class="anchored" data-anchor-id="sec-vsm-future"><span class="header-section-number">6.8</span> Designing the future state</h2>
+<section id="sec-vsm-future" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-vsm-future"><span class="header-section-number">5.8</span> Designing the future state</h2>
 <p><strong>In plain terms,</strong> the future state connects processes so each one makes what its next customer needs, at the rate the final customer needs it.</p>
 <div id="def-vsm-future-map" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.7</strong></span> A <strong>future-state map</strong> is a feasible target operating design intended for implementation within a defined horizon. It specifies how customer demand will set the production rhythm, where work will flow continuously, where pull or FIFO control is required, which process will be scheduled, how mix and volume will be leveled, and which improvements are prerequisites <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 5.7</strong></span> A <strong>future-state map</strong> is a feasible target operating design intended for implementation within a defined horizon. It specifies how customer demand will set the production rhythm, where work will flow continuously, where pull or FIFO control is required, which process will be scheduled, how mix and volume will be leveled, and which improvements are prerequisites <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
 </div>
 <p><em>Learning to See</em> organizes future-state design around eight questions. The wording below preserves their logic while adapting it for engineering use <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
 <ol type="1">
@@ -1239,10 +1239,10 @@ Figure&nbsp;6.4: Cycle-time, lead-time, and process-cycle-efficiency analysis fo
 <div id="fig-vsm-future-valve" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vsm-future-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Images/FutureVSM.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;6.5: Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker."><img src="../Images/FutureVSM.png" class="img-fluid figure-img" alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days."></a>
+<a href="../Images/FutureVSM.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;5.5: Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker."><img src="../Images/FutureVSM.png" class="img-fluid figure-img" alt="Future-state valve map with daily supplier replenishment, cut and machine processes, a one-day supermarket, a highlighted three-operation flow cell as pacemaker, a finished-goods supermarket, kanban information, kaizen bursts, and a target lead time of 4.17 days."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vsm-future-valve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.5: Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker.
+Figure&nbsp;5.5: Future-state design for the Orion valve example. The final three operations form a flow cell, machining replenishes a one-day supermarket, and production control schedules only the pacemaker.
 </figcaption>
 </figure>
 </div>
@@ -1273,7 +1273,7 @@ Figure&nbsp;6.5: Future-state design for the Orion valve example. The final thre
 </div>
 </div>
 <div id="exm-vsm-future" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.7</strong></span> <strong>Worked example - future-state effect.</strong> The Orion team retains two days of raw material, creates a one-day machined-parts supermarket, limits a FIFO lane to 40 pieces, and retains two days of finished goods. Demand is 240 units per day.</p>
+<p><span class="theorem-title"><strong>Example 5.7</strong></span> <strong>Worked example - future-state effect.</strong> The Orion team retains two days of raw material, creates a one-day machined-parts supermarket, limits a FIFO lane to 40 pieces, and retains two days of finished goods. Demand is 240 units per day.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Solution">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
@@ -1320,11 +1320,11 @@ T_L=2+1+0.167+2=5.167\ \text{days}.
 </div>
 </section>
 </section>
-<section id="sec-vsm-implementation" class="level2" data-number="6.9">
-<h2 data-number="6.9" class="anchored" data-anchor-id="sec-vsm-implementation"><span class="header-section-number">6.9</span> Implementation and sustainment</h2>
+<section id="sec-vsm-implementation" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-vsm-implementation"><span class="header-section-number">5.9</span> Implementation and sustainment</h2>
 <p><strong>In plain terms,</strong> a future-state map has no value until people change the way the value stream operates.</p>
 <div id="def-vsm-plan" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6.8</strong></span> A <strong>value stream implementation plan</strong> is a time-phased set of actions, measurable target conditions, owners, resources, and review points that connects the current state to the future state. Actions are preferably organized by value-stream loops rather than by functional departments.</p>
+<p><span class="theorem-title"><strong>Definition 5.8</strong></span> A <strong>value stream implementation plan</strong> is a time-phased set of actions, measurable target conditions, owners, resources, and review points that connects the current state to the future state. Actions are preferably organized by value-stream loops rather than by functional departments.</p>
 </div>
 <p>The downstream <strong>pacemaker loop</strong> connects the customer, production control, pacemaker, finished goods, and shipping. Each supermarket upstream usually defines another loop. <em>Learning to See</em> recommends breaking implementation into such loops, often beginning downstream so the pacemaker becomes a stable internal customer for upstream improvement <span class="citation" data-cites="rother1999learning">(<a href="../references.html#ref-rother1999learning" role="doc-biblioref">Rother and Shook 1999</a>)</span>.</p>
 <section id="how-to-implement-the-future-state" class="level3 unnumbered unlisted">
@@ -1341,7 +1341,7 @@ T_L=2+1+0.167+2=5.167\ \text{days}.
 <div id="tbl-vsm-plan" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.3: Example implementation targets by value-stream loop
+Table&nbsp;5.3: Example implementation targets by value-stream loop
 </figcaption>
 <div aria-describedby="tbl-vsm-plan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1440,7 +1440,7 @@ Table&nbsp;6.3: Example implementation targets by value-stream loop
 </div>
 </div>
 <div id="exm-vsm-evidence" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6.8</strong></span> <strong>Worked example - interpreting published evidence.</strong> A footwear case reported a 56.3% cycle-time reduction and a 69.7% lead-time reduction after current-state study, time and motion analysis, improvement design, and future-state mapping <span class="citation" data-cites="reda2022application">(<a href="../references.html#ref-reda2022application" role="doc-biblioref">Reda and Dvivedi 2022</a>)</span>. An electronics case reported WIP reduction of 88.8% and production lead-time reduction from 28.26 to 3.21 days after a staged VSM and lean implementation <span class="citation" data-cites="alrifai2024mapping">(<a href="../references.html#ref-alrifai2024mapping" role="doc-biblioref">Al-Rifai 2024</a>)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5.8</strong></span> <strong>Worked example - interpreting published evidence.</strong> A footwear case reported a 56.3% cycle-time reduction and a 69.7% lead-time reduction after current-state study, time and motion analysis, improvement design, and future-state mapping <span class="citation" data-cites="reda2022application">(<a href="../references.html#ref-reda2022application" role="doc-biblioref">Reda and Dvivedi 2022</a>)</span>. An electronics case reported WIP reduction of 88.8% and production lead-time reduction from 28.26 to 3.21 days after a staged VSM and lean implementation <span class="citation" data-cites="alrifai2024mapping">(<a href="../references.html#ref-alrifai2024mapping" role="doc-biblioref">Al-Rifai 2024</a>)</span>.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Interpretation">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
@@ -1460,13 +1460,13 @@ Table&nbsp;6.3: Example implementation targets by value-stream loop
 </div>
 </section>
 </section>
-<section id="sec-vsm-case" class="level2" data-number="6.10">
-<h2 data-number="6.10" class="anchored" data-anchor-id="sec-vsm-case"><span class="header-section-number">6.10</span> Integrated case: Orion valve family</h2>
+<section id="sec-vsm-case" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-vsm-case"><span class="header-section-number">5.10</span> Integrated case: Orion valve family</h2>
 <p>Orion produces a family of 12 valve variants through cutting, machining, washing, subassembly, and final assembly. Customer demand is 240 valves per day. The plant operates one 480-minute shift with 60 minutes of planned breaks, meetings, and cleanup, leaving 420 minutes of net available time. The customer receives one daily shipment in containers of 20 valves.</p>
 <div id="tbl-vsm-case-process" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vsm-case-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;6.4: Current process data for the Orion case
+Table&nbsp;5.4: Current process data for the Orion case
 </figcaption>
 <div aria-describedby="tbl-vsm-case-process-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1537,11 +1537,11 @@ Table&nbsp;6.4: Current process data for the Orion case
 <p>Current inventories are 960 units of raw material, 480 after cutting, 720 after machining, 240 after washing, 360 after subassembly, and 480 finished units. Production control sends a weekly schedule to every process and revises priorities when shortages appear.</p>
 <section id="step-1---establish-the-demand-rhythm" class="level3 unnumbered unlisted">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="step-1---establish-the-demand-rhythm">Step 1 - establish the demand rhythm</h3>
-<p>From <a href="#eq-vsm-takt" class="quarto-xref">Equation&nbsp;<span>6.1</span></a>, takt is 105 seconds per valve. Every observed nominal cycle is below takt, but machining and final assembly have limited margin when uptime, changeovers, and product mix are considered. The finding is not “capacity is adequate”; it is “nominal observed cycles do not by themselves explain the 13.5-day lead time.”</p>
+<p>From <a href="#eq-vsm-takt" class="quarto-xref">Equation&nbsp;<span>5.1</span></a>, takt is 105 seconds per valve. Every observed nominal cycle is below takt, but machining and final assembly have limited margin when uptime, changeovers, and product mix are considered. The finding is not “capacity is adequate”; it is “nominal observed cycles do not by themselves explain the 13.5-day lead time.”</p>
 </section>
 <section id="step-2---read-the-current-state" class="level3 unnumbered unlisted">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="step-2---read-the-current-state">Step 2 - read the current state</h3>
-<p>The current-state map in <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> shows three systemic problems.</p>
+<p>The current-state map in <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> shows three systemic problems.</p>
 <ol type="1">
 <li><strong>Multiple schedules:</strong> every process attempts to satisfy an independent weekly instruction.</li>
 <li><strong>Disconnected flow:</strong> inventory separates all five operations.</li>
@@ -1605,12 +1605,12 @@ Table&nbsp;6.4: Current process data for the Orion case
 </div>
 </section>
 </section>
-<section id="sec-vsm-limitations" class="level2" data-number="6.11">
-<h2 data-number="6.11" class="anchored" data-anchor-id="sec-vsm-limitations"><span class="header-section-number">6.11</span> Limitations and responsible use</h2>
+<section id="sec-vsm-limitations" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="sec-vsm-limitations"><span class="header-section-number">5.11</span> Limitations and responsible use</h2>
 <p><strong>VSM is powerful because it simplifies. That strength is also a limitation.</strong> A value stream map deliberately compresses a complex production system into a small set of processes, inventories, information flows, and performance measures. This abstraction allows a team to step back from individual operations and see the system as a whole. Excess inventory, long waiting times, disconnected schedules, inappropriate batch sizes, and poorly coordinated flows can become visible in a way that they may not be when each department is examined separately.</p>
 <p>The map, however, is <strong>not the production system itself</strong>. It is a model of selected aspects of that system. Every decision about what to aggregate into a process box, what data to display, where to establish the value-stream boundary, and which product family to map determines what the map reveals and what it conceals. Consequently, a VSM should be treated as a tool for developing and testing an understanding of a production system, not as a complete representation of reality.</p>
-<section id="variability-and-dynamic-behavior" class="level3" data-number="6.11.1">
-<h3 data-number="6.11.1" class="anchored" data-anchor-id="variability-and-dynamic-behavior"><span class="header-section-number">6.11.1</span> Variability and dynamic behavior</h3>
+<section id="variability-and-dynamic-behavior" class="level3" data-number="5.11.1">
+<h3 data-number="5.11.1" class="anchored" data-anchor-id="variability-and-dynamic-behavior"><span class="header-section-number">5.11.1</span> Variability and dynamic behavior</h3>
 <p>A conventional VSM is essentially a <strong>static representation of a dynamic system</strong>. Cycle times, inventories, and lead times are commonly represented by single values, yet actual operations experience variation in processing times, arrivals, changeovers, equipment failures, quality losses, absenteeism, and product mix.</p>
 <p>For example, suppose two consecutive processes have average cycle times below takt time. From the VSM, both appear to have sufficient capacity. Nevertheless, high variability in the upstream process can periodically starve the downstream process and, at other times, create a queue between them. The average cycle times alone may reveal neither behavior.</p>
 <p>This limitation becomes important when variability, sequence dependence, resource contention, or transient congestion determines system performance. In these situations, VSM can identify <strong>where a problem deserves investigation</strong>, but statistical analysis, queueing analysis, time-series observations, or discrete-event simulation may be required to understand why the observed behavior occurs.</p>
@@ -1628,14 +1628,14 @@ Table&nbsp;6.4: Current process data for the Orion case
 </div>
 </div>
 </section>
-<section id="product-families-and-complex-routings" class="level3" data-number="6.11.2">
-<h3 data-number="6.11.2" class="anchored" data-anchor-id="product-families-and-complex-routings"><span class="header-section-number">6.11.2</span> Product families and complex routings</h3>
+<section id="product-families-and-complex-routings" class="level3" data-number="5.11.2">
+<h3 data-number="5.11.2" class="anchored" data-anchor-id="product-families-and-complex-routings"><span class="header-section-number">5.11.2</span> Product families and complex routings</h3>
 <p>Traditional VSM works especially well when products can be organized into reasonably stable <strong>product families</strong> that follow similar processing sequences. The representation becomes more difficult when flows contain extensive rework loops, re-entrant operations, alternative routings, shared resources, highly variable bills of material, or engineer-to-order activities.</p>
 <p>Consider a high-mix job shop in which different orders visit milling, turning, grinding, inspection, heat treatment, and assembly in different sequences. A single linear value stream may create the impression that the system has a dominant routing when no such routing actually exists. Forcing this environment into a simple sequence can therefore remove precisely the routing and resource-sharing complexity that explains its congestion.</p>
 <p>The problem does not necessarily mean that the value-stream perspective should be abandoned. Instead, the representation can be complemented by multiple family-specific maps, product-process or route matrices, from-to charts, spaghetti diagrams, production-flow analysis, queueing models, or simulation, depending on the decision being investigated.</p>
 </section>
-<section id="aggregation-can-conceal-local-problems" class="level3" data-number="6.11.3">
-<h3 data-number="6.11.3" class="anchored" data-anchor-id="aggregation-can-conceal-local-problems"><span class="header-section-number">6.11.3</span> Aggregation can conceal local problems</h3>
+<section id="aggregation-can-conceal-local-problems" class="level3" data-number="5.11.3">
+<h3 data-number="5.11.3" class="anchored" data-anchor-id="aggregation-can-conceal-local-problems"><span class="header-section-number">5.11.3</span> Aggregation can conceal local problems</h3>
 <p>A process box is intentionally an <strong>aggregation</strong>. An assembly operation represented by one box may contain several operators, workstations, inspections, material movements, ergonomic demands, and opportunities for defects.</p>
 <p>Consequently, a process box with an acceptable average cycle time may still contain:</p>
 <ul>
@@ -1649,8 +1649,8 @@ Table&nbsp;6.4: Current process data for the Orion case
 </ul>
 <p>The correct response is not to make every VSM increasingly detailed. Doing so eventually defeats the purpose of value stream mapping. Instead, the VSM should identify <strong>where deeper analysis is warranted</strong>. More specialized methods can then be applied at the process level, such as time and motion study, standardized-work analysis, ergonomic assessment, quality analysis, or detailed process mapping.</p>
 </section>
-<section id="improvement-can-shift-rather-than-eliminate-waste" class="level3" data-number="6.11.4">
-<h3 data-number="6.11.4" class="anchored" data-anchor-id="improvement-can-shift-rather-than-eliminate-waste"><span class="header-section-number">6.11.4</span> Improvement can shift rather than eliminate waste</h3>
+<section id="improvement-can-shift-rather-than-eliminate-waste" class="level3" data-number="5.11.4">
+<h3 data-number="5.11.4" class="anchored" data-anchor-id="improvement-can-shift-rather-than-eliminate-waste"><span class="header-section-number">5.11.4</span> Improvement can shift rather than eliminate waste</h3>
 <p>A future-state map should be evaluated beyond the visual objective of reducing inventory.</p>
 <p>Suppose, for example, that a future-state design reduces an internal buffer from two days of demand to two hours. The map would show a substantial reduction in production lead time. The apparent improvement becomes less convincing, however, if achieving it requires the supplier to hold two additional days of inventory, operators to work frequent overtime, additional expedited transportation, or material to be staged in an area outside the value-stream boundary.</p>
 <p>This illustrates an important systems principle:</p>
@@ -1659,15 +1659,15 @@ Table&nbsp;6.4: Current process data for the Orion case
 </blockquote>
 <p>Future-state design should therefore ask whether inventory, variability, cost, risk, environmental burden, and workload have been <strong>eliminated, reduced, or merely transferred</strong>. The process boundary deserves particular attention whenever an improvement appears unusually beneficial because important consequences may simply fall outside the portion of the system being mapped.</p>
 </section>
-<section id="digital-vsm-does-not-replace-going-to-the-gemba" class="level3" data-number="6.11.5">
-<h3 data-number="6.11.5" class="anchored" data-anchor-id="digital-vsm-does-not-replace-going-to-the-gemba"><span class="header-section-number">6.11.5</span> Digital VSM does not replace going to the gemba</h3>
+<section id="digital-vsm-does-not-replace-going-to-the-gemba" class="level3" data-number="5.11.5">
+<h3 data-number="5.11.5" class="anchored" data-anchor-id="digital-vsm-does-not-replace-going-to-the-gemba"><span class="header-section-number">5.11.5</span> Digital VSM does not replace going to the gemba</h3>
 <p>Digital VSM tools can improve documentation, revision control, collaboration, data linkage, and access to operational information. Digitalization can also allow some values on a map to be updated from manufacturing information systems rather than collected and transferred manually.</p>
 <p>These capabilities may improve the representation of the value stream, but they do not eliminate the need to <strong>observe the actual process</strong>.</p>
 <p>A precisely constructed digital map based entirely on ERP, MES, or other information systems can still misrepresent how work is actually performed. Electronic records may not reveal informal queues, operator workarounds, unrecorded rework, material staged in aisles, waiting for approval, or other conditions that become apparent only through direct observation.</p>
 <p>Digital VSM should therefore extend rather than replace the Lean practice of <strong>going to the gemba</strong>: observing the work where it occurs, speaking with the people who perform it, and reconciling recorded data with actual operating conditions.</p>
 </section>
-<section id="a-map-does-not-create-improvement" class="level3" data-number="6.11.6">
-<h3 data-number="6.11.6" class="anchored" data-anchor-id="a-map-does-not-create-improvement"><span class="header-section-number">6.11.6</span> A map does not create improvement</h3>
+<section id="a-map-does-not-create-improvement" class="level3" data-number="5.11.6">
+<h3 data-number="5.11.6" class="anchored" data-anchor-id="a-map-does-not-create-improvement"><span class="header-section-number">5.11.6</span> A map does not create improvement</h3>
 <p>Improvements reported after a VSM exercise should not automatically be attributed to <strong>drawing the map itself</strong>. The map is primarily a diagnostic and design device. Performance changes arise from the actions that follow.</p>
 <p>A future-state design may require, for example, setup reduction through SMED, standardized work, cellular flow, supermarkets and kanban, improved maintenance, quality at the source, production leveling, supplier coordination, or changes in staffing and layout. These interventions, rather than the diagram alone, produce the operational result.</p>
 <p>A useful distinction is therefore:</p>
@@ -1678,14 +1678,14 @@ Table&nbsp;6.4: Current process data for the Orion case
 <p><strong>map → question → investigate → redesign → implement → measure → revise</strong></p>
 <p>The current-state and future-state maps should remain representations of the team’s current understanding rather than becoming static artifacts that acquire authority simply because they have been drawn.</p>
 </section>
-<section id="extending-vsm-when-the-problem-requires-more-analysis" class="level3" data-number="6.11.7">
-<h3 data-number="6.11.7" class="anchored" data-anchor-id="extending-vsm-when-the-problem-requires-more-analysis"><span class="header-section-number">6.11.7</span> Extending VSM when the problem requires more analysis</h3>
+<section id="extending-vsm-when-the-problem-requires-more-analysis" class="level3" data-number="5.11.7">
+<h3 data-number="5.11.7" class="anchored" data-anchor-id="extending-vsm-when-the-problem-requires-more-analysis"><span class="header-section-number">5.11.7</span> Extending VSM when the problem requires more analysis</h3>
 <p>The limitations of conventional VSM do not imply that the technique is restricted to simple production lines. Studies have extended VSM to job shops, complex assembly, low-technology production, equipment-effectiveness analysis, and electronically supported environments. These applications frequently combine VSM with simulation, detailed performance measures, OEE, or other Lean methods <span class="citation" data-cites="gurumurthy2011design reda2022application dadashnejad2019oee sangwa2023leanness sekaninova2022advanced">(<a href="../references.html#ref-gurumurthy2011design" role="doc-biblioref">Gurumurthy and Kodali 2011</a>; <a href="../references.html#ref-reda2022application" role="doc-biblioref">Reda and Dvivedi 2022</a>; <a href="../references.html#ref-dadashnejad2019oee" role="doc-biblioref">Dadashnejad and Valmohammadi 2019</a>; <a href="../references.html#ref-sangwa2023leanness" role="doc-biblioref">Sangwa and Sangwan 2023</a>; <a href="../references.html#ref-sekaninova2022advanced" role="doc-biblioref">Sekaninová 2022</a>)</span>.</p>
 <p>The important principle is that <strong>the analytical method should follow the question</strong>. If the question concerns the structure of material and information flow, VSM may be sufficient. If the question concerns variability and congestion, queueing or simulation may be necessary. If it concerns work content, detailed time study may be appropriate. If it concerns equipment losses, OEE and reliability analysis may provide the required resolution. If it concerns ergonomics, quality, sustainability, or cost, corresponding specialized measures should supplement the map.</p>
 <p>In this sense, the appropriate response to complexity is not necessarily to abandon the value-stream perspective, but to <strong>supplement the map with the analysis required by the decision</strong>.</p>
 </section>
-<section id="practical-implication" class="level3" data-number="6.11.8">
-<h3 data-number="6.11.8" class="anchored" data-anchor-id="practical-implication"><span class="header-section-number">6.11.8</span> Practical implication</h3>
+<section id="practical-implication" class="level3" data-number="5.11.8">
+<h3 data-number="5.11.8" class="anchored" data-anchor-id="practical-implication"><span class="header-section-number">5.11.8</span> Practical implication</h3>
 <p>Use VSM primarily to answer a system-level question:</p>
 <blockquote class="blockquote">
 <p><strong>Where should we look, and how should the value stream operate differently?</strong></p>
@@ -1758,34 +1758,34 @@ Table&nbsp;6.4: Current process data for the Orion case
 <section id="exercises" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
 <div id="exr-vsm-1" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.1</strong></span> <strong>Level 1 (Recall).</strong> Define a value stream, a product family, a pacemaker, a supermarket, a FIFO lane, takt, and pitch. For each term, state what question it answers on a map.</p>
+<p><span class="theorem-title"><strong>Exercise 5.1</strong></span> <strong>Level 1 (Recall).</strong> Define a value stream, a product family, a pacemaker, a supermarket, a FIFO lane, takt, and pitch. For each term, state what question it answers on a map.</p>
 </div>
 <div id="exr-vsm-2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.2</strong></span> <strong>Level 1 (Interpret).</strong> Classify each item as material flow, information flow, process data, pull control, or analysis: electronic schedule, inventory triangle, changeover time, kanban, kaizen burst, truck shipment, cycle time, and heijunka box.</p>
+<p><span class="theorem-title"><strong>Exercise 5.2</strong></span> <strong>Level 1 (Interpret).</strong> Classify each item as material flow, information flow, process data, pull control, or analysis: electronic schedule, inventory triangle, changeover time, kanban, kaizen burst, truck shipment, cycle time, and heijunka box.</p>
 </div>
 <div id="exr-vsm-3" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.3</strong></span> <strong>Level 2 (Compute).</strong> A family has 450 net available minutes per day and demand of 300 units. Compute takt. If pack size is 15, compute pitch. How many pitch intervals are required per day?</p>
+<p><span class="theorem-title"><strong>Exercise 5.3</strong></span> <strong>Level 2 (Compute).</strong> A family has 450 net available minutes per day and demand of 300 units. Compute takt. If pack size is 15, compute pitch. How many pitch intervals are required per day?</p>
 </div>
 <div id="exr-vsm-4" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.4</strong></span> <strong>Level 2 (Compute).</strong> Inventories along a stream are 600, 150, 450, and 300 units. Demand is 150 units per day. Value-added time is 12 minutes and the workday is 420 minutes. Estimate production lead time and PCE.</p>
+<p><span class="theorem-title"><strong>Exercise 5.4</strong></span> <strong>Level 2 (Compute).</strong> Inventories along a stream are 600, 150, 450, and 300 units. Demand is 150 units per day. Value-added time is 12 minutes and the workday is 420 minutes. Estimate production lead time and PCE.</p>
 </div>
 <div id="exr-vsm-5" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.5</strong></span> <strong>Level 2 (Apply).</strong> Build a product-process matrix for at least six products in a familiar manufacturing or service system. Identify two candidate families and justify which one should be mapped first.</p>
+<p><span class="theorem-title"><strong>Exercise 5.5</strong></span> <strong>Level 2 (Apply).</strong> Build a product-process matrix for at least six products in a familiar manufacturing or service system. Identify two candidate families and justify which one should be mapped first.</p>
 </div>
 <div id="exr-vsm-6" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.6</strong></span> <strong>Level 2 (Analyze).</strong> A process has a 70-second cycle against an 80-second takt, 82% uptime, 20-minute changeover, and 4% scrap. Explain why cycle-versus-takt comparison is not enough to establish capacity. List the additional data and calculations required.</p>
+<p><span class="theorem-title"><strong>Exercise 5.6</strong></span> <strong>Level 2 (Analyze).</strong> A process has a 70-second cycle against an 80-second takt, 82% uptime, 20-minute changeover, and 4% scrap. Explain why cycle-versus-takt comparison is not enough to establish capacity. List the additional data and calculations required.</p>
 </div>
 <div id="exr-vsm-7" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.7</strong></span> <strong>Level 3 (Analyze).</strong> Review <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>. Identify at least five signs of push production or disconnected flow. Rank them by likely impact and explain your evidence.</p>
+<p><span class="theorem-title"><strong>Exercise 5.7</strong></span> <strong>Level 3 (Analyze).</strong> Review <a href="#fig-vsm-current-valve" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>. Identify at least five signs of push production or disconnected flow. Rank them by likely impact and explain your evidence.</p>
 </div>
 <div id="exr-vsm-8" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.8</strong></span> <strong>Level 3 (Design).</strong> Redesign the Orion future state for direct build-to-shipping. State the reliability, response-time, and demand conditions that must be true, and explain how the information flow would change.</p>
+<p><span class="theorem-title"><strong>Exercise 5.8</strong></span> <strong>Level 3 (Design).</strong> Redesign the Orion future state for direct build-to-shipping. State the reliability, response-time, and demand conditions that must be true, and explain how the information flow would change.</p>
 </div>
 <div id="exr-vsm-9" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.9</strong></span> <strong>Level 3 (Design).</strong> A supermarket serves demand of 480 units per day, replenishment lead time is 0.25 day, container size is 20, and the initial safety allowance is 10%. Calculate the starting number of kanban. Then propose two actions that could reduce the required number without increasing stockout risk.</p>
+<p><span class="theorem-title"><strong>Exercise 5.9</strong></span> <strong>Level 3 (Design).</strong> A supermarket serves demand of 480 units per day, replenishment lead time is 0.25 day, container size is 20, and the initial safety allowance is 10%. Calculate the starting number of kanban. Then propose two actions that could reduce the required number without increasing stockout risk.</p>
 </div>
 <div id="exr-vsm-10" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 6.10</strong></span> <strong>Level 3 (Evaluate).</strong> Choose one published case cited in this chapter. Separate (a) the mapping activity, (b) the operational changes, and (c) the reported outcomes. Discuss whether the evidence supports causality or only an association within the case context.</p>
+<p><span class="theorem-title"><strong>Exercise 5.10</strong></span> <strong>Level 3 (Evaluate).</strong> Choose one published case cited in this chapter. Separate (a) the mapping activity, (b) the operational changes, and (c) the reported outcomes. Discuss whether the evidence supports causality or only an association within the case context.</p>
 </div>
 </section>
 <section id="where-to-learn-more" class="level2 unnumbered">
@@ -2262,13 +2262,13 @@ Serrano Lasa, Ibon, Carlos Ochoa Laburu, and Rodolfo de Castro Vila. 2008. <span
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="pagination-link" aria-label="Manufacturing System Metrics">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span>
+      <a href="../Chapters/Ch_OEE.html" class="pagination-link" aria-label="Overall Equipment Effectiveness">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../summary.html" class="pagination-link" aria-label="Summary">
-        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../Chapters/Ch_Manualk_Assembly_lines.html" class="pagination-link" aria-label="Manual Assembly Lines: Analysis, Balancing, and Design">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Manual Assembly Lines: Analysis, Balancing, and Design</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

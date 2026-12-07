@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>birria-landia-production-system-case</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="Birria-Landia Production System case_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Birria-Landia Production System case_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="Birria-Landia Production System case_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="Birria-Landia Production System case_files/libs/quarto-html/popper.min.js"></script>
+<script src="Birria-Landia Production System case_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Birria-Landia Production System case_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Birria-Landia Production System case_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Birria-Landia Production System case_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Birria-Landia Production System case_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Birria-Landia Production System case_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Birria-Landia Production System case_files/libs/bootstrap/bootstrap-2d556d0d8f16d352440583f7d0abb2fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="sec-case-birria-landia" class="level2">
+<h2 class="anchored" data-anchor-id="sec-case-birria-landia">Case: A hybrid production system at Birria-Landia</h2>
+<p>This case uses the video <em>NYC’s #1 Food Truck Makes $10.5 Million A Year | Small Business</em>, published by Insider Food and Business Insider, to examine how a food-service operation can combine batch production, repetitive final assembly, centralized preparation, point-of-use inventory, and customer-order-driven fulfillment within the same production system.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/7v9TuvkOX9U" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<section id="production-system-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="production-system-interpretation">Production-system interpretation</h3>
+<p>Birria-Landia is best understood as a <strong>hybrid production system</strong> rather than as a single production archetype. The video separates activities that occur before customer demand from those that occur when a customer order is fulfilled. This separation makes it possible to identify different production logics within the same value stream.</p>
+<p>The video documents upstream ingredient preparation and meat processing before showing taco production at the food truck. The description reports that the business processes approximately <strong>8,000 lb of beef per week</strong> across <strong>seven New York City locations</strong>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> At that scale, the upstream preparation activities are naturally interpreted as <strong>batch production</strong>: quantities of meat, onions, peppers, spices, and other components are prepared in lots and subsequently made available to downstream service locations.</p>
+<p>The video chapters make this structure especially visible: ingredient preparation begins at approximately 1:10, preparation of onions, guajillo peppers, and spices at 2:19, meat delivery at 6:05, finishing the birria at 7:28, and final taco production at approximately 10:26.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>A simplified representation is:</p>
+<p><strong>Raw ingredients → batch preparation → batch cooking/finishing → prepared-component inventory → distribution to food truck → customer order → repetitive taco assembly → customer</strong></p>
+<p>This configuration demonstrates an important production-systems principle: <strong>different portions of one value stream can exhibit different production archetypes</strong>.</p>
+</section>
+<section id="batch-production-upstream" class="level3">
+<h3 class="anchored" data-anchor-id="batch-production-upstream">Batch production upstream</h3>
+<p>The preparation of birria and associated ingredients is most appropriately characterized as <strong>batch production</strong>. Finite quantities of raw material are prepared and transformed together using shared labor and equipment. A batch can then supply many individual customer orders.</p>
+<p>The batch-production portion of the system provides economies of scale and separates relatively time-consuming food preparation from the rapid response required at the truck. Instead of beginning with raw beef, dried peppers, onions, and spices after receiving each customer’s taco order, the operation performs much of this work in advance.</p>
+<p>From an operations perspective, this creates a <strong>decoupling buffer of prepared components</strong>. The buffer allows the customer-facing operation to respond rapidly, but it also creates planning questions involving batch size, freshness, yield, storage capacity, replenishment frequency, and the risk of shortages or excess preparation.</p>
+</section>
+<section id="repetitive-final-assembly" class="level3">
+<h3 class="anchored" data-anchor-id="repetitive-final-assembly">Repetitive final assembly</h3>
+<p>The final taco-production stage has strong characteristics of <strong>repetitive production</strong>. Once the required ingredients have been prepared and positioned at the food truck, individual tacos follow a relatively standardized sequence of operations.</p>
+<p>Conceptually, the flow is:</p>
+<p><strong>Customer order → tortilla → prepared birria → finishing/components → completed taco → customer</strong></p>
+<p>The same basic sequence is repeated many times. Standardized work, workstation arrangement, point-of-use ingredient placement, and coordination among workers can therefore strongly affect throughput.</p>
+<p>The presence of repetitive final assembly does not mean that the entire company should be classified as a repetitive-production system. Repetition describes the downstream assembly activity, while <strong>batch production remains important upstream</strong>.</p>
+</section>
+<section id="customer-order-decoupling-point-and-operating-position" class="level3">
+<h3 class="anchored" data-anchor-id="customer-order-decoupling-point-and-operating-position">Customer-order decoupling point and operating position</h3>
+<p>The most useful order-fulfillment interpretation is <strong>Assemble-to-Order (ATO)</strong> at the customer-facing stage, supported by upstream batch preparation.</p>
+<p>Much of the product has already been transformed before a specific customer orders a taco: meat has been delivered, seasoned and cooked; ingredients have been prepared; and components are available at the point of use. The final taco, however, is completed in response to a customer order.</p>
+<p>The order-fulfillment logic can therefore be represented as:</p>
+<p><strong>Expected demand → batch preparation → prepared-component inventory | customer order → final assembly → customer</strong></p>
+<p>The vertical bar represents the approximate <strong>customer-order decoupling point (CODP)</strong>. Upstream activities are primarily driven by anticipated aggregate demand, while downstream final assembly is triggered by individual customer demand.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="A hybrid archetype with an ATO operating position">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A hybrid archetype with an ATO operating position
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The case illustrates why <strong>production archetype</strong> and <strong>operating position</strong> should be analyzed separately.</p>
+<ul>
+<li><strong>Upstream production archetype:</strong> primarily <strong>batch production</strong> for birria and prepared ingredients.</li>
+<li><strong>Downstream production archetype:</strong> <strong>repetitive assembly</strong> for individual tacos.</li>
+<li><strong>Operating position:</strong> primarily <strong>Assemble-to-Order (ATO)</strong> at the food truck, because components are prepared before the order but the final taco is completed after the customer order is received.</li>
+<li><strong>Inventory position:</strong> the strategically important buffer is prepared-component inventory rather than finished-taco inventory.</li>
+</ul>
+<p>The overall operation is therefore better described as a <strong>hybrid batch/repetitive system with ATO final fulfillment</strong> than by assigning the entire organization a single archetype.</p>
+</div>
+</div>
+</section>
+<section id="scale-capacity-and-synchronization" class="level3">
+<h3 class="anchored" data-anchor-id="scale-capacity-and-synchronization">Scale, capacity, and synchronization</h3>
+<p>The video reports approximately <strong>8,000 lb of beef processed per week across seven locations</strong>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> These figures make the case particularly useful for examining synchronization between centralized or upstream preparation and decentralized customer-facing operations.</p>
+<p>If upstream preparation produces too little, a food truck can experience a stockout even when the taco-assembly station has adequate labor capacity. If upstream preparation produces too much, the system may incur excess inventory, freshness losses, storage requirements, or waste. The relevant capacity question therefore extends beyond the speed at which an individual taco can be assembled.</p>
+<p>The system must coordinate at least three capacity layers:</p>
+<ol type="1">
+<li><strong>Preparation capacity</strong> — the rate at which ingredients and birria can be prepared.</li>
+<li><strong>Distribution/replenishment capacity</strong> — the ability to supply prepared components to the operating locations.</li>
+<li><strong>Point-of-sale assembly capacity</strong> — the rate at which customer orders can be converted into completed tacos.</li>
+</ol>
+<p>A bottleneck at any one of these layers can constrain sales even if the other stages have unused capacity.</p>
+</section>
+<section id="observational-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="observational-analysis">Observational analysis</h3>
+<p>While viewing the video, identify evidence for each of the following:</p>
+<ol type="1">
+<li><strong>Batch definition.</strong> What evidence indicates that meat and other ingredients are prepared in quantities serving multiple future customer orders?</li>
+<li><strong>Process boundary.</strong> How would the interpretation change if the system boundary included only the food truck rather than upstream preparation and delivery?</li>
+<li><strong>Prepared-component inventory.</strong> Which items function as buffers between upstream batch processing and final taco assembly?</li>
+<li><strong>Repetitive work.</strong> Which downstream tasks are repeated for individual customer orders?</li>
+<li><strong>Customer-order decoupling point.</strong> At what point does a specific customer order become associated with physical components?</li>
+<li><strong>Capacity.</strong> Which resources could constrain throughput during peak demand: upstream cooking, replenishment, point-of-use storage, assembly labor, cooking/finishing equipment, or order taking?</li>
+<li><strong>Synchronization.</strong> What information must move upstream from the food trucks to preparation operations to avoid shortages and excess production?</li>
+<li><strong>Variability.</strong> How could differences in demand by location or time of day complicate batch-size and replenishment decisions?</li>
+<li><strong>Waste.</strong> Where could waiting, excess inventory, motion, overproduction, transportation, defects, or unused capacity occur?</li>
+<li><strong>Scalability.</strong> Which aspects of the process become more important when supplying seven locations rather than one food truck?</li>
+</ol>
+</section>
+<section id="teaching-takeaway" class="level3">
+<h3 class="anchored" data-anchor-id="teaching-takeaway">Teaching takeaway</h3>
+<p>Birria-Landia demonstrates that a production system is often better understood by <strong>decomposing the value stream into stages</strong> than by applying a single label to an entire business. Upstream work has the characteristics of batch production, while the customer-facing operation repeatedly assembles standardized products from prepared components. Individual customer demand triggers the final transformation into a finished taco, producing an operating position that is most naturally interpreted as <strong>Assemble-to-Order</strong>.</p>
+<p>The case also shows the importance of the <strong>system boundary</strong>. Looking only at the food truck may suggest a simple repetitive service operation. Expanding the boundary to include ingredient preparation, meat processing, replenishment, and multiple locations reveals a more complex hybrid production system in which batch size, buffers, capacity, information flow, and synchronization jointly determine performance.</p>
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Insider Food and Business Insider. <em>NYC’s #1 Food Truck Makes $10.5 Million A Year | Small Business</em>. YouTube. The video description reports that Birria-Landia operates seven locations in New York City, processes approximately 8,000 lb of beef per week, and generated $10.5 million in gross sales in 2025. The video includes ingredient preparation, meat delivery, finishing birria, truck cleaning, and final taco production. https://www.youtube.com/watch?v=7v9TuvkOX9U. Accessed December 4, 2026.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Insider Food and Business Insider. <em>NYC’s #1 Food Truck Makes $10.5 Million A Year | Small Business</em>. YouTube. The video description reports that Birria-Landia operates seven locations in New York City, processes approximately 8,000 lb of beef per week, and generated $10.5 million in gross sales in 2025. The video includes ingredient preparation, meat delivery, finishing birria, truck cleaning, and final taco production. https://www.youtube.com/watch?v=7v9TuvkOX9U. Accessed December 4, 2026.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Insider Food and Business Insider. <em>NYC’s #1 Food Truck Makes $10.5 Million A Year | Small Business</em>. YouTube. The video description reports that Birria-Landia operates seven locations in New York City, processes approximately 8,000 lb of beef per week, and generated $10.5 million in gross sales in 2025. The video includes ingredient preparation, meat delivery, finishing birria, truck cleaning, and final taco production. https://www.youtube.com/watch?v=7v9TuvkOX9U. Accessed December 4, 2026.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Insider Food and Business Insider. <em>NYC’s #1 Food Truck Makes $10.5 Million A Year | Small Business</em>. YouTube. The video description reports that Birria-Landia operates seven locations in New York City, processes approximately 8,000 lb of beef per week, and generated $10.5 million in gross sales in 2025. The video includes ingredient preparation, meat delivery, finishing birria, truck cleaning, and final taco production. https://www.youtube.com/watch?v=7v9TuvkOX9U. Accessed December 4, 2026.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

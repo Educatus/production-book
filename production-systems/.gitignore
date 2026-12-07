@@ -1,2 +1,5 @@
 /.quarto/
 **/*.quarto_ipynb
+
+# Local video files
+*.mp4

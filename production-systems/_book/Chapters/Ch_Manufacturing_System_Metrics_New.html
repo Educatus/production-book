@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4&nbsp; Manufacturing System Metrics – Integrated Production Systems</title>
+<title>3&nbsp; Manufacturing System Metrics – Integrated Production Systems</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -52,8 +52,8 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../summary.html" rel="next">
-<link href="../Chapters/Ch_Manual_Assy_Lines.html" rel="prev">
+<link href="../Chapters/Ch_OEE.html" rel="next">
+<link href="../Chapters/Ch_Production_Systems.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -302,7 +302,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -346,26 +346,38 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
-  </div>
-</li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
+  <a href="../Chapters/Ch_Production_Systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -384,19 +396,20 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul class="collapse">
-  <li><a href="#sec-msm-notation" id="toc-sec-msm-notation" class="nav-link active" data-scroll-target="#sec-msm-notation"><span class="header-section-number">4.1</span> Scope and notation</a></li>
-  <li><a href="#sec-msm-cycle-time" id="toc-sec-msm-cycle-time" class="nav-link" data-scroll-target="#sec-msm-cycle-time"><span class="header-section-number">4.2</span> Cycle Time</a></li>
-  <li><a href="#sec-msm-takt" id="toc-sec-msm-takt" class="nav-link" data-scroll-target="#sec-msm-takt"><span class="header-section-number">4.3</span> Takt Time</a></li>
-  <li><a href="#sec-msm-rate" id="toc-sec-msm-rate" class="nav-link" data-scroll-target="#sec-msm-rate"><span class="header-section-number">4.4</span> Production Rate</a></li>
-  <li><a href="#sec-msm-prod-time" id="toc-sec-msm-prod-time" class="nav-link" data-scroll-target="#sec-msm-prod-time"><span class="header-section-number">4.5</span> Production Time</a></li>
-  <li><a href="#sec-msm-availability" id="toc-sec-msm-availability" class="nav-link" data-scroll-target="#sec-msm-availability"><span class="header-section-number">4.6</span> Availability</a></li>
-  <li><a href="#sec-msm-mttf" id="toc-sec-msm-mttf" class="nav-link" data-scroll-target="#sec-msm-mttf"><span class="header-section-number">4.7</span> Mean Time to Failure (MTTF)</a></li>
-  <li><a href="#sec-msm-mttr" id="toc-sec-msm-mttr" class="nav-link" data-scroll-target="#sec-msm-mttr"><span class="header-section-number">4.8</span> Mean Time to Repair (MTTR)</a></li>
-  <li><a href="#sec-msm-workload" id="toc-sec-msm-workload" class="nav-link" data-scroll-target="#sec-msm-workload"><span class="header-section-number">4.9</span> Workload</a></li>
-  <li><a href="#sec-msm-capacity" id="toc-sec-msm-capacity" class="nav-link" data-scroll-target="#sec-msm-capacity"><span class="header-section-number">4.10</span> Production Capacity</a></li>
-  <li><a href="#sec-msm-mlt" id="toc-sec-msm-mlt" class="nav-link" data-scroll-target="#sec-msm-mlt"><span class="header-section-number">4.11</span> Manufacturing Lead Time</a></li>
-  <li><a href="#sec-msm-wip" id="toc-sec-msm-wip" class="nav-link" data-scroll-target="#sec-msm-wip"><span class="header-section-number">4.12</span> Work in Progress (WIP)</a></li>
-  <li><a href="#sec-msm-case" id="toc-sec-msm-case" class="nav-link" data-scroll-target="#sec-msm-case"><span class="header-section-number">4.13</span> Integrated case: applying the measures to production systems</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">3.1</span> Introduction</a></li>
+  <li><a href="#sec-msm-notation" id="toc-sec-msm-notation" class="nav-link" data-scroll-target="#sec-msm-notation"><span class="header-section-number">3.2</span> Scope and notation</a></li>
+  <li><a href="#sec-msm-cycle-time" id="toc-sec-msm-cycle-time" class="nav-link" data-scroll-target="#sec-msm-cycle-time"><span class="header-section-number">3.3</span> Cycle Time</a></li>
+  <li><a href="#sec-msm-takt" id="toc-sec-msm-takt" class="nav-link" data-scroll-target="#sec-msm-takt"><span class="header-section-number">3.4</span> Takt Time</a></li>
+  <li><a href="#sec-msm-rate" id="toc-sec-msm-rate" class="nav-link" data-scroll-target="#sec-msm-rate"><span class="header-section-number">3.5</span> Production Rate</a></li>
+  <li><a href="#sec-msm-prod-time" id="toc-sec-msm-prod-time" class="nav-link" data-scroll-target="#sec-msm-prod-time"><span class="header-section-number">3.6</span> Production Time</a></li>
+  <li><a href="#sec-msm-availability" id="toc-sec-msm-availability" class="nav-link" data-scroll-target="#sec-msm-availability"><span class="header-section-number">3.7</span> Availability</a></li>
+  <li><a href="#sec-msm-mttf" id="toc-sec-msm-mttf" class="nav-link" data-scroll-target="#sec-msm-mttf"><span class="header-section-number">3.8</span> Mean Time to Failure (MTTF)</a></li>
+  <li><a href="#sec-msm-mttr" id="toc-sec-msm-mttr" class="nav-link" data-scroll-target="#sec-msm-mttr"><span class="header-section-number">3.9</span> Mean Time to Repair (MTTR)</a></li>
+  <li><a href="#sec-msm-workload" id="toc-sec-msm-workload" class="nav-link" data-scroll-target="#sec-msm-workload"><span class="header-section-number">3.10</span> Workload</a></li>
+  <li><a href="#sec-msm-capacity" id="toc-sec-msm-capacity" class="nav-link" data-scroll-target="#sec-msm-capacity"><span class="header-section-number">3.11</span> Production Capacity</a></li>
+  <li><a href="#sec-msm-mlt" id="toc-sec-msm-mlt" class="nav-link" data-scroll-target="#sec-msm-mlt"><span class="header-section-number">3.12</span> Manufacturing Lead Time</a></li>
+  <li><a href="#sec-msm-wip" id="toc-sec-msm-wip" class="nav-link" data-scroll-target="#sec-msm-wip"><span class="header-section-number">3.13</span> Work in Progress (WIP)</a></li>
+  <li><a href="#sec-msm-case" id="toc-sec-msm-case" class="nav-link" data-scroll-target="#sec-msm-case"><span class="header-section-number">3.14</span> Integrated case: applying the measures to production systems</a></li>
   <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter summary</a></li>
   <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
@@ -409,7 +422,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span id="sec-msm" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></h1>
+<h1 class="title"><span id="sec-msm" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></h1>
 </div>
 
 
@@ -432,6 +445,40 @@ window.Quarto = {
 <p><em>Remember that time is money.</em><br>
 — Benjamin Franklin, “Advice to a Young Tradesman” (1748)</p>
 </div>
+<section id="introduction" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">3.1</span> Introduction</h2>
+<p>Manufacturing systems can only be improved effectively when their behavior can be <strong>measured, interpreted, and connected to operational decisions</strong>. Measures such as cycle time, production rate, capacity, throughput, work in process (WIP), manufacturing lead time, takt time, availability, and reliability provide different views of how work moves through a production system and how effectively its resources respond to customer demand.</p>
+<p><strong>In simple terms, manufacturing-system metrics are measurements that tell us how fast a system works, how much it can produce, how much it is actually producing, how much work is present in the system, how long products remain in the system, and how reliably its resources operate.</strong></p>
+<p>These measures transform general observations such as <em>the process is slow</em>, <em>inventory is high</em>, <em>the machine is unreliable</em>, or <em>we need more capacity</em> into questions that can be analyzed quantitatively. Is the apparent lack of capacity caused by an inadequate production rate, excessive downtime, a bottleneck, quality losses, long queues, or simply a mismatch between production and customer demand? Different metrics are needed to distinguish among these possibilities.</p>
+<p>Manufacturing metrics are especially important because a production system is <strong>interconnected</strong>. Improving the performance of one resource does not necessarily improve the performance of the complete system. A machine with a shorter cycle time may simply create additional WIP if the downstream process cannot accept its output. Similarly, increasing utilization at a nonconstraint may create excess inventory without increasing system throughput.</p>
+<p>For this reason, manufacturing-system metrics should be interpreted as a <strong>related system of measures rather than as independent numbers</strong>. Cycle time and production rate describe aspects of processing pace. Capacity describes what a resource or system can potentially produce under stated conditions, while throughput describes the output actually achieved. WIP describes how much work is inside a defined production boundary, and manufacturing lead time describes how long a unit remains within that same boundary. Takt time introduces the customer perspective by translating demand into the pace that the production system must support.</p>
+<p>Some of these measures are directly connected. For example, under the conditions required for Little’s Law,</p>
+<p><span class="math display">\[
+\boxed{W = TH \times MLT}
+\]</span></p>
+<p>where <span class="math inline">\(W\)</span> is average work in process, <span class="math inline">\(TH\)</span> is average throughput, and <span class="math inline">\(MLT\)</span> is average manufacturing lead time. The relationship shows why increasing WIP without increasing throughput generally increases the time that material spends in the system. Importantly, all three quantities must refer to the <strong>same clearly defined process boundary</strong>.</p>
+<p>Other metrics answer fundamentally different questions and should not be treated as interchangeable. <strong>Cycle time is not necessarily manufacturing lead time. Production rate is not generally the inverse of total manufacturing lead time. Takt time is not an observed cycle time. Capacity is not the same as throughput. MTTF is not MTTR, and equipment availability is not identical to the Availability factor used in Overall Equipment Effectiveness (OEE).</strong></p>
+<p>These distinctions matter because an incorrect interpretation can lead to an incorrect decision even when the arithmetic is correct.</p>
+<div class="callout callout-style-default callout-important callout-titled" title="The number alone is not the metric">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>The number alone is not the metric
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A manufacturing metric is meaningful only when its <strong>definition, units, process boundary, time horizon, and measurement conditions</strong> are known.</p>
+<p>For example, a reported lead time of 12 hours has little operational meaning unless it is clear where the measurement begins and ends. Similarly, a capacity of 200 units per hour cannot be compared meaningfully with actual throughput unless both measures describe the same product mix, resources, operating period, and system boundary.</p>
+</div>
+</div>
+<p>For Industrial Engineers, manufacturing-system metrics provide the quantitative foundation for decisions involving <strong>capacity, bottlenecks, line balancing, WIP, buffers, scheduling, production control, maintenance, reliability, takt alignment, material flow, Lean improvement, value stream analysis, and capital investment</strong>. Their purpose is not simply to report performance but to reveal how the production system behaves and where improvement will have a system-level effect.</p>
+<p>This chapter therefore develops the principal manufacturing-system metrics as a <strong>coherent measurement framework</strong>. Particular attention is given to cycle time, production rate, capacity, throughput, WIP, manufacturing lead time, takt time, Little’s Law, bottlenecks, reliability measures such as MTTF and MTTR, and equipment availability. These measures also provide the foundation for the subsequent analysis of <strong>Overall Equipment Effectiveness (OEE)</strong>.</p>
+<p>The central objective is not simply to learn a collection of formulas. It is to understand <strong>which question each metric answers, which part of the production system it describes, how it relates to other measures, and what decisions can legitimately be made from it</strong>.</p>
+<blockquote class="blockquote">
+<p><strong>A good manufacturing metric does more than report a number. It helps explain how the production system behaves and supports a better decision.</strong></p>
+</blockquote>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -454,8 +501,9 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>Prerequisites:</strong> basic algebra; averages and expected values; elementary probability (random variables, the exponential distribution); production-system types (<a href="../intro.html" class="quarto-xref"><span>Chapter 1</span></a>).</p>
-<section id="sec-msm-notation" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="sec-msm-notation"><span class="header-section-number">4.1</span> Scope and notation</h2>
+</section>
+<section id="sec-msm-notation" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-msm-notation"><span class="header-section-number">3.2</span> Scope and notation</h2>
 <p>Some diagrams and texts use the term <strong>“Workshop”</strong>; the standard term used in this chapter is <strong>job shop</strong>.</p>
 <p>To prevent a common terminology problem, this chapter uses four distinct time measures:</p>
 <ul>
@@ -480,7 +528,7 @@ window.Quarto = {
 <div id="tbl-msm-notation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapter 4</span></a>
+Table&nbsp;3.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapter 3</span></a>
 </figcaption>
 <div aria-describedby="tbl-msm-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -579,15 +627,15 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 </div>
 <p>Unless otherwise stated, rates are <strong>good-output rates</strong>, and capacity formulas are expected values under stable operating conditions.</p>
 </section>
-<section id="sec-msm-cycle-time" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="sec-msm-cycle-time"><span class="header-section-number">4.2</span> Cycle Time</h2>
+<section id="sec-msm-cycle-time" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-msm-cycle-time"><span class="header-section-number">3.3</span> Cycle Time</h2>
 <p><strong>In plain terms,</strong> cycle time tells us how often the factory finishes another good unit. If one finished product leaves the line every two minutes, the output cycle time is two minutes per unit.</p>
 <div id="def-msm-cycle-time" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.1 (Output cycle time)</strong></span> If completed good units leave the system at times <span class="math inline">\(d_1, d_2, \ldots, d_n\)</span>, the observed average output cycle time is <span id="eq-msm-ct-observed"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.1 (Output cycle time)</strong></span> If completed good units leave the system at times <span class="math inline">\(d_1, d_2, \ldots, d_n\)</span>, the observed average output cycle time is <span id="eq-msm-ct-observed"><span class="math display">\[
 \bar{C} = \frac{1}{n-1}\sum_{i=2}^{n}\left(d_i - d_{i-1}\right) = \frac{d_n - d_1}{n-1}.
-\tag{4.1}\]</span></span> For a stable production system over a sufficiently long period, <span id="eq-msm-cycle-time"><span class="math display">\[
+\tag{3.1}\]</span></span> For a stable production system over a sufficiently long period, <span id="eq-msm-cycle-time"><span class="math display">\[
 \boxed{C = \lim_{H\to\infty}\frac{H}{N_g(H)} = \frac{1}{R}},
-\tag{4.2}\]</span></span> provided that <span class="math inline">\(C\)</span> and <span class="math inline">\(R\)</span> refer to the same product, output boundary, and time basis.</p>
+\tag{3.2}\]</span></span> provided that <span class="math inline">\(C\)</span> and <span class="math inline">\(R\)</span> refer to the same product, output boundary, and time basis.</p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -612,7 +660,7 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The IE uses cycle time to size lines, balance stations, compare against takt targets (<a href="#sec-msm-takt" class="quarto-xref"><span>Section 4.3</span></a>), and estimate labor cost per unit. Reducing cycle time at the bottleneck increases output without new equipment elsewhere.</p>
+<p>The IE uses cycle time to size lines, balance stations, compare against takt targets (<a href="#sec-msm-takt" class="quarto-xref"><span>Section 3.4</span></a>), and estimate labor cost per unit. Reducing cycle time at the bottleneck increases output without new equipment elsewhere.</p>
 </div>
 </div>
 <section id="how-to-implement-it" class="level3 unnumbered unlisted">
@@ -620,14 +668,14 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 <ol type="1">
 <li>Define the output boundary (which product, which point in the process) and count only <strong>good</strong> units.</li>
 <li>Record completion times <span class="math inline">\(d_i\)</span>, or count <span class="math inline">\(N_g(H)\)</span> over a horizon <span class="math inline">\(H\)</span>.</li>
-<li>Compute <span class="math inline">\(\bar{C}\)</span> with <a href="#eq-msm-ct-observed" class="quarto-xref">Equation&nbsp;<span>4.1</span></a> or <span class="math inline">\(C = H/N_g(H)\)</span> with <a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>.</li>
+<li>Compute <span class="math inline">\(\bar{C}\)</span> with <a href="#eq-msm-ct-observed" class="quarto-xref">Equation&nbsp;<span>3.1</span></a> or <span class="math inline">\(C = H/N_g(H)\)</span> with <a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>.</li>
 <li>Report the definition and time basis with the result.</li>
 </ol>
 <div id="exm-msm-cycle-time" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.1 (Observed cycle time)</strong></span> During a 480-minute shift, a cell completes 240 good units. Find the output cycle time and the production rate.</p>
+<p><span class="theorem-title"><strong>Example 3.1 (Observed cycle time)</strong></span> During a 480-minute shift, a cell completes 240 good units. Find the output cycle time and the production rate.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -636,7 +684,7 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(C = 480/240 = 2\)</span> min/unit, and <span class="math inline">\(R = 1/C = 0.5\)</span> units/min <span class="math inline">\(= 30\)</span> units/hr.</p>
 </div>
@@ -684,7 +732,7 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -693,7 +741,7 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="groover2015automation">Groover (<a href="../references.html#ref-groover2015automation" role="doc-biblioref">2015</a>)</span>: production concepts and mathematical models.</li>
@@ -704,8 +752,8 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 </div>
 </section>
 </section>
-<section id="sec-msm-takt" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="sec-msm-takt"><span class="header-section-number">4.3</span> Takt Time</h2>
+<section id="sec-msm-takt" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-msm-takt"><span class="header-section-number">3.4</span> Takt Time</h2>
 <p><strong>In plain terms,</strong> takt time is the pace the customer asks for. It answers: <em>“To deliver exactly what customers want in the time we work, how often must one finished unit come off the line?”</em> If customers need 220 units in a 440-minute working day, one unit must be finished every 2 minutes.</p>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -721,17 +769,17 @@ Table&nbsp;4.1: Notation for <a href="#sec-msm" class="quarto-xref"><span>Chapte
 </div>
 </div>
 <div id="def-msm-takt" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.2 (Takt time)</strong></span> Let <span class="math inline">\(T_{\mathrm{avail}}\)</span> be the net available working time in a period (scheduled time minus planned breaks, meetings, and planned non-production time), and let <span class="math inline">\(D\)</span> be the customer demand for the same period. Takt time is <span id="eq-msm-takt"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.2 (Takt time)</strong></span> Let <span class="math inline">\(T_{\mathrm{avail}}\)</span> be the net available working time in a period (scheduled time minus planned breaks, meetings, and planned non-production time), and let <span class="math inline">\(D\)</span> be the customer demand for the same period. Takt time is <span id="eq-msm-takt"><span class="math display">\[
 \boxed{T_{\mathrm{takt}} = \frac{T_{\mathrm{avail}}}{D}}.
-\tag{4.3}\]</span></span> The process can meet demand only if its output cycle time does not exceed takt time, <span id="eq-msm-takt-condition"><span class="math display">\[
+\tag{3.3}\]</span></span> The process can meet demand only if its output cycle time does not exceed takt time, <span id="eq-msm-takt-condition"><span class="math display">\[
 C \le T_{\mathrm{takt}}
 \quad\Longleftrightarrow\quad
 R \ge \frac{D}{T_{\mathrm{avail}}}.
-\tag{4.4}\]</span></span> If unplanned losses are expected, with availability <span class="math inline">\(A\)</span> and yield <span class="math inline">\(y\)</span>, the nominal cycle time the process must be designed for is <span id="eq-msm-takt-planned"><span class="math display">\[
+\tag{3.4}\]</span></span> If unplanned losses are expected, with availability <span class="math inline">\(A\)</span> and yield <span class="math inline">\(y\)</span>, the nominal cycle time the process must be designed for is <span id="eq-msm-takt-planned"><span class="math display">\[
 C_0 \le A\,y\,T_{\mathrm{takt}}.
-\tag{4.5}\]</span></span> For a line with total work content <span class="math inline">\(\sum_i t_i\)</span>, the theoretical minimum number of stations or operators is <span id="eq-msm-takt-nmin"><span class="math display">\[
+\tag{3.5}\]</span></span> For a line with total work content <span class="math inline">\(\sum_i t_i\)</span>, the theoretical minimum number of stations or operators is <span id="eq-msm-takt-nmin"><span class="math display">\[
 n_{\min} = \left\lceil \frac{\sum_i t_i}{T_{\mathrm{takt}}} \right\rceil.
-\tag{4.6}\]</span></span></p>
+\tag{3.6}\]</span></span></p>
 </div>
 <section id="takt-time-versus-cycle-time" class="level3 unnumbered unlisted">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="takt-time-versus-cycle-time">Takt time versus cycle time</h3>
@@ -739,7 +787,7 @@ n_{\min} = \left\lceil \frac{\sum_i t_i}{T_{\mathrm{takt}}} \right\rceil.
 <div id="tbl-msm-takt-vs-ct" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-takt-vs-ct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.2: Takt time compared with cycle time
+Table&nbsp;3.2: Takt time compared with cycle time
 </figcaption>
 <div aria-describedby="tbl-msm-takt-vs-ct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -773,8 +821,8 @@ Table&nbsp;4.2: Takt time compared with cycle time
 </tr>
 <tr class="even">
 <td style="text-align: left;">Formula</td>
-<td style="text-align: left;"><span class="math inline">\(T_{\mathrm{avail}}/D\)</span> (<a href="#eq-msm-takt" class="quarto-xref">Equation&nbsp;<span>4.3</span></a>)</td>
-<td style="text-align: left;"><span class="math inline">\(H/N_g(H) = 1/R\)</span> (<a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>)</td>
+<td style="text-align: left;"><span class="math inline">\(T_{\mathrm{avail}}/D\)</span> (<a href="#eq-msm-takt" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>)</td>
+<td style="text-align: left;"><span class="math inline">\(H/N_g(H) = 1/R\)</span> (<a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">How it changes</td>
@@ -825,7 +873,7 @@ Table&nbsp;4.2: Takt time compared with cycle time
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The IE uses takt time to set the number of operators and stations (<a href="#eq-msm-takt-nmin" class="quarto-xref">Equation&nbsp;<span>4.6</span></a>), to balance work so that no station exceeds takt, to plan overtime when demand rises, and to avoid overproduction, which Toyota identifies as a primary form of waste <span class="citation" data-cites="ohno1988toyota liker2004toyota">(<a href="../references.html#ref-ohno1988toyota" role="doc-biblioref">Ohno 1988</a>; <a href="../references.html#ref-liker2004toyota" role="doc-biblioref">Liker 2004</a>)</span>.</p>
+<p>The IE uses takt time to set the number of operators and stations (<a href="#eq-msm-takt-nmin" class="quarto-xref">Equation&nbsp;<span>3.6</span></a>), to balance work so that no station exceeds takt, to plan overtime when demand rises, and to avoid overproduction, which Toyota identifies as a primary form of waste <span class="citation" data-cites="ohno1988toyota liker2004toyota">(<a href="../references.html#ref-ohno1988toyota" role="doc-biblioref">Ohno 1988</a>; <a href="../references.html#ref-liker2004toyota" role="doc-biblioref">Liker 2004</a>)</span>.</p>
 </div>
 </div>
 </section>
@@ -834,20 +882,20 @@ Table&nbsp;4.2: Takt time compared with cycle time
 <ol type="1">
 <li>Choose a period (shift, day, week) and compute net available time <span class="math inline">\(T_{\mathrm{avail}}\)</span> for that period.</li>
 <li>Obtain customer demand <span class="math inline">\(D\)</span> for the <strong>same</strong> period.</li>
-<li>Compute <span class="math inline">\(T_{\mathrm{takt}}\)</span> with <a href="#eq-msm-takt" class="quarto-xref">Equation&nbsp;<span>4.3</span></a>.</li>
-<li>Measure or estimate the process cycle time <span class="math inline">\(C\)</span> and test <a href="#eq-msm-takt-condition" class="quarto-xref">Equation&nbsp;<span>4.4</span></a>.</li>
-<li>If losses are expected, design to the tighter target in <a href="#eq-msm-takt-planned" class="quarto-xref">Equation&nbsp;<span>4.5</span></a>.</li>
-<li>Size the line with <a href="#eq-msm-takt-nmin" class="quarto-xref">Equation&nbsp;<span>4.6</span></a>, and balance tasks so that every station workload satisfies <span class="math inline">\(w_s \le\)</span> the design cycle time.</li>
+<li>Compute <span class="math inline">\(T_{\mathrm{takt}}\)</span> with <a href="#eq-msm-takt" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>.</li>
+<li>Measure or estimate the process cycle time <span class="math inline">\(C\)</span> and test <a href="#eq-msm-takt-condition" class="quarto-xref">Equation&nbsp;<span>3.4</span></a>.</li>
+<li>If losses are expected, design to the tighter target in <a href="#eq-msm-takt-planned" class="quarto-xref">Equation&nbsp;<span>3.5</span></a>.</li>
+<li>Size the line with <a href="#eq-msm-takt-nmin" class="quarto-xref">Equation&nbsp;<span>3.6</span></a>, and balance tasks so that every station workload satisfies <span class="math inline">\(w_s \le\)</span> the design cycle time.</li>
 <li>Recompute takt whenever demand or working time changes.</li>
 </ol>
 <div id="exm-msm-takt" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.2 (Takt time versus cycle time)</strong></span> A plant works one 480-minute shift with a 30-minute lunch and two 5-minute breaks. Customer demand is 220 units per shift. The current line produces one good unit every 2.2 minutes. Line availability is <span class="math inline">\(A = 0.90\)</span> and yield is <span class="math inline">\(y = 0.98\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3.2 (Takt time versus cycle time)</strong></span> A plant works one 480-minute shift with a 30-minute lunch and two 5-minute breaks. Customer demand is 220 units per shift. The current line produces one good unit every 2.2 minutes. Line availability is <span class="math inline">\(A = 0.90\)</span> and yield is <span class="math inline">\(y = 0.98\)</span>.</p>
 <ol type="a">
 <li>Compute takt time. (b) Can the line meet demand? (c) What nominal cycle time must the line be designed for to cover the expected losses?</li>
 </ol>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -856,12 +904,12 @@ Table&nbsp;4.2: Takt time compared with cycle time
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="a">
 <li><p><span class="math inline">\(T_{\mathrm{avail}} = 480 - 30 - 2(5) = 440\)</span> min, so <span class="math inline">\(T_{\mathrm{takt}} = 440/220 = 2.0\)</span> min/unit.</p></li>
 <li><p><span class="math inline">\(C = 2.2 &gt; 2.0\)</span>, so the line cannot meet demand. Output is <span class="math inline">\(440/2.2 = 200\)</span> units per shift, a shortfall of 20 units.</p></li>
-<li><p>By <a href="#eq-msm-takt-planned" class="quarto-xref">Equation&nbsp;<span>4.5</span></a>, <span class="math inline">\(C_0 \le 0.90 \times 0.98 \times 2.0 = 1.764\)</span> min/unit.</p></li>
+<li><p>By <a href="#eq-msm-takt-planned" class="quarto-xref">Equation&nbsp;<span>3.5</span></a>, <span class="math inline">\(C_0 \le 0.90 \times 0.98 \times 2.0 = 1.764\)</span> min/unit.</p></li>
 </ol>
 </div>
 </div>
@@ -894,7 +942,7 @@ Table&nbsp;4.2: Takt time compared with cycle time
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In <a href="#exm-msm-takt" class="quarto-xref">Example&nbsp;<span>4.2</span></a>, demand rises to 264 units per shift. What is the new takt time? With total work content of 9 minutes per unit, what is the minimum number of stations?</p>
+<p>In <a href="#exm-msm-takt" class="quarto-xref">Example&nbsp;<span>3.2</span></a>, demand rises to 264 units per shift. What is the new takt time? With total work content of 9 minutes per unit, what is the minimum number of stations?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-caution no-icon callout-titled">
@@ -911,7 +959,7 @@ Table&nbsp;4.2: Takt time compared with cycle time
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -920,7 +968,7 @@ Table&nbsp;4.2: Takt time compared with cycle time
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="rother1999learning">Rother and Shook (<a href="../references.html#ref-rother1999learning" role="doc-biblioref">1999</a>)</span>: takt time in value-stream mapping.</li>
@@ -933,17 +981,17 @@ Table&nbsp;4.2: Takt time compared with cycle time
 </div>
 </section>
 </section>
-<section id="sec-msm-rate" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="sec-msm-rate"><span class="header-section-number">4.4</span> Production Rate</h2>
+<section id="sec-msm-rate" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-msm-rate"><span class="header-section-number">3.5</span> Production Rate</h2>
 <p><strong>In plain terms,</strong> production rate tells us how much good product the system makes in a given amount of time, for example 30 good parts per hour.</p>
 <div id="def-msm-rate" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.3 (Production rate)</strong></span> The average good-output rate over period <span class="math inline">\(H\)</span> is <span id="eq-msm-rate"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.3 (Production rate)</strong></span> The average good-output rate over period <span class="math inline">\(H\)</span> is <span id="eq-msm-rate"><span class="math display">\[
 R(H) = \frac{N_g(H)}{H},
-\tag{4.7}\]</span></span> and its long-run value is <span class="math display">\[
+\tag{3.7}\]</span></span> and its long-run value is <span class="math display">\[
 R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 \]</span> If the input or gross rate is <span class="math inline">\(R_{\mathrm{gross}}\)</span>, yield is <span class="math inline">\(y\)</span>, and availability is <span class="math inline">\(A\)</span>, a basic approximation is <span id="eq-msm-rate-good"><span class="math display">\[
 \boxed{R_{\mathrm{good}} \approx A\,y\,R_{\mathrm{gross}}}.
-\tag{4.8}\]</span></span> Typical units are parts/hour, batches/day, automobiles/shift, kilograms/hour, and liters/minute.</p>
+\tag{3.8}\]</span></span> Typical units are parts/hour, batches/day, automobiles/shift, kilograms/hour, and liters/minute.</p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -968,7 +1016,7 @@ R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The gap between gross rate and good rate in <a href="#eq-msm-rate-good" class="quarto-xref">Equation&nbsp;<span>4.8</span></a> shows exactly how much output is lost to downtime (<span class="math inline">\(A\)</span>) and to scrap (<span class="math inline">\(y\)</span>), which tells the IE where improvement effort pays off.</p>
+<p>The gap between gross rate and good rate in <a href="#eq-msm-rate-good" class="quarto-xref">Equation&nbsp;<span>3.8</span></a> shows exactly how much output is lost to downtime (<span class="math inline">\(A\)</span>) and to scrap (<span class="math inline">\(y\)</span>), which tells the IE where improvement effort pays off.</p>
 </div>
 </div>
 <section id="how-to-implement-it-2" class="level3 unnumbered unlisted">
@@ -976,13 +1024,13 @@ R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 <ol type="1">
 <li>Fix the horizon <span class="math inline">\(H\)</span> and the output boundary.</li>
 <li>Count good units only; record scrap and rework separately.</li>
-<li>Compute <span class="math inline">\(R(H)\)</span> with <a href="#eq-msm-rate" class="quarto-xref">Equation&nbsp;<span>4.7</span></a>, and compare it with <span class="math inline">\(R_{\mathrm{gross}}\)</span> to quantify losses.</li>
+<li>Compute <span class="math inline">\(R(H)\)</span> with <a href="#eq-msm-rate" class="quarto-xref">Equation&nbsp;<span>3.7</span></a>, and compare it with <span class="math inline">\(R_{\mathrm{gross}}\)</span> to quantify losses.</li>
 </ol>
 <div id="exm-msm-rate" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.3 (Good-output rate)</strong></span> A machine runs at a gross rate of 60 parts/hr, with <span class="math inline">\(A = 0.90\)</span> and <span class="math inline">\(y = 0.95\)</span>. Estimate the good-output rate.</p>
+<p><span class="theorem-title"><strong>Example 3.3 (Good-output rate)</strong></span> A machine runs at a gross rate of 60 parts/hr, with <span class="math inline">\(A = 0.90\)</span> and <span class="math inline">\(y = 0.95\)</span>. Estimate the good-output rate.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -991,7 +1039,7 @@ R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(R_{\mathrm{good}} \approx 0.90 \times 0.95 \times 60 = 51.3\)</span> good parts/hr.</p>
 </div>
@@ -1040,7 +1088,7 @@ R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1049,7 +1097,7 @@ R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="groover2015automation">Groover (<a href="../references.html#ref-groover2015automation" role="doc-biblioref">2015</a>)</span>: production rate and production capacity models.</li>
@@ -1059,16 +1107,16 @@ R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 </div>
 </section>
 </section>
-<section id="sec-msm-prod-time" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="sec-msm-prod-time"><span class="header-section-number">4.5</span> Production Time</h2>
+<section id="sec-msm-prod-time" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="sec-msm-prod-time"><span class="header-section-number">3.6</span> Production Time</h2>
 <p><strong>In plain terms,</strong> production time is how long it takes to complete the requested amount of product. It is not necessarily the sum of all labor or machine hours, because several machines and workers may operate at the same time.</p>
 <div id="def-msm-prod-time" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.4 (Production time)</strong></span> For an order containing a set of jobs <span class="math inline">\(\mathcal{J}_Q\)</span>, production time is the elapsed time from the beginning of the first production activity to the completion of the final good unit: <span id="eq-msm-prod-time"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.4 (Production time)</strong></span> For an order containing a set of jobs <span class="math inline">\(\mathcal{J}_Q\)</span>, production time is the elapsed time from the beginning of the first production activity to the completion of the final good unit: <span id="eq-msm-prod-time"><span class="math display">\[
 \boxed{T_{\mathrm{prod}}(Q) = \max_{j\in\mathcal{J}_Q} C_j - \min_{j\in\mathcal{J}_Q} S_j},
-\tag{4.9}\]</span></span> where <span class="math inline">\(S_j\)</span> and <span class="math inline">\(C_j\)</span> are the start and completion times of job <span class="math inline">\(j\)</span>. This is closely related to the scheduling concept of <strong>makespan</strong>.</p>
+\tag{3.9}\]</span></span> where <span class="math inline">\(S_j\)</span> and <span class="math inline">\(C_j\)</span> are the start and completion times of job <span class="math inline">\(j\)</span>. This is closely related to the scheduling concept of <strong>makespan</strong>.</p>
 <p>For a simple system that immediately produces at a constant good rate <span class="math inline">\(R\)</span>, <span class="math inline">\(T_{\mathrm{prod}}(Q) \approx Q/R\)</span>, and if setup and startup time are required, <span id="eq-msm-prod-time-startup"><span class="math display">\[
 T_{\mathrm{prod}}(Q) \approx T_{\mathrm{startup}} + \frac{Q}{R}.
-\tag{4.10}\]</span></span></p>
+\tag{3.10}\]</span></span></p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1100,13 +1148,13 @@ T_{\mathrm{prod}}(Q) \approx T_{\mathrm{startup}} + \frac{Q}{R}.
 <h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-3">How to implement it?</h3>
 <ol type="1">
 <li>Define the order: quantity <span class="math inline">\(Q\)</span> and the set of jobs it contains.</li>
-<li>Record start and completion times and apply <a href="#eq-msm-prod-time" class="quarto-xref">Equation&nbsp;<span>4.9</span></a>, or estimate it in advance with <a href="#eq-msm-prod-time-startup" class="quarto-xref">Equation&nbsp;<span>4.10</span></a>.</li>
+<li>Record start and completion times and apply <a href="#eq-msm-prod-time" class="quarto-xref">Equation&nbsp;<span>3.9</span></a>, or estimate it in advance with <a href="#eq-msm-prod-time-startup" class="quarto-xref">Equation&nbsp;<span>3.10</span></a>.</li>
 </ol>
 <div id="exm-msm-prod-time" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.4 (Estimating production time)</strong></span> An order of <span class="math inline">\(Q = 600\)</span> good units is run on a system with <span class="math inline">\(R = 40\)</span> good units/hr and a startup time of 0.5 hr. Estimate the production time.</p>
+<p><span class="theorem-title"><strong>Example 3.4 (Estimating production time)</strong></span> An order of <span class="math inline">\(Q = 600\)</span> good units is run on a system with <span class="math inline">\(R = 40\)</span> good units/hr and a startup time of 0.5 hr. Estimate the production time.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1115,7 +1163,7 @@ T_{\mathrm{prod}}(Q) \approx T_{\mathrm{startup}} + \frac{Q}{R}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(T_{\mathrm{prod}} \approx 0.5 + 600/40 = 0.5 + 15 = 15.5\)</span> hr.</p>
 </div>
@@ -1163,7 +1211,7 @@ T_{\mathrm{prod}}(Q) \approx T_{\mathrm{startup}} + \frac{Q}{R}.
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-31-contents" aria-controls="callout-31" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1172,7 +1220,7 @@ T_{\mathrm{prod}}(Q) \approx T_{\mathrm{startup}} + \frac{Q}{R}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-31" class="callout-31-contents callout-collapse collapse">
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="hopp2008factory">Hopp and Spearman (<a href="../references.html#ref-hopp2008factory" role="doc-biblioref">2008</a>)</span>: flow time and production-time estimation.</li>
@@ -1182,28 +1230,28 @@ T_{\mathrm{prod}}(Q) \approx T_{\mathrm{startup}} + \frac{Q}{R}.
 </div>
 </section>
 </section>
-<section id="sec-msm-availability" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="sec-msm-availability"><span class="header-section-number">4.6</span> Availability</h2>
+<section id="sec-msm-availability" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="sec-msm-availability"><span class="header-section-number">3.7</span> Availability</h2>
 <p><strong>In plain terms,</strong> availability is the percentage of scheduled time during which the machine or production system is ready and able to produce. Its value depends on which stops are counted as downtime, so every availability figure must state its definition.</p>
 <div id="def-msm-availability" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.5 (Operational and inherent availability)</strong></span> Observed availability over scheduled time <span class="math inline">\(T_s\)</span> is <span id="eq-msm-avail-op"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.5 (Operational and inherent availability)</strong></span> Observed availability over scheduled time <span class="math inline">\(T_s\)</span> is <span id="eq-msm-avail-op"><span class="math display">\[
 A_o = \frac{T_{\mathrm{uptime}}}{T_s} = \frac{T_s - T_{\mathrm{downtime}}}{T_s} = 1 - \frac{T_{\mathrm{downtime}}}{T_s}.
-\tag{4.11}\]</span></span> When <span class="math inline">\(T_{\mathrm{downtime}}\)</span> includes all corrective and preventive maintenance and all logistics delays, such as waiting for parts or crews, <span class="math inline">\(A_o\)</span> is the <strong>operational availability</strong> of reliability engineering. Its expected value is <span class="math inline">\(\mathrm{MTBM}/(\mathrm{MTBM}+\mathrm{MMT}+\mathrm{MLDT})\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+\tag{3.11}\]</span></span> When <span class="math inline">\(T_{\mathrm{downtime}}\)</span> includes all corrective and preventive maintenance and all logistics delays, such as waiting for parts or crews, <span class="math inline">\(A_o\)</span> is the <strong>operational availability</strong> of reliability engineering. Its expected value is <span class="math inline">\(\mathrm{MTBM}/(\mathrm{MTBM}+\mathrm{MMT}+\mathrm{MLDT})\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <p>For an alternating renewal process with mean operating interval <span class="math inline">\(\mu_U\)</span> and mean corrective-repair interval <span class="math inline">\(\mu_D\)</span>, the <strong>inherent availability</strong> is <span class="math inline">\(A_i = \mu_U/(\mu_U + \mu_D)\)</span>. It counts only corrective repairs. For repairable equipment, <span class="math inline">\(\mu_U\)</span> is normally represented by <strong>MTBF</strong> (Mean Time Between Failures) or mean uptime, and <span class="math inline">\(\mu_D\)</span> by <strong>MTTR</strong> (Mean Time To Repair):</p>
 <p><span id="eq-msm-avail-inherent"><span class="math display">\[
 \boxed{A_i = \frac{\mathrm{MTBF}}{\mathrm{MTBF} + \mathrm{MTTR}}}.
-\tag{4.12}\]</span></span></p>
+\tag{3.12}\]</span></span></p>
 <p>When each failed unit is replaced or restored “as good as new,” and <strong>MTTF</strong> (Mean Time To Failure) represents the mean operating interval, <span class="math display">\[
 A_i = \frac{\mathrm{MTTF}}{\mathrm{MTTF} + \mathrm{MTTR}}.
 \]</span></p>
 </div>
-<p>When <span class="math inline">\(T_s\)</span> is the planned production time and <span class="math inline">\(T_{\mathrm{downtime}}\)</span> also includes setups, changeovers, and material shortages, the ratio in <a href="#eq-msm-avail-op" class="quarto-xref">Equation&nbsp;<span>4.11</span></a> is the availability factor of overall equipment effectiveness (<a href="Ch_OEE.html" class="quarto-xref"><span>Chapter 2</span></a>): <span id="eq-msm-oee"><span class="math display">\[
+<p>When <span class="math inline">\(T_s\)</span> is the planned production time and <span class="math inline">\(T_{\mathrm{downtime}}\)</span> also includes setups, changeovers, and material shortages, the ratio in <a href="#eq-msm-avail-op" class="quarto-xref">Equation&nbsp;<span>3.11</span></a> is the availability factor of overall equipment effectiveness (<a href="Ch_OEE.html" class="quarto-xref"><span>Chapter 4</span></a>): <span id="eq-msm-oee"><span class="math display">\[
 \mathrm{OEE} = \mathrm{Availability} \times \mathrm{Performance} \times \mathrm{Quality}.
-\tag{4.13}\]</span></span> This OEE factor differs from both the operational availability of reliability engineering and the inherent availability <span class="math inline">\(A_i\)</span>. <a href="#tbl-msm-availability-types" class="quarto-xref">Table&nbsp;<span>4.3</span></a> compares the three measures.</p>
+\tag{3.13}\]</span></span> This OEE factor differs from both the operational availability of reliability engineering and the inherent availability <span class="math inline">\(A_i\)</span>. <a href="#tbl-msm-availability-types" class="quarto-xref">Table&nbsp;<span>3.3</span></a> compares the three measures.</p>
 <div id="tbl-msm-availability-types" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-availability-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.3: How the three types of availability compare
+Table&nbsp;3.3: How the three types of availability compare
 </figcaption>
 <div aria-describedby="tbl-msm-availability-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1277,16 +1325,16 @@ Table&nbsp;4.3: How the three types of availability compare
 <li>Define scheduled time <span class="math inline">\(T_s\)</span>, excluding planned non-production time consistently.</li>
 <li>Decide which stops count as downtime (repairs only; all maintenance and logistics delays; or, for OEE, setups, changeovers, and shortages as well), and state the choice.</li>
 <li>Log every downtime event with start time, end time, and reason.</li>
-<li>Compute <span class="math inline">\(A_o\)</span> with <a href="#eq-msm-avail-op" class="quarto-xref">Equation&nbsp;<span>4.11</span></a>; when MTBF and MTTR are known, compute <span class="math inline">\(A_i\)</span> with <a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>4.12</span></a>.</li>
+<li>Compute <span class="math inline">\(A_o\)</span> with <a href="#eq-msm-avail-op" class="quarto-xref">Equation&nbsp;<span>3.11</span></a>; when MTBF and MTTR are known, compute <span class="math inline">\(A_i\)</span> with <a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>3.12</span></a>.</li>
 </ol>
 <div id="exm-msm-availability" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.5 (Operational and inherent availability)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 3.5 (Operational and inherent availability)</strong></span> &nbsp;</p>
 <ol type="a">
 <li>During a scheduled 480-minute shift, a machine is down for 60 minutes and up for the remaining 420 minutes. Compute its operational availability. (b) Another machine has MTBF <span class="math inline">\(= 380\)</span> min and MTTR <span class="math inline">\(= 20\)</span> min. Compute its inherent availability.</li>
 </ol>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1295,7 +1343,7 @@ Table&nbsp;4.3: How the three types of availability compare
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div id="callout-35" class="callout-35-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="a">
 <li><p><span class="math inline">\(A_o = 420/480 = 0.875 = 87.5\%\)</span>.</p></li>
@@ -1316,7 +1364,7 @@ Table&nbsp;4.3: How the three types of availability compare
 <div class="callout-body-container callout-body">
 <ul>
 <li>Confusing availability with utilization. Availability asks whether the equipment <em>can</em> operate; utilization asks how much of the available capacity is <em>used</em>.</li>
-<li>Comparing availability figures computed with different downtime definitions, for example an inherent availability from MTBF and MTTR with an OEE availability factor that also counts changeovers (<a href="#tbl-msm-availability-types" class="quarto-xref">Table&nbsp;<span>4.3</span></a>).</li>
+<li>Comparing availability figures computed with different downtime definitions, for example an inherent availability from MTBF and MTTR with an OEE availability factor that also counts changeovers (<a href="#tbl-msm-availability-types" class="quarto-xref">Table&nbsp;<span>3.3</span></a>).</li>
 </ul>
 </div>
 </div>
@@ -1330,7 +1378,7 @@ Table&nbsp;4.3: How the three types of availability compare
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If MTTR is cut in half while MTBF stays at 380 min, what is the new inherent availability in part (b) of <a href="#exm-msm-availability" class="quarto-xref">Example&nbsp;<span>4.5</span></a>?</p>
+<p>If MTTR is cut in half while MTBF stays at 380 min, what is the new inherent availability in part (b) of <a href="#exm-msm-availability" class="quarto-xref">Example&nbsp;<span>3.5</span></a>?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-caution no-icon callout-titled">
@@ -1347,7 +1395,7 @@ Table&nbsp;4.3: How the three types of availability compare
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1356,7 +1404,7 @@ Table&nbsp;4.3: How the three types of availability compare
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div id="callout-39" class="callout-39-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="deron2006oee">Ron and Rooda (<a href="../references.html#ref-deron2006oee" role="doc-biblioref">2006</a>)</span>: evaluation of OEE and equipment effectiveness.</li>
@@ -1367,18 +1415,18 @@ Table&nbsp;4.3: How the three types of availability compare
 </div>
 </section>
 </section>
-<section id="sec-msm-mttf" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="sec-msm-mttf"><span class="header-section-number">4.7</span> Mean Time to Failure (MTTF)</h2>
+<section id="sec-msm-mttf" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="sec-msm-mttf"><span class="header-section-number">3.8</span> Mean Time to Failure (MTTF)</h2>
 <p><strong>In plain terms,</strong> MTTF is the average length of time a component operates before it fails. It is most appropriate for items that are replaced rather than repaired, such as certain bearings, electronic components, or disposable devices.</p>
 <div id="def-msm-mttf" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.6 (Mean time to failure)</strong></span> Let <span class="math inline">\(T_f\)</span> be the random lifetime of a nonrepairable component, and let <span class="math inline">\(S(t) = P(T_f &gt; t)\)</span> be its survival or reliability function. Then <span id="eq-msm-mttf"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.6 (Mean time to failure)</strong></span> Let <span class="math inline">\(T_f\)</span> be the random lifetime of a nonrepairable component, and let <span class="math inline">\(S(t) = P(T_f &gt; t)\)</span> be its survival or reliability function. Then <span id="eq-msm-mttf"><span class="math display">\[
 \boxed{\mathrm{MTTF} = E[T_f] = \int_0^\infty S(t)\,dt}.
-\tag{4.14}\]</span></span> For <span class="math inline">\(n\)</span> observed lifetimes without censoring, <span class="math inline">\(\widehat{\mathrm{MTTF}} = \frac{1}{n}\sum_{i=1}^{n} t_{f,i}\)</span>. If the lifetime is exponentially distributed with failure rate <span class="math inline">\(\lambda_f\)</span>, then <span class="math inline">\(\mathrm{MTTF} = 1/\lambda_f\)</span>.</p>
+\tag{3.14}\]</span></span> For <span class="math inline">\(n\)</span> observed lifetimes without censoring, <span class="math inline">\(\widehat{\mathrm{MTTF}} = \frac{1}{n}\sum_{i=1}^{n} t_{f,i}\)</span>. If the lifetime is exponentially distributed with failure rate <span class="math inline">\(\lambda_f\)</span>, then <span class="math inline">\(\mathrm{MTTF} = 1/\lambda_f\)</span>.</p>
 </div>
 <div id="tbl-msm-mttf-mtbf" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-mttf-mtbf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.4: MTTF versus MTBF
+Table&nbsp;3.4: MTTF versus MTBF
 </figcaption>
 <div aria-describedby="tbl-msm-mttf-mtbf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1437,13 +1485,13 @@ Table&nbsp;4.4: MTTF versus MTBF
 <ol type="1">
 <li>Decide whether the item is repairable (use MTBF) or nonrepairable (use MTTF).</li>
 <li>Record lifetimes <span class="math inline">\(t_{f,i}\)</span>; note any censored observations (items still running).</li>
-<li>Without censoring, average the lifetimes with <a href="#eq-msm-mttf" class="quarto-xref">Equation&nbsp;<span>4.14</span></a>; with censoring, use survival-analysis methods.</li>
+<li>Without censoring, average the lifetimes with <a href="#eq-msm-mttf" class="quarto-xref">Equation&nbsp;<span>3.14</span></a>; with censoring, use survival-analysis methods.</li>
 </ol>
 <div id="exm-msm-mttf" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.6 (Estimating MTTF)</strong></span> Four identical bearings failed after 1200, 1500, 900, and 1400 operating hours. Estimate MTTF and, assuming an exponential lifetime, the failure rate.</p>
+<p><span class="theorem-title"><strong>Example 3.6 (Estimating MTTF)</strong></span> Four identical bearings failed after 1200, 1500, 900, and 1400 operating hours. Estimate MTTF and, assuming an exponential lifetime, the failure rate.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1452,7 +1500,7 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-41" class="callout-41-contents callout-collapse collapse">
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\widehat{\mathrm{MTTF}} = (1200 + 1500 + 900 + 1400)/4 = 1250\)</span> hr, and <span class="math inline">\(\lambda_f = 1/1250 = 0.0008\)</span> failures/hr.</p>
 </div>
@@ -1500,7 +1548,7 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1509,7 +1557,7 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-45" class="callout-45-contents callout-collapse collapse">
+<div id="callout-46" class="callout-46-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="alavian2021precise">Alavian et al. (<a href="../references.html#ref-alavian2021precise" role="doc-biblioref">2021</a>)</span>: how many observations are needed for reliable MTBF and MTTR estimates.</li>
@@ -1519,13 +1567,13 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 </section>
 </section>
-<section id="sec-msm-mttr" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="sec-msm-mttr"><span class="header-section-number">4.8</span> Mean Time to Repair (MTTR)</h2>
+<section id="sec-msm-mttr" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="sec-msm-mttr"><span class="header-section-number">3.9</span> Mean Time to Repair (MTTR)</h2>
 <p><strong>In plain terms,</strong> MTTR is the average time needed to get failed equipment working again. Lower MTTR means the maintenance organization restores equipment more quickly.</p>
 <div id="def-msm-mttr" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.7 (Mean time to repair)</strong></span> If <span class="math inline">\(T_r\)</span> is the random time required to restore failed equipment, <span id="eq-msm-mttr"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.7 (Mean time to repair)</strong></span> If <span class="math inline">\(T_r\)</span> is the random time required to restore failed equipment, <span id="eq-msm-mttr"><span class="math display">\[
 \boxed{\mathrm{MTTR} = E[T_r]},
-\tag{4.15}\]</span></span> and for <span class="math inline">\(n\)</span> repair events, <span class="math inline">\(\widehat{\mathrm{MTTR}} = \frac{1}{n}\sum_{i=1}^{n} t_{r,i}\)</span>.</p>
+\tag{3.15}\]</span></span> and for <span class="math inline">\(n\)</span> repair events, <span class="math inline">\(\widehat{\mathrm{MTTR}} = \frac{1}{n}\sum_{i=1}^{n} t_{r,i}\)</span>.</p>
 <p>The repair-time boundary must be defined. Depending on the study, it may include diagnosis, obtaining tools, active repair, adjustment and testing, and restart. Logistics and spare-parts delays may be included in operational downtime but excluded from a narrowly defined “active MTTR.”</p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -1538,7 +1586,7 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>MTTR is the lever maintenance controls most directly; together with MTBF it fixes availability (<a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>4.12</span></a>).</p>
+<p>MTTR is the lever maintenance controls most directly; together with MTBF it fixes availability (<a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>3.12</span></a>).</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note no-icon callout-titled">
@@ -1559,13 +1607,13 @@ Table&nbsp;4.4: MTTF versus MTBF
 <ol type="1">
 <li>Write down which activities the repair interval includes.</li>
 <li>Record each repair duration with that same boundary.</li>
-<li>Average the durations with <a href="#eq-msm-mttr" class="quarto-xref">Equation&nbsp;<span>4.15</span></a> and report the boundary with the result.</li>
+<li>Average the durations with <a href="#eq-msm-mttr" class="quarto-xref">Equation&nbsp;<span>3.15</span></a> and report the boundary with the result.</li>
 </ol>
 <div id="exm-msm-mttr" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.7 (Estimating MTTR)</strong></span> Four repairs took 30, 45, 20, and 25 minutes. Estimate MTTR.</p>
+<p><span class="theorem-title"><strong>Example 3.7 (Estimating MTTR)</strong></span> Four repairs took 30, 45, 20, and 25 minutes. Estimate MTTR.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-49-contents" aria-controls="callout-49" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1574,7 +1622,7 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-48" class="callout-48-contents callout-collapse collapse">
+<div id="callout-49" class="callout-49-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\widehat{\mathrm{MTTR}} = (30 + 45 + 20 + 25)/4 = 30\)</span> min.</p>
 </div>
@@ -1622,7 +1670,7 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-53-contents" aria-controls="callout-53" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1631,7 +1679,7 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-52" class="callout-52-contents callout-collapse collapse">
+<div id="callout-53" class="callout-53-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="alavian2021precise">Alavian et al. (<a href="../references.html#ref-alavian2021precise" role="doc-biblioref">2021</a>)</span>: estimation precision of MTTR.</li>
@@ -1641,20 +1689,20 @@ Table&nbsp;4.4: MTTF versus MTBF
 </div>
 </section>
 </section>
-<section id="sec-msm-workload" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="sec-msm-workload"><span class="header-section-number">4.9</span> Workload</h2>
+<section id="sec-msm-workload" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="sec-msm-workload"><span class="header-section-number">3.10</span> Workload</h2>
 <p><strong>In plain terms,</strong> workload is the amount of work assigned to a worker, machine, station, or department. If a machine receives 500 minutes of work but has only 450 available minutes, it has more work than it can finish during the period.</p>
 <div id="def-msm-workload" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.8 (Workload and workload ratio)</strong></span> For work center <span class="math inline">\(k\)</span>, products or jobs <span class="math inline">\(j\)</span>, quantities <span class="math inline">\(q_j\)</span>, processing times <span class="math inline">\(p_{jk}\)</span>, setup times <span class="math inline">\(s_{jk}\)</span>, and numbers of setups <span class="math inline">\(n_{jk}\)</span>, <span id="eq-msm-workload"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.8 (Workload and workload ratio)</strong></span> For work center <span class="math inline">\(k\)</span>, products or jobs <span class="math inline">\(j\)</span>, quantities <span class="math inline">\(q_j\)</span>, processing times <span class="math inline">\(p_{jk}\)</span>, setup times <span class="math inline">\(s_{jk}\)</span>, and numbers of setups <span class="math inline">\(n_{jk}\)</span>, <span id="eq-msm-workload"><span class="math display">\[
 \boxed{\mathcal{W}_k = \sum_j\left(q_j p_{jk} + n_{jk} s_{jk}\right)}
-\tag{4.16}\]</span></span> in machine-minutes, machine-hours, or labor-hours. Available capacity time is <span class="math inline">\(T_{k,\mathrm{available}} = m_k H A_k\)</span>, and the workload ratio or planned utilization is <span id="eq-msm-rho"><span class="math display">\[
+\tag{3.16}\]</span></span> in machine-minutes, machine-hours, or labor-hours. Available capacity time is <span class="math inline">\(T_{k,\mathrm{available}} = m_k H A_k\)</span>, and the workload ratio or planned utilization is <span id="eq-msm-rho"><span class="math display">\[
 \boxed{\rho_k = \frac{\mathcal{W}_k}{m_k H A_k}}.
-\tag{4.17}\]</span></span></p>
+\tag{3.17}\]</span></span></p>
 </div>
 <div id="tbl-msm-rho" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-rho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.5: Interpreting the workload ratio
+Table&nbsp;3.5: Interpreting the workload ratio
 </figcaption>
 <div aria-describedby="tbl-msm-rho-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1716,14 +1764,14 @@ Table&nbsp;4.5: Interpreting the workload ratio
 <h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-7">How to implement it?</h3>
 <ol type="1">
 <li>List every job routed through work center <span class="math inline">\(k\)</span> with <span class="math inline">\(q_j\)</span>, <span class="math inline">\(p_{jk}\)</span>, <span class="math inline">\(n_{jk}\)</span>, and <span class="math inline">\(s_{jk}\)</span>.</li>
-<li>Compute <span class="math inline">\(\mathcal{W}_k\)</span> with <a href="#eq-msm-workload" class="quarto-xref">Equation&nbsp;<span>4.16</span></a>.</li>
-<li>Compute <span class="math inline">\(\rho_k\)</span> with <a href="#eq-msm-rho" class="quarto-xref">Equation&nbsp;<span>4.17</span></a> and act on any <span class="math inline">\(\rho_k\)</span> near or above 1.</li>
+<li>Compute <span class="math inline">\(\mathcal{W}_k\)</span> with <a href="#eq-msm-workload" class="quarto-xref">Equation&nbsp;<span>3.16</span></a>.</li>
+<li>Compute <span class="math inline">\(\rho_k\)</span> with <a href="#eq-msm-rho" class="quarto-xref">Equation&nbsp;<span>3.17</span></a> and act on any <span class="math inline">\(\rho_k\)</span> near or above 1.</li>
 </ol>
 <div id="exm-msm-workload" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.8 (Workload at a work center)</strong></span> A work center has <span class="math inline">\(m_k = 2\)</span> machines, <span class="math inline">\(H = 480\)</span> min, and <span class="math inline">\(A_k = 0.90\)</span>. Product A: <span class="math inline">\(q = 200\)</span>, <span class="math inline">\(p = 2\)</span> min, 2 setups of 30 min. Product B: <span class="math inline">\(q = 150\)</span>, <span class="math inline">\(p = 3\)</span> min, 1 setup of 45 min. Compute <span class="math inline">\(\mathcal{W}_k\)</span> and <span class="math inline">\(\rho_k\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3.8 (Workload at a work center)</strong></span> A work center has <span class="math inline">\(m_k = 2\)</span> machines, <span class="math inline">\(H = 480\)</span> min, and <span class="math inline">\(A_k = 0.90\)</span>. Product A: <span class="math inline">\(q = 200\)</span>, <span class="math inline">\(p = 2\)</span> min, 2 setups of 30 min. Product B: <span class="math inline">\(q = 150\)</span>, <span class="math inline">\(p = 3\)</span> min, 1 setup of 45 min. Compute <span class="math inline">\(\mathcal{W}_k\)</span> and <span class="math inline">\(\rho_k\)</span>.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-55-contents" aria-controls="callout-55" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-56-contents" aria-controls="callout-56" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1732,7 +1780,7 @@ Table&nbsp;4.5: Interpreting the workload ratio
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-55" class="callout-55-contents callout-collapse collapse">
+<div id="callout-56" class="callout-56-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\mathcal{W}_k = (200)(2) + (2)(30) + (150)(3) + (1)(45) = 400 + 60 + 450 + 45 = 955\)</span> min.</p>
 <p>Available time <span class="math inline">\(= 2(480)(0.90) = 864\)</span> min, so <span class="math inline">\(\rho_k = 955/864 \approx 1.105\)</span>. The center is overloaded by about 91 min.</p>
@@ -1765,7 +1813,7 @@ Table&nbsp;4.5: Interpreting the workload ratio
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In <a href="#exm-msm-workload" class="quarto-xref">Example&nbsp;<span>4.8</span></a>, how many setups of product A could be eliminated to bring <span class="math inline">\(\rho_k\)</span> closest to 1? Is that enough to remove the overload?</p>
+<p>In <a href="#exm-msm-workload" class="quarto-xref">Example&nbsp;<span>3.8</span></a>, how many setups of product A could be eliminated to bring <span class="math inline">\(\rho_k\)</span> closest to 1? Is that enough to remove the overload?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-caution no-icon callout-titled">
@@ -1782,7 +1830,7 @@ Table&nbsp;4.5: Interpreting the workload ratio
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-60-contents" aria-controls="callout-60" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1791,7 +1839,7 @@ Table&nbsp;4.5: Interpreting the workload ratio
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-59" class="callout-59-contents callout-collapse collapse">
+<div id="callout-60" class="callout-60-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="thurer2011three">Thürer et al. (<a href="../references.html#ref-thurer2011three" role="doc-biblioref">2011</a>)</span>: systematic review of workload-control research.</li>
@@ -1801,15 +1849,15 @@ Table&nbsp;4.5: Interpreting the workload ratio
 </div>
 </section>
 </section>
-<section id="sec-msm-capacity" class="level2" data-number="4.10">
-<h2 data-number="4.10" class="anchored" data-anchor-id="sec-msm-capacity"><span class="header-section-number">4.10</span> Production Capacity</h2>
+<section id="sec-msm-capacity" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="sec-msm-capacity"><span class="header-section-number">3.11</span> Production Capacity</h2>
 <p><strong>In plain terms,</strong> capacity is the most the system can reasonably produce during a specified period under stated conditions. Capacity answers “How much <em>could</em> we produce?” Production rate answers “How much <em>did</em> we produce?”</p>
 <div id="def-msm-capacity" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.9 (Production capacity)</strong></span> Production capacity over horizon <span class="math inline">\(H\)</span> is the maximum feasible good output under a stated combination of resources, product mix, availability, and operating conditions: <span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.9 (Production capacity)</strong></span> Production capacity over horizon <span class="math inline">\(H\)</span> is the maximum feasible good output under a stated combination of resources, product mix, availability, and operating conditions: <span class="math display">\[
 K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}\right\}.
 \]</span> If each good unit requires <span class="math inline">\(a_k\)</span> effective machine-hours at resource <span class="math inline">\(k\)</span>, <span id="eq-msm-capacity"><span class="math display">\[
 \boxed{K(H) \approx \min_k\left\{\frac{m_k H A_k}{a_k}\right\}}.
-\tag{4.18}\]</span></span> The minimum identifies the capacity-constraining resource, or bottleneck. The capacity rate is <span class="math inline">\(R_{\mathrm{cap}} = K(H)/H\)</span>, and <span class="math inline">\(R_{\mathrm{actual}} \le R_{\mathrm{cap}}\)</span>.</p>
+\tag{3.18}\]</span></span> The minimum identifies the capacity-constraining resource, or bottleneck. The capacity rate is <span class="math inline">\(R_{\mathrm{cap}} = K(H)/H\)</span>, and <span class="math inline">\(R_{\mathrm{actual}} \le R_{\mathrm{cap}}\)</span>.</p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1841,14 +1889,14 @@ K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}
 <h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-8">How to implement it?</h3>
 <ol type="1">
 <li>For each resource, determine <span class="math inline">\(m_k\)</span>, <span class="math inline">\(A_k\)</span>, and the work content <span class="math inline">\(a_k\)</span> per good unit.</li>
-<li>Compute <span class="math inline">\(m_k H A_k / a_k\)</span> for every resource with <a href="#eq-msm-capacity" class="quarto-xref">Equation&nbsp;<span>4.18</span></a>.</li>
+<li>Compute <span class="math inline">\(m_k H A_k / a_k\)</span> for every resource with <a href="#eq-msm-capacity" class="quarto-xref">Equation&nbsp;<span>3.18</span></a>.</li>
 <li>The smallest value is the capacity; its resource is the bottleneck.</li>
 </ol>
 <div id="exm-msm-capacity" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.9 (Finding the bottleneck)</strong></span> Over <span class="math inline">\(H = 480\)</span> min with <span class="math inline">\(A_k = 0.90\)</span> everywhere: resource 1 has <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(a = 4\)</span> min/unit; resource 2 has <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(a = 5\)</span> min/unit; resource 3 has <span class="math inline">\(m = 2\)</span>, <span class="math inline">\(a = 8\)</span> min/unit. Find <span class="math inline">\(K(H)\)</span> and the bottleneck.</p>
+<p><span class="theorem-title"><strong>Example 3.9 (Finding the bottleneck)</strong></span> Over <span class="math inline">\(H = 480\)</span> min with <span class="math inline">\(A_k = 0.90\)</span> everywhere: resource 1 has <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(a = 4\)</span> min/unit; resource 2 has <span class="math inline">\(m = 1\)</span>, <span class="math inline">\(a = 5\)</span> min/unit; resource 3 has <span class="math inline">\(m = 2\)</span>, <span class="math inline">\(a = 8\)</span> min/unit. Find <span class="math inline">\(K(H)\)</span> and the bottleneck.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-62-contents" aria-controls="callout-62" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-63-contents" aria-controls="callout-63" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1857,7 +1905,7 @@ K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-62" class="callout-62-contents callout-collapse collapse">
+<div id="callout-63" class="callout-63-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Resource 1: <span class="math inline">\(432/4 = 108\)</span>. Resource 2: <span class="math inline">\(432/5 = 86.4\)</span>. Resource 3: <span class="math inline">\(864/8 = 108\)</span>.</p>
 <p><span class="math inline">\(K(H) \approx 86\)</span> good units per shift; resource 2 is the bottleneck.</p>
@@ -1890,7 +1938,7 @@ K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In <a href="#exm-msm-capacity" class="quarto-xref">Example&nbsp;<span>4.9</span></a>, if a second machine is added to resource 2, what is the new capacity and which resource becomes the bottleneck?</p>
+<p>In <a href="#exm-msm-capacity" class="quarto-xref">Example&nbsp;<span>3.9</span></a>, if a second machine is added to resource 2, what is the new capacity and which resource becomes the bottleneck?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-caution no-icon callout-titled">
@@ -1907,7 +1955,7 @@ K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-66-contents" aria-controls="callout-66" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-67-contents" aria-controls="callout-67" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1916,7 +1964,7 @@ K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-66" class="callout-66-contents callout-collapse collapse">
+<div id="callout-67" class="callout-67-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="zijm1996capacity">Zijm and Buitenhek (<a href="../references.html#ref-zijm1996capacity" role="doc-biblioref">1996</a>)</span>: capacity planning and lead-time management.</li>
@@ -1927,17 +1975,17 @@ K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}
 </div>
 </section>
 </section>
-<section id="sec-msm-mlt" class="level2" data-number="4.11">
-<h2 data-number="4.11" class="anchored" data-anchor-id="sec-msm-mlt"><span class="header-section-number">4.11</span> Manufacturing Lead Time</h2>
+<section id="sec-msm-mlt" class="level2" data-number="3.12">
+<h2 data-number="3.12" class="anchored" data-anchor-id="sec-msm-mlt"><span class="header-section-number">3.12</span> Manufacturing Lead Time</h2>
 <p><strong>In plain terms,</strong> manufacturing lead time is the total time an order spends inside the factory, from release to final completion. Most of that time may be waiting rather than actual machining.</p>
 <div id="def-msm-mlt" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.10 (Manufacturing lead time)</strong></span> For job <span class="math inline">\(j\)</span> with release time <span class="math inline">\(r_j\)</span> and completion time <span class="math inline">\(C_j\)</span>, <span id="eq-msm-mlt"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.10 (Manufacturing lead time)</strong></span> For job <span class="math inline">\(j\)</span> with release time <span class="math inline">\(r_j\)</span> and completion time <span class="math inline">\(C_j\)</span>, <span id="eq-msm-mlt"><span class="math display">\[
 T_{\mathrm{MLT},j} = C_j - r_j,
 \qquad
 \overline{T}_{\mathrm{MLT}} = \frac{1}{n}\sum_{j=1}^{n}\left(C_j - r_j\right).
-\tag{4.19}\]</span></span> A useful decomposition is <span id="eq-msm-mlt-decomp"><span class="math display">\[
+\tag{3.19}\]</span></span> A useful decomposition is <span id="eq-msm-mlt-decomp"><span class="math display">\[
 \boxed{T_{\mathrm{MLT}} = T_{\mathrm{batch\ formation}} + T_{\mathrm{queue}} + T_{\mathrm{setup}} + T_{\mathrm{processing}} + T_{\mathrm{move}} + T_{\mathrm{inspection}} + T_{\mathrm{blocking}}}.
-\tag{4.20}\]</span></span> Not every component is present in every system.</p>
+\tag{3.20}\]</span></span> Not every component is present in every system.</p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1962,21 +2010,21 @@ T_{\mathrm{MLT},j} = C_j - r_j,
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Lead time determines delivery promises and responsiveness. The decomposition in <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>4.20</span></a> shows where waiting can be removed.</p>
+<p>Lead time determines delivery promises and responsiveness. The decomposition in <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>3.20</span></a> shows where waiting can be removed.</p>
 </div>
 </div>
 <section id="how-to-implement-it-9" class="level3 unnumbered unlisted">
 <h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-9">How to implement it?</h3>
 <ol type="1">
 <li>Record release time <span class="math inline">\(r_j\)</span> and completion time <span class="math inline">\(C_j\)</span> for each job.</li>
-<li>Compute <span class="math inline">\(T_{\mathrm{MLT},j}\)</span> and the average with <a href="#eq-msm-mlt" class="quarto-xref">Equation&nbsp;<span>4.19</span></a>.</li>
-<li>Break the time into the components of <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>4.20</span></a> to find the largest one.</li>
+<li>Compute <span class="math inline">\(T_{\mathrm{MLT},j}\)</span> and the average with <a href="#eq-msm-mlt" class="quarto-xref">Equation&nbsp;<span>3.19</span></a>.</li>
+<li>Break the time into the components of <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>3.20</span></a> to find the largest one.</li>
 </ol>
 <div id="exm-msm-mlt" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.10 (Lead-time decomposition)</strong></span> A job spends 300 min in queues, 30 min in setup, 40 min in processing, 15 min moving, and 15 min in inspection. Compute <span class="math inline">\(T_{\mathrm{MLT}}\)</span> and the share of value-adding processing.</p>
+<p><span class="theorem-title"><strong>Example 3.10 (Lead-time decomposition)</strong></span> A job spends 300 min in queues, 30 min in setup, 40 min in processing, 15 min moving, and 15 min in inspection. Compute <span class="math inline">\(T_{\mathrm{MLT}}\)</span> and the share of value-adding processing.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-69-contents" aria-controls="callout-69" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-70-contents" aria-controls="callout-70" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1985,7 +2033,7 @@ T_{\mathrm{MLT},j} = C_j - r_j,
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-69" class="callout-69-contents callout-collapse collapse">
+<div id="callout-70" class="callout-70-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(T_{\mathrm{MLT}} = 300 + 30 + 40 + 15 + 15 = 400\)</span> min. Processing is <span class="math inline">\(40/400 = 10\%\)</span> of lead time; queueing is <span class="math inline">\(75\%\)</span>.</p>
 </div>
@@ -2016,7 +2064,7 @@ T_{\mathrm{MLT},j} = C_j - r_j,
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Which component of <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>4.20</span></a> would you attack first in <a href="#exm-msm-mlt" class="quarto-xref">Example&nbsp;<span>4.10</span></a>, and with what IE tool?</p>
+<p>Which component of <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>3.20</span></a> would you attack first in <a href="#exm-msm-mlt" class="quarto-xref">Example&nbsp;<span>3.10</span></a>, and with what IE tool?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-caution no-icon callout-titled">
@@ -2033,7 +2081,7 @@ T_{\mathrm{MLT},j} = C_j - r_j,
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-73-contents" aria-controls="callout-73" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-74-contents" aria-controls="callout-74" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2042,7 +2090,7 @@ T_{\mathrm{MLT},j} = C_j - r_j,
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-73" class="callout-73-contents callout-collapse collapse">
+<div id="callout-74" class="callout-74-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="karmarkar1987lot">Karmarkar (<a href="../references.html#ref-karmarkar1987lot" role="doc-biblioref">1987</a>)</span>: lot sizes, lead times, and in-process inventories.</li>
@@ -2052,17 +2100,17 @@ T_{\mathrm{MLT},j} = C_j - r_j,
 </div>
 </section>
 </section>
-<section id="sec-msm-wip" class="level2" data-number="4.12">
-<h2 data-number="4.12" class="anchored" data-anchor-id="sec-msm-wip"><span class="header-section-number">4.12</span> Work in Progress (WIP)</h2>
+<section id="sec-msm-wip" class="level2" data-number="3.13">
+<h2 data-number="3.13" class="anchored" data-anchor-id="sec-msm-wip"><span class="header-section-number">3.13</span> Work in Progress (WIP)</h2>
 <p><strong>In plain terms,</strong> WIP is everything that has entered production but is not yet finished. It includes items waiting in queues, being processed, being moved, or waiting for inspection.</p>
 <div id="def-msm-wip" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4.11 (Work in progress and Little’s Law)</strong></span> At time <span class="math inline">\(t\)</span>, <span class="math inline">\(I(t) = \#\left\{\text{units released into production but not yet completed}\right\}\)</span>, and average WIP over <span class="math inline">\(H\)</span> is <span class="math inline">\(\overline{I} = \frac{1}{H}\int_0^H I(t)\,dt\)</span>. For a stable production system, Little’s Law gives <span id="eq-msm-little"><span class="math display">\[
+<p><span class="theorem-title"><strong>Definition 3.11 (Work in progress and Little’s Law)</strong></span> At time <span class="math inline">\(t\)</span>, <span class="math inline">\(I(t) = \#\left\{\text{units released into production but not yet completed}\right\}\)</span>, and average WIP over <span class="math inline">\(H\)</span> is <span class="math inline">\(\overline{I} = \frac{1}{H}\int_0^H I(t)\,dt\)</span>. For a stable production system, Little’s Law gives <span id="eq-msm-little"><span class="math display">\[
 \boxed{\overline{I} = R\,\overline{T}_{\mathrm{MLT}}},
 \qquad
 \overline{T}_{\mathrm{MLT}} = \frac{\overline{I}}{R},
 \qquad
 R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
-\tag{4.21}\]</span></span></p>
+\tag{3.21}\]</span></span></p>
 </div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2095,13 +2143,13 @@ R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
 <ol type="1">
 <li>Define one process boundary: the entry point (e.g., order release) and the exit point (e.g., final inspection). WIP is everything between them; throughput is the rate across the exit; lead time is the time from entry to exit.</li>
 <li>Measure WIP, throughput, and lead time over that same boundary and period.</li>
-<li>Use <a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>4.21</span></a> to compute the missing quantity or to check data consistency.</li>
+<li>Use <a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>3.21</span></a> to compute the missing quantity or to check data consistency.</li>
 </ol>
 <div id="exm-msm-wip" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.11 (Applying Little’s Law)</strong></span> A shop produces <span class="math inline">\(R = 30\)</span> good units/hr, and the average manufacturing lead time is 8 hr. Estimate average WIP.</p>
+<p><span class="theorem-title"><strong>Example 3.11 (Applying Little’s Law)</strong></span> A shop produces <span class="math inline">\(R = 30\)</span> good units/hr, and the average manufacturing lead time is 8 hr. Estimate average WIP.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-76-contents" aria-controls="callout-76" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-77-contents" aria-controls="callout-77" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2110,7 +2158,7 @@ R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-76" class="callout-76-contents callout-collapse collapse">
+<div id="callout-77" class="callout-77-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\overline{I} = 30 \times 8 = 240\)</span> units.</p>
 </div>
@@ -2141,7 +2189,7 @@ R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If WIP in <a href="#exm-msm-wip" class="quarto-xref">Example&nbsp;<span>4.11</span></a> is capped at 120 units and throughput stays at 30 units/hr, what happens to lead time?</p>
+<p>If WIP in <a href="#exm-msm-wip" class="quarto-xref">Example&nbsp;<span>3.11</span></a> is capped at 120 units and throughput stays at 30 units/hr, what happens to lead time?</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-caution no-icon callout-titled">
@@ -2158,7 +2206,7 @@ R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-80-contents" aria-controls="callout-80" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2167,7 +2215,7 @@ R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-80" class="callout-80-contents callout-collapse collapse">
+<div id="callout-81" class="callout-81-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><span class="citation" data-cites="little1961proof">Little (<a href="../references.html#ref-little1961proof" role="doc-biblioref">1961</a>)</span>: the original proof of <span class="math inline">\(L = \lambda W\)</span>.</li>
@@ -2180,32 +2228,32 @@ R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
 </div>
 </section>
 </section>
-<section id="sec-msm-case" class="level2" data-number="4.13">
-<h2 data-number="4.13" class="anchored" data-anchor-id="sec-msm-case"><span class="header-section-number">4.13</span> Integrated case: applying the measures to production systems</h2>
+<section id="sec-msm-case" class="level2" data-number="3.14">
+<h2 data-number="3.14" class="anchored" data-anchor-id="sec-msm-case"><span class="header-section-number">3.14</span> Integrated case: applying the measures to production systems</h2>
 <p>The same measures take different forms depending on the production type. This section applies them to the four types introduced in <a href="../intro.html" class="quarto-xref"><span>Chapter 1</span></a>.</p>
-<section id="sec-msm-jobshop" class="level3" data-number="4.13.1">
-<h3 data-number="4.13.1" class="anchored" data-anchor-id="sec-msm-jobshop"><span class="header-section-number">4.13.1</span> Job shop</h3>
+<section id="sec-msm-jobshop" class="level3" data-number="3.14.1">
+<h3 data-number="3.14.1" class="anchored" data-anchor-id="sec-msm-jobshop"><span class="header-section-number">3.14.1</span> Job shop</h3>
 <p>A job shop has different products following different machine routes. For product <span class="math inline">\(j\)</span>, let <span class="math inline">\(q_j\)</span> be the quantity, <span class="math inline">\(p_{jk}\)</span> the unit processing time at work center <span class="math inline">\(k\)</span>, <span class="math inline">\(n_{jk}\)</span> the number of setups, and <span class="math inline">\(s_{jk}\)</span> the setup time.</p>
 <ul>
-<li><strong>Workload at work center <span class="math inline">\(k\)</span>:</strong> <span class="math inline">\(\mathcal{W}_k = \sum_j\left(q_j p_{jk} + n_{jk} s_{jk}\right)\)</span> (<a href="#eq-msm-workload" class="quarto-xref">Equation&nbsp;<span>4.16</span></a>).</li>
+<li><strong>Workload at work center <span class="math inline">\(k\)</span>:</strong> <span class="math inline">\(\mathcal{W}_k = \sum_j\left(q_j p_{jk} + n_{jk} s_{jk}\right)\)</span> (<a href="#eq-msm-workload" class="quarto-xref">Equation&nbsp;<span>3.16</span></a>).</li>
 <li><strong>Capacity condition:</strong> <span class="math inline">\(\mathcal{W}_k \le m_k H A_k\)</span> for every <span class="math inline">\(k\)</span>.</li>
-<li><strong>Utilization:</strong> <span class="math inline">\(\rho_k = \mathcal{W}_k / (m_k H A_k)\)</span> (<a href="#eq-msm-rho" class="quarto-xref">Equation&nbsp;<span>4.17</span></a>).</li>
-<li><strong>Production time for a group of jobs (makespan):</strong> <span class="math inline">\(T_{\mathrm{prod}} = \max_j C_j - \min_j S_j\)</span> (<a href="#eq-msm-prod-time" class="quarto-xref">Equation&nbsp;<span>4.9</span></a>).</li>
+<li><strong>Utilization:</strong> <span class="math inline">\(\rho_k = \mathcal{W}_k / (m_k H A_k)\)</span> (<a href="#eq-msm-rho" class="quarto-xref">Equation&nbsp;<span>3.17</span></a>).</li>
+<li><strong>Production time for a group of jobs (makespan):</strong> <span class="math inline">\(T_{\mathrm{prod}} = \max_j C_j - \min_j S_j\)</span> (<a href="#eq-msm-prod-time" class="quarto-xref">Equation&nbsp;<span>3.9</span></a>).</li>
 <li><strong>Actual production rate and cycle time:</strong> <span class="math inline">\(R_j = N_{g,j}/H\)</span> and <span class="math inline">\(C_j = 1/R_j\)</span>.</li>
-<li><strong>Average WIP:</strong> <span class="math inline">\(\overline{I} = R\,\overline{T}_{\mathrm{MLT}}\)</span> (<a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>4.21</span></a>).</li>
+<li><strong>Average WIP:</strong> <span class="math inline">\(\overline{I} = R\,\overline{T}_{\mathrm{MLT}}\)</span> (<a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>3.21</span></a>).</li>
 <li><strong>Lead time of job <span class="math inline">\(j\)</span></strong> over its route <span class="math inline">\(\mathcal{R}_j\)</span>: <span class="math display">\[
 T_{\mathrm{MLT},j} = \sum_{o\in\mathcal{R}_j}\left(t_{q,o} + t_{s,o} + t_{p,o} + t_{m,o} + t_{i,o}\right).
 \]</span></li>
 </ul>
 <p>In a job shop, one plant-wide “cycle time” can be misleading because products have different routes. Workload, capacity, and cycle time should normally be calculated by product family, by work center, by bottleneck, and for the shop as a whole. A single takt time is also rarely meaningful in a job shop, because demand is a mix of custom orders. Workload-control research is particularly relevant to this production type <span class="citation" data-cites="thurer2011three">(<a href="../references.html#ref-thurer2011three" role="doc-biblioref">Thürer et al. 2011</a>)</span>.</p>
 </section>
-<section id="sec-msm-batch" class="level3" data-number="4.13.2">
-<h3 data-number="4.13.2" class="anchored" data-anchor-id="sec-msm-batch"><span class="header-section-number">4.13.2</span> Batch production</h3>
+<section id="sec-msm-batch" class="level3" data-number="3.14.2">
+<h3 data-number="3.14.2" class="anchored" data-anchor-id="sec-msm-batch"><span class="header-section-number">3.14.2</span> Batch production</h3>
 <p>Consider a serial-processing batch of <span class="math inline">\(B\)</span> units with setup time <span class="math inline">\(s\)</span>, processing time <span class="math inline">\(p\)</span> per unit, availability <span class="math inline">\(A\)</span>, and yield <span class="math inline">\(y\)</span>.</p>
 <div id="tbl-msm-batch" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-batch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.6: Batch-production measures
+Table&nbsp;3.6: Batch-production measures
 </figcaption>
 <div aria-describedby="tbl-msm-batch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2269,10 +2317,10 @@ R_B \approx \frac{AyB}{s + p_B},
 \]</span> not <span class="math inline">\(Ay/(p + s/B)\)</span>, which assumes serial unit processing.</p>
 <p>Increasing <span class="math inline">\(B\)</span> reduces setup time per unit (<span class="math inline">\(s/B\)</span>) and may increase nominal capacity, but can increase batch-formation waiting, queueing, WIP, and lead time. This trade-off is examined directly in research on lot sizes, lead times, and in-process inventory <span class="citation" data-cites="karmarkar1987lot">(<a href="../references.html#ref-karmarkar1987lot" role="doc-biblioref">Karmarkar 1987</a>)</span>.</p>
 <div id="exm-msm-batch" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.12 (Effect of batch size)</strong></span> A serial batch process has <span class="math inline">\(s = 60\)</span> min, <span class="math inline">\(p = 2\)</span> min/unit, <span class="math inline">\(A = 0.90\)</span>, and <span class="math inline">\(y = 0.98\)</span>. Compare the effective good production rate for <span class="math inline">\(B = 100\)</span> and <span class="math inline">\(B = 50\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3.12 (Effect of batch size)</strong></span> A serial batch process has <span class="math inline">\(s = 60\)</span> min, <span class="math inline">\(p = 2\)</span> min/unit, <span class="math inline">\(A = 0.90\)</span>, and <span class="math inline">\(y = 0.98\)</span>. Compare the effective good production rate for <span class="math inline">\(B = 100\)</span> and <span class="math inline">\(B = 50\)</span>.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-81-contents" aria-controls="callout-81" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-82-contents" aria-controls="callout-82" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2281,7 +2329,7 @@ R_B \approx \frac{AyB}{s + p_B},
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-81" class="callout-81-contents callout-collapse collapse">
+<div id="callout-82" class="callout-82-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(B = 100\)</span>: <span class="math inline">\(a_B = 2 + 60/100 = 2.6\)</span> min, so <span class="math inline">\(R_B \approx 0.882/2.6 \approx 0.339\)</span> units/min <span class="math inline">\(\approx 20.4\)</span> units/hr.</p>
 <p><span class="math inline">\(B = 50\)</span>: <span class="math inline">\(a_B = 2 + 60/50 = 3.2\)</span> min, so <span class="math inline">\(R_B \approx 0.882/3.2 \approx 0.276\)</span> units/min <span class="math inline">\(\approx 16.5\)</span> units/hr.</p>
@@ -2290,13 +2338,13 @@ R_B \approx \frac{AyB}{s + p_B},
 </div>
 </div>
 </section>
-<section id="sec-msm-line" class="level3" data-number="4.13.3">
-<h3 data-number="4.13.3" class="anchored" data-anchor-id="sec-msm-line"><span class="header-section-number">4.13.3</span> Assembly line</h3>
+<section id="sec-msm-line" class="level3" data-number="3.14.3">
+<h3 data-number="3.14.3" class="anchored" data-anchor-id="sec-msm-line"><span class="header-section-number">3.14.3</span> Assembly line</h3>
 <p>Suppose a line has <span class="math inline">\(K\)</span> stations. Task <span class="math inline">\(i\)</span> has time <span class="math inline">\(t_i\)</span>, and <span class="math inline">\(x_{is} = 1\)</span> when task <span class="math inline">\(i\)</span> is assigned to station <span class="math inline">\(s\)</span>.</p>
 <div id="tbl-msm-line" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.7: Assembly-line measures
+Table&nbsp;3.7: Assembly-line measures
 </figcaption>
 <div aria-describedby="tbl-msm-line-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2356,20 +2404,20 @@ Table&nbsp;4.7: Assembly-line measures
 </div>
 </figure>
 </div>
-<p>The assembly line is where takt time matters most: takt sets the upper limit for every station workload, and line balancing assigns tasks so that each <span class="math inline">\(w_s\)</span> fits under that limit (<a href="#sec-msm-takt" class="quarto-xref"><span>Section 4.3</span></a>).</p>
+<p>The assembly line is where takt time matters most: takt sets the upper limit for every station workload, and line balancing assigns tasks so that each <span class="math inline">\(w_s\)</span> fits under that limit (<a href="#sec-msm-takt" class="quarto-xref"><span>Section 3.4</span></a>).</p>
 <p><strong>Production time from an empty <span class="math inline">\(K\)</span>-station synchronous line.</strong> If <span class="math inline">\(Q_s = \lceil Q/y \rceil\)</span> units must be started to obtain approximately <span class="math inline">\(Q\)</span> good units, <span id="eq-msm-line-prod"><span class="math display">\[
 T_{\mathrm{prod}} \approx \frac{(K + Q_s - 1)\,C_0}{A_{\mathrm{line}}}.
-\tag{4.22}\]</span></span> More generally, lead time is <span class="math display">\[
+\tag{3.22}\]</span></span> More generally, lead time is <span class="math display">\[
 T_{\mathrm{MLT}} = \sum_s t_s + \sum_s t_{\mathrm{buffer},s} + T_{\mathrm{stoppages}}.
 \]</span> In an ideal single-piece paced line with no external buffers, WIP is approximately one unit per occupied station.</p>
 <p><strong>Availability of an unbuffered line.</strong> If all stations must operate and station failures are independent, <span class="math display">\[
 A_{\mathrm{line}} \approx \prod_{s=1}^{K} A_s.
 \]</span> This product approximation should not be used blindly for buffered lines, because buffers allow upstream or downstream stations to continue temporarily after a failure. Assembly-line balancing research formalizes cycle time as a constraint on station workloads and studies the assignment of tasks to stations <span class="citation" data-cites="scholl2006state">(<a href="../references.html#ref-scholl2006state" role="doc-biblioref">Scholl and Becker 2006</a>)</span>.</p>
 <div id="exm-msm-line" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4.13 (Assembly-line measures)</strong></span> A 5-station line has total task time <span class="math inline">\(\sum_i t_i = 20\)</span> min and <span class="math inline">\(C_0 = 4.5\)</span> min. With <span class="math inline">\(A_{\mathrm{line}} = 0.90\)</span> and <span class="math inline">\(y = 0.98\)</span>, compute the balance efficiency and the production time for <span class="math inline">\(Q = 1000\)</span> good units starting from an empty line.</p>
+<p><span class="theorem-title"><strong>Example 3.13 (Assembly-line measures)</strong></span> A 5-station line has total task time <span class="math inline">\(\sum_i t_i = 20\)</span> min and <span class="math inline">\(C_0 = 4.5\)</span> min. With <span class="math inline">\(A_{\mathrm{line}} = 0.90\)</span> and <span class="math inline">\(y = 0.98\)</span>, compute the balance efficiency and the production time for <span class="math inline">\(Q = 1000\)</span> good units starting from an empty line.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-82-contents" aria-controls="callout-82" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-83-contents" aria-controls="callout-83" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2378,21 +2426,21 @@ A_{\mathrm{line}} \approx \prod_{s=1}^{K} A_s.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-82" class="callout-82-contents callout-collapse collapse">
+<div id="callout-83" class="callout-83-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\eta_{\mathrm{balance}} = 20/(5 \times 4.5) \approx 0.889\)</span>.</p>
-<p><span class="math inline">\(Q_s = \lceil 1000/0.98 \rceil = 1021\)</span>, so by <a href="#eq-msm-line-prod" class="quarto-xref">Equation&nbsp;<span>4.22</span></a>, <span class="math inline">\(T_{\mathrm{prod}} \approx (5 + 1021 - 1)(4.5)/0.90 = 1025 \times 5 = 5125\)</span> min <span class="math inline">\(\approx 85.4\)</span> hr.</p>
+<p><span class="math inline">\(Q_s = \lceil 1000/0.98 \rceil = 1021\)</span>, so by <a href="#eq-msm-line-prod" class="quarto-xref">Equation&nbsp;<span>3.22</span></a>, <span class="math inline">\(T_{\mathrm{prod}} \approx (5 + 1021 - 1)(4.5)/0.90 = 1025 \times 5 = 5125\)</span> min <span class="math inline">\(\approx 85.4\)</span> hr.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="sec-msm-continuous" class="level3" data-number="4.13.4">
-<h3 data-number="4.13.4" class="anchored" data-anchor-id="sec-msm-continuous"><span class="header-section-number">4.13.4</span> Continuous production</h3>
+<section id="sec-msm-continuous" class="level3" data-number="3.14.4">
+<h3 data-number="3.14.4" class="anchored" data-anchor-id="sec-msm-continuous"><span class="header-section-number">3.14.4</span> Continuous production</h3>
 <p>Suppose a continuous process contains stages with nominal flow capacities <span class="math inline">\(r_k\)</span>, in kilograms/hour, liters/minute, or another flow unit.</p>
 <div id="tbl-msm-continuous" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-continuous-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.8: Continuous-production measures
+Table&nbsp;3.8: Continuous-production measures
 </figcaption>
 <div aria-describedby="tbl-msm-continuous-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2455,7 +2503,7 @@ Table&nbsp;4.8: Continuous-production measures
 <div id="tbl-msm-summary-systems" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-msm-summary-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.9: Measures by production type
+Table&nbsp;3.9: Measures by production type
 </figcaption>
 <div aria-describedby="tbl-msm-summary-systems-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -2560,52 +2608,52 @@ Table&nbsp;4.9: Measures by production type
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Cycle time</strong> is the spacing between good completions; <strong>lead time</strong> is the time one item spends in the system; <strong>production time</strong> is the elapsed time to finish a defined quantity.</li>
-<li><strong>Takt time is the voice of the customer; cycle time is the voice of the process.</strong> Demand is met only when <span class="math inline">\(C \le T_{\mathrm{takt}}\)</span> (<a href="#eq-msm-takt-condition" class="quarto-xref">Equation&nbsp;<span>4.4</span></a>). The IE improves cycle time; the customer sets takt.</li>
-<li><strong>Rate and cycle time are reciprocals</strong> (<span class="math inline">\(R = 1/C\)</span>, <a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>) only when product, good-output definition, and time basis match.</li>
+<li><strong>Takt time is the voice of the customer; cycle time is the voice of the process.</strong> Demand is met only when <span class="math inline">\(C \le T_{\mathrm{takt}}\)</span> (<a href="#eq-msm-takt-condition" class="quarto-xref">Equation&nbsp;<span>3.4</span></a>). The IE improves cycle time; the customer sets takt.</li>
+<li><strong>Rate and cycle time are reciprocals</strong> (<span class="math inline">\(R = 1/C\)</span>, <a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>) only when product, good-output definition, and time basis match.</li>
 <li><strong>Availability is not utilization.</strong> Availability asks whether the equipment <em>can</em> operate; utilization asks how much of available capacity is loaded or used.</li>
-<li><strong>Capacity is not actual output.</strong> Capacity is a feasible maximum under stated assumptions (<a href="#eq-msm-capacity" class="quarto-xref">Equation&nbsp;<span>4.18</span></a>).</li>
-<li><strong>MTTF should not automatically replace MTBF.</strong> MTBF or mean uptime is normally the correct numerator for repairable equipment (<a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>4.12</span></a>).</li>
-<li><strong>Little’s Law</strong> (<a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>4.21</span></a>) requires consistent boundaries and long-run flow balance.</li>
+<li><strong>Capacity is not actual output.</strong> Capacity is a feasible maximum under stated assumptions (<a href="#eq-msm-capacity" class="quarto-xref">Equation&nbsp;<span>3.18</span></a>).</li>
+<li><strong>MTTF should not automatically replace MTBF.</strong> MTBF or mean uptime is normally the correct numerator for repairable equipment (<a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>3.12</span></a>).</li>
+<li><strong>Little’s Law</strong> (<a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>3.21</span></a>) requires consistent boundaries and long-run flow balance.</li>
 <li><strong>Product mix matters in job shops.</strong> Two mixes with the same total number of units can impose very different workloads.</li>
 </ul>
 </div>
 </div>
-<p><strong>Key formulas:</strong> <a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>4.2</span></a>, <a href="#eq-msm-takt" class="quarto-xref">Equation&nbsp;<span>4.3</span></a>, <a href="#eq-msm-takt-condition" class="quarto-xref">Equation&nbsp;<span>4.4</span></a>, <a href="#eq-msm-takt-nmin" class="quarto-xref">Equation&nbsp;<span>4.6</span></a>, <a href="#eq-msm-rate-good" class="quarto-xref">Equation&nbsp;<span>4.8</span></a>, <a href="#eq-msm-prod-time" class="quarto-xref">Equation&nbsp;<span>4.9</span></a>, <a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>4.12</span></a>, <a href="#eq-msm-mttf" class="quarto-xref">Equation&nbsp;<span>4.14</span></a>, <a href="#eq-msm-mttr" class="quarto-xref">Equation&nbsp;<span>4.15</span></a>, <a href="#eq-msm-workload" class="quarto-xref">Equation&nbsp;<span>4.16</span></a>, <a href="#eq-msm-rho" class="quarto-xref">Equation&nbsp;<span>4.17</span></a>, <a href="#eq-msm-capacity" class="quarto-xref">Equation&nbsp;<span>4.18</span></a>, <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>4.20</span></a>, <a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>4.21</span></a>.</p>
+<p><strong>Key formulas:</strong> <a href="#eq-msm-cycle-time" class="quarto-xref">Equation&nbsp;<span>3.2</span></a>, <a href="#eq-msm-takt" class="quarto-xref">Equation&nbsp;<span>3.3</span></a>, <a href="#eq-msm-takt-condition" class="quarto-xref">Equation&nbsp;<span>3.4</span></a>, <a href="#eq-msm-takt-nmin" class="quarto-xref">Equation&nbsp;<span>3.6</span></a>, <a href="#eq-msm-rate-good" class="quarto-xref">Equation&nbsp;<span>3.8</span></a>, <a href="#eq-msm-prod-time" class="quarto-xref">Equation&nbsp;<span>3.9</span></a>, <a href="#eq-msm-avail-inherent" class="quarto-xref">Equation&nbsp;<span>3.12</span></a>, <a href="#eq-msm-mttf" class="quarto-xref">Equation&nbsp;<span>3.14</span></a>, <a href="#eq-msm-mttr" class="quarto-xref">Equation&nbsp;<span>3.15</span></a>, <a href="#eq-msm-workload" class="quarto-xref">Equation&nbsp;<span>3.16</span></a>, <a href="#eq-msm-rho" class="quarto-xref">Equation&nbsp;<span>3.17</span></a>, <a href="#eq-msm-capacity" class="quarto-xref">Equation&nbsp;<span>3.18</span></a>, <a href="#eq-msm-mlt-decomp" class="quarto-xref">Equation&nbsp;<span>3.20</span></a>, <a href="#eq-msm-little" class="quarto-xref">Equation&nbsp;<span>3.21</span></a>.</p>
 </section>
 <section id="exercises" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
 <div id="exr-msm-1" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.1</strong></span> <strong>Level 1 (Recall).</strong> State the formal definition of output cycle time and explain in one sentence how it differs from manufacturing lead time.</p>
+<p><span class="theorem-title"><strong>Exercise 3.1</strong></span> <strong>Level 1 (Recall).</strong> State the formal definition of output cycle time and explain in one sentence how it differs from manufacturing lead time.</p>
 </div>
 <div id="exr-msm-2" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.2</strong></span> <strong>Level 1 (Recall).</strong> Explain why takt time is called the voice of the customer and cycle time the voice of the process. What does the German word <em>Takt</em> mean?</p>
+<p><span class="theorem-title"><strong>Exercise 3.2</strong></span> <strong>Level 1 (Recall).</strong> Explain why takt time is called the voice of the customer and cycle time the voice of the process. What does the German word <em>Takt</em> mean?</p>
 </div>
 <div id="exr-msm-3" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.3</strong></span> <strong>Level 1 (Recall).</strong> For a repairable machine, which quantity, MTTF or MTBF, belongs in the numerator of inherent availability? Why?</p>
+<p><span class="theorem-title"><strong>Exercise 3.3</strong></span> <strong>Level 1 (Recall).</strong> For a repairable machine, which quantity, MTTF or MTBF, belongs in the numerator of inherent availability? Why?</p>
 </div>
 <div id="exr-msm-4" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.4</strong></span> <strong>Level 2 (Apply).</strong> A plant works two 8-hour shifts per day, each with 40 minutes of planned breaks. Weekly demand is 4,400 units over 5 days. Compute the takt time. If the measured cycle time is 0.95 min/unit, can the plant meet demand, and how many units per day would it gain or lose?</p>
+<p><span class="theorem-title"><strong>Exercise 3.4</strong></span> <strong>Level 2 (Apply).</strong> A plant works two 8-hour shifts per day, each with 40 minutes of planned breaks. Weekly demand is 4,400 units over 5 days. Compute the takt time. If the measured cycle time is 0.95 min/unit, can the plant meet demand, and how many units per day would it gain or lose?</p>
 </div>
 <div id="exr-msm-5" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.5</strong></span> <strong>Level 2 (Apply).</strong> A machine has MTBF <span class="math inline">\(= 600\)</span> min, MTTR <span class="math inline">\(= 40\)</span> min, a gross rate of 50 parts/hr, and yield 0.96. Compute its inherent availability and its good-output rate.</p>
+<p><span class="theorem-title"><strong>Exercise 3.5</strong></span> <strong>Level 2 (Apply).</strong> A machine has MTBF <span class="math inline">\(= 600\)</span> min, MTTR <span class="math inline">\(= 40\)</span> min, a gross rate of 50 parts/hr, and yield 0.96. Compute its inherent availability and its good-output rate.</p>
 </div>
 <div id="exr-msm-6" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.6</strong></span> <strong>Level 2 (Apply).</strong> A department holds an average of 180 jobs in WIP and completes 45 jobs per day. Compute the average manufacturing lead time and state the assumptions you used.</p>
+<p><span class="theorem-title"><strong>Exercise 3.6</strong></span> <strong>Level 2 (Apply).</strong> A department holds an average of 180 jobs in WIP and completes 45 jobs per day. Compute the average manufacturing lead time and state the assumptions you used.</p>
 </div>
 <div id="exr-msm-7" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.7</strong></span> <strong>Level 2 (Apply).</strong> A three-resource cell works one 480-minute shift with <span class="math inline">\(A_k = 0.85\)</span>. Work contents are 3, 6, and 10 min/unit; machine counts are 1, 2, and 3. Find the capacity per shift and the bottleneck.</p>
+<p><span class="theorem-title"><strong>Exercise 3.7</strong></span> <strong>Level 2 (Apply).</strong> A three-resource cell works one 480-minute shift with <span class="math inline">\(A_k = 0.85\)</span>. Work contents are 3, 6, and 10 min/unit; machine counts are 1, 2, and 3. Find the capacity per shift and the bottleneck.</p>
 </div>
 <div id="exr-msm-8" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.8</strong></span> <strong>Level 3 (Analyze/Design).</strong> An assembly product has 12 tasks with total work content of 15.6 min. Takt time is 2.0 min, line availability is 0.92, and yield is 0.99. Compute the design cycle time from <a href="#eq-msm-takt-planned" class="quarto-xref">Equation&nbsp;<span>4.5</span></a>, the theoretical minimum number of stations, and the best possible balance efficiency. Discuss what happens if demand falls by 25%.</p>
+<p><span class="theorem-title"><strong>Exercise 3.8</strong></span> <strong>Level 3 (Analyze/Design).</strong> An assembly product has 12 tasks with total work content of 15.6 min. Takt time is 2.0 min, line availability is 0.92, and yield is 0.99. Compute the design cycle time from <a href="#eq-msm-takt-planned" class="quarto-xref">Equation&nbsp;<span>3.5</span></a>, the theoretical minimum number of stations, and the best possible balance efficiency. Discuss what happens if demand falls by 25%.</p>
 </div>
 <div id="exr-msm-9" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.9</strong></span> <strong>Level 3 (Analyze/Design).</strong> For the batch process of <a href="#exm-msm-batch" class="quarto-xref">Example&nbsp;<span>4.12</span></a>, find the smallest batch size that achieves a good-output rate of at least 19 units/hr. Discuss the effect of your choice on WIP and lead time.</p>
+<p><span class="theorem-title"><strong>Exercise 3.9</strong></span> <strong>Level 3 (Analyze/Design).</strong> For the batch process of <a href="#exm-msm-batch" class="quarto-xref">Example&nbsp;<span>3.12</span></a>, find the smallest batch size that achieves a good-output rate of at least 19 units/hr. Discuss the effect of your choice on WIP and lead time.</p>
 </div>
 <div id="exr-msm-10" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.10</strong></span> <strong>Level 3 (Analyze/Design).</strong> An unbuffered 6-station line has station availabilities of 0.98 each. Compute <span class="math inline">\(A_{\mathrm{line}}\)</span>. Explain why adding buffers would make the product approximation too pessimistic.</p>
+<p><span class="theorem-title"><strong>Exercise 3.10</strong></span> <strong>Level 3 (Analyze/Design).</strong> An unbuffered 6-station line has station availabilities of 0.98 each. Compute <span class="math inline">\(A_{\mathrm{line}}\)</span>. Explain why adding buffers would make the product approximation too pessimistic.</p>
 </div>
 <div id="exr-msm-11" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4.11</strong></span> <strong>Level 3 (Analyze/Design).</strong> A job shop must process two product mixes with the same total of 500 units. Construct a numerical example in which one mix gives <span class="math inline">\(\rho_k &lt; 1\)</span> and the other gives <span class="math inline">\(\rho_k &gt; 1\)</span> at the same work center.</p>
+<p><span class="theorem-title"><strong>Exercise 3.11</strong></span> <strong>Level 3 (Analyze/Design).</strong> A job shop must process two product mixes with the same total of 500 units. Construct a numerical example in which one mix gives <span class="math inline">\(\rho_k &lt; 1\)</span> and the other gives <span class="math inline">\(\rho_k &gt; 1\)</span> at the same work center.</p>
 </div>
 </section>
 <section id="further-reading" class="level2 unnumbered">
@@ -2665,7 +2713,7 @@ Ron, A. J. de, and J. E. Rooda. 2006. <span>“<span>OEE</span> and Equipment Ef
 Rother, Mike, and Rick Harris. 2001. <em>Creating Continuous Flow: An Action Guide for Managers, Engineers and Production Associates</em>. Lean Enterprise Institute.
 </div>
 <div id="ref-rother1999learning" class="csl-entry" role="listitem">
-Rother, Mike, and John Shook. 1999. <em>Learning to See: Value Stream Mapping to Add Value and Eliminate <span>MUDA</span></em>. Lean Enterprise Institute.
+Rother, Mike, and John Shook. 1999. <em>Learning to See: Value Stream Mapping to Create Value and Eliminate Muda</em>. Lean Enterprise Institute.
 </div>
 <div id="ref-scholl2006state" class="csl-entry" role="listitem">
 Scholl, Armin, and Christian Becker. 2006. <span>“State-of-the-Art Exact and Heuristic Solution Procedures for Simple Assembly Line Balancing.”</span> <em>European Journal of Operational Research</em> 168 (3): 666–93.
@@ -3101,13 +3149,13 @@ Zijm, W. H. M., and R. Buitenhek. 1996. <span>“Capacity Planning and Lead Time
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="pagination-link" aria-label="Manual Assembly Lines">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manual Assembly Lines</span></span>
+      <a href="../Chapters/Ch_Production_Systems.html" class="pagination-link" aria-label="Production Systems: Characteristics, Classification, and Evolution">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../summary.html" class="pagination-link" aria-label="Summary">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Summary</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../Chapters/Ch_OEE.html" class="pagination-link" aria-label="Overall Equipment Effectiveness">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

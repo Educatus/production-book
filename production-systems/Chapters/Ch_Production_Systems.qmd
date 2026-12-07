@@ -1,5 +1,47 @@
 # Production Systems: Characteristics, Classification, and Evolution {#sec-ps}
 
+::: {style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;"}
+```{=latex}
+\begin{flushright}\small
+```
+
+*If you can't imitate him, don't copy him*\
+--- Yogi Berra
+
+```{=latex}
+\end{flushright}
+```
+:::
+
+## Introduction
+
+Production systems are fundamental to the way organizations create value. Every manufactured product, from a cinnamon roll or customized control cabinet to an automobile or semiconductor, results from a coordinated system of **people, materials, equipment, information, methods, energy, and decisions**. How these elements are organized determines not only how much can be produced, but also the system's cost, quality, lead time, flexibility, safety, sustainability, and ability to respond to change.
+
+**In simple terms, a production system is the organized way an organization transforms inputs into useful outputs.** It describes what is produced, which resources perform the work, how materials and information flow, how production is planned and controlled, and how the organization determines whether the system is performing well. A production system is therefore much more than a collection of machines or a factory layout. Two organizations can use similar equipment and produce similar products yet achieve very different results because their workflows, worker skills, scheduling rules, inventories, information systems, maintenance practices, quality methods, and relationships with suppliers and customers are different.
+
+Understanding production systems is particularly important for Industrial Engineers because improvements must be evaluated at the **system level**. Making one machine faster does not necessarily improve the production system if the change simply creates a larger queue at the next operation. Reducing inventory may not be beneficial if it increases shortages or disrupts downstream work. Similarly, installing advanced automation does not guarantee better performance if the technology does not match the required product variety, production volume, workforce capabilities, or customer-response strategy. Effective production-system design therefore requires understanding the relationships among individual resources rather than optimizing them independently.
+
+Production systems can take very different forms. A large construction project may keep the product stationary while people and equipment move around it. A machine shop may route different jobs through different combinations of general-purpose resources. A bakery or pharmaceutical facility may process material in finite batches. A manufacturing cell can organize different machines around a family of similar products. An automotive plant can move different vehicle models through a synchronized assembly line, while a petroleum refinery can transform materials through an almost uninterrupted continuous process. These recurring structural patterns provide the basis for the **project, job-shop, batch, cellular, repetitive/assembly-line, and continuous-flow archetypes** examined in this chapter.
+
+Real production systems, however, rarely fit perfectly into a single category. A facility can combine several archetypes, and even different stages of the same value stream can operate differently. For this reason, production-system classification must consider more than process layout. Important dimensions include **production volume, product variety, customization, routing, repetitiveness, automation, buffers, work organization, variability, and product architecture**.
+
+The chapter also distinguishes the physical production system from its **operating position**. In particular, the point at which a specific customer order enters the production flow determines whether an operation functions primarily as **Make-to-Stock (MTS), Assemble-to-Order (ATO), Make-to-Order (MTO), or Engineer-to-Order (ETO)**. A repetitive assembly line, for example, may support standardized products produced to forecast or highly configurable products completed only after customer requirements are known. The production archetype and the fulfillment strategy therefore describe different, but closely related, aspects of the same system.
+
+Because no single descriptor adequately characterizes a modern production system, the chapter develops a **multidimensional production-system profile**. This perspective considers the product, processing structure, assembly system, material and information flows, demand characteristics, automation, planning and control, workforce organization, competitive priorities, sustainability, and resilience. It provides a more useful basis for diagnosing whether a production system is properly aligned with its market and operating requirements.
+
+Finally, production systems are not static. Their development has been shaped by successive changes in energy, technology, information, markets, and the role of people. The chapter follows this evolution from the mechanization associated with **Industry 1.0**, through electrification and mass production in **Industry 2.0**, programmable automation and flexible manufacturing in **Industry 3.0**, connected and data-driven production in **Industry 4.0**, and the emerging emphasis on **human-centricity, sustainability, and resilience in Industry 5.0**.
+
+Throughout the chapter, production systems are therefore examined from four complementary perspectives:
+
+1. **System structure:** What resources, processes, material flows, information flows, and control mechanisms transform inputs into outputs?
+2. **Process archetype:** Is the dominant structure project, job shop, batch, cellular, repetitive/assembly-line, continuous flow, or a hybrid?
+3. **Operating position:** What combination of volume, variety, customization, customer-order penetration, and response time must the system support?
+4. **Evolution and capability:** How have mechanization, automation, digital integration, flexible technologies, human capabilities, sustainability, and resilience changed what production systems can accomplish?
+
+The central idea of the chapter is that **there is no universally superior production system**. A production system is effective when its structure, technology, people, control methods, and capabilities are aligned with the products it must produce, the variability it must manage, the customers it must serve, and the performance objectives it is expected to achieve.
+
+
+
 ::: {.callout-note appearance="simple" icon="false"}
 ## Learning objectives
 
@@ -645,6 +687,342 @@ A defensible target is a **segmented hybrid** rather than one universal line.
 
 The concept aligns process structure with family-level volume and variety while using digital technology to support, rather than replace, the socio-technical design.
 :::
+
+## Case: A hybrid production system at Birria-Landia {#sec-case-birria-landia}
+
+This case uses the video *NYC's #1 Food Truck Makes $10.5 Million A Year | Small Business*, published by Insider Food and Business Insider, to examine how a food-service operation can combine batch production, repetitive final assembly, centralized preparation, point-of-use inventory, and customer-order-driven fulfillment within the same production system.[^video-sourcebl]
+
+{{< video https://www.youtube.com/watch?v=7v9TuvkOX9U >}}
+
+[^video-sourcebl]: Insider Food and Business Insider. *NYC's #1 Food Truck Makes $10.5 Million A Year | Small Business*. YouTube. The video description reports that Birria-Landia operates seven locations in New York City, processes approximately 8,000 lb of beef per week, and generated $10.5 million in gross sales in 2025. The video includes ingredient preparation, meat delivery, finishing birria, truck cleaning, and final taco production. https://www.youtube.com/watch?v=7v9TuvkOX9U. Accessed December 4, 2026.
+
+### Production-system interpretation
+
+Birria-Landia is best understood as a **hybrid production system** rather than as a single production archetype. The video separates activities that occur before customer demand from those that occur when a customer order is fulfilled. This separation makes it possible to identify different production logics within the same value stream.
+
+The video documents upstream ingredient preparation and meat processing before showing taco production at the food truck. The description reports that the business processes approximately **8,000 lb of beef per week** across **seven New York City locations**. At that scale, the upstream preparation activities are naturally interpreted as **batch production**: quantities of meat, onions, peppers, spices, and other components are prepared in lots and subsequently made available to downstream service locations.
+
+The video chapters make this structure especially visible: ingredient preparation begins at approximately 1:10, preparation of onions, guajillo peppers, and spices at 2:19, meat delivery at 6:05, finishing the birria at 7:28, and final taco production at approximately 10:26.
+
+A simplified representation is:
+
+**Raw ingredients → batch preparation → batch cooking/finishing → prepared-component inventory → distribution to food truck → customer order → repetitive taco assembly → customer**
+
+This configuration demonstrates an important production-systems principle: **different portions of one value stream can exhibit different production archetypes**.
+
+### Batch production upstream
+
+The preparation of birria and associated ingredients is most appropriately characterized as **batch production**. Finite quantities of raw material are prepared and transformed together using shared labor and equipment. A batch can then supply many individual customer orders.
+
+The batch-production portion of the system provides economies of scale and separates relatively time-consuming food preparation from the rapid response required at the truck. Instead of beginning with raw beef, dried peppers, onions, and spices after receiving each customer's taco order, the operation performs much of this work in advance.
+
+From an operations perspective, this creates a **decoupling buffer of prepared components**. The buffer allows the customer-facing operation to respond rapidly, but it also creates planning questions involving batch size, freshness, yield, storage capacity, replenishment frequency, and the risk of shortages or excess preparation.
+
+### Repetitive final assembly
+
+The final taco-production stage has strong characteristics of **repetitive production**. Once the required ingredients have been prepared and positioned at the food truck, individual tacos follow a relatively standardized sequence of operations.
+
+Conceptually, the flow is:
+
+**Customer order → tortilla → prepared birria → finishing/components → completed taco → customer**
+
+The same basic sequence is repeated many times. Standardized work, workstation arrangement, point-of-use ingredient placement, and coordination among workers can therefore strongly affect throughput.
+
+The presence of repetitive final assembly does not mean that the entire company should be classified as a repetitive-production system. Repetition describes the downstream assembly activity, while **batch production remains important upstream**.
+
+### Customer-order decoupling point and operating position
+
+The most useful order-fulfillment interpretation is **Assemble-to-Order (ATO)** at the customer-facing stage, supported by upstream batch preparation.
+
+Much of the product has already been transformed before a specific customer orders a taco: meat has been delivered, seasoned and cooked; ingredients have been prepared; and components are available at the point of use. The final taco, however, is completed in response to a customer order.
+
+The order-fulfillment logic can therefore be represented as:
+
+**Expected demand → batch preparation → prepared-component inventory | customer order → final assembly → customer**
+
+The vertical bar represents the approximate **customer-order decoupling point (CODP)**. Upstream activities are primarily driven by anticipated aggregate demand, while downstream final assembly is triggered by individual customer demand.
+
+::: {.callout-note title="A hybrid archetype with an ATO operating position"}
+The case illustrates why **production archetype** and **operating position** should be analyzed separately.
+
+- **Upstream production archetype:** primarily **batch production** for birria and prepared ingredients.
+- **Downstream production archetype:** **repetitive assembly** for individual tacos.
+- **Operating position:** primarily **Assemble-to-Order (ATO)** at the food truck, because components are prepared before the order but the final taco is completed after the customer order is received.
+- **Inventory position:** the strategically important buffer is prepared-component inventory rather than finished-taco inventory.
+
+The overall operation is therefore better described as a **hybrid batch/repetitive system with ATO final fulfillment** than by assigning the entire organization a single archetype.
+:::
+
+### Scale, capacity, and synchronization
+
+The video reports approximately **8,000 lb of beef processed per week across seven locations**. These figures make the case particularly useful for examining synchronization between centralized or upstream preparation and decentralized customer-facing operations.
+
+If upstream preparation produces too little, a food truck can experience a stockout even when the taco-assembly station has adequate labor capacity. If upstream preparation produces too much, the system may incur excess inventory, freshness losses, storage requirements, or waste. The relevant capacity question therefore extends beyond the speed at which an individual taco can be assembled.
+
+The system must coordinate at least three capacity layers:
+
+1. **Preparation capacity** — the rate at which ingredients and birria can be prepared.
+2. **Distribution/replenishment capacity** — the ability to supply prepared components to the operating locations.
+3. **Point-of-sale assembly capacity** — the rate at which customer orders can be converted into completed tacos.
+
+A bottleneck at any one of these layers can constrain sales even if the other stages have unused capacity.
+
+### Observational analysis
+
+While viewing the video, identify evidence for each of the following:
+
+1. **Batch definition.** What evidence indicates that meat and other ingredients are prepared in quantities serving multiple future customer orders?
+2. **Process boundary.** How would the interpretation change if the system boundary included only the food truck rather than upstream preparation and delivery?
+3. **Prepared-component inventory.** Which items function as buffers between upstream batch processing and final taco assembly?
+4. **Repetitive work.** Which downstream tasks are repeated for individual customer orders?
+5. **Customer-order decoupling point.** At what point does a specific customer order become associated with physical components?
+6. **Capacity.** Which resources could constrain throughput during peak demand: upstream cooking, replenishment, point-of-use storage, assembly labor, cooking/finishing equipment, or order taking?
+7. **Synchronization.** What information must move upstream from the food trucks to preparation operations to avoid shortages and excess production?
+8. **Variability.** How could differences in demand by location or time of day complicate batch-size and replenishment decisions?
+9. **Waste.** Where could waiting, excess inventory, motion, overproduction, transportation, defects, or unused capacity occur?
+10. **Scalability.** Which aspects of the process become more important when supplying seven locations rather than one food truck?
+
+### Learning takeaway
+
+Birria-Landia demonstrates that a production system is often better understood by **decomposing the value stream into stages** than by applying a single label to an entire business. Upstream work has the characteristics of batch production, while the customer-facing operation repeatedly assembles standardized products from prepared components. Individual customer demand triggers the final transformation into a finished taco, producing an operating position that is most naturally interpreted as **Assemble-to-Order**.
+
+The case also shows the importance of the **system boundary**. Looking only at the food truck may suggest a simple repetitive service operation. Expanding the boundary to include ingredient preparation, meat processing, replenishment, and multiple locations reveals a more complex hybrid production system in which batch size, buffers, capacity, information flow, and synchronization jointly determine performance.
+
+## Case: Repetitive mixed-model production at Toyota Texas {#sec-case-toyota-texas}
+
+This case uses the Hagerty video *INSIDE Toyota Texas Plant: Raw Metal to Road-Ready in 2 Days, 1 Every 67sec | Capturing Car Culture* to examine a high-volume automotive production system in San Antonio, Texas.[^video-source]
+
+{{< video https://www.youtube.com/watch?v=En0Ft5GY-DU >}}
+
+[^video-source]: Hagerty. *INSIDE Toyota Texas Plant: Raw Metal to Road-Ready in 2 Days, 1 Every 67sec | Capturing Car Culture*. YouTube. The video description states that a Toyota Tundra or Sequoia leaves the assembly line approximately every 67 seconds and that raw materials are transformed into a road-ready vehicle in approximately two days at the San Antonio plant. https://www.youtube.com/watch?v=En0Ft5GY-DU. Accessed December 4, 2026.
+
+### Production-system interpretation
+
+The operation is best characterized as **high-volume repetitive production organized as a mixed-model assembly system**. Vehicles move through a highly structured sequence of fabrication and assembly activities, while production resources, material delivery, work content, and information are synchronized to a recurring production cadence.
+
+The video description provides two useful system-level observations: a **Toyota Tundra or Sequoia is completed approximately every 67 seconds**, while the transformation from incoming raw material to a road-ready vehicle takes approximately **two days**. These two measures describe different aspects of the production system and should not be confused.
+
+- The approximately **67-second interval** describes the output cadence at the end of the line.
+- The approximately **two-day duration** describes the elapsed manufacturing flow time reported for a vehicle moving through the broader plant system.
+
+Consequently, the plant can have a vehicle leave the line roughly every 67 seconds even though any particular vehicle spends far longer than 67 seconds moving through the complete manufacturing process.
+
+### Repetitive and mixed-model production
+
+Automotive assembly is a classic **repetitive-production archetype**. Similar products follow essentially the same major routing and move through dedicated or highly coordinated processing stages. Work is divided among stations so that each cycle contributes a defined portion of the total transformation.
+
+The Toyota Texas example adds an important qualification: the line produces both the **Tundra** and **Sequoia**. The most useful interpretation is therefore **mixed-model repetitive production** rather than a line dedicated to one completely identical product.
+
+At a conceptual level, the flow can be represented as:
+
+**Raw material → fabrication/body processes → paint and finishing processes → final assembly → inspection/testing → completed Tundra or Sequoia**
+
+Individual vehicles may differ in model, trim, options, or configuration while still using a common production architecture. The system therefore combines high repetition with controlled product variety.
+
+::: {.callout-note title="Repetition does not require identical products"}
+A repetitive production system does not require every unit to be identical. A **mixed-model line** can produce different models or configurations while preserving a common process sequence and a controlled production cadence.
+
+The production-system question is therefore not *Are all vehicles identical?* but rather *Can product variety be processed through a standardized, synchronized flow?*
+:::
+
+### Output cadence, cycle time, and flow time
+
+The reported **one vehicle every 67 seconds** provides an opportunity to distinguish output cadence from total flow time.
+
+If the line sustains that cadence, the corresponding theoretical output rate is approximately:
+
+$$
+R = \frac{3600\ \text{s/h}}{67\ \text{s/vehicle}} \approx 53.7\ \text{vehicles/h}
+$$
+
+This calculation is an idealized conversion of the reported cadence, not a claim about actual hourly production after accounting for breaks, downtime, model mix, planned stops, or other losses.
+
+By contrast, the reported **two-day raw-material-to-road-ready duration** is a lead-time or flow-time concept. A production system can therefore simultaneously exhibit:
+
+- a short interval between completed units;
+- a much longer elapsed time for an individual unit to traverse the system; and
+- many vehicles occupying different stages of the process at the same time.
+
+This distinction is fundamental when analyzing assembly systems. **Production rate is not the inverse of total manufacturing lead time.**
+
+### Operating position and customer-order decoupling
+
+The video establishes the physical production system more clearly than the exact customer-order policy. For instructional purposes, the operation should therefore be described cautiously as a **forecast-driven repetitive system with configurable products**, while recognizing that individual vehicles may be associated with dealer or customer demand at different points in the planning and distribution process.
+
+The physical flow is consistent with an automotive system in which substantial capacity, material planning, tooling, supplier coordination, and line sequencing must be established **before final customer demand is realized at the individual-unit level**. Finished vehicles can subsequently satisfy dealer or customer demand.
+
+Accordingly, this case is most useful for teaching the distinction between:
+
+- a **production archetype**, which is clearly repetitive/mixed-model assembly; and
+- an **operating position**, which requires information about where a specific customer order becomes linked to a particular vehicle.
+
+The video alone does not provide sufficient evidence to assign every vehicle unambiguously to pure Make-to-Stock, Assemble-to-Order, or Make-to-Order operation.
+
+### Synchronization and line balance
+
+A production cadence near 67 seconds requires substantial synchronization among workstations. If one station consistently requires more work than the available production interval, that station can restrict the entire line unless work is redistributed, parallel capacity is provided, or the process is redesigned.
+
+For a simplified paced line, a fundamental relationship is:
+
+$$
+C_i \leq C_{line}
+$$
+
+where $C_i$ is the effective work time assigned to station $i$ and $C_{line}$ is the allowable line cycle or production interval, assuming one equivalent station and no parallelization. In real automotive systems, parallel stations, variable work content, buffers, automation, relief operators, and model-dependent task times make the analysis more complex.
+
+The case therefore provides a natural connection to **line balancing, standardized work, takt time, mixed-model sequencing, equipment availability, material replenishment, quality at the source, and bottleneck management**.
+
+### Observational analysis
+
+While viewing the video, identify evidence for each of the following:
+
+1. **Routing.** What evidence indicates that vehicles follow a standardized major process sequence?
+2. **Repetition.** Which operations repeat in approximately the same manner from one vehicle to the next?
+3. **Mixed-model production.** How can two vehicle families share production resources while preserving flow?
+4. **Cadence.** What production-system requirements are implied by an output interval of approximately 67 seconds?
+5. **Flow time.** Why can a vehicle require approximately two days to move from raw material to road-ready condition while completed vehicles leave the line much more frequently?
+6. **Work-in-process.** Where are multiple vehicles simultaneously present in the production system, and what functions do these buffers serve?
+7. **Line balance.** Which visible operations appear most difficult to complete within a common production cadence?
+8. **Automation and labor.** Which activities appear automated and which rely primarily on human work? How does that division affect flexibility and capital intensity?
+9. **Material supply.** What evidence shows that parts and materials must arrive at the correct place, time, sequence, and quantity?
+10. **Quality.** Where does the process attempt to detect or prevent defects before a vehicle advances downstream?
+11. **Operating position.** What additional information would be needed to determine precisely whether an individual vehicle is produced to stock, to a dealer order, or to a named customer's order?
+12. **System vulnerability.** What would happen downstream if one highly utilized station stopped for several minutes?
+
+## Learning takeaway
+
+The Toyota Texas case illustrates the defining characteristics of **repetitive mixed-model production**: a standardized major routing, substantial specialization of resources, repeated work cycles, synchronized stations, and a high output rate combined with controlled product variety.
+
+It also demonstrates why **cycle, cadence, and lead time must not be treated as synonyms**. The reported completion of approximately one vehicle every 67 seconds describes the spacing between outputs, while the approximately two-day raw-material-to-road-ready period describes a much broader flow-time measure. Many vehicles can therefore be progressing through different stages simultaneously.
+
+Finally, the case reinforces the distinction between **production archetype and operating position**. The physical organization of Toyota Texas can be classified confidently from the observed flow as repetitive/mixed-model production. Determining the exact customer-order decoupling point requires additional order-management information that is not established by the manufacturing footage alone.
+
+## Case: Batch production in a Korean cinnamon-roll shop {#sec-case-korean-cinnamon-rolls}
+
+This case uses the video *Sold out the moment they open! 4 years of lines for popular cinnamon rolls - Korean street food*, published by Yummy Yammy, to examine how a small food-production operation combines batch production, repetitive work, prepared inventory, and Make-to-Stock fulfillment within the same production system.[^video-sourcecin]
+
+{{< video https://www.youtube.com/watch?v=7SdNfjffK9c&t=26s >}}
+
+[^video-sourcecin]: Yummy Yammy. *Sold out the moment they open! 4 years of lines for popular cinnamon rolls - Korean street food*. YouTube. The video description identifies the location as Kanelbulle 23, Jungang-ro 128beon-gil, Nam-gu, Ulsan, Korea. https://www.youtube.com/watch?v=7SdNfjffK9c&t=26s. Accessed December 6, 2026.
+
+### Production-system interpretation
+
+The operation is best characterized as **batch production with repetitive processing within each batch**. This classification distinguishes the way work is released through the system from the repeated actions performed on individual cinnamon rolls.
+
+At the system level, ingredients and dough are handled in finite quantities. A quantity of material is prepared and processed together before another quantity repeats the same sequence. This is the defining logic of **batch production**. Shared labor and equipment process a lot, the lot advances, and the production cycle is repeated.
+
+Within a batch, however, individual cinnamon rolls undergo highly repetitive work. Similar units pass through essentially the same forming, arranging, baking, and finishing activities. The repetitive character of these tasks does not make the entire operation a repetitive assembly-line system. Instead, **repetitive work is nested within the broader batch-production architecture**.
+
+A useful conceptual representation is:
+
+**Ingredients → batch dough preparation → batch processing/proofing → repetitive forming of individual units → batch baking → finishing → finished-goods inventory → customer sale**
+
+This illustrates an important production-systems principle: **different stages of the same value stream can display characteristics of different archetypes**. The dominant archetype describes the overall organization of production, while individual stages can contain different work patterns.
+
+### Batch production and shared resources
+
+Batch production allows resources such as mixers, preparation surfaces, proofing capacity, ovens, racks, and finishing stations to be shared across many individual products. Instead of treating each cinnamon roll as a separate production order from raw ingredients, the operation prepares multiple units together.
+
+This organization creates several classic batch-production decisions:
+
+- How large should each batch be?
+- How frequently should batches be released?
+- Which resource determines effective batch capacity?
+- How much WIP should be allowed between preparation, proofing, baking, and finishing?
+- How should production be synchronized with expected customer demand?
+- How much finished inventory should exist when selling begins?
+
+Larger batches can increase utilization of batch-oriented equipment and reduce the frequency of preparation activities, but they can also increase WIP, waiting time, lead time, and the risk of producing more product than customers purchase.
+
+### Repetitive work within the batch
+
+Once a batch reaches forming and finishing activities, the work applied to each unit is substantially repetitive. The operator repeats similar motions and process steps across many pieces.
+
+This distinction matters because **batch production and repetitive work describe different levels of the system**:
+
+- **Batch production** describes how quantities of material are released and processed through shared resources.
+- **Repetitive work** describes the recurrence of similar tasks for units within those quantities.
+
+A production system can exhibit both simultaneously.
+
+::: {.callout-note title="Batch does not mean every operation is different"}
+A batch-production system can contain highly repetitive tasks. What makes the system batch-oriented is that material is grouped and processed in finite lots rather than continuously or exclusively one customer order at a time.
+:::
+
+### Customer-order decoupling point and operating position
+
+The finished cinnamon rolls provide a useful example of a **Make-to-Stock (MTS)** operating position. Production is substantially completed before an individual customer's purchase occurs. Customers select from product that has already been produced rather than initiating production of a cinnamon roll from raw material.
+
+The order-fulfillment logic can therefore be represented as:
+
+**Expected demand → batch production → finished-goods inventory | customer order → sale**
+
+The vertical bar indicates the approximate **customer-order decoupling point (CODP)**. Upstream activities are primarily driven by anticipated aggregate demand. The individual customer enters the physical flow only after a finished product exists.
+
+This arrangement can support very rapid customer service because the production lead time has been absorbed before the customer arrives. The trade-off is **finished-goods inventory risk**. If production exceeds demand, unsold food can lose freshness or become waste. If production is below demand, the business experiences lost sales or stockouts.
+
+::: {.callout-note title="Archetype versus operating position"}
+**Production archetype** and **operating position** answer different questions.
+
+- **Production archetype:** How are resources and material flow organized? Here, primarily **batch production**, with repetitive operations inside the batch.
+- **Operating position:** Where does an individual customer order enter the flow? Here, primarily **Make-to-Stock (MTS)** because finished cinnamon rolls exist before customers purchase them.
+
+High demand or high sales volume alone does not convert a batch process into mass production. Classification depends on how material, resources, work, and orders are organized.
+:::
+
+### Capacity, bottlenecks, and synchronization
+
+Batch operations frequently contain resources with different effective capacities. Dough preparation may be limited by mixer capacity; proofing by available space and time; baking by oven capacity; cooling by rack space; and finishing by available labor.
+
+For a batch resource, a simple capacity representation is:
+
+$$
+R_b = \frac{Q_b}{T_b}
+$$
+
+where:
+
+- $R_b$ = average output rate of the batch resource,
+- $Q_b$ = usable output quantity per batch, and
+- $T_b$ = effective time required for that batch, including processing and relevant load/unload time.
+
+For example, if an oven can process 40 saleable rolls every 24 minutes, its idealized batch rate is:
+
+$$
+R_b = \frac{40}{24} = 1.67\ \text{rolls/min} \approx 100\ \text{rolls/h}.
+$$
+
+This does **not** imply that one roll takes 36 seconds to bake. The calculation converts a batch resource into an average throughput rate. Individual units remain in the oven for approximately the batch processing time.
+
+The distinction mirrors a broader production-systems principle: **unit throughput rate, batch processing time, and total manufacturing lead time are different measures**.
+
+### Observational analysis
+
+While viewing the video, identify evidence for each of the following:
+
+1. **Batch definition.** What visible evidence indicates that multiple units are prepared or processed together?
+2. **Shared resources.** Which resources serve an entire quantity of product rather than an individual customer order?
+3. **Batch-size constraints.** Which equipment or physical space appears to limit the number of units that can be processed together?
+4. **Repetitive work.** Which tasks are repeated in approximately the same manner for individual cinnamon rolls?
+5. **Work-in-process.** Where does material wait between preparation, forming, proofing, baking, cooling, and finishing?
+6. **Bottleneck.** Which resource appears most likely to constrain production output?
+7. **Flow balance.** What happens if one stage produces batches faster than the next stage can accept them?
+8. **Customer-order decoupling point.** At what stage does a specific customer become associated with a physical cinnamon roll?
+9. **Inventory risk.** What are the consequences of producing too many finished rolls before demand is known?
+10. **Stockout risk.** What are the consequences of producing too few?
+11. **Quality.** Which processing stages are likely to create variability across units within the same batch?
+12. **Archetype classification.** What visible evidence supports batch production rather than job-shop, project, continuous, or conventional assembly-line production?
+
+## Learning takeaway
+
+This case demonstrates why production-system classification should be based on **flow and resource organization rather than on the product itself**. Cinnamon rolls could theoretically be produced one at a time to individual orders, in finite batches, or in a highly automated continuous/repetitive industrial system. The product name alone does not determine the archetype.
+
+For the operation shown here, the most useful system-level classification is:
+
+> **Batch production with repetitive operations within each batch and a primarily Make-to-Stock fulfillment position.**
+
+The case also shows that production archetype and customer-order position are independent classification dimensions. Batch production describes the physical organization of production; MTS describes where customer demand enters the fulfillment process. Together, these classifications provide a more complete description of the production system.
+
 
 ## Chapter summary {.unnumbered}
 
