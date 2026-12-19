@@ -1,0 +1,859 @@
+# Bottleneck Models: Identification, Exploitation, and Flow Control {#sec-bnm}
+
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+
+After this chapter you will be able to:
+
+1. **Define** a capacity constraint, a throughput bottleneck, and a shifting bottleneck using explicit system boundaries and time horizons.
+2. **Compute** resource load, available capacity, load-to-capacity ratio, throughput contribution, and the capacity upper bound of a production system.
+3. **Distinguish** static planning screens from observation-based, simulation-based, sensitivity-based, and data-driven bottleneck identification.
+4. **Apply** the Theory of Constraints (TOC) focusing process and explain the logic behind the principal Optimized Production Technology (OPT) rules.
+5. **Design** a drum-buffer-rope (DBR) control policy with an explicit constraint schedule, protective time buffers, and release logic.
+6. **Size and test** protective buffers without confusing time protection, physical inventory, and installed storage capacity.
+7. **Integrate** TOC, Lean, and Six Sigma through the Gramdi pipe metaphor while preserving the different purpose of each method.
+8. **Evaluate** a multi-product bottleneck case and recommend exploitation, subordination, and elevation actions using system-level evidence.
+:::
+
+**Prerequisites:** process mapping; capacity and demand calculations; throughput, work in process (WIP), and flow time; basic probability; introductory scheduling; and elementary discrete-event simulation.
+
+## Scope and notation {#sec-bnm-notation}
+
+This chapter treats a bottleneck as a **system property**, not merely as the slowest machine. The system boundary may be a line, cell, job shop, service process, supply network, or complete order-to-delivery process. The relevant constraint can be equipment, labor, tooling, material, information, policy, market demand, or a combination. Its identity can change with product mix, routing, failures, staffing, setup policy, and the chosen time horizon [@lawrence1994shifting; @roser2003constraint; @tang2024comprehensive].
+
+The supplied OPT slides and Gramdi pipe transcript are used as pedagogical source material. Claims that require scholarly support are grounded in the verified books, refereed journal articles, and refereed conference paper listed in the accompanying bibliography. The foundational TOC literature emphasizes system throughput, inventory, operating expense, synchronized flow, variable lot sizes, and the distinction between activating a resource and using it productively [@goldratt1984goal; @goldratt1986race; @goldratt1990what]. Reviews trace how these ideas developed into a broader operations-management philosophy [@rahman1998theory; @watson2007evolution; @gupta2008theory].
+
+::: {.callout-warning}
+## Terminology alert
+
+- A **constraint** is anything that limits achievement of the system goal. It may be internal or external and need not be a machine.
+- A **capacity-constrained resource (CCR)** is a resource whose capacity is close enough to required load that ordinary variability or mix changes can make it govern flow.
+- A **bottleneck** is a resource, process, or condition that materially limits system throughput over a stated horizon. Different identification methods can select different bottlenecks because they answer different questions.
+- A **market constraint** exists when feasible production capacity exceeds profitable demand. Producing beyond demand creates inventory rather than throughput.
+- A **time buffer** is protection measured in time. It is not automatically a fixed pile of inventory.
+- **Throughput** in TOC accounting means sales revenue minus totally variable cost. In queueing and factory-physics usage, throughput usually means good units per unit time. This chapter writes $T$ for TOC throughput contribution and $TH$ for physical output rate.
+:::
+
+| Symbol | Meaning | Units |
+|:--|:--|:--|
+| $i\in\mathcal I$ | resource or process step | index |
+| $k\in\mathcal K$ | product, service, or job class | index |
+| $d_k$ | required quantity of class $k$ in the planning horizon | units/horizon |
+| $a_{ik}$ | capacity time required at resource $i$ by one unit of class $k$ | min/unit |
+| $A_i$ | effective available capacity of resource $i$ in the horizon | min/horizon |
+| $L_i$ | planned load on resource $i$ | min/horizon |
+| $\rho_i$ | load-to-capacity ratio, $L_i/A_i$ | proportion |
+| $\mu_i$ | sustainable effective processing rate of resource $i$ | good units/time |
+| $TH$ | physical good-output rate across the stated boundary | good units/time |
+| $p_k$ | selling price of class $k$ | currency/unit |
+| $v_k$ | totally variable cost of class $k$ | currency/unit |
+| $T_k$ | TOC throughput contribution per unit, $p_k-v_k$ | currency/unit |
+| $OE$ | operating expense for the horizon | currency/horizon |
+| $I$ | money tied up in inventory and other assets under the stated convention | currency |
+| $s_j^B$ | scheduled start of job $j$ at the constraint | clock time |
+| $\tau_j^U$ | nominal upstream processing and transfer time before the constraint | time |
+| $b_j^C$ | protective constraint-buffer allowance for job $j$ | time |
+| $r_j$ | authorized release time for job $j$ | clock time |
+| $WIP$ | average work in process inside the stated boundary | units |
+| $CT_f$ | average flow time inside the stated boundary | time/unit |
+
+: Notation for bottleneck models {#tbl-bnm-notation}
+
+## Bottlenecks, constraints, and system capacity {#sec-bnm-capacity}
+
+**In plain terms,** a bottleneck is the part of the system whose usable capability is most restrictive relative to what the system asks it to do. The comparison must use the actual product mix, actual routing, effective available time, and a declared horizon.
+
+::: {#def-bnm-capacity}
+## Load-based bottleneck model
+
+For resource $i$, planned load and load-to-capacity ratio are
+
+$$
+L_i=\sum_{k\in\mathcal K} d_k a_{ik},
+\qquad
+\rho_i=\frac{L_i}{A_i}.
+$$ {#eq-bnm-loadratio}
+
+A planning-screen bottleneck set is
+
+$$
+\boxed{\mathcal B_{\rho}=\arg\max_{i\in\mathcal I}\rho_i.}
+$$ {#eq-bnm-loadbottleneck}
+
+For a single-product serial system with sustainable resource rates $\mu_i$, no starvation, no blocking, and a common routing, physical throughput is bounded by
+
+$$
+TH\le \min_{i\in\mathcal I}\mu_i.
+$$ {#eq-bnm-capacitybound}
+
+These equations identify a **candidate** constraint. They do not prove causality when variability, failures, finite buffers, rework, setups, parallel routes, or product-dependent priorities matter.
+:::
+
+A defensible $A_i$ excludes planned nonproduction time and represents the capacity that can actually be scheduled. Do not multiply nominal time by several overlapping efficiency factors. If availability, speed, and yield are already embedded in measured effective rates, applying them again double-counts losses.
+
+| Term | Diagnostic question | Typical evidence |
+|:--|:--|:--|
+| Constraint | What limits the system goal? | market, policy, capital, labor, material, or process evidence |
+| Capacity bottleneck | Where is required load highest relative to usable capacity? | routing, demand, standard times, calendars |
+| Throughput bottleneck | Where would a small capacity improvement increase system output most? | controlled trial, sensitivity model, validated simulation |
+| CCR | Which resource has too little protective capacity for normal variation? | load/capacity plus variability and recovery evidence |
+| Market constraint | Is profitable demand below feasible output? | orders, backlog, promised dates, price and margin data |
+| Shifting bottleneck | Does the constraining resource change over time or conditions? | time-stamped state, WIP, routing, mix, and failure data |
+
+: Distinctions among constraint concepts {#tbl-bnm-constraint-types}
+
+::: {.callout-important}
+## Why is it important?
+
+Improving a nonconstraint may increase local output, utilization, or inventory without increasing sales. A correct bottleneck model directs scarce engineering, maintenance, capital, and management attention toward the change most likely to improve system performance. This is the central global-versus-local logic behind TOC and OPT [@verma1997management; @chakravorty2006bottleneck].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Industrial engineers choose the measurement boundary, reconcile demand with capacity, define standard times, evaluate variability, and connect local resource behavior to throughput, delivery, WIP, quality, and economics. A bottleneck declaration is therefore an engineering hypothesis that should be supported by data and tested against system response.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. State the system goal, boundary, planning horizon, product mix, and unit of output.
+2. Map every required routing, including inspection, transport, rework, setup, and shared services.
+3. Compute $L_i$ and $\rho_i$ with @eq-bnm-loadratio.
+4. Flag overloaded resources ($\rho_i>1$) and near-constraints whose spare capacity is small relative to variability.
+5. Check whether material, labor, tooling, policy, or market demand is more restrictive than equipment time.
+6. Test whether changing the candidate's capacity changes $TH$, due-date performance, or profitable throughput.
+
+::: {#exm-bnm-capacity}
+## Multi-product capacity screen
+
+A plant has 420 effective minutes per day at four resources. Daily demand is 40 units of product A and 30 units of product B. Processing times in minutes per unit are shown below.
+
+| Resource | A | B |
+|:--|--:|--:|
+| R1 | 4 | 5 |
+| R2 | 6 | 8 |
+| R3 | 3 | 4 |
+| R4 | 5 | 4 |
+
+Identify the load-based bottleneck.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The loads are
+
+- $L_1=40(4)+30(5)=310$ min/day;
+- $L_2=40(6)+30(8)=480$ min/day;
+- $L_3=40(3)+30(4)=240$ min/day; and
+- $L_4=40(5)+30(4)=320$ min/day.
+
+Thus $\rho=(0.738,1.143,0.571,0.762)$. R2 is the planning bottleneck and is overloaded by $480-420=60$ minutes per day. The calculation does not yet show whether failures, batching, or material shortages cause another resource to become the realized short-term throughput bottleneck.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Calling the resource with the longest unit processing time the bottleneck without considering parallel capacity or product mix.
+- Using scheduled minutes for some resources and effective minutes for others.
+- Treating $\rho_i=100\%$ as safe when variability leaves no recovery capacity.
+- Assuming the same resource is the constraint for every horizon, product mix, and operating policy.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+If R2 receives 30 minutes of overtime but the full demand mix is unchanged, what is its new load ratio? Answer: $480/450=1.067$, so R2 remains overloaded.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+In three sentences, explain why “the slowest machine” and “the system bottleneck” are not always the same. Ask an AI assistant to challenge your boundary, mix, and capacity assumptions, then revise your explanation yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @hopp2011factory - capacity, variability buffering, WIP, and flow relationships.
+- @lawrence1994shifting - why bottlenecks move and why static declarations can fail.
+- @tang2024comprehensive - a recent taxonomy of bottleneck definitions and identification approaches.
+:::
+
+## Static and shifting bottleneck identification {#sec-bnm-identification}
+
+**In plain terms,** bottleneck identification is the disciplined use of planning data, state data, experiments, or models to determine what currently limits throughput and how confidently that conclusion can be made.
+
+::: {#def-bnm-identification}
+## Evidence-based bottleneck
+
+Let $TH(\mathbf c)$ be system throughput as a function of the capacity vector $\mathbf c$. A local throughput-sensitivity index for resource $i$ is
+
+$$
+S_i=\frac{TH(\mathbf c+\Delta c_i\mathbf e_i)-TH(\mathbf c)}{\Delta c_i},
+$$ {#eq-bnm-sensitivity}
+
+where $\mathbf e_i$ changes only resource $i$. A sensitivity-based bottleneck candidate is
+
+$$
+\boxed{\mathcal B_S=\arg\max_i S_i.}
+$$ {#eq-bnm-sensitivity-bottleneck}
+
+For time-stamped resource states, define an active fraction
+
+$$
+U_i^{A}=\frac{T_i^{\mathrm{active}}}{T_{\mathrm{obs}}}.
+$$ {#eq-bnm-active-fraction}
+
+An active-period method additionally considers the duration of uninterrupted active spells, not only total utilization. The resource with the longest average uninterrupted active period is a bottleneck candidate [@roser2001practical; @roser2003constraint].
+:::
+
+The sensitivity definition is causal in intent: if a small, feasible improvement at resource $i$ produces the largest system gain, that resource is important. It still depends on the operating policy, perturbation size, model validity, and interactions among resources.
+
+![Resource states over an eight-hour observation period. Long active periods, starvation, blocking, and downtime provide evidence for identifying a shifting bottleneck.](figures/bnm-state-timeline.png){#fig-bnm-state-timeline fig-alt="Four horizontal timelines labeled R1 through R4 show active, starved, blocked, and down intervals over eight hours." width="100%"}
+
+| Method | Evidence used | Best use | Main limitation |
+|:--|:--|:--|:--|
+| Load/capacity | demand, routing, standard times, calendars | medium-term planning screen | weak for random interactions |
+| Utilization | state totals | rapid operational screen | high use may be a symptom of release policy |
+| Queue or WIP | buffer observations | visible congestion screen | large queues can be caused by downstream failures |
+| Starvation/blocking | state transitions | serial or network flow diagnosis | requires consistent state definitions |
+| Active-period | uninterrupted active durations | static and shifting bottleneck detection | sensitive to logging and state granularity |
+| Sensitivity/perturbation | trials, analytical model, or simulation | causal improvement ranking | interactions and nonlinearities matter |
+| Data-driven/digital twin | event logs plus topology and model | complex, dynamic systems | data quality and model governance |
+
+: Bottleneck-identification methods and cautions {#tbl-bnm-identification}
+
+![Comparison of bottleneck identification methods.](figures/bnm-identification-methods.png){#fig-bnm-methods fig-alt="Table-style figure comparing load-capacity, utilization-WIP, active-period, sensitivity, and discrete-event simulation methods." width="100%"}
+
+::: {.callout-important}
+## Why is it important?
+
+A false bottleneck diagnosis sends improvement effort to the wrong place. Shifting constraints are especially dangerous: a change that improves today's limiting resource can move the constraint, after which the old priority rule becomes obsolete. Research therefore combines state observation, topology, and dynamic data rather than relying on one utilization number [@lawrence1994shifting; @li2009realtime; @lai2021datadriven].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The identification method determines the data plan. Industrial engineers define state codes, sampling frequency, event boundaries, downtime ownership, product genealogy, and the experimental response. Without those definitions, a dashboard can label congestion without revealing the limiting mechanism.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Start with the load/capacity screen to establish expected candidates.
+2. Collect synchronized state histories: active, idle, starved, blocked, setup, failed, and off-shift.
+3. Plot WIP and state timelines by product mix and shift.
+4. Apply at least two independent indicators, such as active period plus sensitivity.
+5. Perturb one feasible factor at a time in a validated model or controlled trial.
+6. Recheck the bottleneck after each improvement; explicitly look for a secondary or shifting constraint.
+7. Record the evidence window and confidence limits when estimates are simulation-based.
+
+::: {#exm-bnm-identification}
+## Why utilization alone can mislead
+
+During one shift, R1 is active 94% of scheduled time and R2 is active 89%. R1 is frequently blocked because its output buffer is full. R2 is rarely blocked and a simulation predicts that adding 10 minutes of capacity to R2 increases daily output by 1.4 units, whereas the same change at R1 increases output by 0.1 unit. Which resource is the stronger throughput-bottleneck candidate?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+R2 is the stronger candidate. R1's high utilization is partly caused by the release and blocking pattern; its extra capacity has little throughput effect. The sensitivity evidence for R2 is much stronger. The result should still be replicated over representative mixes and failure conditions.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Treating utilization as a causal measure.
+- Counting planned off-shift time as idle loss.
+- Combining starvation, blocking, setup, and failure into one undefined “downtime” state.
+- Declaring a permanent bottleneck from one shift of atypical mix.
+- Trusting a digital-twin label without validating event timestamps, routing, and model response.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+A resource is blocked for much of the day. Is it necessarily the bottleneck? No. Blocking means it cannot discharge work, often because a downstream resource or buffer is restrictive.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain to a supervisor why a 95% utilized machine may not deserve the next capital project. Include one piece of causal evidence you would collect.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @roser2001practical and @roser2003constraint - active-period detection and shifting constraints.
+- @lai2021datadriven - dynamic detection in complex manufacturing layouts.
+- @kumbhar2023digital - digital-twin, process-mining, and simulation support for bottleneck diagnosis.
+:::
+
+## TOC and OPT: focusing on global throughput {#sec-bnm-toc}
+
+**In plain terms,** TOC directs improvement toward the current system constraint, uses the rest of the system to support that constraint, and repeats the process after the constraint moves. OPT supplies closely related production-control principles: balance flow rather than isolated capacity, protect the constraint, permit different transfer and process batches, and avoid local optimization.
+
+::: {#def-bnm-toc}
+## TOC operating and financial measures
+
+For product $k$, TOC throughput contribution per unit is
+
+$$
+T_k=p_k-v_k,
+$$ {#eq-bnm-throughput-unit}
+
+where $v_k$ contains costs that vary directly with the decision convention, commonly direct material in a short-horizon plant decision. For the horizon,
+
+$$
+T=\sum_k q_kT_k,
+\qquad
+NP=T-OE,
+\qquad
+ROI=\frac{T-OE}{I}.
+$$ {#eq-bnm-toc-financial}
+
+The convention for $v_k$, $OE$, and $I$ must be stated. These equations are decision measures, not a replacement for required financial reporting.
+:::
+
+The five focusing steps are:
+
+1. **Identify** the system constraint.
+2. **Exploit** the constraint: obtain the best feasible output from existing capacity.
+3. **Subordinate** other decisions to the exploitation plan.
+4. **Elevate** the constraint when exploitation and subordination are insufficient.
+5. **Repeat** after the constraint moves; do not let policy or inertia become the next constraint.
+
+![The five TOC focusing steps form a recurring cycle around system throughput.](figures/bnm-five-steps.png){#fig-bnm-five-steps fig-alt="Circular diagram with five boxes: identify, exploit, subordinate, elevate, and repeat around system throughput." width="80%"}
+
+The ten OPT rules in the supplied material can be summarized as follows. They are management heuristics, not universal mathematical identities.
+
+| OPT principle | Operational interpretation |
+|:--|:--|
+| Activation is not the same as productive utilization | Starting work is not beneficial when it only creates excess WIP. |
+| Nonconstraint use is governed by the system | A nonconstraint should follow the constraint and market need, not its own maximum rate. |
+| Lost constraint time is lost system opportunity | Protect constraint time from shortages, defects, avoidable setups, and unplanned downtime. |
+| Saved nonconstraint time may be a mirage | Local labor or machine time saved has little value unless it changes system performance or cost. |
+| Constraints govern throughput and much of WIP | The constraint schedule and protection policy shape the flow. |
+| Transfer batch can differ from process batch | Move partial lots sooner when doing so improves flow. |
+| Process batches need not be fixed | Economic and flow conditions can justify variable batches. |
+| Capacity and priority interact | Sequence decisions affect usable capacity, especially through setups. |
+| Balance flow, not capacity | Perfectly equal utilization is neither necessary nor robust. |
+| Local optima do not sum to a global optimum | Evaluate decisions by system throughput, delivery, WIP, risk, and economics. |
+
+: Operational interpretation of the OPT rules {#tbl-bnm-opt-rules}
+
+::: {.callout-important}
+## Why is it important?
+
+The TOC/OPT logic prevents improvement programs from maximizing local efficiency while degrading flow. Empirical and review literature reports substantial benefits in many applications, but results depend on implementation quality, boundary choice, and complementary practices [@mabin2003performance; @chakravorty2006bottleneck].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Industrial engineers translate the five steps into standard work, maintenance priority, setup reduction, quality-at-source, release control, staffing, and capital analysis. They also test whether an apparent “constraint” is a harmful policy, such as fixed large batches or incentives for maximum local utilization.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Confirm the constraint using @eq-bnm-loadratio and operational evidence.
+2. Exploit it: prevent starvation, screen known defects before it, reduce avoidable setup, schedule qualified labor, and preserve uptime.
+3. Subordinate release, upstream priorities, maintenance response, and batch movement to the constraint schedule.
+4. Measure $TH$, on-time delivery, WIP, flow time, good yield, and $T$; do not use local utilization alone.
+5. Elevate only after low-cost exploitation and subordination: add shifts, fixtures, cross-training, parallel capacity, method redesign, outsourcing, or capital.
+6. Re-identify the constraint after the change.
+
+::: {#exm-bnm-toc}
+## Value of one constraint minute
+
+Product A yields $T_A=\$72$ per unit and requires 6 constraint minutes. Product B yields $T_B=\$88$ and requires 8 constraint minutes. Compare the short-run throughput contribution per constraint minute.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+\frac{T_A}{a_{2A}}=\frac{72}{6}=\$12/\text{constraint min},
+\qquad
+\frac{T_B}{a_{2B}}=\frac{88}{8}=\$11/\text{constraint min}.
+$$
+
+Subject to demand, contractual, mix, integer-lot, and downstream conditions, A receives the higher priority in a short-run product-mix decision. The ratio is not a universal scheduling rule: due dates, setup families, minimum lots, customer commitments, and future demand may change the decision.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Defining throughput as production rather than sales.
+- Treating all costs as variable for a short-run product-mix decision without stating the convention.
+- Running every nonconstraint at full speed.
+- Elevating with capital before exploiting existing capacity.
+- Freezing the original constraint after an improvement moves it elsewhere.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+If a nonconstraint method change saves 100 labor minutes but changes neither staffing cost, output, delivery, nor risk, has the system necessarily improved financially? No; the saved time becomes valuable only when it changes a system result or an avoidable expense.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain “an hour saved at a nonconstraint is a mirage” without claiming that nonconstraint improvement is never useful.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @rahman1998theory and @watson2007evolution - development and scope of TOC.
+- @gupta2008theory - TOC as an integrating operations-management theory.
+- @verma1997management - TOC/OPT and the danger of local optimization.
+:::
+
+## Drum-buffer-rope production control {#sec-bnm-dbr}
+
+**In plain terms,** the **drum** is the pace and sequence set by the constraint, the **buffer** is time protection against ordinary disruption, and the **rope** authorizes upstream release so work arrives when needed without flooding the system.
+
+::: {#def-bnm-dbr}
+## DBR release model
+
+For job $j$, let $s_j^B$ be its scheduled start at the constraint, $\tau_j^U$ its nominal upstream processing and transfer time, and $b_j^C$ its protective constraint-buffer allowance. The planned release time is
+
+$$
+\boxed{r_j=s_j^B-\tau_j^U-b_j^C.}
+$$ {#eq-bnm-dbr-release}
+
+A basic rope policy releases the job no earlier than $r_j$ and only when its material, information, and route are ready. The constraint schedule is feasible only if its assigned processing and setup intervals do not overlap and respect required calendars.
+:::
+
+![Drum-buffer-rope timing derives release backward from the constraint schedule and protects shipment separately.](figures/bnm-dbr-timeline.png){#fig-bnm-dbr-timeline fig-alt="Timeline with release, constraint start, constraint finish, and ship milestones; arrows label the rope offset, drum slot, and shipping buffer." width="100%"}
+
+| DBR element | Decision | Evidence required |
+|:--|:--|:--|
+| Drum | constraint sequence and start/finish times | demand, due dates, setup logic, constraint calendar |
+| Constraint buffer | protection before the constraint | upstream lead-time distribution and recovery capability |
+| Shipping buffer | protection from constraint completion to due date | downstream lead-time distribution and customer promise |
+| Assembly buffer | protection of a critical merge | branch lead times and synchronization risk |
+| Rope | release timing or authorization | drum schedule, route readiness, current WIP |
+| Buffer management | expedite and improvement priorities | remaining protection and cause of penetration |
+
+: Decisions represented by drum-buffer-rope {#tbl-bnm-dbr-elements}
+
+DBR differs from simply placing inventory before a slow machine. The buffer is a time allowance in the schedule; its physical manifestation depends on release timing, transfer batch, variability, and the number of jobs. Research comparing DBR with workload control shows that performance is environment-dependent, especially in high-variety shops [@thurer2017drum]. CONWIP is a related WIP-limiting pull approach that controls total jobs in the system rather than anchoring every release to a constraint schedule [@spearman1990conwip].
+
+::: {.callout-important}
+## Why is it important?
+
+A protected constraint can sustain throughput without filling every upstream queue. The rope reduces premature release, while the buffer provides controlled protection against ordinary disruption. Together they operationalize the OPT idea that the system pace should be governed by market demand and the capacity-constrained resource.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+DBR connects capacity analysis to executable schedules, material release, visual management, and exception handling. It requires careful definitions of route time, transfer batches, setup families, due dates, and buffer penetration.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Build a feasible finite-capacity drum schedule at the current constraint.
+2. Estimate nominal upstream route time $\tau_j^U$ from required work, not from uncontrolled historical queues.
+3. Estimate a protective allowance $b_j^C$ from representative delay data or simulation.
+4. Compute $r_j$ with @eq-bnm-dbr-release.
+5. Release only complete, authorized work; do not use the rope to push defective or unready jobs.
+6. Monitor buffer penetration and expedite according to risk to the drum or customer, not queue age alone.
+7. Re-estimate the policy after product mix, reliability, routing, or the constraint changes.
+
+::: {#exm-bnm-dbr}
+## Release time from a drum schedule
+
+A job is scheduled to start at the constraint at 10:30. Nominal upstream processing and transfer time is 75 minutes, and the selected protective allowance is 30 minutes. When should the rope authorize release?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+$$
+r_j=10{:}30-75\text{ min}-30\text{ min}=8{:}45.
+$$
+
+Release at 8:45 only if materials, information, and upstream capacity are ready. If the job is released earlier “just in case,” the extra time normally appears as additional queue and WIP rather than useful protection.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Treating the constraint buffer as a permanent inventory target.
+- Scheduling the bottleneck at more than feasible capacity.
+- Releasing early whenever a nonconstraint is idle.
+- Ignoring sequence-dependent setups at the drum.
+- Applying classic DBR mechanically when the system has several interacting or rapidly shifting constraints.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+If upstream variability falls after a method improvement, should the time buffer remain unchanged forever? No. Re-estimate it; otherwise the rope may protect the system with unnecessary lead time and WIP.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain drum, buffer, and rope using a marching group: the pace must be set, ordinary gaps need protection, and release must prevent the group from stretching without limit.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @goldratt1986race - the synchronized-flow logic that motivated DBR.
+- @thurer2017drum - simulation evidence in high-variety flow and job shops.
+- @spearman1990conwip - a complementary WIP-control approach.
+:::
+
+## Protective buffer sizing and validation {#sec-bnm-buffers}
+
+**In plain terms,** a buffer should be large enough to absorb ordinary uncertainty but small enough to expose chronic problems and avoid unnecessary WIP and lead time. Its size is an engineering parameter to estimate and test, not a universal percentage.
+
+::: {#def-bnm-buffer}
+## Quantile-based time protection
+
+Let $L_j^U$ be the random elapsed time from release until job $j$ is ready for its scheduled constraint start under the proposed release and dispatch rules. For a target protection probability $p$, an initial time offset is
+
+$$
+B_p=Q_p(L^U),
+$$ {#eq-bnm-buffer-quantile}
+
+where $Q_p$ is the $p$th quantile. If nominal route time is reported separately, protective slack is
+
+$$
+b^C=\max\{0, B_p-\tau^U\}.
+$$ {#eq-bnm-buffer-slack}
+
+When flow is stable, a rough conversion from time protection $b$ to average units is
+
+$$
+n\approx \left\lceil TH\,b\right\rceil,
+$$ {#eq-bnm-buffer-units}
+
+with compatible units. This conversion is only an approximation and is not a storage-capacity proof.
+:::
+
+Use representative empirical data when the future resembles the observed policy. Use a discrete-event simulation when changes in release rules, finite buffers, failures, rework, setups, and product mix make historical lead-time distributions misleading. The simulation should model a terminating horizon or a justified steady state, use independent replications, report confidence intervals, and compare candidate buffer sizes using common random numbers where appropriate.
+
+::: {.callout-important}
+## Why is it important?
+
+Too little protection starves the constraint and threatens due dates. Too much protection hides process instability, inflates WIP, and lengthens response time. Buffer management therefore serves two purposes: immediate exception control and a ranked record of recurring causes that deserve improvement.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Industrial engineers design the data collection, statistical criterion, simulation experiment, and operating rule. They distinguish **installed space**, **maximum allowed jobs**, **time-average WIP**, and **protective time** so the organization does not use one number for four different concepts.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Define the event pair that measures upstream elapsed time.
+2. Separate planned work, transport, waiting, setup, rework, and failure delay.
+3. Choose a protection criterion: average output, drum-starvation probability, due-date service level, or economic loss.
+4. Estimate $B_p$ from data or simulation, with uncertainty.
+5. Test nearby values because the throughput response can be nonlinear.
+6. Measure the resulting $TH$, WIP, $CT_f$, constraint starvation, blocking, and on-time delivery.
+7. Use buffer-penetration causes for improvement; then resize after the process changes.
+
+::: {#exm-bnm-buffer}
+## Converting time protection to a planning quantity
+
+A line produces 8 good units per hour. A preliminary constraint buffer is 45 minutes. Estimate the corresponding average number of units, while stating the limitation.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+With $TH=8/60=0.1333$ unit/min and $b=45$ min,
+
+$$
+n\approx\lceil 0.1333(45)\rceil=6\text{ units}.
+$$
+
+Six units is a planning approximation. It does not prove that a six-position buffer prevents starvation because arrivals are not uniform and jobs may have different routes or sizes. Validate the physical capacity and operating rule with data or simulation.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Selecting one-third or one-half of historical lead time without a stated service criterion.
+- Calling maximum buffer slots “average WIP.”
+- Converting hours to units with an inconsistent rate.
+- Fitting a distribution to data generated by the old release policy and assuming it remains valid after DBR.
+- Reporting only mean throughput when the decision requires delivery reliability.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Why can reducing a time buffer improve flow even if average constraint utilization is unchanged? It can reduce release lead time and WIP while maintaining the same protected throughput.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain why a buffer is like insurance: more protection is not free, and the appropriate amount depends on risk, consequence, and process reliability.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @hopp2011factory - relationships among variability, WIP, throughput, and flow time.
+- @thurer2017drum - simulation-based comparison of release and workload-control policies.
+- @kumbhar2023digital - model-supported diagnosis and improvement in data-rich systems.
+:::
+
+## The Gramdi pipe: integrating TOC, Lean, and Six Sigma {#sec-bnm-gramdi}
+
+**In plain terms,** the Gramdi pipe represents the customer-order process as a pipe: its constriction limits flow, its length represents elapsed time, leaks represent quality loss, and unnecessary wall thickness or weight represents excess cost and waste. The metaphor helps select complementary methods without pretending that one method solves every problem.
+
+::: {#def-bnm-gramdi}
+## Gramdi pipe diagnostic mapping
+
+The Gramdi pipe is a qualitative mapping
+
+$$
+\mathcal P:\{\text{pipe feature}\}\longrightarrow
+\{\text{system loss, metric, improvement family}\}.
+$$ {#eq-bnm-gramdi-map}
+
+It is not, by itself, a predictive mathematical model. Each mapped feature must be translated into a measurable production-system variable before a decision is made.
+:::
+
+![Gramdi pipe synthesis: queue and WIP accumulate before a constriction, defects leak value, and total pipe length represents flow time.](figures/bnm-gramdi-pipe.png){#fig-bnm-gramdi fig-alt="A horizontal pipe carries customer orders to delivery. Dots queue before a narrow bottleneck; red drops indicate defects; labels identify flow time and waste." width="100%"}
+
+| Pipe feature | Production interpretation | Primary metrics | Typical methods |
+|:--|:--|:--|:--|
+| Constriction | capacity or policy constraint | $\rho_i$, $S_i$, drum starvation, $TH$ | TOC, capacity analysis, scheduling |
+| Excess length | excessive order-to-delivery time | $CT_f$, waiting share, lateness | Lean flow, QRM, release control |
+| Queue before constriction | WIP waiting for restricted capability | WIP, queue time, age, mix | DBR, CONWIP, smaller transfer batches |
+| Leak before constraint | known defects consume scarce capacity if not screened | first-pass yield, constraint minutes lost | Six Sigma, quality at source, mistake-proofing |
+| Leak after constraint | scarce processed output is lost | rolled throughput yield, rework return | root-cause control, robust process design |
+| Excess wall thickness/weight | cost and non-value-adding structure | cost, touches, travel, energy | Lean waste removal, method improvement |
+| Required material | regulatory or technical requirement | compliance and risk | design assurance; do not remove as “waste” |
+
+: Translating the Gramdi pipe into measurable actions {#tbl-bnm-gramdi}
+
+The integration logic is:
+
+1. Use **TOC** to identify and protect the system constraint.
+2. Use **Six Sigma** and quality engineering to prevent defects from consuming scarce capacity and to reduce unstable process variation.
+3. Use **Lean** and quick-response methods to remove unnecessary work, shorten queues, reduce transfer delays, and simplify flow.
+4. Recalculate the bottleneck, because successful improvement changes the system.
+
+::: {.callout-important}
+## Why is it important?
+
+Improvement programs often compete for priority. The pipe makes the complementarity visible: a quality project at the constraint can protect throughput, a Lean project can shorten the pipe, and a TOC project can prevent local waste reduction from overlooking the limiting point.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The metaphor becomes useful only after an industrial engineer assigns boundaries and metrics. The constriction must become a tested bottleneck hypothesis; the leak must become a yield or rework model; the pipe length must become measured flow time; and thickness must become a cost or work-content model.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Draw the order-to-delivery pipe and mark demand entry, delivery, queues, constraint candidates, inspection, rework, and regulatory requirements.
+2. Attach one measurable variable to every visual feature.
+3. Prioritize defects that consume constraint time or erase completed constraint work.
+4. Synchronize upstream release to the drum before adding uncontrolled WIP.
+5. Reduce non-value-adding elapsed time and work content without violating safety, quality, or compliance.
+6. Use Little's Law as a consistency check when the system is stable:
+
+$$
+WIP=TH\times CT_f.
+$$ {#eq-bnm-little}
+
+7. Re-identify the constraint and redraw the pipe after the improvement.
+
+::: {#exm-bnm-gramdi}
+## Quality loss at the constraint
+
+A constraint has 420 minutes per day and requires 6 minutes per processed unit. Three percent of units reaching it contain a defect that could have been detected upstream. The defect is currently discovered only after constraint processing. Estimate gross capacity and expected good output attributable to this loss.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Gross constraint capacity is $420/6=70$ units/day. If 3% of that capacity is consumed by units already known to be defective in principle, expected good output is
+
+$$
+70(1-0.03)=67.9\text{ units/day}.
+$$
+
+A capable upstream quality gate could protect about $70-67.9=2.1$ units/day of constraint opportunity, provided upstream supply can replace rejected units and the gate does not create a new constraint. The calculation does not address defects created at or after the constraint.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+- Treating a metaphor as quantitative evidence.
+- Labeling regulatory requirements as removable waste.
+- Placing inspection at the constraint when defects could be prevented or screened earlier.
+- Reducing visible WIP without checking whether the constraint becomes starved.
+- Claiming Lean, Six Sigma, or TOC is universally superior rather than matching method to loss mechanism.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Which pipe feature represents a long approval queue in an engineering service? Primarily pipe length and queue before the constraining approval resource; the root cause may still be policy rather than labor capacity.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Describe the pipe to a student without using the words Lean, Six Sigma, or TOC. Then map each visible problem to one metric.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @goldratt1984goal and @goldratt1986race - the narrative origins of constraint-focused flow and synchronized manufacturing.
+- @mabin2003performance - evidence and discussion of TOC applications.
+- @tang2024comprehensive - contemporary bottleneck categories and identification methods.
+:::
+
+## Integrated case: product mix, DBR, and elevation {#sec-bnm-case}
+
+A four-resource plant has the demand and processing data from @exm-bnm-capacity. Effective capacity is 420 minutes per resource per day. Product A has $T_A=\$72$ per unit; product B has $T_B=\$88$ per unit. R2 is the candidate constraint.
+
+### Step 1: verify the planning constraint {.unnumbered .unlisted}
+
+From @exm-bnm-capacity, R2 requires 480 minutes and has only 420. Its shortage is 60 minutes per day. R1, R3, and R4 have 110, 180, and 100 minutes of nominal protective capacity respectively.
+
+### Step 2: select a feasible short-run mix {.unnumbered .unlisted}
+
+Throughput contribution per R2 minute is
+
+$$
+A:\ \frac{72}{6}=\$12/\text{min},
+\qquad
+B:\ \frac{88}{8}=\$11/\text{min}.
+$$
+
+Under a simple priority rule, satisfy all 40 units of A first. They use 240 R2 minutes. The remaining 180 minutes permit $\lfloor180/8\rfloor=22$ whole units of B, using 176 minutes. The mix is therefore 40 A and 22 B, with four unused R2 minutes and daily throughput contribution
+
+$$
+T=40(72)+22(88)=\$4{,}816.
+$$ {#eq-bnm-case-throughput}
+
+This mix is not automatically the final schedule. The planner must check due dates, promised allocations, setup sequence, minimum lots, and whether unused minutes can be combined across a longer horizon.
+
+### Step 3: exploit and subordinate {.unnumbered .unlisted}
+
+The daily plan should:
+
+- place complete and conforming work in front of R2 according to its finite-capacity sequence;
+- give maintenance and qualified-labor priority to R2;
+- avoid producing B upstream beyond the authorized quantity merely to keep R1 busy;
+- move transfer batches early enough to protect R2 without releasing all demand at once; and
+- sequence setup families to preserve R2 capacity while protecting due dates.
+
+Suppose the first A job is scheduled at R2 for 9:30, its nominal upstream route time is 45 minutes, and protective slack is 30 minutes. By @eq-bnm-dbr-release, its release time is 8:15.
+
+### Step 4: evaluate elevation {.unnumbered .unlisted}
+
+Meeting all demand requires 60 additional R2 minutes per day or an equivalent method change. Candidate elevation options include:
+
+| Option | Capacity effect | Required checks |
+|:--|--:|:--|
+| One hour of R2 overtime | +60 min/day | labor availability, fatigue, incremental cost |
+| Reduce A and B R2 times by 12.5% | $480(0.875)=420$ min/day | method feasibility, quality, ergonomics |
+| Move eligible work off R2 | depends on reassigned elements | skill, tools, precedence, new load ratios |
+| Add parallel fixture or operator | schedule-dependent | balance, interference, capital, demand duration |
+| Outsource selected B operation | purchased R2-equivalent minutes | quality, lead time, supplier risk, variable cost |
+
+: Elevation alternatives for the integrated case {#tbl-bnm-case-elevation}
+
+### Step 5: re-identify the constraint {.unnumbered .unlisted}
+
+If R2 receives the full 60-minute elevation, its ratio becomes $480/480=1.000$. R4 remains at $320/420=0.762$, so it is not overloaded in the deterministic plan. However, R2 has no deterministic recovery capacity; failures, setups, and mix variation can still reduce output. The next decision is therefore to validate the elevated plan with operational data or discrete-event simulation rather than declaring the problem finished.
+
+::: {.callout-warning}
+## Integrated-case decision boundary
+
+The product-mix calculation maximizes short-run throughput contribution under one daily capacity constraint. It does not include fixed-cost changes, taxes, strategic customers, contractual minimums, stochastic demand, setup carryover, or multi-day inventory. Add those elements before using the result as a full business decision.
+:::
+
+## Chapter summary {.unnumbered}
+
+::: {.callout-note appearance="simple"}
+## Key ideas
+
+- A bottleneck is defined relative to a goal, boundary, product mix, operating policy, and horizon.
+- Load/capacity ratios are useful planning screens; dynamic evidence and sensitivity are stronger tests of a realized throughput bottleneck.
+- TOC improves the system through identify, exploit, subordinate, elevate, and repeat.
+- OPT principles warn against maximum local utilization, fixed batching assumptions, and the belief that local optima form a global optimum.
+- DBR derives release from the constraint schedule and protects the constraint and customer with explicit time buffers.
+- Buffer size is an estimated and validated control parameter, not a universal fraction of lead time.
+- The Gramdi pipe integrates constraint, quality, flow-time, and waste thinking while remaining a metaphor rather than a predictive model.
+- Every improvement can move the constraint; re-identification is part of the method.
+:::
+
+**Key formulas:** @eq-bnm-loadratio, @eq-bnm-capacitybound, @eq-bnm-sensitivity, @eq-bnm-throughput-unit, @eq-bnm-toc-financial, @eq-bnm-dbr-release, @eq-bnm-buffer-quantile, @eq-bnm-little.
+
+## Exercises {.unnumbered}
+
+::: {#exr-bnm-1}
+**Level 1 (Recall).** Define constraint, bottleneck, CCR, market constraint, and shifting bottleneck. Give one example of each from a production or service system.
+:::
+
+::: {#exr-bnm-2}
+**Level 1 (Recall).** Explain the difference between activation and productive utilization. Why can full activation of a nonconstraint increase WIP without increasing throughput?
+:::
+
+::: {#exr-bnm-3}
+**Level 1 (Recall).** State the drum, buffer, and rope decisions in one sentence each. Distinguish a time buffer from physical buffer capacity.
+:::
+
+::: {#exr-bnm-4}
+**Level 2 (Apply).** A resource has 450 scheduled minutes, 30 minutes of planned maintenance, and 24 minutes of planned changeover. Demand requires 390 processing minutes. Compute effective available time and $\rho$. Discuss whether it is a CCR if random daily loss has a standard deviation of 18 minutes.
+:::
+
+::: {#exr-bnm-5}
+**Level 2 (Apply).** Products X and Y provide throughput contributions of $\$55$ and $\$84$ and require 5 and 9 constraint minutes. Rank them by throughput contribution per constraint minute, then identify two reasons why the rank may not determine the actual schedule.
+:::
+
+::: {#exr-bnm-6}
+**Level 2 (Apply).** A drum start is 14:10, nominal upstream route time is 95 minutes, and protective slack is 40 minutes. Compute the rope release time. If the job is actually released at 10:30, quantify the premature release time and explain the expected effect on WIP.
+:::
+
+::: {#exr-bnm-7}
+**Level 2 (Apply).** Collect one hour of state observations for three resources using active, idle, starved, blocked, setup, and failed states. Compare utilization, average uninterrupted active period, and queue evidence. Do the indicators agree?
+:::
+
+::: {#exr-bnm-8}
+**Level 3 (Analyze/Design).** Design a discrete-event simulation experiment to compare three constraint-buffer values. Specify the run type, replications, random-number strategy, primary response, secondary responses, and decision criterion. Explain how you will detect a bottleneck shift.
+:::
+
+::: {#exr-bnm-9}
+**Level 3 (Analyze/Design).** Draw a Gramdi pipe for a university administrative process. Label the customer request, flow-time boundary, bottleneck candidate, quality leaks, rework loops, regulatory requirements, and excess work. Propose one TOC, one Lean, and one Six Sigma intervention, each tied to a metric.
+:::
+
+::: {#exr-bnm-10}
+**Level 3 (Analyze/Design).** Extend the integrated case to a five-day horizon with sequence-dependent R2 setups, minimum production lots, and required customer allocations. Formulate a mixed-integer linear programming model that maximizes total throughput contribution while respecting daily capacity and demand limits.
+:::
+
+## Further reading {.unnumbered}
+
+- @rahman1998theory - structured review of TOC philosophy and applications.
+- @watson2007evolution - historical and conceptual evolution of TOC.
+- @mabin2003performance - analysis of reported TOC application performance.
+- @chakravorty2006bottleneck - theory-to-practice discussion of bottleneck management.
+- @lawrence1994shifting - analytical treatment of shifting bottlenecks.
+- @roser2001practical and @roser2003constraint - active-period bottleneck detection.
+- @lai2021datadriven - dynamic detection for complex manufacturing systems.
+- @thurer2017drum - DBR and workload-control simulation study.
+- @spearman1990conwip - foundational CONWIP paper for comparison with DBR.
+- @tang2024comprehensive - broad contemporary review of bottleneck definitions, methods, and trends.

@@ -1,0 +1,1151 @@
+# Manual Assembly Lines: Analysis, Balancing, and Design {#sec-mal}
+
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+
+After this chapter you will be able to:
+
+1. **Translate** average demand and net available time into takt time and a defensible design cycle time.
+2. **Build** a complete elemental-time model that includes assembly, walking, transportation, handover, inspection, allowances, and other necessary time.
+3. **Represent** precedence and station loading with a precedence diagram, a workstation-assignment table, and a Yamazumi chart.
+4. **Measure** line effectiveness, balance efficiency, labor productivity, smoothness, utilization, throughput, WIP, lead time, quality, and ergonomic risk.
+5. **Construct** a precedence-feasible longest-processing-time heuristic solution.
+6. **Formulate** the simple assembly-line balancing problem as a mixed-integer linear program (MILP).
+7. **Select** among a simple heuristic, exact optimization, and a metaheuristic based on model burden, required evidence, and computing time.
+8. **Use** Monte Carlo replications of a discrete-event simulation to estimate the workstation count and finite interstation WIP needed to satisfy average demand when processing times vary.
+:::
+
+**Prerequisites:** process mapping; time study and standard time; elementary probability; precedence relations; basic linear and integer programming; throughput, WIP, and lead-time concepts.
+
+## Scope and evidence base {#sec-mal-scope}
+
+This chapter addresses a serial **manual assembly line** for one product or a stable product family. Each unit requires a set of indivisible work elements whose precedence relations are known. The base deterministic model is the simple assembly-line balancing problem (SALBP): task times are deterministic, every task is assigned once, stations are ordered, precedence is respected, and each station's assigned work does not exceed the design cycle time. SALBP-1 minimizes the number of stations for a fixed cycle time; SALBP-2 minimizes cycle time for a fixed number of stations [@baybars1986survey; @erel1998survey; @scholl2006state].
+
+Real manual lines commonly violate one or more simple-model assumptions. Walking distance can depend on the assignment; workers differ in skill; products differ in work content; tasks may require both sides of a product, parallel operators, zoning, tools, or ergonomic limits; and times vary. The literature traces these design, balancing, and scheduling concerns and classifies modern extensions, emphasizing selection of a model that represents the actual decision rather than forcing every case into SALBP [@ghosh1989comprehensive; @becker2006survey; @boysen2007classification; @boysen2008which].
+
+The chapter therefore uses a **two-layer design**:
+
+1. create and solve a deterministic balancing model using valid standard or mean times; and
+2. when variability matters, validate candidate station and buffer designs by Monte Carlo replications of a discrete-event simulation.
+
+::: {.callout-warning}
+## Terminology alert
+
+- **Takt time** is the average production rhythm required by demand; it is not automatically the observed time of any station.
+- **Cycle time** can mean the allowed design time per unit, a station's realized completion interval, or the line's output interval. State which meaning is intended.
+- **Station time** is the sum of work content assigned to a station for one unit under the deterministic model.
+- **Yamazumi** is the usual romanization of the Japanese word for “pile” or “stack.” “Yamazume” is also seen in practice. This chapter uses **Yamazumi chart** consistently.
+- A deterministic line balance is a workload allocation. It is not proof that a variable manual line will meet demand.
+:::
+
+| Symbol | Meaning | Units |
+|:--|:--|:--|
+| $D$ | stated average demand over the planning period | units/period |
+| $T_s$ | scheduled time in the same period | time/period |
+| $T_n$ | net available production time after planned exclusions | time/period |
+| $T_t$ | takt time, $T_n/D$ | time/unit |
+| $C$ | design cycle time used for balancing | time/unit |
+| $i\in\mathcal I$ | task or work element | index |
+| $t_i$ | deterministic task time used in the balance | time/unit |
+| $P$ | set of immediate precedence arcs $(i,k)$ | pairs of tasks |
+| $j\in\mathcal J$ | workstation position | index |
+| $S_j$ | deterministic station load, $\sum_i t_i x_{ij}$ | time/unit |
+| $m$ | number of staffed workstations | stations |
+| $E_b$ | line-balance efficiency | proportion or percent |
+| $BD$ | balance delay | proportion or percent |
+| $SI$ | smoothness index | time/unit |
+| $TH$ | realized throughput | units/time |
+| $WIP$ | average work in process within the stated boundary | units |
+| $CT_f$ | average flow time through the stated boundary | time/unit |
+| $B_j$ | capacity of the buffer after station $j$ | units |
+| $X_i$ | random processing time of task $i$ | time/unit |
+| $R$ | number of independent simulation replications | replications |
+
+: Notation used in this chapter {#tbl-mal-notation}
+
+## From average demand to the design cycle {#sec-mal-demand}
+
+**In plain terms,** divide the time that the line is truly scheduled to produce by the average number of good units required in that same period.
+
+### Net available time and takt {.unnumbered .unlisted}
+
+For one planning period,
+
+$$
+\boxed{T_t=\frac{T_n}{D}}
+$$ {#eq-mal-takt}
+
+where the numerator and denominator must use the same period. Net available time normally excludes planned breaks, planned meetings, and planned nonproduction time. Unplanned failures, random absenteeism, minor stops, rework, and task-time variation should not be silently subtracted as arbitrary “efficiency factors” if they will be modeled explicitly later.
+
+A practical time-accounting identity is
+
+$$
+T_n=T_s-T_{\text{planned breaks}}-T_{\text{planned maintenance}}
+-T_{\text{planned changeovers}}-T_{\text{other planned loss}}.
+$$ {#eq-mal-nettime}
+
+If the product yield before shipment is $Y$ and $D_g$ is demand for good units, the required launch rate may be approximated by $D_g/Y$ only when yield loss is stable and rework logic is simple. Otherwise, quality and rework belong in the simulation.
+
+::: {.callout-important}
+## Average-demand scope
+
+The requirement in this chapter is **average demand satisfaction**. A design is therefore judged by whether its estimated long-run mean throughput is at least the stated average demand rate. This is weaker than requiring a daily service level, a probability of on-time completion, or a percentile guarantee. If management later requires “meet demand on at least 95% of days,” the criterion and model must change to a chance, service-level, or quantile constraint.
+:::
+
+### Work content includes more than touch labor {.unnumbered .unlisted}
+
+For a manual task $i$, define its time boundary explicitly:
+
+$$
+t_i=t_i^{\text{touch}}+t_i^{\text{walk}}+t_i^{\text{transport}}
++t_i^{\text{handover}}+t_i^{\text{inspect}}+t_i^{\text{other}}.
+$$ {#eq-mal-tasktime}
+
+The components should be included only once. For example, a transfer can be assigned to the sending station, the receiving station, or represented as its own task node; mixing conventions double counts or omits work. If transfer time changes with station separation or layout, it is assignment-dependent and must be represented by explicit transfer tasks, station-dependent coefficients, or a richer facility-layout/balancing model.
+
+| Time element | Include when | Modeling note |
+|:--|:--|:--|
+| Direct assembly | the operator transforms or joins the product | measure at elemental level |
+| Walking/reaching | required by the proposed workplace method | redesign layout before accepting avoidable travel |
+| Transportation | the operator moves the unit, tote, or component | declare origin, destination, and batch size |
+| Handover | the product or information must be exchanged | define which station owns it |
+| Inspection/test | required at that point in the process | include test duration and operator attendance separately |
+| Tool change/adjustment | repeated per unit or per known batch | convert batch time to a per-unit equivalent only when justified |
+| Personal-fatigue-delay allowance | part of the approved standard-time system | do not add again in simulation if the fitted distribution already contains it |
+| Random waiting | caused by stochastic starvation, blocking, failure, or congestion | do **not** bury it in $t_i$; simulate it |
+
+: Time-accounting rules for manual line design {#tbl-mal-time-accounting}
+
+Observed times, normal times, and standard times should not be mixed. A defensible study records the method, operator qualification, sample size, rating method if used, allowance policy, units, product variant, and data-cleaning decisions. Before balancing, check that every task time satisfies $t_i\le C$; otherwise split the task if technically possible, redesign the method, add parallel capacity, or revise the cycle-time decision.
+
+### Running example {.unnumbered .unlisted}
+
+A line has 420 net minutes per shift and stated average demand of 210 good units per shift. Therefore,
+
+$$
+T_t=\frac{420(60)}{210}=120\ \text{s/unit}.
+$$
+
+The design adopts $C=120$ seconds. Twelve tasks have total work content
+
+$$
+W=\sum_i t_i=475\ \text{s/unit},
+$$
+
+so the workload lower bound is
+
+$$
+\boxed{m_{LB}=\left\lceil\frac{W}{C}\right\rceil
+=\left\lceil\frac{475}{120}\right\rceil=4.}
+$$ {#eq-mal-lowerbound}
+
+The lower bound is not necessarily attainable because precedence and indivisible tasks can force an additional station.
+
+| Task | Time (s) | Immediate predecessors | Included work |
+|:--:|--:|:--|:--|
+| A | 38 | -- | pick base, orient, initial fit |
+| B | 42 | A | install bracket and hand tool onward |
+| C | 26 | A | route cable and move unit within fixture |
+| D | 55 | B | fasten bracket and inspect torque mark |
+| E | 32 | B | install cover |
+| F | 48 | C | terminate cable and transfer unit |
+| G | 61 | D, E | join subassemblies and visual check |
+| H | 24 | E | apply label and record serial number |
+| I | 45 | F, H | functional connection test |
+| J | 36 | G | install guard |
+| K | 28 | G, I | final adjustment |
+| L | 40 | J, K | final inspection, pack, and handover |
+
+: Running-example task data {#tbl-mal-example-tasks}
+
+![Precedence diagram for the running example. Each node gives the task identifier and deterministic time; an arrow means the upstream task must be completed before the downstream task.](figures/manual-line-precedence.png){#fig-mal-precedence fig-alt="Black-and-white directed acyclic graph of twelve tasks A through L. Each circular node shows its task time in seconds, and arrows show assembly precedence." width="100%"}
+
+## Graphical representations {#sec-mal-graphics}
+
+### Precedence diagram {.unnumbered .unlisted}
+
+The precedence diagram is the primary feasibility graph. A node is a task; an arc $(i,k)$ means task $i$ must precede task $k$. Use **immediate** precedence arcs in the input data. Transitive arcs may be shown for explanation but are usually unnecessary in the model. A valid station assignment satisfies
+
+$$
+\operatorname{station}(i)\le \operatorname{station}(k)
+\qquad \forall(i,k)\in P.
+$$ {#eq-mal-precedence}
+
+Tasks assigned to the same station can satisfy precedence through their internal work sequence. The station standard work must show that sequence.
+
+### Yamazumi chart {.unnumbered .unlisted}
+
+A Yamazumi chart is a stacked bar chart of work elements by operator or station. The horizontal axis lists stations; bar height is work content per unit; a horizontal reference line shows takt or the adopted design cycle. Segments may distinguish value-added, necessary non-value-added, and non-value-added work. The chart is especially useful for moving work elements between adjacent stations while preserving precedence.
+
+**Procedure**
+
+1. Use one time unit and one product basis.
+2. Put each indivisible work element in exactly one station stack.
+3. Stack elements in their standard-work sequence.
+4. Draw and label takt; if $C\ne T_t$, draw both and explain why.
+5. Distinguish work categories with patterns, direct labels, or accessible colors.
+6. Mark task IDs so the chart can be reconciled to the precedence diagram.
+7. Review all movement, handover, inspection, and allowance elements.
+8. After rebalancing, validate the method at the workplace rather than treating the graphic as proof.
+
+![Yamazumi chart for the precedence-feasible longest-processing-time solution. Bar height is deterministic station work content; hatch patterns distinguish work categories; the dashed line is the 120-second design cycle.](figures/manual-line-yamazumi.png){#fig-mal-yamazumi fig-alt="Monochrome stacked bar chart for stations S1 through S5. Their loads are 112, 105, 97, 93, and 68 seconds, all below a dashed 120-second design-cycle line. Segments identify tasks and distinguish value-added, necessary non-value-added, and non-value-added time." width="100%"}
+
+A Yamazumi chart does **not** show all precedence relations, walking paths, operator interference, stochastic queues, or ergonomic exposure. Pair it with a precedence diagram, standard-work combination sheet, layout or spaghetti diagram, and—when needed—simulation.
+
+### Complementary graphics {.unnumbered .unlisted}
+
+| Graphic | Best use | Limitation |
+|:--|:--|:--|
+| Workstation-assignment table | auditable task-to-station record | weak visual sense of imbalance |
+| Precedence diagram | technical feasibility and eligible-task logic | does not show station loading by itself |
+| Yamazumi chart | balance, task movement, and work-category visibility | static; may hide variability |
+| Standard-work combination sheet | manual, machine, and walking time over the cycle | usually one operator/station at a time |
+| Operator balance chart | compare operator workloads | often less task-level detail |
+| Spaghetti diagram | expose travel and poor point-of-use layout | does not establish precedence or capacity |
+| Cumulative flow/WIP plot | expose queue growth and transients | requires time-based data or simulation |
+
+: Complementary graphical procedures {#tbl-mal-graphics}
+
+## Effectiveness and efficiency metrics {#sec-mal-metrics}
+
+**Effectiveness asks whether the line delivers the required outcome. Efficiency asks how economically it uses resources while doing so.** A line can be balanced efficiently at the wrong rate, and it can meet demand through overtime, excess WIP, or unsafe work.
+
+### Effectiveness measures {.unnumbered .unlisted}
+
+1. **Average-demand attainment**
+
+$$
+A_D=\frac{TH}{D/T_n}.
+$$ {#eq-mal-demand-attainment}
+
+The average-demand criterion is $A_D\ge1$. State whether $TH$ counts all completions or good completions only.
+
+2. **Capacity margin**
+
+$$
+M_C=\frac{TH-D/T_n}{D/T_n}.
+$$ {#eq-mal-capacity-margin}
+
+A small positive deterministic margin can disappear under variability; simulation estimates realized margin.
+
+3. **Good first-pass throughput**, first-pass yield, rework rate, and defect rate. A line that meets gross output while producing rework is not necessarily effective.
+
+4. **Average flow time and WIP** within a defined boundary. For a stable system,
+
+$$
+\boxed{WIP=TH\times CT_f}
+$$ {#eq-mal-little}
+
+which is Little's Law [@little1961proof]. Use consistent long-run averages and boundary definitions.
+
+5. **Safety and ergonomic acceptability.** These are design constraints, not optional efficiency tradeoffs. Manual-line balancing can incorporate ergonomic risk measures explicitly [@otto2011ergonomic].
+
+### Deterministic balance-efficiency measures {.unnumbered .unlisted}
+
+For $m$ stations and design cycle $C$,
+
+$$
+\boxed{E_b=\frac{\sum_i t_i}{mC}}
+\qquad
+\boxed{BD=1-E_b}
+$$ {#eq-mal-efficiency}
+
+and total idle capacity per cycle is
+
+$$
+I_{tot}=mC-\sum_i t_i.
+$$ {#eq-mal-idle}
+
+A common smoothness index is
+
+$$
+SI = \sqrt{\sum_{j=1}^{m}\left(S_{\max}-S_j\right)^2},
+\qquad
+S_{\max} = \max_{1 \le j \le m} S_j
+$$ {#eq-mal-smoothness}
+
+Some organizations replace $S_{\max}$ with $C$. Either convention is acceptable if it is stated and comparisons use the same definition. Balance delay, efficiency, and smoothness are established line-balancing measures [@erel1998survey].
+
+For the LPT solution in @fig-mal-yamazumi,
+
+$$
+E_b=\frac{475}{5(120)}=0.7917=79.17\%,
+\qquad BD=20.83\%,
+$$
+
+and $I_{tot}=125$ seconds per line cycle. Deterministic direct-labor productivity at the required pace is
+
+$$
+LP=\frac{3600}{mC}=\frac{3600}{5(120)}=6.0\ \text{units/labor-hour},
+$$
+
+before supervisors, material handlers, relief labor, rework, absenteeism, and losses outside the boundary are added.
+
+::: {.callout-warning}
+## Do not optimize one metric alone
+
+Maximizing $E_b$ can create a line with unacceptable ergonomic concentration, fragile task coupling, poor skill coverage, excessive walking, or no recovery capacity. Report a performance vector: demand attainment, station count, balance efficiency, maximum station load, WIP, flow time, first-pass yield, labor productivity, ergonomic risk, and the assumptions behind each measure.
+:::
+
+### Stochastic operating measures {.unnumbered .unlisted}
+
+When times vary, estimate from time-based observation or simulation:
+
+- mean good throughput and its confidence interval;
+- station utilization and operator busy fraction;
+- starvation fraction and blocking fraction;
+- average and maximum observed buffer occupancy;
+- time-average WIP and flow time;
+- overtime or unfinished work at the horizon;
+- probability of exceeding a local cycle target, if later required;
+- sensitivity to distribution, dependence, absenteeism, failures, rework, and learning.
+
+## A simple longest-processing-time heuristic {#sec-mal-lpt}
+
+A naive “sort all tasks by descending time and fill stations” can violate precedence. The appropriate rule is **precedence-feasible longest processing time (LPT)**: at each decision, rank only tasks whose predecessors have already been assigned to the current or an earlier station.
+
+::: {#alg-mal-lpt}
+## Algorithm: precedence-feasible LPT
+
+**Input:** tasks $\mathcal I$, times $t_i$, precedence arcs $P$, and cycle time $C$.
+
+1. Open station $j=1$ with remaining capacity $r=C$.
+2. Form the eligible set of unassigned tasks whose predecessors are assigned.
+3. Sort eligible tasks by descending $t_i$; use a declared tie-breaker such as greater number of followers, greater positional weight, then task ID.
+4. Assign the first eligible task that fits $r$.
+5. Reduce $r$ by its time and update the eligible set.
+6. If no eligible task fits, close station $j$, open $j+1$, reset $r=C$, and continue.
+7. Stop when every task is assigned.
+8. Verify capacity, precedence, zoning, skill, tooling, ergonomic, and accessibility constraints.
+:::
+
+A compact implementation is:
+
+```python
+from collections import defaultdict
+
+def precedence_feasible_lpt(times, predecessors, cycle):
+    unassigned = set(times)
+    assigned_station = {}
+    stations = []
+
+    while unassigned:
+        load = 0
+        contents = []
+        while True:
+            eligible = [i for i in unassigned
+                        if all(p in assigned_station or p in contents
+                               for p in predecessors[i])]
+            eligible.sort(key=lambda i: (-times[i], i))
+            fitting = [i for i in eligible if load + times[i] <= cycle]
+            if not fitting:
+                break
+            i = fitting[0]
+            contents.append(i)
+            unassigned.remove(i)
+            load += times[i]
+        if not contents:
+            raise ValueError("No eligible task fits: check task times and precedence")
+        j = len(stations) + 1
+        for i in contents:
+            assigned_station[i] = j
+        stations.append((contents, load))
+    return stations
+```
+
+For the running example, the rule gives:
+
+| Station | Tasks in heuristic sequence | Load (s) | Idle to $C$ (s) |
+|:--:|:--|--:|--:|
+| 1 | A, B, E | 112 | 8 |
+| 2 | D, C, H | 105 | 15 |
+| 3 | G, J | 97 | 23 |
+| 4 | F, I | 93 | 27 |
+| 5 | K, L | 68 | 52 |
+
+: Precedence-feasible LPT result {#tbl-mal-lpt-result}
+
+The method is fast, transparent, and useful during workshops. It has no general optimality guarantee. Comparative studies show that heuristic performance depends on problem structure, so a single priority rule should not be treated as universally best [@erel1998survey; @ponnambalam1999comparative]. A practical improvement is to run several rules—LPT, ranked positional weight, most followers, and random tie-breaks—then retain the best feasible result.
+
+## MILP optimization {#sec-mal-milp}
+
+### SALBP-1: minimize stations for a fixed cycle {.unnumbered .unlisted}
+
+Let $M$ be a valid upper bound on the number of stations, such as the number returned by LPT. Define
+
+$$
+x_{ij}=\begin{cases}
+1,&\text{if task }i\text{ is assigned to station }j,\\
+0,&\text{otherwise,}
+\end{cases}
+\qquad
+y_j=\begin{cases}
+1,&\text{if station }j\text{ is used,}\\
+0,&\text{otherwise.}
+\end{cases}
+$$
+
+The classical assignment-indexed formulation is
+
+$$
+\min\ \sum_{j=1}^{M}y_j
+$$ {#eq-mal-milp-objective}
+
+subject to
+
+$$
+\sum_{j=1}^{M}x_{ij}=1
+\qquad \forall i\in\mathcal I,
+$$ {#eq-mal-milp-assign}
+
+$$
+\sum_{i\in\mathcal I}t_i x_{ij}\le C y_j
+\qquad \forall j=1,\ldots,M,
+$$ {#eq-mal-milp-capacity}
+
+$$
+\sum_{j=1}^{M}j x_{ij}\le
+\sum_{j=1}^{M}j x_{kj}
+\qquad \forall(i,k)\in P,
+$$ {#eq-mal-milp-precedence}
+
+$$
+x_{ij}\le y_j
+\qquad \forall i,j,
+$$ {#eq-mal-milp-link}
+
+$$
+y_j\ge y_{j+1}
+\qquad j=1,\ldots,M-1,
+$$ {#eq-mal-milp-symmetry}
+
+$$
+x_{ij},y_j\in\{0,1\}.
+$$ {#eq-mal-milp-domain}
+
+The assignment constraints place every task once; capacity limits each used station; the weighted-station inequalities enforce precedence; linking prevents assignment to an unused station; and the contiguity constraints remove solutions with gaps in station numbering. Exact formulations and specialized algorithms are reviewed by Baybars and by Scholl and Becker [@baybars1986survey; @scholl2006state].
+
+For the running example, a MILP can prove that four stations are infeasible at $C=120$ seconds and that five stations are optimal. This distinction matters: $m_{LB}=4$ is only a workload bound.
+
+### SALBP-2 and useful extensions {.unnumbered .unlisted}
+
+With a fixed $m$, SALBP-2 minimizes a continuous variable $C$ subject to
+
+$$
+\sum_i t_i x_{ij}\le C \qquad \forall j=1,\ldots,m,
+$$
+
+plus assignment, precedence, and binary constraints. Common extensions add:
+
+- worker-skill compatibility $x_{ij}\le a_{ij}$;
+- required or forbidden task pairs;
+- left/right-side restrictions;
+- equipment or tool duplication cost;
+- ergonomic exposure limits;
+- station-dependent task times;
+- parallel stations or multi-manned stations;
+- mixed models and sequence-dependent work;
+- explicit transfer or handover task nodes.
+
+Represent transport or handover as explicit work elements whenever practical. If its duration depends on whether two tasks are separated, introduce assignment-dependent transfer variables or integrate balancing with layout. Generalized models grow rapidly because they combine assignment, sequencing, resource, and sometimes layout decisions [@becker2006survey; @boysen2007classification].
+
+### Reporting an optimization result {.unnumbered .unlisted}
+
+Do not report only the final station count. Record:
+
+- solver and version;
+- formulation and preprocessing;
+- hardware and wall-clock limit;
+- incumbent objective and best bound;
+- relative optimality gap;
+- whether optimality was proved;
+- all constraint violations checked independently;
+- the station assignment and within-station sequence;
+- sensitivity to cycle time and task-time assumptions.
+
+## Metaheuristic and matheuristic approaches {#sec-mal-meta}
+
+Assembly-line balancing is combinatorial, and richer variants can make exact optimization impractical within a decision deadline. Metaheuristics search broadly for high-quality feasible solutions without guaranteeing optimality. Published approaches include genetic algorithms and simulated annealing [@goncalves2002hybrid; @suresh1994stochastic; @mcmullen1998annealing].
+
+### Recommended solution representation {.unnumbered .unlisted}
+
+Use a priority vector or precedence-feasible task permutation, then apply a deterministic **decoder** that builds stations without violating precedence or capacity. This separates the search mechanism from feasibility.
+
+A robust metaheuristic design contains:
+
+1. **Representation:** priority keys, a precedence-feasible sequence, or station assignments.
+2. **Decoder/repair:** creates a feasible balance and repairs precedence, capacity, zoning, and resource violations.
+3. **Neighborhood:** relocate a task, swap two tasks, split/merge adjacent station contents, or change priority keys.
+4. **Objective:** lexicographic minimization of station count, then maximum load or smoothness, then secondary cost and ergonomic penalties.
+5. **Diversification:** mutation, tabu tenure, reheating, restart, or elite recombination.
+6. **Intensification:** local search or a small MILP over a subset of stations.
+7. **Validation:** compare with lower bounds, LPT, and exact results on smaller instances.
+8. **Replication:** use multiple random seeds and report best, median, dispersion, and runtime.
+
+A **matheuristic** combines both worlds: LPT creates a warm start; a metaheuristic explores assignments; a MILP repairs or optimizes a neighborhood; and exact lower bounds quantify remaining uncertainty.
+
+## Choosing the solution method {#sec-mal-selection}
+
+There is no universal task-count threshold at which MILP “stops working.” Runtime depends on precedence density, cycle tightness, the number of candidate stations, side constraints, symmetry, formulation strength, and solver implementation. The correct trigger is therefore **model burden under a declared time limit**, not $n$ alone.
+
+![Decision framework for selecting LPT, MILP, or a metaheuristic/matheuristic. All candidate balances remain subject to engineering and stochastic validation.](figures/manual-line-method-selection.png){#fig-mal-method-selection fig-alt="Black-and-white flow diagram. A defined model branches to a simple deterministic case solved by precedence-feasible LPT, a moderate tractable case solved by MILP, and a large or rich case solved by a metaheuristic or matheuristic. All paths end in engineering and Monte Carlo validation." width="100%"}
+
+| Regime | Practical indicators | Default approach | Evidence to report |
+|:--|:--|:--|:--|
+| Simple / immediate | deterministic single model; few side constraints; solution needed during a workshop | LPT plus several tie-breaks; manual Yamazumi review | feasible assignment, metrics, lower bound, gap to bound |
+| Small exact model | roughly $n\le25$ or $nM\le2{,}500$ binary assignments; exactness valuable | MILP, seeded with LPT | proof of optimum or solver gap |
+| Moderate model | roughly $25<n\le100$ or up to about $20{,}000$ assignment binaries; limited side constraints | MILP first with preprocessing and time limit; hybrid if gap remains | incumbent, lower bound, gap, runtime, sensitivity |
+| Large or rich model | $n>100$, many models/workers, assignment-dependent times, two-sided/multi-manned structure, many resources, or $nM>20{,}000$ | metaheuristic or matheuristic; MILP for bounds and neighborhoods | multiple seeds, distribution of results, benchmark against bounds |
+| Stochastic validation | any size where variability, blocking, starvation, failures, rework, or finite buffers can affect throughput | deterministic balance plus Monte Carlo replications of a DES | mean-throughput CI, WIP, flow time, utilization, blocking/starvation, run type, streams, and warm-up when appropriate |
+
+: Practical method-selection rules {#tbl-mal-method-selection}
+
+The numerical bands are **starting rules for classroom and preliminary industrial work, not complexity theorems**. A plain 200-task SALBP instance may solve quickly, while a 30-task model with worker assignment, equipment, alternative processes, and zoning may be difficult. Use this escalation rule:
+
+1. run LPT in seconds;
+2. pass its station count to the MILP as $M$ and its solution as a warm start;
+3. give the MILP the organization's actual decision-time budget;
+4. if the gap is acceptable, stop;
+5. if the model has no useful incumbent or the gap remains material, activate a metaheuristic/matheuristic;
+6. preserve the MILP bound and validate the final candidate independently.
+
+## Monte Carlo replication of a discrete-event simulation {#sec-mal-monte-carlo}
+
+A **discrete-event simulation (DES)** represents the sequence of service completions, transfers, starvation, and blocking in time. **Monte Carlo simulation** is the outer experiment: run the stochastic DES independently many times and use the replications to estimate expected performance. The two terms are related, but they are not interchangeable. A deterministic balance should therefore be validated by *Monte Carlo replication of a DES* when manual processing times vary [@hopp2011factory; @moncayo2023simulation; @law2015simulation].
+
+The requirement in this chapter is deliberately limited to **average demand satisfaction**. The estimand is expected throughput, not the probability that every shift meets demand and not a 95th-percentile service guarantee.
+
+### Step 1: define the boundary, clock, and run type {.unnumbered .unlisted}
+
+Use one time unit throughout the model and state exactly what counts as a good completion. With demand $D$ good units during net available time $T_n$, the target rate is
+
+$$
+\lambda_D=\frac{D}{T_n}.
+$$ {#eq-mal-demand-rate}
+
+Choose the run type before writing code:
+
+- **Terminating shift:** if the physical line really starts empty at the beginning of each shift and unfinished units follow a stated end-of-shift rule, set warm-up to zero and simulate the complete shift. Startup is part of performance.
+- **Steady-state/continuous line:** if the line carries WIP across shifts, remove initialization bias with a separately justified warm-up and collect statistics only during the following observation horizon. A Welch plot, several initial conditions, or a regenerative analysis is preferable to an arbitrary warm-up.
+
+Never use a warm-up merely to hide a real startup loss. Conversely, an empty initial line should not be allowed to depress a steady-state estimate.
+
+### Step 2: model task and station processing times {.unnumbered .unlisted}
+
+For every task or station time, select a nonnegative distribution from evidence:
+
+| Available evidence | Suggested model | Caution |
+|:--|:--|:--|
+| Raw repeated observations | empirical bootstrap distribution | preserve product, method, operator, and learning context |
+| Positive, right-skewed observations | lognormal or gamma | fit parameters and inspect the tail |
+| Only minimum, most likely, maximum | triangular or beta-PERT | expert ranges are assumptions, not measured facts |
+| Nearly symmetric values with practical limits | truncated normal | never permit negative processing time |
+| Several product variants | conditional or mixture distribution | sample product mix and task route consistently |
+
+: Distribution choices for manual processing times {#tbl-mal-distributions}
+
+For station $j$ with assigned task set $A_j$, one service-time draw is
+
+$$
+X_j=\sum_{i\in A_j}X_i,
+$$ {#eq-mal-station-random-time}
+
+unless measured station-level data provide a better direct model. Preserve dependence caused by product difficulty, operator pace, fatigue, learning, or common disturbances. Sampling every task independently when the data are correlated can materially understate station and line variability. Do not add an allowance again if the fitted observations already include that allowance.
+
+Before simulation, perform the bottleneck screen
+
+$$
+\max_j E[X_j] \le T_t.
+$$ {#eq-mal-stochastic-bottleneck-screen}
+
+Violation means that at least one station has less mean capacity than the demand rate. A buffer can reduce starvation and blocking, but it cannot create bottleneck capacity; rebalance the tasks, change the method, add parallel capacity, or add a workstation.
+
+### Step 3: state the DES operating logic {.unnumbered .unlisted}
+
+The reference model below uses these explicit conventions:
+
+1. infinite raw supply before station 1;
+2. one dedicated operator/server at each station;
+3. interstation capacity $B_j$ counts **waiting places only**;
+4. blocking occurs **after service**: a completed unit remains at its upstream station until it can move;
+5. $B_j=0$ means direct handoff with no waiting place, not deletion of the connection;
+6. a downstream station takes the oldest waiting unit and starts immediately when free;
+7. the last-station completion is a good output; and
+8. failures, scrap, rework, shared operators, breaks, walking interactions, and product-dependent routes are absent unless added explicitly.
+
+These rules avoid three common implementation errors: treating a zero buffer as infinite storage, freeing an upstream server while its completed unit is still blocked, and counting a blocked unit both at the station and in the buffer.
+
+A single DES replication advances from one service-completion event to the next. After all simultaneous completions are processed, zero-time transfers and service starts are resolved before the event clock advances again. The source starts a new unit at station 1 whenever that station becomes free.
+
+### Step 4: replicate and make an inference about the mean {.unnumbered .unlisted}
+
+For replication $r$, let $N_r$ be good completions during an observation horizon of length $H$. Then
+
+$$
+TH_r=\frac{N_r}{H},
+\qquad
+\bar{TH}=\frac{1}{R}\sum_{r=1}^{R}TH_r,
+$$ {#eq-mal-replication-throughput}
+
+and the usual two-sided Student-$t$ confidence interval for expected throughput is
+
+$$
+\bar{TH}\pm t_{1-\alpha/2,R-1}\frac{s_{TH}}{\sqrt R}.
+$$ {#eq-mal-throughput-ci}
+
+For final confirmation of the mean-demand requirement, a useful one-sided lower confidence bound is
+
+$$
+LCB_{1-\alpha}=\bar{TH}-t_{1-\alpha,R-1}\frac{s_{TH}}{\sqrt R}.
+$$ {#eq-mal-throughput-lcb}
+
+Use the following decision rule:
+
+- $LCB_{1-\alpha}\ge\lambda_D$: statistical evidence supports expected throughput at least as large as average demand;
+- the corresponding upper confidence bound is below $\lambda_D$: reject the design;
+- the interval straddles $\lambda_D$: the result is inconclusive, so increase the horizon or number of replications rather than declaring success from the point estimate alone.
+
+The lower confidence bound controls **simulation estimation error about a mean**. It does not assert that $1-\alpha$ of individual shifts will meet demand. A shift-level service probability requires a different estimand, such as $P(N_r\ge D)$.
+
+### Step 5: estimate interstation WIP correctly {.unnumbered .unlisted}
+
+For buffer $j$, let $Q_j(t)$ count only waiting units. Its replication-level time average is
+
+$$
+\bar Q_{jr}=\frac{1}{H}\int_{\mathcal O_r}Q_j(t)\,dt,
+$$ {#eq-mal-buffer-wip}
+
+where $\mathcal O_r$ is the observation interval. Report each $\bar Q_j$, their sum as **interstation waiting WIP**, and total line WIP separately. Under the reference boundary,
+
+$$
+WIP_{line}(t)=\sum_j Q_j(t)
++\#\{\text{units processing}\}
++\#\{\text{completed units blocked at stations}\}.
+$$ {#eq-mal-line-wip-state}
+
+A capacity $B_j$ is not an average WIP estimate. For example, $B_j=5$ permits at most five waiting units, while its time-average occupancy may be much smaller. As a diagnostic in a stable long run, compare $\overline{WIP}_{line}$ with $\bar{TH}\,\overline{CT}_f$; explain residual differences caused by finite horizons, boundary crossings, or censoring rather than forcing equality.
+
+### Step 6: search workstation assignments and buffer capacities {.unnumbered .unlisted}
+
+Start from the deterministic lower bound, but do not assume it is stochastically feasible. For each candidate workstation count $m$:
+
+1. generate one or more precedence-feasible assignments;
+2. build each station-time model from its assigned tasks;
+3. reject assignments that fail the mean bottleneck screen;
+4. enumerate small buffer vectors or use a documented outer search for larger cases;
+5. compare designs with the same replication seeds when appropriate (common random numbers);
+6. retain designs whose mean-demand criterion is confirmed; and
+7. minimize the declared design objective, such as labor cost plus installed buffer capacity and expected WIP cost.
+
+Search installed capacity $\sum_jB_j$, expected waiting WIP $\sum_j\bar Q_j$, and labor as distinct quantities. A lowest-WIP design need not be the lowest-space or lowest-cost design.
+
+![Corrected experiment loop: a DES generates each line trajectory, and Monte Carlo replication estimates expected throughput and WIP for the workstation and finite-buffer search.](figures/manual-line-monte-carlo.png){#fig-mal-monte-carlo fig-alt="Black-and-white flow chart: fit task-time distributions, choose station assignment and finite buffers, choose a terminating or steady-state run, run and independently replicate the discrete-event simulation, estimate expected throughput with a confidence interval, revise infeasible designs, and report stations, installed buffers, expected WIP, starvation, and blocking." width="100%"}
+
+### Executable reference implementation {.unnumbered .unlisted}
+
+The following self-contained event-calendar implementation distinguishes DES logic from Monte Carlo replication. It also handles zero-capacity direct handoff, blocking after service, simultaneous completions, post-warm-up statistics, time-integrated WIP, and independent random-number streams. The same code is included as `manual_line_des.py` in the chapter package.
+
+```python
+"""Verified event-calendar model for a serial manual assembly line.
+
+Model conventions
+-----------------
+* Infinite raw supply before station 1.
+* One dedicated server per station.
+* Finite buffers contain waiting units only.
+* Blocking after service: a completed unit remains at its station when the
+  downstream buffer and station cannot accept it.
+* A zero-capacity buffer permits direct handoff, but no waiting place.
+* No failures, rework, scrap, or shared operators unless the model is extended.
+
+The discrete-event simulation (DES) generates one stochastic trajectory.
+Independent replications are the Monte Carlo layer used to estimate the mean.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import heapq
+from math import sqrt
+from statistics import mean, stdev
+from typing import Callable, Sequence
+
+import numpy as np
+from scipy.stats import t as student_t
+
+Sampler = Callable[[np.random.Generator], float]
+Unit = tuple[int, float]  # (unit id, time unit entered station 1)
+
+
+@dataclass(frozen=True)
+class RunResult:
+    output: int
+    throughput: float
+    mean_buffer_wip: tuple[float, ...]
+    mean_line_wip: float
+    utilization: tuple[float, ...]
+    starvation: tuple[float, ...]
+    blocking: tuple[float, ...]
+    mean_flow_time: float
+
+
+def triangular_sampler(low: float, mode: float, high: float) -> Sampler:
+    """Return a sampler after validating a triangular specification."""
+    if not (0 <= low <= mode <= high) or high <= 0:
+        raise ValueError("Require 0 <= low <= mode <= high and high > 0.")
+
+    def sample(rng: np.random.Generator) -> float:
+        return float(rng.triangular(low, mode, high))
+
+    return sample
+
+
+def station_sampler(task_samplers: Sequence[Sampler]) -> Sampler:
+    """Create a station-time sampler as the sum of its assigned task times."""
+    tasks = tuple(task_samplers)
+    if not tasks:
+        raise ValueError("A station must contain at least one task sampler.")
+
+    def sample(rng: np.random.Generator) -> float:
+        return sum(draw(rng) for draw in tasks)
+
+    return sample
+
+
+def simulate_serial_line(
+    station_samplers: Sequence[Sampler],
+    buffer_capacities: Sequence[int],
+    warmup: float,
+    horizon: float,
+    rngs: Sequence[np.random.Generator] | np.random.Generator,
+) -> RunResult:
+    """Run one terminating observation after an optional warm-up.
+
+    Use warmup=0 for a shift that really begins empty. For a continuously
+    operated line, choose warm-up independently (for example, with Welch plots)
+    and let horizon be the post-warm-up observation length.
+    """
+    samplers = tuple(station_samplers)
+    m = len(samplers)
+    if m < 1:
+        raise ValueError("At least one station is required.")
+    if len(buffer_capacities) != m - 1:
+        raise ValueError("A line with m stations requires m-1 buffers.")
+    if any(int(b) != b or b < 0 for b in buffer_capacities):
+        raise ValueError("Buffer capacities must be nonnegative integers.")
+    if warmup < 0 or horizon <= 0:
+        raise ValueError("Require warmup >= 0 and horizon > 0.")
+
+    # A separate stream per station preserves the nth service-time draw at that
+    # station when buffer alternatives are compared with common random numbers.
+    # Accepting one generator remains convenient for a single diagnostic run.
+    if isinstance(rngs, np.random.Generator):
+        station_rngs = (rngs,) * m
+    else:
+        station_rngs = tuple(rngs)
+        if len(station_rngs) != m:
+            raise ValueError("Provide one random-number generator per station.")
+
+    capacities = tuple(int(b) for b in buffer_capacities)
+    buffers: list[list[Unit]] = [[] for _ in capacities]
+    status = ["free"] * m  # free, processing, blocked
+    units: list[Unit | None] = [None] * m
+    events: list[tuple[float, int, int]] = []  # time, tie-breaker, station
+    event_sequence = 0
+    next_unit_id = 0
+
+    output = 0
+    flow_times: list[float] = []
+    buffer_area = [0.0] * (m - 1)
+    processing_area = [0.0] * m
+    blocked_area = [0.0] * m
+    starved_area = [0.0] * m
+    end_time = warmup + horizon
+
+    def start_service(j: int, unit: Unit, now: float) -> None:
+        nonlocal event_sequence
+        if status[j] != "free":
+            raise RuntimeError("Attempted to start a nonfree station.")
+        duration = float(samplers[j](station_rngs[j]))
+        if not np.isfinite(duration) or duration <= 0:
+            raise ValueError("Every sampled processing time must be finite and > 0.")
+        status[j] = "processing"
+        units[j] = unit
+        event_sequence += 1
+        heapq.heappush(events, (now + duration, event_sequence, j))
+
+    def dispatch(now: float) -> None:
+        """Resolve all zero-time transfers and starts at the current event time."""
+        nonlocal next_unit_id
+        changed = True
+        while changed:
+            changed = False
+
+            # Downstream stations first take the oldest queued unit; if their
+            # buffer is empty, a blocked upstream unit can be handed off directly.
+            for j in range(m - 1, 0, -1):
+                if status[j] != "free":
+                    continue
+                if buffers[j - 1]:
+                    unit = buffers[j - 1].pop(0)
+                    start_service(j, unit, now)
+                    changed = True
+                elif status[j - 1] == "blocked":
+                    unit = units[j - 1]
+                    if unit is None:
+                        raise RuntimeError("Blocked station has no unit.")
+                    status[j - 1] = "free"
+                    units[j - 1] = None
+                    start_service(j, unit, now)
+                    changed = True
+
+            # A blocked station releases to a waiting buffer when a slot exists.
+            # The completed unit is not counted in the buffer until this transfer.
+            for j in range(m - 2, -1, -1):
+                if status[j] == "blocked" and len(buffers[j]) < capacities[j]:
+                    unit = units[j]
+                    if unit is None:
+                        raise RuntimeError("Blocked station has no unit.")
+                    buffers[j].append(unit)
+                    status[j] = "free"
+                    units[j] = None
+                    changed = True
+
+            # Station 1 has infinite raw supply; a unit enters the WIP boundary
+            # only when service at station 1 starts.
+            if status[0] == "free":
+                next_unit_id += 1
+                start_service(0, (next_unit_id, now), now)
+                changed = True
+
+    def integrate(left: float, right: float) -> None:
+        """Accumulate state-time only over the observation window."""
+        a = max(left, warmup)
+        b = min(right, end_time)
+        dt = b - a
+        if dt <= 0:
+            return
+        for k, queue in enumerate(buffers):
+            buffer_area[k] += len(queue) * dt
+        for j, state in enumerate(status):
+            if state == "processing":
+                processing_area[j] += dt
+            elif state == "blocked":
+                blocked_area[j] += dt
+            elif j > 0:  # station 1 has an infinite source and is not starved
+                starved_area[j] += dt
+
+    dispatch(0.0)
+    previous_time = 0.0
+
+    while previous_time < end_time:
+        if not events:
+            raise RuntimeError("Event calendar became empty before the run ended.")
+        now = events[0][0]
+        if now > end_time:
+            integrate(previous_time, end_time)
+            break
+
+        integrate(previous_time, now)
+
+        # Process every service completion at this time before zero-time moves.
+        simultaneous: list[int] = []
+        while events and events[0][0] == now:
+            _, _, j = heapq.heappop(events)
+            simultaneous.append(j)
+
+        for j in simultaneous:
+            if status[j] != "processing" or units[j] is None:
+                raise RuntimeError("Invalid completion event.")
+            if j == m - 1:
+                unit = units[j]
+                status[j] = "free"
+                units[j] = None
+                if warmup < now <= end_time:
+                    output += 1
+                    flow_times.append(now - unit[1])
+            else:
+                status[j] = "blocked"  # completed unit remains at station j
+
+        dispatch(now)
+        previous_time = now
+
+    mean_buffer_wip = tuple(area / horizon for area in buffer_area)
+    mean_line_wip = (
+        sum(buffer_area) + sum(processing_area) + sum(blocked_area)
+    ) / horizon
+
+    return RunResult(
+        output=output,
+        throughput=output / horizon,
+        mean_buffer_wip=mean_buffer_wip,
+        mean_line_wip=mean_line_wip,
+        utilization=tuple(area / horizon for area in processing_area),
+        starvation=tuple(area / horizon for area in starved_area),
+        blocking=tuple(area / horizon for area in blocked_area),
+        mean_flow_time=mean(flow_times) if flow_times else float("nan"),
+    )
+
+
+def run_replications(
+    station_samplers: Sequence[Sampler],
+    buffer_capacities: Sequence[int],
+    warmup: float,
+    horizon: float,
+    replications: int,
+    base_seed: int = 20261209,
+    confidence: float = 0.95,
+) -> dict[str, object]:
+    """Monte Carlo replication of the DES with a CI for mean throughput."""
+    if replications < 2:
+        raise ValueError("Use at least two replications to estimate simulation error.")
+    if not (0 < confidence < 1):
+        raise ValueError("confidence must lie between zero and one.")
+
+    children = np.random.SeedSequence(base_seed).spawn(replications)
+
+    def one_run(child: np.random.SeedSequence) -> RunResult:
+        station_streams = [
+            np.random.default_rng(stream) for stream in child.spawn(len(station_samplers))
+        ]
+        return simulate_serial_line(
+            station_samplers,
+            buffer_capacities,
+            warmup,
+            horizon,
+            station_streams,
+        )
+
+    runs = [one_run(child) for child in children]
+
+    rates = [run.throughput for run in runs]
+    rate_mean = mean(rates)
+    alpha = 1.0 - confidence
+    half_width = float(student_t.ppf(1.0 - alpha / 2.0, replications - 1)) * (
+        stdev(rates) / sqrt(replications)
+    )
+
+    return {
+        "replications": replications,
+        "mean_throughput": rate_mean,
+        "throughput_ci": (rate_mean - half_width, rate_mean + half_width),
+        "ci_half_width": half_width,
+        "mean_output": mean(run.output for run in runs),
+        "mean_buffer_wip": tuple(
+            mean(run.mean_buffer_wip[k] for run in runs)
+            for k in range(len(buffer_capacities))
+        ),
+        "mean_line_wip": mean(run.mean_line_wip for run in runs),
+        "mean_utilization": tuple(
+            mean(run.utilization[j] for run in runs)
+            for j in range(len(station_samplers))
+        ),
+        "mean_starvation": tuple(
+            mean(run.starvation[j] for run in runs)
+            for j in range(len(station_samplers))
+        ),
+        "mean_blocking": tuple(
+            mean(run.blocking[j] for run in runs)
+            for j in range(len(station_samplers))
+        ),
+        "mean_flow_time": mean(run.mean_flow_time for run in runs),
+        "runs": runs,
+    }
+
+
+if __name__ == "__main__":
+    # Times are in seconds. The observation is one 420-minute shift after a
+    # long warm-up, representing a continuously operated line.
+    stations = [
+        triangular_sampler(80, 95, 125),
+        triangular_sampler(78, 100, 135),
+        triangular_sampler(82, 98, 128),
+    ]
+    shift = 420 * 60
+    for buffers in [(0, 0), (1, 1), (3, 3)]:
+        summary = run_replications(
+            stations,
+            buffers,
+            warmup=10 * shift,
+            horizon=shift,
+            replications=200,
+            base_seed=314159,
+        )
+        lo, hi = summary["throughput_ci"]
+        print(
+            f"B={buffers}: mean output={summary['mean_output']:.2f}/shift, "
+            f"95% CI=({lo * shift:.2f}, {hi * shift:.2f}), "
+            f"buffer WIP={sum(summary['mean_buffer_wip']):.2f}"
+        )
+```
+
+### Verification tests and worked stochastic example {.unnumbered .unlisted}
+
+Verification precedes experimentation. With three deterministic 10-second stations, the implementation returns 0.1 unit/second, utilization 1 at every station, total line WIP 3, flow time 30 seconds, and no starvation or blocking for buffer vectors $(0,0)$, $(1,1)$, and $(5,5)$. This exact special case checks event ordering, direct handoff, WIP accounting, and Little's Law.
+
+For the triangular station-time example in @exr-mal-8, 200 independent steady-state replications were run with a ten-shift warm-up and a 420-minute observation horizon. Times were measured in seconds; the same replication and station-specific child streams were used for each buffer design.
+
+| Waiting capacities $(B_1,B_2)$ | Mean output (units/shift) | 95% CI for expected output | Mean interstation waiting WIP |
+|:--:|--:|:--:|--:|
+| $(0,0)$ | 226.82 | (226.65, 227.00) | 0.00 |
+| $(1,1)$ | 240.75 | (240.53, 240.96) | 1.21 |
+| $(3,3)$ | 241.55 | (241.31, 241.79) | 3.40 |
+
+: Verified DES results for the three-station example {#tbl-mal-des-example}
+
+No listed design satisfies average demand of 250 units per 420-minute shift. The demand takt is $25{,}200/250=100.8$ seconds/unit, while station 2 has mean time $(78+100+135)/3=104.33$ seconds/unit. Its approximate mean-capacity ceiling is only $25{,}200/104.33=241.5$ units/shift. The simulation correctly shows that buffers recover flow lost to blocking and starvation but cannot repair this capacity deficit. The next action is to rebalance work or add capacity, not to keep enlarging buffers.
+
+### Experimental-design safeguards {.unnumbered .unlisted}
+
+- Use at least two replications for a variance estimate; in practice, choose $R$ and $H$ to meet a declared confidence-interval precision target.
+- Use independently spawned streams across replications. Reusing the same seed for every replication is not replication.
+- Use common random numbers across alternatives only as a variance-reduction design, and analyze paired differences when making pairwise comparisons.
+- Verify conservation: units that entered must be completed, waiting, processing, or blocked, subject to the stated observation boundary.
+- Test deterministic lines, one-station lines, zero buffers, large buffers, and simultaneous completions.
+- Validate logic and input data with operators and process engineers; an animation alone is not validation.
+- Conduct sensitivity analysis for distribution family, tails, coefficient of variation, correlation, product mix, rework, failures, breaks, and buffer policy.
+- Report the run type, initial condition, warm-up method, observation horizon, replications, seeds or stream policy, confidence level, buffer convention, and every exclusion.
+- Do not claim a globally minimum workstation or buffer design unless the outer search method establishes it.
+
+::: {.callout-note icon=false}
+## Interpreting average-demand feasibility
+
+A design with estimated mean output 212 units/shift may satisfy average demand of 210 even though many individual shifts produce fewer than 210. Confirming the expected value with a lower confidence bound addresses Monte Carlo error in the estimated mean. It still does not create a per-shift service guarantee. If management later asks for “at least 210 units on 95% of shifts,” estimate that probability directly and redesign under the new requirement.
+:::
+
+## Integrated design workflow {#sec-mal-workflow}
+
+1. **Define scope.** Product family, average demand, time horizon, good-unit definition, line boundary, and staffing policy.
+2. **Measure net time.** Separate planned exclusions from stochastic losses.
+3. **Define work elements.** Include assembly, movement, transport, handover, inspection, and other required work once.
+4. **Validate precedence.** Create an acyclic precedence diagram and confirm it with operators and engineering.
+5. **Set takt and design cycle.** Calculate @eq-mal-takt and document any deliberate difference between $C$ and $T_t$.
+6. **Screen feasibility.** Check $t_i\le C$, compute $m_{LB}$, and identify indivisible or restricted tasks.
+7. **Build a baseline.** Run precedence-feasible LPT and draw the Yamazumi chart.
+8. **Optimize as warranted.** Use MILP for proof or bounded gaps; escalate to a metaheuristic/matheuristic for large or rich variants.
+9. **Engineer the workplace.** Verify reach, motion, walking, handover, material presentation, tools, safety, quality, and standard work.
+10. **Model variability.** Fit task-time distributions and dependence from data.
+11. **Simulate stations and buffers.** Search for the lowest-cost design whose expected good throughput is statistically confirmed to meet average demand.
+12. **Pilot and audit.** Compare actual throughput, WIP, station utilization, blocking, starvation, quality, and ergonomic exposure with the model.
+13. **Control change.** Update times and assignments after method, mix, tooling, learning, or demand changes.
+
+::: {.callout-important}
+## Why does the Industrial Engineer care?
+
+Manual line design links demand planning, methods engineering, ergonomics, layout, operations research, simulation, quality, and workforce design. The engineer's job is not merely to fit task bars under a line. It is to build a traceable model, select a solution method proportionate to the decision, and verify that the physical system can deliver good units safely with controlled WIP.
+:::
+
+## Common failure modes {#sec-mal-failures}
+
+- Using scheduled time rather than net available production time.
+- Mixing daily demand with weekly or per-shift time.
+- Omitting walking, transport, handover, inspection, or packaging.
+- Counting the same allowance in both standard time and stochastic simulation.
+- Sorting tasks by time without enforcing precedence.
+- Treating $\lceil W/C\rceil$ as the guaranteed station count.
+- Calling a heuristic result “optimal” without proof.
+- Selecting metaheuristics only because a task count seems large.
+- Reporting a MILP incumbent without its best bound and gap.
+- Using normal distributions that generate impossible negative times.
+- Simulating infinite buffers when floor space is finite.
+- Using average buffer capacity as though it were average WIP.
+- Validating throughput but ignoring quality, ergonomics, and labor feasibility.
+- Confusing satisfaction of average demand with a daily service guarantee.
+
+## Limitations and responsible use {#sec-mal-limitations}
+
+The classical balance assumes a stable product definition and repeatable method. Results can become obsolete when product mix, task content, staffing, learning, fatigue, material presentation, or quality changes. A mathematically efficient solution may also concentrate repetitive motion or high-force work. Ergonomic risk should therefore enter as a constraint or explicit objective, and workers should participate in method and standard-work design [@otto2011ergonomic].
+
+Simulation is an experiment on a model, not an oracle. Its output inherits errors in distributions, dependence, routing, failure logic, warm-up, and boundary definitions. Good practice includes verification, validation, sensitivity analysis, replication, and transparent reporting [@law2015simulation].
+
+## Chapter summary {.unnumbered}
+
+::: {.callout-note appearance="simple" icon=false}
+- Convert stated average demand to takt using net available time in the same period.
+- Build task times from all required elemental work, including movement, transport, handover, inspection, and approved allowances, without double counting.
+- Use a precedence diagram to establish feasibility and a Yamazumi chart to expose station loading and work categories.
+- Separate effectiveness—good throughput, demand attainment, quality, safety—from efficiency—balance, labor, idle capacity, WIP, and smoothness.
+- Precedence-feasible LPT is fast and transparent but not guaranteed optimal.
+- MILP can minimize stations or cycle time and can prove optimality or quantify a gap.
+- Metaheuristics are appropriate when model richness or time limits defeat exact solution; they require bounds, multiple seeds, and feasible decoding.
+- Do not choose the method from task count alone; use binary-variable count, side constraints, required proof, and decision-time budget.
+- Under variable processing times, replicate a verified DES with finite buffers, correct initialization or warm-up, independent streams, and confidence intervals.
+- For the scope of this chapter, feasibility concerns expected good throughput; confirm that mean-demand criterion without misrepresenting it as a percentile service guarantee.
+:::
+
+Key formulas:
+
+$$
+\boxed{T_t=\frac{T_n}{D}}
+\qquad
+\boxed{m_{LB}=\left\lceil\frac{\sum_i t_i}{C}\right\rceil}
+\qquad
+\boxed{E_b=\frac{\sum_i t_i}{mC}}
+$$
+
+$$
+\boxed{BD=1-E_b}
+\qquad
+\boxed{SI=\sqrt{\sum_j\left(S_{\max}-S_j\right)^2}}
+\qquad
+\boxed{WIP=TH\times CT_f}
+$$
+
+## Exercises {.unnumbered}
+
+::: {#exr-mal-1}
+**Level 1 (Compute).** A line has two 15-minute breaks, a 30-minute meal, and 20 minutes of planned daily meetings in an 8-hour shift. Average demand is 205 good units per shift. Compute net available time and takt. State every exclusion.
+:::
+
+::: {#exr-mal-2}
+**Level 1 (Audit).** A time standard lists 40 seconds of assembly, 8 seconds of walking, 5 seconds of handover, and a 15% allowance. A second analyst fits a distribution to observed total times that already include ordinary walking and minor delays, then multiplies every simulated draw by 1.15. Identify the double-counting risk and propose a consistent convention.
+:::
+
+::: {#exr-mal-3}
+**Level 2 (Represent).** Using @tbl-mal-example-tasks, reproduce @fig-mal-precedence and list the eligible tasks immediately after A, after A and B, and after A, B, and E are complete.
+:::
+
+::: {#exr-mal-4}
+**Level 2 (Heuristic).** Apply precedence-feasible LPT to the running example using the tie-breaker “most downstream followers, then alphabetical order.” Compare your result with @tbl-mal-lpt-result.
+:::
+
+::: {#exr-mal-5}
+**Level 2 (Metrics).** For station loads $(118,116,109,92,40)$ seconds and $C=120$ seconds, compute balance efficiency, balance delay, total idle capacity, both smoothness-index conventions, and deterministic units per labor-hour.
+:::
+
+::: {#exr-mal-6}
+**Level 3 (MILP).** Extend the formulation from @eq-mal-milp-objective through @eq-mal-milp-domain so task $i$ can be assigned to station $j$ only if worker skill compatibility $a_{ij}=1$. Add a cost for opening each station and a cost for a duplicated tool.
+:::
+
+::: {#exr-mal-7}
+**Level 3 (Method selection).** Compare two cases: (a) 140 tasks, one model, deterministic times, and no side constraints; (b) 32 tasks, four worker skill classes, two-sided access, tool limits, and alternative processes. Explain why task count alone may recommend the wrong method.
+:::
+
+::: {#exr-mal-8}
+**Level 3 (Monte Carlo replication of DES).** Fit triangular distributions to three stations with $(\min,\text{mode},\max)$ times of $(80,95,125)$, $(78,100,135)$, and $(82,98,128)$ seconds. First apply the mean bottleneck screen for demand of 250 units in 420 minutes. Then use the reference DES to evaluate waiting capacities $(0,0)$, $(1,1)$, and $(3,3)$ with a justified run type, horizon, warm-up (if any), and replication count. Estimate expected throughput with a confidence interval, interstation and total WIP, starvation, and blocking. Explain why no listed buffer vector can correct an under-capacity bottleneck, and recommend the next design change.
+:::
+
+::: {#exr-mal-9}
+**Level 3 (Interpret).** A simulation estimates 213 units per shift with a 95% confidence interval of 207 to 219 when average demand is 210. Explain three defensible acceptance policies and why none of them is equivalent to “at least 210 units on 95% of shifts.”
+:::
+
+::: {#exr-mal-10}
+**Level 3 (Design).** Observe or invent a 10--20 task manual assembly process. Produce a complete package: task definitions and time boundaries, precedence graph, takt, LPT balance, Yamazumi chart, MILP formulation, method-selection justification, distribution assumptions, simulation experiment, and a final recommendation with limitations.
+:::
+
+## Where to learn more {.unnumbered}
+
+::: {.callout-note collapse="true"}
+- Salveson's paper is an early analytical statement of the assembly-line balancing problem [@salveson1955assembly].
+- Baybars surveys exact approaches for SALBP [@baybars1986survey].
+- Erel and Sarin review heuristic procedures and classical balance measures [@erel1998survey].
+- Scholl and Becker review exact and heuristic SALBP solution procedures [@scholl2006state].
+- Becker and Scholl cover generalized balancing variants [@becker2006survey].
+- Boysen, Fliedner, and Scholl provide a classification and model-selection guidance [@boysen2007classification; @boysen2008which].
+- Ponnambalam, Aravindan, and Naidu compare established balancing heuristics [@ponnambalam1999comparative].
+- Gonçalves and de Almeida, Suresh and Sahu, and McMullen and Frazier illustrate genetic and simulated-annealing approaches [@goncalves2002hybrid; @suresh1994stochastic; @mcmullen1998annealing].
+- Otto and Scholl integrate ergonomic risk with balancing [@otto2011ergonomic].
+- Moncayo-Martínez and Arias-Nava demonstrate simulation-based analysis of processing-time variability [@moncayo2023simulation].
+- Li, Sikora, and Kucukkoc provide a recent chance-constrained stochastic exact approach [@li2024chance].
+- Little's Law supports the WIP-throughput-flow-time cross-check [@little1961proof].
+:::

@@ -1,0 +1,1153 @@
+# Automated Assembly Lines: Design, Analysis, and Performance {#sec-aal}
+
+::: {style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;"}
+*Quote to be put here.*
+:::
+
+## Introduction {.unnumbered .unlisted}
+
+A synchronous assembly line that indexes every 30 s is designed to complete 120 assemblies per hour.[^aal-indexing] In @exm-aal-jams, a line with that design delivers about 112 acceptable assemblies per hour. Occasional feeder jams stop every station while they are cleared, and some defective components enter assemblies without stopping anything. Neither loss is visible in the design rate, yet together they determine whether the line meets demand. This chapter develops the tools to predict such losses, trace them to their causes, and decide which one to remove.
+
+Before asking how fast a line should index, the engineer must ask whether the assembly needs to move between stations at all. A single-station cell completes the assembly at one work position, performing its operations in sequence. A multi-station line works on several assemblies at once, but it must coordinate component delivery, joining, inspection, and transfer, and a fault at one station can stop the others. Partial automation automates selected operations and retains manual work where it remains suitable. The choice depends on demand, product and process requirements, and the cost of each acceptable assembly.
+
+The chapter is organized around three questions. **Can the line run fast enough?** @sec-aal-foundations defines an automated line and its components, separates physical layout from transfer policy, and explains how product design and transfer equipment determine feasibility. After @sec-aal-scope establishes the performance measures, @sec-aal-cycle develops nominal cycle time, @sec-aal-feeding determines whether feeders can supply components at that pace, and @sec-aal-robotic shows how robot and task assignments determine station workloads. **Can it sustain that rate?** @sec-aal-stops shows how jams reduce total output on a common-index line while defective insertions reduce yield. @sec-aal-buffers shows how finite buffers[^aal-buffer] let independently operating stages continue working during a local interruption, until the buffer empties or fills. **Can it meet demand at an acceptable cost?** @sec-aal-single-cell, @sec-aal-partial, and @sec-aal-cost compare single-station cells, partially automated lines, and multi-station lines on good output and cost per acceptable assembly. @sec-aal-case brings the three questions together in the Hewlett-Packard printer case [@burman1998hewlett] and an original design decision.
+
+Throughout the chapter, a design rate is treated as a ceiling, not a forecast. Every recommendation is checked against acceptable output per scheduled hour, counted at a consistent inspection boundary.
+
+[^aal-indexing]: **In everyday terms,** think of a rotary table that pauses while the stations work, then turns one step so that each fixture reaches the next station. That step is an *index*. A straight line can do the same thing by moving all its carriers forward together. **In technical terms,** an index is a discrete, controlled transfer that advances all work in process by one position in the sequence. The *indexing time* covers the transfer and any settling needed before work can resume. When transfer and station work do not overlap, the *nominal cycle time* is the indexing time plus the dwell, the interval during which the stations perform their operations. A single-station cell does not index in this sense, because the part stays at one work position; see @sec-aal-cycle and @sec-aal-cell-index.
+
+[^aal-buffer]: **In everyday terms,** a buffer is a waiting area for parts between two stations. If the upstream station stops, the downstream station can keep working until it uses up the waiting parts. If the downstream station stops, the upstream station can keep sending parts until the waiting area fills. **In technical terms,** an interstation buffer is temporary storage for work in process. A *finite* buffer holds at most $B$ units. An empty buffer can leave the downstream station *starved* for parts; a full buffer can leave the upstream station *blocked* from releasing its output. See @sec-aal-buffers.
+
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+
+After completing this chapter, you will be able to:
+
+1. **Define** an automated production line, identify its main components, and **screen** candidate layouts and transfer policies against demand, process feasibility, and life-cycle cost.
+2. **Calculate** nominal cycle time, ideal output rate, and feeder refill capacity and reserve.
+3. **Estimate** total throughput, nominal-rate efficiency, and good-unit throughput for a synchronous line with jams and component defects.
+4. **Select** a finite-buffer model and interpret blocking, starvation, throughput bounds, work in process, and flow time.
+5. **Compare** robot and task assignments under precedence and tooling constraints.
+6. **Compare** a single-station cell, a partially automated line, and a multi-station line using good output and cost per acceptable assembly.
+7. **Recommend** a line improvement and specify how to validate its effect on good output.
+:::
+
+**Prerequisites:** Production-system types (@sec-intro), production rates, work-in-process inventory, conditional probability, expected values, and assembly-task precedence.
+
+## What is an automated production line? {#sec-aal-foundations}
+
+**In plain terms,** an automated line moves work through a sequence of stations and coordinates the work at those stations without requiring an operator to initiate each operation or transfer. In an automated assembly line, the work is to bring components together, join them, and verify the resulting assembly. People may still replenish bulk material, change tooling, inspect exceptions, and restore the line after a fault.
+
+::: {#def-aal-automated-line}
+### Automated production line
+
+An **automated production line** is a set of workstations linked by a material-transfer system and coordinated by controls that execute the prescribed operations and authorize movement of work between stations. An **automated assembly line** is the subclass in which the primary operations combine components into assemblies. A machining transfer line removes material at successive stations; it shares many timing and reliability principles with an assembly line, but assembly also requires the timely presentation, orientation, and joining of components [@groover2015automation, chaps. 16–17; @dallery1992flow].
+
+A **transfer system** is the equipment and control logic that move work between stations. A **transfer line** is a line architecture that uses coordinated transfer between successive stations, not a name for an individual conveyor. A conveyor that merely carries work between manual benches does not, by itself, make the benches an automated assembly line. Likewise, a single robot that completes several operations at one station is an automated cell, not a multi-station line.
+:::
+
+@fig-aal-components introduces the main elements of an automated assembly line. The transfer system moves the assembly in progress from station to station, while local feeders supply the components added at each station. A station can therefore be ready to receive an assembly but unable to begin work because a required component is missing. @tbl-aal-components summarizes the function of each element and what to check when analyzing line performance.
+
+![Main elements of an automated assembly line.](../Images/Aut_line_Componets.png){#fig-aal-components fig-alt="Illustration of the main elements of an automated assembly line."}
+
+| Element | Function | What to check in the analysis |
+|:--|:--|:--|
+| Workstations and tooling | Locate, join, fasten, test, or unload the work. Stations may use dedicated workheads, presses, or robots. | Task precedence, dwell[^aal-dwell], tool changes, fixture repeatability, and inspection time. |
+| Transfer and workholding | Move and locate the base assembly using a rotary table, linear indexer, pallet conveyor, or other transfer device. | Move and settling time, position accuracy, transfer permissions, and empty-pallet return where applicable. |
+| Component supply | Present components through a bowl or flexible feeder, magazine, tray, or other supply device. A selector, track, and escapement may orient, store, and release individual parts. | Usable feed at the point of consumption, refill reserve, jams, and changeover effort. |
+| Intermediate storage | Hold components in a feeder discharge track or assemblies in progress between successive stations. Both forms of storage allow downstream work to continue temporarily when upstream supply stops. | For a feed track, check the usable component reserve and how long it can sustain the station. For a main-line interstation buffer, check location, capacity, blocking, starvation, and work-in-process inventory. |
+| Control, inspection, and protection | Coordinate sensors, actuators, transfer permissions, test results, reject routing, and fault recovery. Guarding and safety functions protect people during operation and intervention. | What prevents a cycle or transfer, where rejects are counted, and what recovery and maintenance require. |
+
+: Main elements of an automated assembly line and the questions they raise. {#tbl-aal-components}
+
+**Physical layout and transfer policy are separate decisions.** The layout determines where the stations are arranged and what path the work follows. The transfer policy determines whether fixtures or carriers advance together or can move independently. @fig-aal-layouts compares the carrier paths for three common layouts, and @tbl-aal-layouts summarizes when to consider each layout and what to verify before selecting it.
+
+![Physical layouts of automated assembly lines: rotary dial, linear in-line, and carousel.](../Images/Phys_Layout.png){#fig-aal-layouts fig-alt="Three plan views show fixtures on a common rotary dial, a straight production path with a dashed pallet return, and carriers on a closed carousel track."}
+
+A **rotary dial** carries fixtures on a common table and normally indexes them together. It is a candidate for compact assemblies with a limited number of stations and little need for interstation storage.
+
+A **linear in-line system** places stations along an open production path. It can use a common indexer or independently released pallets on a conveyor. It is a candidate when tooling access, room for additional stations, or space for buffers matters. The dashed path in @fig-aal-layouts shows an optional return route for empty pallets, not a second production path.
+
+A **carousel** circulates carriers on a closed path. Unlike fixtures fixed to a rotary dial, carousel carriers may move independently if the equipment and controls permit. The arrows in @fig-aal-layouts show the direction of circulation, not whether the carriers advance together.
+
+| Layout | Typical candidate | Verify before selection |
+|:--|:--|:--|
+| Rotary dial | Compact assembly with a limited number of stations | Common-index timing, tooling access, and whether a stop at one station halts the entire dial. |
+| Linear in-line | More stations, larger tooling, or room for buffers | Whether stations share a common index or release pallets independently, and how empty pallets return if required. |
+| Carousel | A closed circulation path for carriers | Whether carriers move together or independently, and whether the return of empty carriers can limit supply at the loading station. |
+
+: Layout screening considerations. {#tbl-aal-layouts}
+
+
+In **synchronous transfer**, the occupied positions advance together on a common index. In **asynchronous transfer**, a unit advances when routing, station, and space conditions permit. A line can combine synchronous stages with asynchronous transfer between stages. Determine the policy from the actual release rules, not from the shape of the layout [@groover2015automation, chaps. 16–17; @dallery1992flow].
+
+[^aal-dwell]: **In everyday terms,** dwell is the pause between moves. The parts stay in place while the stations do their work, such as inserting a clip, tightening a screw, or checking a joint. **In engineering terms,** dwell is the interval from the end of one index, after the parts have settled in position, to the start of the next index. On a synchronous line where stations work in parallel and transfer does not overlap processing, the nominal dwell is set by the longest station operation that must finish before the next index. Dwell is therefore only one part of the nominal cycle time; indexing and settling account for the rest. See @eq-aal-nominal.
+
+::: {.callout-important}
+## Why is it important?
+
+The purpose of automating a line is to deliver the required number of acceptable units at a justified cost and level of risk. Coordinated transfer and repeatable tooling can increase output, reduce handling, and improve consistency. Tight coupling can also propagate a local fault through the line. An automated design is a strong candidate when a stable product or part family has enough sustained demand, the operations and component presentation are repeatable, and the expected benefits justify the equipment and integration effort. Uncertain demand, frequent redesign, or hard-to-present parts can favor a manual or semiautomated cell, or selective automation of the operation that limits output or quality.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The selection is not simply rotary versus linear, or robot versus operator. It is a comparison of feasible ways to meet the same good-output requirement. A compact dial may save space and transfer time; a buffered pallet line may isolate interruptions and accommodate future stations, but it adds carriers, controls, and WIP. Compare both against a credible manual or semiautomated baseline before committing to a fully automated line.
+:::
+
+### Assembly processes and design for automatic handling {.unnumbered .unlisted}
+
+The joining process determines what the feeder, fixture, and workhead must accomplish. A screwdriving station must present the screw, locate the joint, and verify fastening. A snap-fit station must align the mating features and verify seating. An adhesive station must control placement and quantity; if curing requires residence time, the process may need a separate holding stage rather than a longer dwell at every station. These are different reasons to automate and different sources of cycle time and loss [@groover2022, chaps. 16–17].
+
+Before specifying the equipment, check whether the product can be presented and assembled repeatably. Symmetry can eliminate an orientation decision; when orientation matters, a deliberate asymmetry can make it detectable. A lead-in can make insertion less sensitive to position error, and access from a common direction can simplify tooling. Reducing the number of separate components can eliminate a feeder and a joining operation, but only if the resulting part still meets product, service, and manufacturing requirements. Test the design with representative tolerances and lots rather than with hand-selected parts. These checks turn the textbook's suitability criterion of a product designed for automated assembly into specific engineering tests [@groover2022, chap. 17].
+
+@fig-aal-transfer-types illustrates two decisions in transfer-system design: what travels with the part and how the work advances between stations. In **palletized transfer** (a), the part travels in a fixture mounted on a pallet, and each station locates the pallet relative to its tooling. In **free transfer** (b), the part moves without a dedicated pallet, and the station locates the part directly using features such as guides and stops. Free transfer is suitable when the part geometry permits reliable handling and repeatable location.
+
+The other two panels illustrate how work advances. A **walking beam** (c) lifts a row of parts, advances them together by one station pitch, lowers them onto their supports, and returns for the next cycle. A **pallet conveyor** (d) with independent release can hold pallets upstream and release them as the next station becomes available. These are not four mutually exclusive categories: the conveyor in panel (d) is itself an example of palletized transfer. In every case, verify how the station positions the part relative to the tool, not just how the transfer mechanism delivers it [@groover2022, chap. 16].
+
+![Workpiece location and movement in four automated transfer arrangements.](../Images/Transfer_Types.png){#fig-aal-transfer-types fig-alt="Four panels show a pallet located beneath a tool, a bare part located against a stop, a walking beam with a lift-advance-lower-return cycle, and a roller conveyor with queued pallets."}
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. **Set the requirement and boundary.** Convert demand to acceptable units per scheduled hour using the available production calendar. Specify the product mix, changeover schedule, inspection boundary, and acceptable quality. Test a credible peak or changed-mix scenario rather than sizing only to the annual average.
+2. **Check process and equipment feasibility.** Map task precedence and identify the required joining and inspection operations. Trial representative components for orientation, gripping, location, and joining. Reject concepts that cannot meet process, access, or safeguarding requirements before comparing their economics.
+3. **Choose candidate layouts and transfer rules.** Compare a dial, a linear indexer, or independently released pallets where appropriate. Identify where a fault would stop the whole line, where a buffer could isolate it, and how empty carriers return. Allow space for replenishment, changeovers, and maintenance.
+4. **Estimate good output, not just design speed.** Calculate nominal timing (@sec-aal-cycle) and check usable feed (@sec-aal-feeding). For a common index, account for stops and yield (@sec-aal-stops). For independently operating stages, estimate blocking and starvation with a finite-buffer model (@sec-aal-buffers). If robots are interchangeable design choices, revisit timing with robot-dependent task assignments (@sec-aal-robotic).
+5. **Compare life-cycle costs and validate the preferred concept.** Compare capital and integration, tooling and changeovers, staffing and maintenance, floor space, WIP, and scrap or rework over a common planning horizon. Compare cost per acceptable unit under the same demand assumptions. Use representative parts and lots in a pilot or acceptance trial; record good output per scheduled hour, faults and recovery time, and the time to change products. Test the assumptions that could reverse the decision.
+
+::: {#exm-aal-selection}
+### Screening a rotary dial and a linear pallet line
+
+Consider one assembly family with annual demand of 108,000 acceptable units and 900 scheduled production hours. Two concepts are physically feasible. A synchronous dial has a 24-s nominal cycle and a preliminary estimate of 132 total completions/h. An independently released linear pallet line has a 27-s nominal interval at its limiting stage and a preliminary line estimate of 126 total completions/h. Estimated exit yields are 98% and 99%, respectively. The estimates use the same scheduled-hour and inspection boundaries. Which concepts pass the initial screen? What evidence would justify choosing one?
+
+**Modeling note.** The dial’s indexing drive is unspecified. *Synchronous* means that all fixtures advance together between stations.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The requirement is $108{,}000/900=120$ good assemblies/h. By @eq-aal-good-rate, the dial is estimated to deliver $132(0.98)=129.36$ good assemblies/h; the linear line is estimated to deliver $126(0.99)=124.74$ good assemblies/h. Both pass the initial screen. The dial has 9.36 good assemblies/h of modeled headroom, versus 4.74 for the linear line. At unchanged yield, the dial needs at least $120/0.98=122.45$ total completions/h to meet demand; the linear line needs $120/0.99=121.21$.
+
+Do not select the dial on headroom alone. Check whether its stop estimate includes feeder jams and whole-line recovery. For the linear concept, check whether its estimate reflects actual buffer capacities, blocking, starvation, and pallet return. Then compare changeover, access, and life-cycle costs. If the planned product mix changes, repeat the screen using the corresponding time and yield estimates rather than carrying these rates over unchanged.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not assume that a conveyor automates the work, that a linear layout is asynchronous, or that higher nominal speed means more acceptable units. Do not compare concepts on cost per unit using nominal output for one and good output for the other.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+A line has a straight pallet conveyor, but the controller waits for every station to finish before moving all pallets together. What is its transfer policy? If a feeder jams, what information would tell you whether the entire line must stop?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain why a compact rotary dial and a buffered linear line can both be suitable for the same assembly. Ask an AI assistant to challenge your explanation with a long feeder outage and a frequent product changeover. Revise it to distinguish layout, transfer policy, and realized good output.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2015automation: Transfer equipment, automated production-line configurations, and assembly feeding and tooling.
+- @dallery1992flow: How transfer rules, reliability, and storage affect flow-line performance.
+- @burman1998hewlett: An industrial example of selecting buffers and pallet arrangements based on the causes of lost output.
+:::
+
+## Assembly-Line Model Boundaries, Assumptions, and Performance Measures {#sec-aal-scope}
+
+The selection procedure in @sec-aal-foundations applies to automated production lines generally. The models that follow focus on assembly. The line boundary begins where base parts enter and ends at the specified inspection or discharge point. Component feeders are supporting resources. Unless otherwise stated, the examples assume a single product, one assembly per completed index after startup, and no loss of a base assembly during jam recovery. The rate denominator is scheduled production time, including unplanned stops within that schedule. State explicitly how planned breaks, changeovers, start up, and rework are treated when comparing measured rates.
+
+::: {.callout-warning}
+## Terminology alert
+
+Here, *nominal cycle time* is the design interval between successive completions during uninterrupted operation. It differs from the observed mean time per completion and from *flow time*, the time an individual unit spends within the line boundary. **Takt time is the available production time divided by customer demand for the same period. It gives the interval at which acceptable assemblies must be completed, on average, to meet demand.** *Total throughput* counts both acceptable and rejected completions per unit of time at the chosen boundary; *good-unit throughput* counts only acceptable completions there.
+:::
+
+| Symbol | Meaning | Units |
+|:--|:--|:--|
+| $T_0$, $T_p$ | Nominal and long-run mean elapsed time per completion | s/assembly |
+| $R_0$, $R_{\mathrm{total}}$, $R_{\mathrm{good}}$ | Nominal, total, and acceptable output rates | assemblies/h |
+| $E_0$, $Y_{\mathrm{exit}}$ | Nominal-rate efficiency and exit yield | Fraction |
+| $q_i$, $m_i$ | Defect probability per attempt; jam probability given a defective component | Probability |
+| $F_i$, $d_i$ | Stop frequency and mean incremental loss for category $i$ | stops/assembly; s/stop |
+| $A_i$, $\tau_i$ | Isolated availability and active processing time | Fraction; s/unit |
+| $B$, $\overline{\mathrm{WIP}}$, $\overline W$ | Buffer capacity, mean work in process, and mean residence time | slots; units; min |
+
+: Principal notation. Convert time units before combining rates and times. {#tbl-aal-notation}
+
+## Nominal cycle time and ideal output {#sec-aal-cycle}
+
+**In plain terms,** once a candidate line is selected, ask how fast it can run before accounting for interruptions. On a common index, every position waits for the last required operation to finish. The next completion also waits for any transfer and settling that cannot overlap that work.
+
+::: {#def-aal-architecture}
+### Nominal cycle time for a common index
+
+If stations work in parallel during the dwell and transfer does not overlap processing, the nominal interval between indexes is the longest required dwell plus the index and settling time. For one completion per index after filling,
+
+$$
+T_0=t_{\mathrm{index}}+\max_i t_i,\qquad R_0=\frac{1}{T_0}.
+$$ {#eq-aal-nominal}
+
+Here $t_i$ includes any station work that must finish before release, including loading, testing, and unloading. The reciprocal is in assemblies per unit of time used for $T_0$. With $k$ completions per index, use $k/T_0$ for the ideal total rate.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+Shortening a station task raises the nominal rate only if it reduces the time that governs the next index. Summing station times gives work content, not the output interval.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+During normal operation, the station that consistently signals readiness last holds up the next index and is the **nominal cycle-time bottleneck**. The readiness signals direct the time study toward the operation whose reduction could shorten the line cycle, rather than toward a station that merely appears busy.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Time each station from its ready signal to release. Record transfer and settling separately.
+2. Apply @eq-aal-nominal if motion and work do not overlap. If they do, trace the actual timing sequence and identify its critical path.
+3. Recompute the governing dwell after any proposed change. Verify that feeding and inspection can sustain the new pace.
+
+::: {#exm-aal-nominal}
+### A four-position indexing machine
+
+Loading, two assembly operations, and unloading/testing take 12, 27, 24, and 18 s, respectively. Indexing and settling take 3 s. There is one completion per index after filling. Find the nominal rate and the effect of shortening the 24-s operation by 4 s.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The longest dwell is 27 s. By @eq-aal-nominal, the cycle is $3+27=30$ s and the rate is $3600/30=120$ assemblies/h. Reducing the 24-s operation to 20 s leaves both unchanged. If the 27-s operation instead falls to 23 s, the 24-s operation sets the pace. The new cycle is 27 s and the nominal rate is 133.33 assemblies/h.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not apply the common-index equation to independently released stations as if the entire line shared one dwell. Use station times as inputs to the buffered-line analysis in @sec-aal-buffers. Do not compare a nominal rate with good-unit demand as if the rate already accounted for stops and rejects.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+If the two assembly operations each take 27 s, what happens to the nominal rate when only one is shortened? What changes if both are shortened?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+In three sentences, explain why the four-position machine does not wait for the sum of all four station times before each index. Ask an AI assistant to identify any confusion between the output interval and a unit's time in the line. Revise your explanation yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2015automation: Transfer equipment, automated assembly configurations, and line timing.
+- @dallery1992flow: How synchronous and asynchronous operating rules change the model.
+:::
+
+## Component feeding and replenishment {#sec-aal-feeding}
+
+**In plain terms,** the nominal cycle in @sec-aal-cycle tells you how often the workhead calls for a component. The feeder must supply a correctly oriented component each time. Its nameplate rate does not tell you how many components pass the selector and reach the feed track.
+
+In panel (a) of @fig-aal-feeder, the hopper stores loose components, and the feeder presents them to a selector. Misoriented components return to the hopper; correctly oriented components enter the feed track. The track acts as a **local component buffer**, allowing the workhead to keep operating briefly when the feeder is off or interrupted. At the end of the track, the escapement releases one component at a time for placement at the workhead [@groover2015automation, chap. 17].
+
+![Component delivery and feed-attempt outcomes. Panel (a) shows how the hopper, selector, feed track, and escapement supply the workhead. Panel (b) shows the modeled defect and jam outcomes for a component attempt at station $i$.](../Images/Feeder.png){#fig-aal-feeder fig-alt="Discrete parts leave a hopper and pass through a selector. Misoriented parts return to the hopper; correctly oriented parts queue on a sloped track before release to the workhead. A second panel shows three outcomes: nondefective, defective without a jam, and defective with a jam."}
+
+::: {#def-aal-feeder}
+### Usable feed rate and refill margin
+
+Let $f$ be the raw rate at which the feeder presents components to the selector while running, $\theta$ the fraction admitted to the track, and $a$ the number of components withdrawn per index. At the nominal cycle time $T_0$, the usable feed rate $f_{\mathrm{usable}}$ and the workhead's consumption rate $c$ are
+
+$$
+f_{\mathrm{usable}}=f\theta,\qquad c=\frac{a}{T_0}.
+$$ {#eq-aal-feed-rates}
+
+Here, **usable** means admitted to the track by the selector, not necessarily free of defects. The admission fraction $\theta$ in @eq-aal-feed-rates describes the flow into the track. The probabilities in panel (b) of @fig-aal-feeder describe a different event: what happens when a component is used in an assembly attempt at station $i$.
+
+Use a common time unit for the feed and consumption rates. Suppose the feeder turns on when the track inventory falls to $n_L$ components and turns off when it reaches $n_H>n_L$. The track drains at rate $c$ while the feeder is off. While the feeder is on, the workhead continues withdrawing components, so the track refills at the **net rate** $f\theta-c$. Under a constant-rate approximation, with negligible switching delay and $f\theta>c>0$,
+
+$$
+\begin{aligned}
+t_{\mathrm{off}}&=\frac{n_H-n_L}{c}, &
+t_{\mathrm{on}}&=\frac{n_H-n_L}{f\theta-c},\\
+u_f&=\frac{t_{\mathrm{on}}}{t_{\mathrm{on}}+t_{\mathrm{off}}}=\frac{c}{f\theta}.
+\end{aligned}
+$$ {#eq-aal-feed-duty}
+
+The on and off times are expressed in the time unit used for the rates, and $u_f$ is the fraction of time the feeder is on. The model treats individual withdrawals as a continuous flow. It estimates refill time and feeder duty fraction, but it does not predict the probability that the track will run out of components.
+:::
+::: {.callout-important}
+## Why is it important?
+
+A larger track can absorb a temporary interruption. It cannot correct a sustained shortfall in usable feed. At equality the feeder can match constant demand while on, but it cannot refill the track.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Usable feed, refill margin, and reserve point to different remedies: improve orientation, raise feeder capacity, or change the track and its thresholds. A stricter selector can improve quality while reducing usable feed.
+:::
+
+### From feeder hardware to sensor settings {.unnumbered .unlisted}
+
+A vibratory bowl uses vibration to advance bulk parts along a helical track. A **selector** lets parts in the required orientation pass and rejects or recirculates the rest. An **orienter**, by contrast, changes a part from an incorrect pose to the required pose when the part geometry permits it [@groover2022, chap. 17].
+
+**Video: Part orientation in vibratory bowl feeders.** In this compilation from Automation Devices, follow a part as it approaches the bowl outlet. Does the tooling change the part's pose so it can continue, or does it allow only parts already in the required pose to pass? The distinction is between **reorienting a part** and **selecting a part by its orientation**.
+
+{{< video https://www.youtube.com/watch?v=AZg746y_eos title="Vibratory Feeder Bowl Part Orientation Compilation pt. 2" >}}
+
+Leaving the bowl in the required orientation is only the first step. A **gravity track** relies on slope to move parts toward the station; a **powered track** uses vibration or another drive when gravity is insufficient or unsuitable. At the end of the track, the **escapement** releases one part from the queue, while the **placement device** positions it in the nest or at the workhead. A single mechanism can perform both functions, but a correctly oriented part at the track entrance does not guarantee correct placement at the station [@groover2022, chap. 17].
+
+For a compact single-file queue with approximately uniform pitch $p$, measure $L_L$ and $L_H$ along the track from the escapement to the low and high sensor positions. A first estimate of the corresponding inventories is
+
+$$
+n_L\approx\left\lfloor\frac{L_L}{p}\right\rfloor,\qquad
+n_H\approx\left\lfloor\frac{L_H}{p}\right\rfloor.
+$$ {#eq-aal-track-pitch}
+
+Use the distance between corresponding points on successive queued parts, not the overall part length if parts nest or overlap. Sensor footprint, gaps, and queue geometry can shift the actual thresholds; verify them by counting parts at switch-on and switch-off. With 12 mm pitch, effective distances of 120 and 408 mm give preliminary thresholds of 10 and 34 clips, respectively, as used in @exm-aal-feeding. At 10 clips/min, a 45-s replenishment delay consumes about 7.5 clips in the constant-rate model; the nominal 10-clip reserve leaves only about 2.5 clips of margin. Check actual discrete withdrawals and startup delay before accepting that setting.
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Count admitted parts at the track entrance and withdrawals at the escapement. Keep selector acceptance separate from final assembly yield.
+2. Compute the refill margin at the intended pace. Include replacement withdrawals after jams if they materially increase demand.
+3. Compare the low-level reserve $n_L/c$ with observed replenishment delays and interruptions. If the margin is narrow, check actual track-level traces rather than relying on mean rates alone.
+
+::: {#exm-aal-feeding}
+### Feeder headroom at the design pace
+
+An automated assembly line indexes every 6 s and withdraws one retaining clip from the feed track per index. While running, the feeder presents 80 retaining clips per minute to the selector. Of those, 20% pass the selector and enter the feed track. The feeder switches on when 10 retaining clips remain in the track and switches off when the inventory reaches 34 retaining clips.
+
+Assume constant rates and negligible switching delay. Determine (1) how long the track takes to refill while the line continues running, (2) the fraction of a complete refill-and-depletion cycle for which the feeder is on, and (3) how long the low-level reserve can sustain the line if replenishment stops.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**1. Refill time.** By @eq-aal-feed-rates, the line consumes $60/6=10$ retaining clips per minute, and the selector admits $80(0.20)=16$ retaining clips per minute while the feeder is on. The 20% is the selector pass fraction, not a quality yield. Because the line keeps withdrawing retaining clips during refill, the **net refill rate** is $16-10=6$ retaining clips per minute. The track must gain $34-10=24$ retaining clips, so the refill time is $24/6=4$ min.
+
+**2. Feeder duty fraction.** While the feeder is off, the track inventory falls from 34 to 10 retaining clips in $24/10=2.4$ min. By @eq-aal-feed-duty, the feeder is on for $4/(4+2.4)=0.625$, or **62.5%** of the complete cycle.
+
+**3. Low-level reserve.** If replenishment stops when 10 retaining clips remain, the reserve supports $10/10=1$ min of line operation at the design pace.
+:::
+::: {.callout-warning}
+## Common mistakes
+
+Do not use the raw presentation rate in place of usable feed. The threshold band $n_H-n_L$ determines the nominal refill quantity; the low threshold $n_L$ determines the reserve when the feeder is called.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+If the high threshold rises but the low threshold and both rates stay fixed, which of the refill time, duty fraction, and low-level reserve change?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain the difference between feed capacity and reserve using the clip example. Ask an AI assistant to test your explanation with a one-minute feeder interruption and a sustained supply deficit. Correct any reasoning that treats the two situations alike.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2015automation: Feeder, selector, feed-track, and escapement functions in automated assembly.
+:::
+
+## Unbuffered lines: jams, uptime, and yield {#sec-aal-stops}
+
+**In plain terms,** adequate usable feed does not guarantee uninterrupted assembly. On an unbuffered common-index line, a jam at one station can delay every position. A defective component that enters the assembly can cost yield without appearing in the downtime log. A jammed component that is removed need not make the assembly defective.
+
+::: {#def-aal-line-performance}
+### Time and output accounting
+
+Let $F_i$ be the long-run number of stops in category $i$ per completed assembly and $d_i$ the mean incremental loss per stop. Attribute overlapping intervals only once. If each completion requires $T_0$ of nominal productive time and the loss terms account for all additional time, then
+
+$$
+T_p=T_0+\sum_i F_i d_i,\qquad
+R_{\mathrm{total}}=\frac{1}{T_p},\qquad
+E_0=\frac{T_0}{T_p}=\frac{R_{\mathrm{total}}}{R_0}.
+$$ {#eq-aal-stop-time}
+
+$E_0$ is the **nominal-rate efficiency**. It equals the running-time fraction only when the line runs at nominal pace whenever it is up and the additional time consists entirely of stops. Slower running and wasted restart work can make the two measures differ [@groover2015automation, chaps. 16–17].
+
+For a window of $H$ scheduled production hours, let $N_t$ be all completions at the specified boundary and $N_g$ the acceptable subset. For $N_t>0$,
+
+$$
+R_{\mathrm{total}}=\frac{N_t}{H},\qquad
+Y_{\mathrm{exit}}=\frac{N_g}{N_t},\qquad
+R_{\mathrm{good}}=R_{\mathrm{total}}Y_{\mathrm{exit}}=\frac{N_g}{H}.
+$$ {#eq-aal-good-rate}
+
+Use the same time window, boundary, and counting rules in all three quantities. For first-pass yield, count each unit at its first pass and count only units that pass without rework in the numerator. For final-disposition yield, count each unit once at final disposition. If $N_t=0$, yield is undefined, but good output per scheduled hour is zero.
+:::
+
+For one component insertion at station $i$, a feed attempt can jam, insert a defective component without jamming, or insert a conforming component, as presented in @fig-aal-feeder. The probabilities are $q_i m_i$, $q_i(1-m_i)$, and $1-q_i$. This model assumes that conforming components do not jam. If they do, include those jams in the time model and revise the outcome probabilities before using a yield formula.
+
+| Recovery policy | Stops per completion | Yield mechanism |
+|:--|:--|:--|
+| A jam is cleared and followed by a guaranteed conforming insertion | At most one jam for the insertion | Only a non-jamming defective first attempt can reduce yield. |
+| After each jam, retry from the same population | Repeated jams are possible | The inserted component is drawn from attempts that do not jam. |
+
+: Choose the jam model to match the actual recovery policy. {#tbl-aal-jam-policies}
+
+The first policy gives the familiar rare-jam calculation [@groover2015automation, chap. 17]. It is exact for the stated single-jam recovery policy, and an approximation to independent retries when repeated jams and defective replacements make negligible differences. With independent station outcomes and any defective insertion rendering the assembly unacceptable,
+
+$$
+F_i=q_i m_i,\qquad Y_{\mathrm{exit}}=\prod_i[1-q_i(1-m_i)].
+$$ {#eq-aal-rare-jams}
+
+Under the second policy, let $p_i=q_i m_i<1$. The number of jams before a non-jamming insertion has a geometric count with mean $p_i/(1-p_i)$. The probability of a conforming insertion is the conforming-attempt probability divided by the probability of a non-jamming attempt. Under independent station outcomes,
+
+$$
+F_i=\frac{q_i m_i}{1-q_i m_i},\qquad
+Y_{\mathrm{exit}}=\prod_i\frac{1-q_i}{1-q_i m_i}.
+$$ {#eq-aal-retry}
+
+**Stops without component insertion.** A torque fault, failed test actuator, or transfer interlock can stop the line even when no component is added at that operation. Include its measured frequency and incremental recovery time in @eq-aal-stop-time; do not force it into $q_i m_i$. For example, an additional independent stop category with 0.004 stops per completion and 90 s per stop adds 0.36 s per completion[^aal-additional-stop]. If it does not affect product disposition, it changes total and good throughput through elapsed time, not through the yield factor. If all extra time consists of stops, the downtime fraction is $1-E_0$. With slower running or lost restart work, measure actual stopped time separately [@groover2022, chap. 17].
+
+[^aal-additional-stop]: A frequency of $0.004$ stops per completion means that, over a long production run, this stop category accounts for an average of $0.004(1000)=4$ stops per 1,000 completed assemblies. It does not mean that the stops occur at regular intervals. If each stop adds an average of 90 s of line downtime, those four stops account for $4(90)=360$ s of downtime per 1,000 completions. Dividing by 1,000 gives $0.36$ s of additional downtime per completed assembly. Equivalently, $(0.004\ \text{stops/completion})(90\ \text{s/stop})=0.36\ \text{s/completion}$. Add this amount to the mean elapsed time per completion only if it represents downtime not already counted under another stop category. If two causes keep the line stopped during the same interval, count the overlapping time only once.
+\
+
+Neither product formula accounts for shared supplier-lot effects, other defect mechanisms, base-part scrap, or inspection errors. Use measured yield or model the actual routing and detection policy when these effects matter. To calculate good-unit throughput using @eq-aal-good-rate, multiply total throughput by the fraction of those same completed assemblies that are acceptable at the chosen inspection point.
+
+::: {.callout-important}
+## Why is it important?
+
+The same incoming defect fraction can produce different downtime and yield losses. A change that prevents jams without screening out defects can improve total throughput while allowing more defective components to enter assemblies.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Stop logs and inspection records answer different questions. Linking both to the same assembly or component lot helps distinguish a feeder problem from an incoming-quality or joining problem.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Log the initiating station, stop cause, start and release times, restart losses, and disposition of the affected base assembly.
+2. Reconcile elapsed time to nonoverlapping loss intervals. Estimate $F_i$ per completed assembly; use attempt-level data for $q_i$ and $m_i$.
+3. Reconcile total and acceptable completions at the chosen boundary. Compare the model with measured total and good output before using it to evaluate a change.
+
+::: {#exm-aal-jams}
+### From 120 nominal assemblies to good output
+
+Use the 30-s index from @exm-aal-nominal. Station 2 has $q_2=0.020$, $m_2=0.50$, and a mean jam loss of 120 s. Station 3 has $q_3=0.010$, $m_3=0.80$, and a mean jam loss of 60 s. Assume independent outcomes, one completion per index, no other losses, and no overlap in incremental jam time. Estimate total and good output under both recovery policies.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**Single-jam policy.** By @eq-aal-rare-jams, the expected stop frequencies are 0.010 and 0.008 per assembly. Added time is $0.010(120)+0.008(60)=1.68$ s. By @eq-aal-stop-time, $T_p=31.68$ s, total throughput is 113.64 assemblies/h, and nominal-rate efficiency is $30/31.68=94.70\%$. This also equals uptime here because jams are the only losses and the line otherwise runs at nominal pace. Exit yield is $0.990(0.998)=0.98802$. Using the unrounded total rate, good throughput is 112.275 assemblies/h, or 112.28 to two decimals.
+
+**Independent retries.** By @eq-aal-retry, $T_p=30+120(0.010/0.990)+60(0.008/0.992)=31.696$ s to three decimals. Total throughput is 113.58 assemblies/h. Yield is $(0.980/0.990)(0.990/0.992)=0.98790$ to five decimals, giving 112.21 good assemblies/h. The models are close for these inputs; the difference need not be small when jams or defective replacements are frequent.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not multiply the stop-adjusted rate by a second availability factor for the same stops. Do not count a jammed component as a defective insertion if it was removed before assembly. Do not average station OEEs to estimate line throughput.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+A stricter selector reduces defective insertions but drops usable feed below demand. Which loss can fall and which can rise? What two rates would you measure to tell whether good output improved?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Describe two defective clips: one that jams and is removed, and one that is inserted without a stop. Ask an AI assistant to check whether you counted time loss and yield loss separately. Revise the explanation using the inspection boundary.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2022: Stop-frequency and defect models for automated assembly.
+- @kim2005quality: Models in which operating states, inspection, and buffers can change the relationship between total and good output.
+:::
+
+## Buffered lines: capacity, throughput, and flow time {#sec-aal-buffers}
+
+**In plain terms,** the stop model in @sec-aal-stops charges a common-index interruption to the whole line. When adjacent stages can operate independently, a buffer changes that result. It supplies the downstream stage while the upstream stage is stopped, or accepts upstream output while the downstream stage is stopped. The protection ends when the buffer empties or fills.
+
+::: {#def-aal-blocking}
+
+### Blocking, starvation, and finite-buffer performance
+
+A station is **starved** when it cannot start because a required input is unavailable. It is **blocked** when downstream space prevents it from releasing output or starting a cycle, depending on the transfer rule. At a join, every required component must be available; at a palletized station, an empty carrier may also be required [@dallery1992flow; @burman1998hewlett].
+
+For an isolated station with unlimited input and output space, let MTTF denote mean productive operating time between failures and MTTR the mean time from failure to restoration. If processing resumes without lost work, there is no other idle time, and each unit requires $\tau_i$ of active processing,
+
+$$
+A_i=\frac{\mathrm{MTTF}_i}{\mathrm{MTTF}_i+\mathrm{MTTR}_i},\qquad
+R_i^{\mathrm{isolated}}=\frac{A_i}{\tau_i}.
+$$ {#eq-aal-isolated}
+
+For a serial line with one visit to each station per completion, no losses between stations, and isolated capacities that bound station rates under line conditions,
+
+$$
+R_{\mathrm{total}}\leq \min_i R_i^{\mathrm{isolated}}.
+$$ {#eq-aal-bound}
+
+For example, a 30-s station with an MTTF of 90 min and an MTTR of 10 min has an isolated capacity of 108 units/h. A 25-s station with an MTTF of 60 min and an MTTR of 30 min has an isolated capacity of 96 units/h. The 25-s station therefore sets the upper bound of 96 units/h, even though it has the shorter cycle time.[^aal-capacity-bound] The bound does not predict actual output with a finite buffer. As the first row of @tbl-aal-model-selection indicates, it is a screening test: a line whose bound falls below the target cannot meet it, but a line whose bound exceeds the target still requires one of the more detailed models in that table.
+
+For a constant-rate model that accrues output at rate $\mu_i$ whenever station $i$ is productive, steady-state[^aal-steady-state] throughput at that station is
+
+$$
+R_i=\mu_i\Pr\{i\text{ is up and productive}\}.
+$$ {#eq-aal-productive}
+
+This is a joint probability, not a product of independently estimated uptime, input-availability, and space-availability fractions. For discrete-event models, count completions or transfers at the stated boundary according to the event rules. For a stable process in which the same items are counted for inventory, flow rate, and residence time, Little's Law relates these three quantities [@little1961proof]:
+
+$$
+\overline{\mathrm{WIP}}=R\,\overline W.
+$$ {#eq-aal-little}
+
+Use the throughput of the same items represented in WIP. If WIP includes all units, do not use only good-unit throughput. At a join, track different component flows separately unless a consistent assembly-equivalent count has been defined.
+:::
+
+@eq-aal-productive identifies the probability that must be estimated, but it does not say how to estimate it. @tbl-aal-model-selection summarizes four approaches, ordered from the simplest to the most detailed. Use it in sequence. Start with the isolated-capacity bound to eliminate designs that cannot meet the target. For the remaining designs, choose the simplest model whose conditions in the *Use when* column describe the line. Before relying on its throughput or WIP estimates, confirm the conditions in the *Check before using* column. Move to the next row only when the line has features that the simpler model cannot represent, such as long serial lines, joins, carrier loops, shared repair crews, or rework.
+
+| Model | Use when | Check before using |
+|:--|:--|:--|
+| Isolated-capacity bound | Screening whether a serial line could meet a target | The isolated rates are valid upper bounds under the proposed operating conditions. |
+| Exact finite-state model | A small system can be represented by occupancy and, if needed, machine states | The state captures the information needed for transition rates and transfer rules. |
+| Decomposition | A longer serial line can be approximated by coupled smaller subsystems | The approximation captures the main sources of blocking and starvation. |
+| Discrete-event simulation | Carrier loops, joins, shared repair crews, or rework materially affect flow | The baseline reproduces observed output, occupancy, and blocked and starved time. |
+
+: Model selection for finite-buffer analysis [@dallery1992flow; @buzacott1978inventory]. {#tbl-aal-model-selection}
+
+[^aal-capacity-bound]: By @eq-aal-isolated, the first station's isolated capacity is $[90/(90+10)](3600/30)=0.90(120)=108$ units/h. The second station's isolated capacity is $[60/(60+30)](3600/25)=0.667(144)=96$ units/h. The second station is faster when running, but it is available only two-thirds of the time, compared with 90% for the first station. Its lower availability outweighs its shorter cycle time, so it has the lower isolated capacity and sets the bound $\min(108,96)=96$ units/h. With a finite buffer, blocking and starvation further reduce productive time, so actual throughput is generally below this bound. These calculations assume that MTTF is measured in operating time and that restarts add no extra lost time.
+
+[^aal-steady-state]: *Steady state* describes the line's long-run average behavior after startup effects have died out. The probabilities of being up, starved, or blocked no longer change over time, even though individual stops continue to occur. In practice, the equation gives an average rate, not the output in any particular hour or shift. When comparing it with plant data, exclude the startup period after the buffers begin empty or full, and use an observation period long enough to include many failures and repairs. The result does not apply during ramp-up or changeovers, or after operating conditions change.
+
+::: {.callout-important}
+## Why is it important?
+
+A buffer changes how much of a station's downtime propagates through the line. It cannot raise an isolated capacity ceiling, and the same number of slots can have different effects under different failure and repair patterns.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+If a downstream station spends most of its lost time starved, a buffer or upstream reliability change may help. If it is itself down most of the time, additional storage may mainly increase WIP. Occupancy traces and state durations distinguish these cases.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Establish the baseline and screen proposed output against @eq-aal-bound.
+2. Specify buffer capacities, blocking before or after service, whether the failure clock runs during idle time, repair resources, and carrier circulation. Select a model using @tbl-aal-model-selection.
+3. Validate against observed output, buffer occupancy, and blocked and starved time. Compare candidate capacities on good throughput, WIP, and residence time rather than throughput alone.
+
+::: {#exm-aal-buffer}
+### A finite inventory with explicit transition rules
+
+Consider only the inventory between two stages. At inventory $n<B$, the upstream stage adds a unit at exponential event rate $\lambda=60$/h. At $n>0$, the downstream stage removes a unit at exponential event rate $\mu=50$/h. The clocks are independent when enabled. No addition is possible at $B$ and no removal at zero. Compare $B=2$ and $B=4$. This model tracks only the number of units in the buffer. It does not represent machine breakdowns and repairs, which can stop a station for much longer than one cycle. It also does not apply when $B=0$: setting $B=0$ in @eq-aal-birth-death gives zero throughput because parts cannot pass without entering the buffer, whereas a synchronous line without buffers transfers parts directly between stations. Use @eq-aal-stop-time for that case.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**Find the state probabilities.**[^aal-birth-death] Adjacent states satisfy $\lambda\pi_n=\mu\pi_{n+1}$, so their probabilities have ratio $\rho=\lambda/\mu$. Normalization and the enabled removal rate give
+
+[^aal-birth-death]: **Setup.** The state $n$ is the number of units in the buffer, with $n=0,1,\dots,B$. When $n<B$, the upstream stage adds a unit at rate $\lambda$, moving the state from $n$ to $n+1$. When $n>0$, the downstream stage removes a unit at rate $\mu$, moving the state from $n$ to $n-1$. Let $\pi_n$ be the long-run fraction of time the buffer holds $n$ units.
+
+    **Step 1: Balance across each cut.** Draw an imaginary line between states $n$ and $n+1$. The state can cross it upward only from $n$, at rate $\lambda$, and downward only from $n+1$, at rate $\mu$. In steady state, upward and downward crossings occur equally often over the long run, so $\lambda\pi_n=\mu\pi_{n+1}$ for $n=0,1,\dots,B-1$.
+
+    **Step 2: Express every probability in terms of $\pi_0$.** Rearranging gives $\pi_{n+1}=\rho\pi_n$, where $\rho=\lambda/\mu$. Applying this repeatedly gives $\pi_1=\rho\pi_0$, $\pi_2=\rho^2\pi_0$, and in general $\pi_n=\rho^n\pi_0$.
+
+    **Step 3: Normalize.** The probabilities must sum to one: $\sum_{n=0}^{B}\rho^n\pi_0=1$, so $\pi_0=1/\sum_{k=0}^{B}\rho^k$ and $\pi_n=\rho^n/\sum_{k=0}^{B}\rho^k$. The sum is geometric. For $\rho\neq1$, $\sum_{k=0}^{B}\rho^k=(1-\rho^{B+1})/(1-\rho)$, so $\pi_n=\rho^n(1-\rho)/(1-\rho^{B+1})$. For $\rho=1$, every state is equally likely: $\pi_n=1/(B+1)$.
+
+    **Step 4: Throughput.** The downstream stage removes units at rate $\mu$ whenever the buffer is not empty, which occurs with probability $1-\pi_0$. Hence $R=\mu(1-\pi_0)$. Equivalently, the upstream stage adds units whenever the buffer is not full, so $R=\lambda(1-\pi_B)$. Summing the cut equations from Step 1 shows that the two expressions are equal: in steady state, units enter and leave the buffer at the same rate.
+
+    **Step 5: Mean buffer inventory.** The mean inventory is the probability-weighted average of the states, $\overline{\mathrm{WIP}}_{\mathrm{buffer}}=\sum_{n=0}^{B}n\pi_n$. For $\rho\neq1$, this simplifies to $\rho/(1-\rho)-(B+1)\rho^{B+1}/(1-\rho^{B+1})$; for $\rho=1$, it equals $B/2$. The mean time a unit spends in the buffer then follows from @eq-aal-little as $\overline W=\overline{\mathrm{WIP}}_{\mathrm{buffer}}/R$.
+
+    **Check.** For $\lambda=60$/h, $\mu=50$/h, and $B=2$, $\rho=1.2$ and $\sum_{k=0}^{2}\rho^k=1+1.2+1.44=3.64$. Thus $\pi_0=1/3.64=0.2747$, $R=50(1-0.2747)=36.26$ units/h, and $\overline{\mathrm{WIP}}_{\mathrm{buffer}}=(1.2+2\times1.44)/3.64=1.12$ units, matching the example.
+
+$$
+\begin{aligned}
+\pi_n&=\frac{\rho^n}{\sum_{k=0}^{B}\rho^k}, & R&=\mu(1-\pi_0),\\
+\overline{\mathrm{WIP}}_{\mathrm{buffer}}&=\sum_{n=0}^{B}n\pi_n.
+\end{aligned}
+$$ {#eq-aal-birth-death}
+
+**Compare the capacities.** With $\rho=1.2$, the normalizing sums are 3.64 and 7.4416. Divide mean buffer inventory by throughput using @eq-aal-little and multiply by 60 to convert hours to minutes. The resulting times exclude processing outside the buffer.
+
+| Capacity (slots) | Throughput (units/h) | Mean buffer WIP (units) | Mean buffer residence (min) |
+|--:|--:|--:|--:|
+| 2 | 36.26 | 1.12 | 1.85 |
+| 4 | 43.28 | 2.36 | 3.27 |
+
+: Steady-state results for the inventory-state teaching model. {#tbl-aal-buffer-results}
+
+Two additional slots recover 7.02 units/h in this model while increasing inventory and residence time. Neither capacity reaches the 50-unit/h downstream ceiling. Long repairs or synchronized moves can produce different occupancy distributions even when the isolated rates are the same.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not treat physical capacity as average inventory. Do not apply @eq-aal-birth-death to a directly coupled line with no storage: setting $B=0$ disables both events in this particular model.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Two lines have the same isolated capacities. One has frequent short repairs and the other has rare long repairs. Why might the same buffer capacity protect downstream production differently?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Describe what happens to a buffer when the upstream station stops, then when the downstream station stops. Ask an AI assistant to check which station is starved or blocked and when. Correct the explanation using the empty and full states.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @buzacott1967buffer: Early analysis of buffer stocks in fixed-cycle transfer lines.
+- @buzacott1978inventory: How failure-clock and repair assumptions change inventory-bank predictions.
+- @dallery1992flow: Exact and approximate methods for manufacturing flow lines.
+:::
+
+## Robotic line balancing {#sec-aal-robotic}
+
+**In plain terms,** the timing and flow models so far take station work times as inputs. In a robotic line, those times depend on how the work is assigned. Assigning a task to a station also assigns it to that station's robot. A task may take different times on different robots or be infeasible on one of them, so the robot and task assignments must be evaluated together.
+
+::: {#def-aal-robotic}
+### Robot-dependent balancing
+
+For a fixed number of stations, the nominal balancing problem is to assign robots and tasks to minimize the largest station workload while satisfying precedence, equipment feasibility, and any limits on robot availability. Let $S_s$ be the tasks assigned to station $s$, $r_s$ its robot, and $p_{jr_s}$ the time for task $j$ on that robot. For serial task execution at each station, sequence-independent times, and nonoverlapping synchronous transfer,
+
+$$
+C_{\mathrm{dwell}}=\max_s\sum_{j\in S_s}p_{jr_s},\qquad
+T_0=t_{\mathrm{index}}+C_{\mathrm{dwell}}.
+$$ {#eq-aal-robot-cycle}
+
+Assign each task once. A predecessor must be assigned to the same or an earlier station and executed before its successor. If task times omit tool changes, travel, shared-fixture delays, or motion conflicts, include those effects in the scheduling model [@borba2018robotic].
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+Robot choice and task assignment are coupled. The fastest robot for an individual task may be more valuable at another station, and the best nominal balance does not necessarily give the highest good output.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+A task-by-robot matrix makes the trade-off testable. It shows whether a proposed tooling purchase restores a feasible assignment, reduces the governing dwell, or only shortens work at a station that already finishes early.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Build a precedence graph and a task-by-robot time and feasibility matrix. Check reach, payload, tooling, fixture access, and process requirements.
+2. Enumerate small cases or use a mixed-integer model or heuristic for larger cases. A feasible heuristic solution is not a certificate of optimality; compare it with a valid bound.
+3. Verify robot paths and transfer interlocks. Then compare feasible balances on feeder headroom, stops, repair access, and good-unit throughput.
+
+::: {#exm-aal-robotic}
+### Two robots, four tasks
+
+Task A precedes B and C; both B and C precede D. There are two serial stations, one robot X and one robot Y, and both stations must be used. The index takes 3 s. All task-robot pairs are feasible and there are no other time losses. Find the best two-station balance.
+
+| Task | Robot X (s) | Robot Y (s) |
+|:--|--:|--:|
+| A | 8 | 11 |
+| B | 7 | 10 |
+| C | 11 | 5 |
+| D | 8 | 7 |
+
+: Illustrative task times by robot. {#tbl-aal-robot-times}
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Panel (a) of @fig-aal-robot-precedence shows the precedence constraints: A must precede B and C, and both B and C must precede D. The first station's task set must therefore include the predecessors of every task assigned to it. It cannot contain all four tasks, because both stations must be used. That leaves four feasible task sets for the first station: A; A and B; A and C; and A, B, and C. Evaluating each with both robot orders covers every feasible assignment. Each entry below is the larger of the two station workloads, which sets the dwell. The 3-s index is excluded here because it is added once per cycle, not at each station. Adding it to every entry would not change which assignment is best.
+
+| Tasks at first station | X first, Y second (s) | Y first, X second (s) |
+|:--|--:|--:|
+| A | 22 | 26 |
+| A, B | 15 | 21 |
+| A, C | 19 | 16 |
+| A, B, C | 26 | 26 |
+
+: Maximum station workload for each feasible assignment. {#tbl-aal-robot-balances}
+
+The minimum dwell is 15 s. As panel (b) of @fig-aal-robot-precedence shows, X performs A and B in 15 s, and Y performs C and D in 12 s. Both arrows that cross between the stations point from station 1 to station 2, so the assignment satisfies precedence. By @eq-aal-robot-cycle, the nominal cycle adds the 3-s index to the 15-s dwell: $T_0=3+15=18$ s. The nominal rate is therefore $3600/18=200$ assemblies/h.
+
+![Precedence diagram and best two-station robot balance. (a) Task precedence and task times for robots X and Y. (b) Robot X performs tasks A and B at station 1; robot Y performs tasks C and D at station 2.](../Images/rob_prec_diag_soln.png){#fig-aal-robot-precedence fig-alt="Panel a shows tasks A, B, C, and D with arrows from A to B and C, and from B and C to D, plus each task's time on robots X and Y. Panel b groups A and B at station 1 with robot X for 15 s, and C and D at station 2 with robot Y for 12 s."}
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not select robots after balancing with a single task time per operation. Do not transfer a straight-line assignment to a U-shaped line without checking which tasks each station can access and how precedence is enforced.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Why is B alone infeasible at the first station? If a tool change adds 4 s to the first station in the best balance, why must you reconsider the other assignments rather than simply accept the new cycle?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain why the best assignment depends on both robot speeds and task order. Ask an AI assistant to propose an alternative assignment. Check its precedence and robot feasibility yourself before comparing dwell times.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @borba2018robotic: Lower bounds, exact algorithms, and heuristic search for robot-dependent task times.
+- @nilakantan2016robotic: A particle-swarm heuristic for U-shaped robotic lines. The computational comparison concerns nominal cycle time, not measured good output.
+:::
+
+## Single-station assembly cells {#sec-aal-single-cell}
+
+**In plain terms,** a single-station cell keeps the base part in one work position while a robot or dedicated workhead performs several operations. A multi-station line instead works on different assemblies at the same time. The distinction changes how nominal cycle time is calculated: add sequential operations in the cell; find the governing dwell on a synchronous line.
+
+@fig-aal-single-station illustrates the distinction. In panel (a), the base part stays at a single work position while the robot completes operations 1, 2, and 3 using components from the surrounding supply devices. With a single fixture, the next base part cannot be loaded until the current assembly is unloaded. Panel (b) shows the consequence for timing: the nominal cycle is the sum of the handling time and the sequential work elements, not the longest individual operation.
+
+::: {#fig-aal-single-station}
+<img src="../Images/r_single_stat.png" alt="Panel a shows a guarded cell with one fixture, a robot, and a bowl feeder, feed track, and parts tray, with load and unload arrows. Panel b shows a timeline of load and locate, operations 1 to 3, and unload, with handling at both ends and the cycle spanning all segments." style="width:100%;">
+
+A single-station assembly cell and its sequential cycle timing.
+:::
+
+::: {#def-aal-single-cell}
+### Sequential cell timing
+
+A **single-station assembly cell** completes its assembly sequence at one work position. For one completion per cycle, nonoverlapping handling time $t_h$, and $n_e$ sequential work elements of duration $t_j$,
+
+$$
+T_{0,\mathrm{cell}}=t_h+\sum_{j=1}^{n_e}t_j.
+$$ {#eq-aal-cell-cycle}
+
+Handling includes loading, locating, and unloading not already included in the work elements. The work elements may include inspection or fastening without component insertion. If tasks overlap, determine the cycle from the actual schedule. Apply @eq-aal-stop-time to the cell with its own stop frequencies and recovery times, and use @eq-aal-good-rate for acceptable output. The single-jam and retry models apply to individual insertions if their assumptions hold, regardless of whether those insertions occur at separate stations or at one work position [@groover2022, chap. 17].
+:::
+
+### Indexing in a single-station cell {#sec-aal-cell-index}
+
+A basic single-station cell has **no index** in the sense used for synchronous lines in @sec-aal-cycle. On a line, the index advances every assembly one station forward, and the stations then work in parallel on different assemblies. In the cell, the base part does not move between operations; the robot or workhead brings each operation to the part. Handling therefore takes the place of the index. Because the work elements are performed one after another on the same assembly, @eq-aal-cell-cycle adds them rather than taking the longest one.
+
+Handling is idle time for the workhead: while the finished assembly is unloaded and the next base part is loaded and located, no assembly work takes place. Many cells reduce this loss with a **two-position table**, a turntable or shuttle carrying two fixtures. While the robot works on the part at the work position, an operator or loading device unloads the finished assembly at the second position and loads the next base part. When both activities are complete, the table exchanges the two fixtures. This exchange is a small index, but the cell still has a single work position: the second position is used only for unloading and loading.
+
+::: {#def-aal-cell-two-position}
+### Two-position cell timing
+
+Let $t_{lu}$ be the time to unload, load, and locate at the loading position, and $t_{\mathrm{swap}}$ the time to exchange the two fixtures and locate the incoming one at the work position. If unloading and loading overlap the work elements completely, and no other activity delays the exchange,
+
+$$
+T_{0,\mathrm{cell}}=t_{\mathrm{swap}}+\max\left(\sum_{j=1}^{n_e}t_j,\ t_{lu}\right).
+$$ {#eq-aal-cell-two-position}
+
+The exchange occurs once per cycle, as the index does on a synchronous line. When the work elements take longer than unloading and loading, the cycle is set by the work content, and handling no longer adds to it. When unloading and loading take longer, the workhead waits for the loading position.
+:::
+
+@eq-aal-cell-two-position holds only when unloading and loading genuinely overlap the work. If the robot that performs the work elements also unloads and loads the parts, the two activities cannot overlap, and @eq-aal-cell-cycle applies even with a two-position table.
+
+::: {#exm-aal-cell-two-position}
+### Adding a second fixture to a cell
+
+A robotic cell performs three work elements of 12, 9, and 7 s on a base part. An operator unloads the finished assembly and loads and locates the next base part in 10 s in total. Compare the nominal cycle time and rate for (a) a single fixture and (b) a two-position turntable with a 2-s exchange, on which the operator unloads and loads while the robot works.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The work elements total $12+9+7=28$ s.
+
+**(a) Single fixture.** Handling and work occur in sequence. By @eq-aal-cell-cycle, $T_{0,\mathrm{cell}}=10+28=38$ s, and the nominal rate is $3600/38=94.74$ assemblies/h.
+
+**(b) Two-position turntable.** The 10 s of unloading and loading overlaps the 28 s of robot work. By @eq-aal-cell-two-position, $T_{0,\mathrm{cell}}=2+\max(28,10)=30$ s, and the nominal rate is $3600/30=120$ assemblies/h.
+
+The second fixture raises the nominal rate by about 27% because it replaces 10 s of handling with a 2-s exchange. The cell is now limited by the robot's work content: further gains require shortening or removing work elements, not faster loading. As with every nominal rate, this is a design value; stops and defects are added using the methods in @sec-aal-stops.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+A line can increase output by performing operations in parallel on different assemblies. A cell can avoid interstation transfer and some associated failures. Neither design has inherently higher uptime: the comparison depends on the equipment, fault frequency, and recovery time. A cell can have higher uptime yet deliver fewer acceptable assemblies per hour.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+For moderate demand or uncertain product life, a cell may meet demand without a dedicated transfer system. Before adding a second cell, check whether a two-position table can remove handling from the cycle. A second cell is another candidate, but its output cannot be assumed to double if both cells share a feeder, operator, tester, or repair resource.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Time the entire cell sequence, including handling, gripper changes, and inspection. Count shared activities once.
+2. Determine whether unloading and loading can overlap the work elements. If they can, use @eq-aal-cell-two-position; if the workhead also handles the parts, use @eq-aal-cell-cycle.
+3. Estimate losses per completion for both the cell and the line. Distinguish insertion jams from faults at operations that add no component.
+4. Compare good output against demand. For feasible alternatives, compare costs using @sec-aal-cost.
+
+::: {#exm-aal-single-cell}
+### Higher uptime does not imply higher output
+
+A single-fixture cell has 4 s of handling and three sequential operations of 8, 7, and 6 s. A synchronous alternative has separate stations for the same three operations and a 4-s combined load/unload station; index and settling take 2 s. Mean nonoverlapping stop losses are 1.5 s per completion for the cell and 4.5 s for the line. Both have exit yield 0.99 and no other losses. Compare uptime and good output against a requirement of 150 good assemblies/h.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The cell has $T_{0,\mathrm{cell}}=4+8+7+6=25$ s and $T_p=26.5$ s. Its uptime is $25/26.5=94.34\%$, and it delivers $3600(0.99)/26.5=134.49$ good assemblies/h. The line has $T_0=2+8=10$ s, because the 8-s operation is the longest dwell, and $T_p=14.5$ s. Its uptime is $10/14.5=68.97\%$, and it delivers $3600(0.99)/14.5=245.79$ good assemblies/h. Only the line meets demand among these two configurations. That does not rule out a redesigned cell, a two-position cell, or parallel cells.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not use the longest element as the cycle time of a cell that performs its operations sequentially. Do not treat a two-position cell as a two-station line: only one position performs assembly work, so the work elements are still added; the second position overlaps handling with the work but does not divide the work content. Do not rank alternatives on uptime alone.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Would removing all stops allow the cell in @exm-aal-single-cell to meet demand at its current nominal cycle and yield? Would a two-position table with a 2-s exchange, with stop losses unchanged, allow it to do so? Explain without assuming a second cell.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain how a line with lower uptime can still produce more acceptable units. Ask an AI assistant to check whether your explanation distinguishes the pace while running from the fraction of time spent running. Revise it yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2022, Chapter 17: Single-station configurations and sequential assembly analysis.
+:::
+## Partial automation and station replacement {#sec-aal-partial}
+
+**In plain terms,** a line can automate the tasks that benefit most from repeatable tooling or faster handling and leave other tasks manual. Replacing a manual station is not necessarily a line improvement: the next-slowest station may set the pace, and a new machine can add recovery time.
+
+::: {#def-aal-partial}
+### Timing and reliability of a partially automated line
+
+A **partially automated line** combines manual and automated stations in one production sequence. For a common index with no internal storage, calculate nominal timing using @eq-aal-nominal over *both* station types. Let $L=\sum_i F_i d_i$ be incremental loss time per completion. If the redesign saves $\Delta T_0=T_{0,\mathrm{old}}-T_{0,\mathrm{new}}$ in nominal time and adds $\Delta L=L_{\mathrm{new}}-L_{\mathrm{old}}$ in losses, it increases total throughput if
+
+$$
+\Delta T_0>\Delta L.
+$$ {#eq-aal-partial-time}
+
+This follows from @eq-aal-stop-time. When yield changes, compare $Y_{\mathrm{exit}}/T_p$ instead. A simplified model attributes breakdowns only to automated stations [@groover2022, chap. 17]. Use that assumption only when manual interruptions are negligible or separately accounted for. If manual work time varies, the expected longest dwell generally differs from the longest mean station time; use observed index intervals or a model of the joint station times. Do not also count the same delay as a stop.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+Partial automation can lower cost or improve quality even when it does not raise total throughput. It can also reduce good output despite a shorter nominal cycle. Evaluate the redesign against the actual constraint rather than against the time saved at one station.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+When a common index ties manual stations to an automated station, a machine fault can idle the operators as well as the equipment. A buffer can help only if the transfer rules let the stages operate independently. Evaluate that alternative with @sec-aal-buffers rather than applying a buffer credit to the synchronous stop equation.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Identify the governing dwell before and after the replacement. Include the remaining manual work and any changed index time.
+2. Measure incremental losses per completion, including faults, restart, and operator interruptions where material. Keep normal variation separate from separately logged stops.
+3. Compare good output, labor and equipment cost, and any change in process capability. Pilot the revised station at line pace.
+
+::: {#exm-aal-partial}
+### A faster station that slows the line
+
+A synchronous line has a 30-s nominal cycle and 1 s of mean loss per completion. Replacing its slowest manual station reduces the nominal cycle to 27 s after accounting for the next-slowest station. Mean loss rises to 5 s per completion. Exit yield improves from 0.980 to 0.995. The requirement is 110 acceptable assemblies/h. Compare the designs.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The nominal saving is 3 s, less than the added loss of 4 s. Mean time per completion rises from 31 to 32 s. Total throughput falls from 116.13 to 112.50 assemblies/h. Good output falls from $3600(0.980)/31=113.81$ to $3600(0.995)/32=111.94$ assemblies/h. Both meet demand in the model. The replacement therefore remains a cost candidate, but it is not a throughput improvement. @exm-aal-cost continues the comparison.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not use the automated station's task-time saving as the line-cycle saving. Do not assume manual stations have no delays simply because they have no machine breakdowns.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+At unchanged yield, how much added loss could a 3-s nominal saving tolerate before total throughput starts to fall?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain to a production supervisor why the faster replacement does not raise line throughput in @exm-aal-partial. Ask an AI assistant to check whether your explanation accounts for the next-slowest station and the new recovery time. Revise it yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2022, Chapter 17: Partial automation and common-index analysis.
+- @dallery1992flow: Buffered models when the manual and automated stages can operate independently.
+:::
+
+## Cost per acceptable assembly {#sec-aal-cost}
+
+**In plain terms,** the line spends money on time, materials, and tooling even when an assembly is rejected. Divide the cost by acceptable output, not by the number of cycles or the nominal capacity.
+
+::: {#def-aal-cost}
+### Quality-adjusted unit cost
+
+Let $C_H$ be all production cost assigned to an observation window and $N_g>0$ the acceptable completions at its boundary. Cost per acceptable assembly is $C_H/N_g$. For a planning model with one set of materials per completion, no base-part scrap before completion, no rework or salvage credit, and constant cost rates, let $c_m$ and $c_t$ be material and tooling costs per completion and $c_h$ the time-based cost per scheduled hour. With $T_p$ in seconds per completion,
+
+$$
+c_{\mathrm{good}}=\frac{c_m+c_t+c_hT_p/3600}{Y_{\mathrm{exit}}}.
+$$ {#eq-aal-cost-good}
+
+The numerator is cost per completion, including rejected completions. Dividing by exit yield allocates that cost across acceptable assemblies [@groover2022, chaps. 16–17]. The time-based rate can include labor, equipment, maintenance, and transfer costs if charged over the same scheduled hours used to calculate output. If a cost accrues only while running, apply it to running hours. If jam recovery consumes replacement parts, include their cost in the numerator even when the base assembly is retained.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+A redesign can be less productive per scheduled hour and still cost less per acceptable assembly. It is a viable option only if its good-output capacity meets demand under credible operating conditions. Cost per unit cannot compensate for a capacity shortfall.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+The operating-cost comparison and the investment decision are different. If the hourly rate already includes an equivalent capital charge, do not add the same capital again. For a separate cash-flow comparison, model capital, operating cash flows, and residual value over a common horizon and use the same demand assumptions.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Fix the counting boundary and distinguish material, tooling, time-based cost, and exception costs such as rework or scrapped bases.
+2. Use @eq-aal-cost-good for the stated simplified boundary. If units can be lost before completion or routed through rework, reconcile actual costs and acceptable units using $C_H/N_g$ instead.
+3. Screen capacity first. Then compare costs at the required volume and test sensitivity to demand, yield, and recovery time.
+
+::: {#exm-aal-cost}
+### When the lower-cost line has less output headroom
+
+Use @exm-aal-partial. Material costs 1.80 USD per completion in both designs. Tooling costs 0.12 USD per completion on the existing line and 0.16 USD after replacement. The respective time-based rates are 90 and 76 USD per scheduled hour. Assume no additional scrap, rework, or salvage cost outside the model. Compare cost per acceptable assembly and calculate the largest hourly rate the replacement could carry at cost parity.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+From @exm-aal-partial, the existing line has a mean time per completion of $T_p=31$ s and an exit yield of 0.980; the replacement has $T_p=32$ s and a yield of 0.995. The requirement is 110 good assemblies/h.
+
+**Step 1. Convert the hourly rate to a cost per completion.** The time-based rate is charged for every scheduled hour, including time lost to stops. Each completion therefore carries the hourly rate multiplied by the scheduled hours per completion, $T_p/3600$. Using $T_p$ rather than $T_0$ charges each completion for its share of stop time as well as its processing time.
+
+- Existing line: $90(31/3600)=0.775$ USD per completion.
+- Replacement: $76(32/3600)=0.676$ USD per completion.
+
+**Step 2. Add the other costs per completion.** Material and tooling are consumed by every completion, whether or not the assembly passes inspection.
+
+- Existing line: $1.80+0.12+0.775=2.695$ USD per completion.
+- Replacement: $1.80+0.16+0.676=2.636$ USD per completion.
+
+**Step 3. Divide by yield to obtain the cost per acceptable assembly.** Rejected completions consume material, tooling, and line time but cannot be sold. Their cost must be carried by the acceptable assemblies. Dividing by yield spreads the cost of all completions over only the acceptable ones. By @eq-aal-cost-good,
+
+- Existing line: $2.695/0.980=2.75$ USD per acceptable assembly, exactly.
+- Replacement: $2.636/0.995=2.65$ USD per acceptable assembly, to two decimals.
+
+The replacement is about 0.10 USD cheaper per acceptable assembly. Its tooling cost is higher (0.16 versus 0.12 USD), but its lower hourly rate and higher yield more than offset that difference.
+
+**Step 4. Find the hourly rate that would make the two designs cost the same.** Let $C_h$ be the replacement's hourly rate. At parity, its cost per acceptable assembly equals 2.75 USD:
+
+$$
+\frac{1.96+C_h(32/3600)}{0.995}=2.75.
+$$
+
+Multiplying both sides by 0.995 gives $1.96+C_h(32/3600)=2.736$. Subtracting the 1.96 USD of material and tooling leaves $0.776$ USD per completion available for time-based cost. Converting back to an hourly rate gives
+
+$$
+C_h=0.776\left(\frac{3600}{32}\right)=87.33\ \text{USD per scheduled hour}.
+$$
+
+The replacement keeps its cost advantage as long as its hourly rate stays below 87.33 USD. The assumed 76 USD leaves a margin of about 11 USD per hour, roughly 15%, for estimation error in that rate.
+
+**Step 5. Check the output margin.** Cost per acceptable assembly is meaningful only if the design meets demand. By @eq-aal-good-rate,
+
+- Existing line: $3600(0.980)/31=113.81$ good assemblies/h, a margin of 3.81 above the requirement.
+- Replacement: $3600(0.995)/32=111.94$ good assemblies/h, a margin of 1.94 above the requirement.
+
+The replacement has the better yield but the lower output, because its longer time per completion outweighs its yield advantage. Its margin is small. To keep delivering 110 good assemblies/h, its time per completion can rise only to $3600(0.995)/110=32.56$ s, an increase of 0.56 s. For example, one additional 60-s stop every 107 completions would consume that entire margin. The existing line could absorb an increase of $3600(0.980)/110-31=1.07$ s.
+
+**Interpretation.** The replacement has the lower modeled unit cost, but its capacity margin is about half that of the existing line. Before recommending it, verify that its $T_p$ and yield hold across representative shifts and lots. This comparison is not a payback calculation: it compares operating cost per acceptable assembly and does not account for the investment required for the replacement or the remaining value of the existing equipment.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+
+Do not multiply cost per completion by yield. Do not use good throughput to calculate the time cost per completion and then divide by yield again. Do not charge the same labor, tooling, or capital in two categories.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+If the replacement's yield falls while total throughput and hourly cost stay fixed, what happens to good throughput and cost per acceptable assembly?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Explain why a rejected assembly can increase the cost of the acceptable assemblies without increasing the hourly operating rate. Ask an AI assistant to check the numerator and denominator of your explanation. Revise it using the stated cost boundary.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2022, Chapters 16 and 17: Transfer-line cost per piece and yield-adjusted assembly cost.
+:::
+
+## Integrated case: Choosing where to intervene {#sec-aal-case}
+
+The initial screen in @sec-aal-foundations asks whether a line concept can meet demand. Once a line is selected, the same analysis helps decide where to intervene. The published case below concerns interruptions that propagate between stages; the original example concerns timing and quality losses on a common index.
+
+### Published evidence: Hewlett-Packard print-engine assembly {.unnumbered .unlisted}
+
+@burman1998hewlett describe an automated print-engine assembly system in Vancouver, Washington, with a main line, subassembly cells, and recirculating pallets. The existing manual process could support approximately 200,000 printers per month against a target of 300,000. The analytical redesign examined an empty-pallet buffer, buffers between subassembly cells and the main line, and buffers between main-line stations. The authors report a labor productivity increase of up to 50% for the overall project. This is not a measured effect attributable to any one buffer, nor is it a percentage increase in throughput. Factory capacity is reported above 250,000 units per month after the changes and buffer sizes of about 30 minutes of material. That coverage reflects the conditions of this installation, not a general sizing rule.
+
+Two mechanisms matter for design. A fast subassembly cell can still starve the main line during a failure if there is no intermediate stock. A closed pallet loop can starve stations when too few carriers are available and congest the line when too many circulate. The case illustrates why buffer and pallet decisions must be evaluated together under the actual operating rules. Its data are not inputs to the following example.
+
+### Original design decision: Faster indexing or fewer defective clips? {.unnumbered .unlisted}
+
+::: {#exm-aal-decision}
+### Meeting a good-output requirement
+
+The line in @exm-aal-jams must deliver **116 acceptable assemblies per scheduled hour**. Proposal A reduces the longest dwell from 27 to 25 s without changing the 3-s index or the jam and quality inputs. Proposal B halves the station-2 incoming defect fraction from 0.020 to 0.010 without changing its conditional jam probability or stop duration. Assume the proposals can be combined and all other inputs remain unchanged. Compare the options using the single-jam policy in @eq-aal-rare-jams. Identify what must be verified before implementation.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**Recalculate the losses.** A changes the nominal cycle to $25+3=28$ s and leaves the expected jam loss of 1.68 s and yield of 0.98802 unchanged. B reduces the station-2 jam frequency to 0.005 per completion. Total added time becomes $0.005(120)+0.008(60)=1.08$ s, and yield becomes $0.995(0.998)=0.99301$.
+
+| Alternative | Mean time (s/assembly) | Exit yield | Good assemblies/h |
+|:--|--:|--:|--:|
+| Baseline | 31.68 | 0.98802 | 112.28 |
+| A: Faster dwell | 29.68 | 0.98802 | 119.84 |
+| B: Fewer incoming defects | 31.08 | 0.99301 | 115.02 |
+| A and B | 29.08 | 0.99301 | 122.93 |
+
+: Good output under the stated timing and recovery assumptions. {#tbl-aal-decision}
+
+**Test the margin.** A is the only stand-alone option that meets the target in the model. At fixed yield, with the target rate in good assemblies per hour, the largest allowable mean elapsed time in seconds per assembly is
+
+$$
+T_{p,\mathrm{max}}=\frac{3600Y_{\mathrm{exit}}}{R_{\mathrm{good,target}}}.
+$$ {#eq-aal-target-time}
+
+For A, @eq-aal-target-time gives 30.66 s/assembly. The 28-s nominal cycle leaves 2.66 s/assembly for all added time, only 0.98 s above the assumed jam loss. This margin is conditional on unchanged yield.
+
+**Validate before committing.** Pilot A at the 28-s cycle across representative shifts and component lots. Record scheduled hours, completions, accepted units, feeder low-level events, and incremental jam and restart time. Compare both good output and yield with the baseline using the same counting rules. Check that the feeder can sustain the higher withdrawal rate and that the shorter dwell does not impair joining or testing. The combined option gives more modeled headroom. Once the pilot establishes feasible options, use @eq-aal-cost-good with the appropriate material, tooling, and scheduled-hour costs. Proposal B does not meet the capacity requirement on its own, so a lower unit cost would not make it a feasible stand-alone choice.
+:::
+
+**Three questions, three calculations.** Can the line run fast enough? Use nominal cycle time and a feasible balance. Can it sustain that rate? Use line-stop accounting for a common index, or a finite-buffer model if stations can continue independently. Can it meet the customer requirement? Apply a consistently defined yield to total throughput and validate the good rate against scheduled-hour data.
+
+## Chapter summary
+
+An automated assembly line is justified when it delivers the required number of acceptable assemblies at a justified cost and level of risk, not when it achieves the highest design speed. Selection begins with feasibility. The product must be presented, oriented, and joined repeatably, and the physical layout and transfer policy, which are separate decisions, must suit the process, the available space, and the expected product mix. A single-station cell, a partially automated line, and a multi-station line are all candidates; this chapter compares them against the same good-output requirement.
+
+::: {.callout-note appearance="simple" icon=false}
+## Key ideas
+
+**Can the line run fast enough?** On a common-index line, the nominal cycle is the indexing time plus the longest required dwell; shortening any other station leaves it unchanged. In a single-station cell, the base part stays in place, so the cycle is the handling time plus the sum of the work elements. A two-position table can overlap handling with the work and replace it with a short exchange. In a robotic line, the governing dwell depends on robot and task assignments together, subject to precedence. Feeders must supply usable components, those admitted by the selector, faster than the workhead consumes them. A feed track can cover an interruption only up to its low-level reserve and cannot correct a sustained supply deficit.
+
+**Can it sustain that rate?** On an unbuffered line, each stop category adds its frequency multiplied by its recovery time to the mean time per completion. Jams cost time; defective components that enter assemblies without jamming cost yield. The appropriate jam model depends on the recovery policy. Where stages can operate independently, buffers limit how far an interruption propagates. Isolated capacities bound throughput and eliminate infeasible designs, but realized output depends on the joint probability that a station is up, supplied, and not blocked; @tbl-aal-model-selection guides the choice of model. Little's Law relates WIP, throughput, and flow time only when all three refer to the same items. The Hewlett-Packard case shows why buffer capacities and carrier counts must be evaluated together under the actual operating rules.
+
+**Can it meet demand at an acceptable cost?** Good-unit throughput is total throughput multiplied by exit yield, both measured at the same boundary over the same scheduled hours. A faster station improves the line only if it shortens the governing dwell by more than the loss time it adds. Cost per acceptable assembly charges time-based cost over the mean time per completion and divides by yield, so acceptable assemblies carry the cost of rejected ones. Compare costs only among designs that meet demand, and report capacity headroom alongside cost. A lower-cost design with a narrow margin must be validated across representative shifts and lots before it is recommended.
+:::
+
+| Design question | What to calculate | Equations |
+|:--|:--|:--|
+| How fast can a common-index line run? | Nominal cycle time and ideal rate | @eq-aal-nominal |
+| How fast can a single-station cell run? | Sequential and two-position cell timing | @eq-aal-cell-cycle, @eq-aal-cell-two-position |
+| Which robot assignment is best? | Robot-dependent station dwell | @eq-aal-robot-cycle |
+| Can the feeder keep up? | Usable feed, refill time, duty fraction, and sensor thresholds | @eq-aal-feed-rates, @eq-aal-feed-duty, @eq-aal-track-pitch |
+| What do stops and defects cost in output? | Stop accounting, good output, and jam models | @eq-aal-stop-time, @eq-aal-good-rate, @eq-aal-rare-jams, @eq-aal-retry |
+| What can a buffered line produce? | Capacity bound, productive probability, buffer model, and flow time | @eq-aal-isolated, @eq-aal-bound, @eq-aal-productive, @eq-aal-birth-death, @eq-aal-little |
+| Does replacing a station help? | Nominal time saved versus loss time added | @eq-aal-partial-time |
+| How much margin is there at a target? | Largest allowable mean time per completion | @eq-aal-target-time |
+| What does an acceptable assembly cost? | Quality-adjusted unit cost | @eq-aal-cost-good |
+
+: Key equations by design question. {#tbl-aal-summary-formulas}
+
+
+## Exercises {.unnumbered .unlisted}
+
+::: {#exr-aal-1}
+**Level 1 (Recall): Transfer and layout.** Distinguish synchronous transfer from asynchronous transfer. Explain why an in-line layout does not tell you whether the stations share a common index. Give one reason a fast station might still be starved.
+:::
+
+::: {#exr-aal-2}
+**Level 1 (Recall): Choose the measure.** Name the measure and its boundary for each decision: setting a nominal index interval, comparing feeder suppliers, planning shipments, and estimating how long units spend in an intermediate buffer. Explain why averaging station OEEs does not establish line throughput.
+:::
+
+::: {#exr-aal-3}
+**Level 2 (Apply): Refill margin.** A line indexes every 5 s and consumes one component per index. A feeder presents 100 components/min and the selector accepts 18%. The track switches on at 9 components and off at 33. Find the depletion and refill times, feeder duty fraction, and low-level reserve. Repeat the feasibility check if acceptance falls to 11%.
+:::
+
+::: {#exr-aal-4}
+**Level 2 (Apply): Jam frequency and good output.** A synchronous line indexes every 24 s. At two stations, the pairs $(q_i,m_i)$ are $(0.030,0.40)$ and $(0.015,0.60)$; mean incremental jam times are 90 and 75 s, respectively. Assume one assembly per index, independent outcomes, no other losses, and no overlapping downtime. Calculate total and good output using @eq-aal-rare-jams. Repeat using @eq-aal-retry and explain the difference.
+:::
+
+::: {#exr-aal-5}
+**Level 2 (Apply): Finite inventory.** For the inventory model in @exm-aal-buffer, use $\lambda=48$/h and $\mu=48$/h. Calculate throughput, mean buffer WIP, and buffer residence time for capacities of two and five. Explain why the probability distribution is uniform and why a capacity of zero in this model does not represent a directly coupled synchronous line.
+:::
+
+::: {#exr-aal-6}
+**Level 3 (Analyze/Design): Robot selection under a tooling restriction.** Use @tbl-aal-robot-times, but assume robot Y can no longer perform C. Find the best feasible two-station balance and compare its nominal rate with the original 200 assemblies/h. Specify the reliability and quality information needed to decide whether to purchase tooling that restores Y's ability to perform C.
+:::
+
+::: {#exr-aal-7}
+**Level 3 (Analyze/Design): Diagnose a subassembly shortage.** A main line often waits for a subassembly even though the supplying cell has a higher isolated capacity. Propose a data collection and model-validation plan. Specify how to distinguish repair losses, lack of components, and lack of pallets; how to choose two candidate buffer sizes from observed interruption durations and downstream consumption; and which throughput, quality, and inventory measures to compare. Use the published case in @sec-aal-case to justify the mechanisms you test, not to choose a numerical buffer size.
+:::
+
+::: {#exr-aal-8}
+**Level 3 (Analyze/Design): Select a line under a changing product mix.** Use @exm-aal-selection. Suppose a second variant requires a fixture change and a different component feeder. Explain how you would estimate the scheduled time lost to changeovers, test component presentation for both variants, and compare the dial, the linear line, and a semiautomated baseline on good output and life-cycle cost. State which evidence could reverse the initial ranking.
+:::
+
+::: {#exr-aal-9}
+**Level 2 (Apply): Set feeder thresholds.** A single-file track has a 15-mm part pitch. Low and high sensors are 180 and 450 mm from the escapement. Usable feed is 20 components/min while on; the workhead consumes 12/min. Estimate the thresholds, refill time, and low-level reserve. Would the low threshold cover a 75-s interruption at the nominal pace?
+:::
+
+::: {#exr-aal-10}
+**Level 2 (Apply): Cell or line?** In @exm-aal-single-cell, reduce cell handling time from 4 to 2 s and stop loss from 1.5 to 0.5 s per completion. Keep yield fixed. Does the revised cell meet 150 good assemblies/h? Find the largest elapsed time per completion compatible with the target.
+:::
+
+::: {#exr-aal-11}
+**Level 3 (Analyze/Design): Test the station-replacement decision.** Use @exm-aal-partial and @exm-aal-cost. Suppose the replacement's incremental loss rises by 0.8 s per completion, with unchanged yield and costs. Recalculate good output and unit cost. Recommend whether to proceed at the stated demand, and identify one operating change that would restore capacity without changing the product.
+:::
+
+::: {.callout-tip collapse="true"}
+## Selected numerical answers
+
+**Sensor settings (@exr-aal-9).** 12 and 30 components; 2.25 min to refill; 1 min of reserve, which does not cover 75 s.
+
+**Cell (@exr-aal-10).** 151.66 good assemblies/h. The maximum elapsed time is 23.76 s per completion.
+
+**Replacement (@exr-aal-11).** 109.21 good assemblies/h and 2.67 USD per acceptable assembly. The unit cost is still lower than the baseline, but the replacement no longer meets demand. At unchanged yield, mean elapsed time must be no more than 32.56 s per completion; reduce the 32.8-s mean by at least 0.24 s, for example by shortening the recurring recovery step that dominates the stop log.
+
+**Feeder (@exr-aal-3).** 2 min off, 4 min on, 66.67% duty, and 0.75 min of low-level reserve. At 11% acceptance, usable feed is 11/min, below the 12/min demand.
+
+**Jams (@exr-aal-4).** Single-jam policy: 139.78 total and 136.44 good assemblies/h. Independent retries: 139.67 total and 136.30 good assemblies/h.
+
+**Finite inventory (@exr-aal-5).** With equal rates, $\pi_n=1/(B+1)$. For two slots: 32 units/h, 1 unit, and 1.875 min. For five slots: 40 units/h, 2.5 units, and 3.75 min.
+
+**Robots (@exr-aal-6).** X first with A and C, Y second with B and D. The dwell is 19 s, the cycle is 22 s, and the nominal rate is 163.64 assemblies/h.
+:::
+
+## Further reading {.unnumbered .unlisted}
+
+- **Textbook:** @groover2022, Chapters 16 and 17, for transfer mechanisms, parts delivery, single-station cells, partial automation, and assembly economics. @groover2015automation provides the corresponding treatment in the fourth edition.
+- **Flow-line analysis:** @buzacott1967buffer for early buffer-stock analysis, @buzacott1978inventory for inventory-bank assumptions, and @dallery1992flow for exact methods and decomposition. @little1961proof provides the original proof of the inventory, flow rate, and residence-time relationship.
+- **Industrial application and quality:** @burman1998hewlett for industrial buffer and pallet decisions; @kim2005quality for joint quality and quantity models.
+- **Robotic balancing:** @borba2018robotic for exact and heuristic methods on straight lines; @nilakantan2016robotic for a heuristic for U-shaped lines.

@@ -1,851 +1,973 @@
 # Single-Station Manufacturing Cells: Design, Analysis, Automation, and Performance {#sec-ssc}
 
+::: {style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;"}
+```{=latex}
+\begin{flushright}\small
+```
 
-::: {.callout-note appearance="simple" icon=false}
-## Learning objectives
-After this chapter you will be able to:
+*The important business of making a pin is, in this manner, divided into about eighteen distinct operations.*\
+--- Adam Smith, *The Wealth of Nations*, Book I, Chapter 1 [@smith1776wealth]
 
-1. **Define** a single-station manufacturing cell and establish an appropriate system boundary.
-2. **Distinguish** manual, semi-automated, automated, robot-served, collaborative, and multitasking cell configurations.
-3. **Calculate** cycle time, ideal production rate, batch time, manning level, storage requirements, availability-adjusted output, OEE-adjusted good-part rate, and economic break-even volume.
-4. **Analyze** overlapping worker-machine activities, machine interference, utilization, variability, and queue formation.
-5. **Evaluate** the material, tooling, process, utility, quality, control, and fault-management requirements for unattended production.
-6. **Design** a single-station cell that integrates processing, workholding, material handling, sensing, control, safety, and performance measurement.
+```{=latex}
+\end{flushright}
+```
 :::
 
-**Prerequisites:** Cycle time, production rate, capacity, setup time, batch production, availability, OEE, work-in-process, manufacturing lead time, and basic engineering-economy concepts.
+## Introduction {.unnumbered}
+
+Smith's pin factory divides one product among many specialized stations. A single-station manufacturing cell does the opposite: it concentrates the principal transformation of a work unit at **one** production station. The station may be a manual assembly bench, a CNC machine loaded by an operator, or a machining center supported by pallets, robots, probes, and tooling. The defining feature is the **production-system boundary**, not the number of supporting devices [@groover2022].
+
+The advertised cycle time of the machine is only the starting point. A palletized machining cell with a 4.4-min cycle has an ideal rate of 13.64 parts/h, yet its expected output is only 11.68 good parts/h once availability, speed, and quality losses are included (@exm-ssc-oee). Operator waiting, setups, exhausted tools, shared-operator interference, and queueing explain the remaining gap between nameplate and realized output [@curry2011; @hopp2011].
+
+The chapter fixes the system boundary (@sec-ssc-cell) and develops deterministic models of cycle time, staffing, setup, and autonomy (@sec-ssc-time, @sec-ssc-batch, and @sec-ssc-autonomy). It then adds the losses and variability that determine realized performance (@sec-ssc-oee and @sec-ssc-interference). It closes with control and safety (@sec-ssc-control), economics (@sec-ssc-economics), and an integrated comparison of manual and palletized alternatives (@sec-ssc-case).
+
+::: {.callout-note appearance="simple" icon="false"}
+## Learning objectives
+
+After this chapter you will be able to:
+
+1. **Define** a single-station manufacturing cell, both formally and in plain language, and **distinguish** it from a multi-station cell or a production line.
+2. **Compare** manual, overlapping, palletized, robot-tended, collaborative, and multitasking station configurations.
+3. **Calculate** cycle time, ideal production rate, manning level, batch time, material autonomy, availability, OEE-adjusted good-part rate, and economic break-even volume.
+4. **Analyze** overlapping worker-machine activities, machine interference, utilization, variability, and queue formation.
+5. **Design** the material-handling, monitoring, fault-response, safety, and performance-measurement provisions of a cell for unattended production.
+6. **Evaluate** automation alternatives using good-part capacity, lifecycle cost, and the production constraint that each alternative removes.
+:::
+
+**Prerequisites:** cycle time and production rate; capacity; setup time and batch production; work-in-process (WIP); basic probability and reliability; basic engineering economy; and OEE (@sec-oee). This chapter builds on the production-system fundamentals of @sec-intro.
 
 ## Scope and notation {#sec-ssc-notation}
 
-This chapter treats the single-station cell as an integrated production system rather than as an isolated machine. Deterministic models provide baseline capacity estimates; reliability, quality, variability, and queueing models explain why realized performance differs from ideal performance. Unless otherwise stated, time measures must use consistent units and production-rate equations refer to good physical output only after availability, performance, and quality losses have been incorporated.
-
-| Symbol | Meaning | Typical unit |
-|:--|:--|:--|
-| $T_c$ | Station cycle time | min/part |
-| $T_s$ | Manual service time | min/part |
-| $T_m$ | Automatic machine time | min/part |
-| $T_r$ | Transfer, indexing, or repositioning time | min/part |
-| $T_{su}$ | Setup time | min/setup |
-| $Q_b$ | Batch size | parts/batch |
-| $R_p$ | Ideal production rate | parts/h |
-| $R_g$ | Effective good-part rate | good parts/h |
-| $A$ | Availability | proportion |
-| $P$ | Performance factor | proportion |
-| $Q$ | Quality factor | proportion |
-| $ho$ | Station utilization | proportion |
-| $W_q$ | Expected queue waiting time | time |
-: Principal notation for @sec-ssc {#tbl-ssc-notation}
+This chapter treats the single-station cell as an integrated production system rather than as an isolated machine. Deterministic models provide baseline capacity estimates, whereas reliability, quality, variability, and queueing models explain why realized performance differs from ideal performance [@groover2022; @curry2011]. Unless otherwise stated, time measures use consistent units. Production-rate equations refer to good output only after availability, performance, and quality losses have been incorporated. The treatment of OEE follows @sec-oee; only the elements needed for cell analysis are repeated here.
 
 ::: {.callout-warning}
 ## Terminology alert
-A **single-station cell** may contain several pieces of equipment. The term identifies the system boundary around one principal production station; it does not imply the absence of robots, pallet systems, tool magazines, inspection equipment, or cell-level controls. It should not be confused with a multi-machine group-technology cell.
+
+A *single-station cell* is not synonymous with *one device*. A group-technology cell commonly contains several principal processing machines through which parts travel, and a production line comprises several coordinated processing stations. A mill-turn machine that performs several operations in one setup may still be one station. Make the distinction from the actual routing and control boundary, not from equipment names. Likewise, the *availability* factor of OEE is **not** the inherent availability $\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$ of reliability engineering (see @sec-oee).
 :::
 
-Many manufacturing systems begin with the simplest possible production configuration: **one station performing one or more operations on a work unit**. Despite their apparent simplicity, single-station manufacturing cells constitute an important class of production systems. They occur throughout machining, forming, molding, assembly, inspection, additive manufacturing, repair, and testing operations.
+| Symbol | Meaning | Units |
+|:-----------------------|:-----------------------|:-----------------------|
+| $T_c$ | Station cycle time (the ideal cycle time $t^{*}$ of @sec-oee) | min/part |
+| $T_s$, $T_m$, $T_r$ | Manual service, automatic machine, and nonoverlapping transfer time | min/part |
+| $T_w$ | Operator walking time between machines | min |
+| $T_{su}$, $Q_b$ | Batch setup time, batch size | min/setup; parts/batch |
+| $R_p$, $R_g$ | Ideal production rate and expected good-part rate | parts/h; good parts/h |
+| $n_w$, $n_m$, $M$ | Workers, machines, and workers per machine | workers; machines; workers/machine |
+| $S_c$, $T_U$ | Stored unprocessed workpieces, theoretical unattended time | parts; min |
+| $T_{pp}$, $T_{down}$, $T_{op}$ | Planned production, downtime loss, and operating time | min |
+| $N$, $G$ | Total units produced and good units (right first time) | units |
+| $A$, $P$, $Q$ | OEE availability, performance, and quality | dimensionless |
+| $A_i$ | Inherent availability | dimensionless |
+| $\lambda$, $t_e$, $\rho$ | Arrival rate, mean effective service time, utilization | parts/min; min/part; dimensionless |
+| $c_a$, $c_s$, $W_q$ | Coefficients of variation of arrivals and service, mean queue wait | dimensionless; dimensionless; min |
 
-A single station may be as simple as a worker using hand tools at a workbench or as sophisticated as a CNC machining center equipped with an automatic pallet pool, robotic part handling, in-process probing, automatic tool monitoring, and supervisory manufacturing software.
+: Notation for @sec-ssc {#tbl-ssc-notation}
 
-The defining characteristic is not the absence of automation or supporting equipment. Rather, the defining characteristic is that the principal processing or assembly activities are concentrated at **one production station that operates substantially independently of other stations**.
+## The single-station manufacturing cell {#sec-ssc-cell}
 
-Single-station cells form a bridge among three manufacturing-system concepts:
-
-1. stand-alone production equipment;
-2. automated manufacturing cells; and
-3. larger interconnected manufacturing systems.
-
-Understanding their operation provides a foundation for studying production lines, cellular manufacturing, flexible manufacturing systems, and other integrated production systems [@groover2022].
-
-From a systems perspective, a single-station cell raises several important engineering questions:
-
-- What determines its production rate?
-- When can operator activities overlap machine activities?
-- How much storage is required?
-- How long can the cell operate unattended?
-- How do machine reliability and quality affect effective output?
-- When can one operator tend multiple machines?
-- How does variability affect queues and utilization?
-- When is additional automation economically justified?
-
-Answering these questions requires combining deterministic cycle-time analysis with reliability, queueing, quality, human factors, automation, and economic analysis.
-
-# Definition of a Single-Station Manufacturing Cell {#sec-ssc-definition-of-a-single-station-manufacturing-}
-
-A **single-station manufacturing cell** is a manufacturing system in which the principal processing, assembly, inspection, or transformation of a work unit takes place at one physical production station. The station normally operates substantially independently of upstream and downstream stations.
+**In plain terms,** a cell may contain many devices and still be one manufacturing station, provided that one principal processing location defines the production cycle. Everything else (pallets, robots, probes, tool magazines, controls) supports that location.
 
 ::: {#def-ssc-cell}
 ## Single-station manufacturing cell
-A **single-station manufacturing cell** is a bounded production system in which the principal value-adding processing, assembly, inspection, or transformation of a work unit occurs at one physical station that operates substantially independently of other production stations.
 
-**In plain terms,** the cell may contain many supporting devices, but one principal station performs the defining manufacturing work.
+A **single-station manufacturing cell** is a bounded production system in which the principal value-adding processing, assembly, inspection, or transformation of a work unit occurs at one physical production station that operates substantially independently of other production stations. Supporting automation and storage may be integrated into the cell without creating additional principal processing stations.
 :::
 
-The term *single station* should not be interpreted as meaning *one piece of equipment*. A single-station cell may contain numerous supporting subsystems. For example, a modern machining cell may contain:
+For analysis, state whether input stock, finished-part storage, the operator, inspection, controls, and utilities lie **inside** or **outside** the cell boundary. A typical cell contains **process** (machining, molding, assembly, or inspection), **handling** (loading and unloading), **storage** (workpieces, pallets, tools, rejects), **quality** (measurement and disposition), **control** (machine, cell, and supervisory logic), and **safety** subsystems. A part generally follows *input → locate/load → process → verify → unload → output*, although inspection and identification may occur at several points. Where the station sits within a larger system, upstream starvation and downstream blocking must be analyzed at the interfaces, even though the station operates independently [@groover2022].
 
-- one CNC machining center;
-- an automatic pallet changer;
-- a pallet storage system;
-- a tool magazine;
-- an industrial robot;
-- workholding fixtures;
-- automatic probes;
-- tool-condition monitoring;
-- coolant and chip-management systems;
-- a programmable logic controller;
-- a human-machine interface;
-- safety devices; and
-- manufacturing-information interfaces.
+@tbl-ssc-boundaries contrasts the cell with the systems it is most often confused with, and @tbl-ssc-classification classifies cells by the interaction among worker, machine, and handling system.
 
-All these elements may still constitute **one manufacturing station** if the principal processing operation is performed by the machining center. It is therefore useful to distinguish between the **production station** and the **supporting equipment associated with that station**.
+| Configuration | Primary transformation | Routing or dependence | Boundary decision |
+|:-----------------|:-----------------|:-----------------|:-----------------|
+| Stand-alone CNC with robot tending | One machining center | Robot handles work; no second processing machine | Single-station cell |
+| Group-technology cell with lathe and mill | Two processing machines | Product routed between machines | Multi-station cell |
+| Four-station paced line | Four processing stations | Stations synchronized by product flow | Production line |
+| Pallet-pool mill-turn machine | One integrated processing machine | Several features in one setup | Single-station cell |
+| CNC with pallet storage and shared scheduling across several CNCs | Several automated stations | Automated handling and centralized control | Flexible manufacturing system |
 
-## System Boundary
-
-A single-station manufacturing cell may contain several functional subsystems.
-
-### Processing subsystem
-
-This subsystem performs the value-adding operation. Examples include machining, welding, forming, molding, additive manufacturing, assembly, fastening, inspection, testing, marking, and finishing.
-
-### Material-handling subsystem
-
-This subsystem moves workpieces into and out of the processing position. Examples include manual loading, pallet changers, robots, conveyors, gravity feeders, bar feeders, rotary indexing devices, and automatic magazines.
-
-### Storage subsystem
-
-Storage may be provided for raw workpieces, pallets, fixtures, cutting tools, completed parts, rejected parts, and process consumables.
-
-### Control subsystem
-
-Depending on the level of automation, control may include CNC control, PLC control, robot control, cell controllers, safety controllers, HMI systems, and manufacturing-execution-system interfaces.
-
-### Quality subsystem
-
-Quality assurance may include operator inspection, touch probes, vision systems, dimensional gaging, force monitoring, process monitoring, and post-process inspection.
-
-A useful conceptual model is:
-
-> **Input → Load/Position → Process → Inspect → Unload → Output**
-
-Storage, tooling, control, information, and safety systems support these activities.
-
-# Distinction from Other Manufacturing Systems {#sec-ssc-distinction-from-other-manufacturing-systems}
-
-## Single Station versus Cellular Manufacturing
-
-In **single-station manufacturing**, the primary transformation takes place at one station. In **cellular manufacturing based on group technology**, several machines are normally grouped together to manufacture a family of similar parts.
-
-A group-technology cell might contain a lathe, milling machine, drilling machine, and inspection station. Parts move among these machines according to their routing. This differs fundamentally from a single machining center that performs turning, milling, drilling, and probing in one setup.
-
-## Single Station versus Production Line
-
-A production line consists of a sequence of workstations through which the product moves:
-
-> **Station 1 → Station 2 → Station 3 → Station 4**
-
-The stations are interconnected through the production flow. In contrast, independent single-station cells can often operate without direct synchronization.
-
-A failure in one independent cell usually affects that cell's capacity. A failure in a tightly coupled production line may affect several stations or stop the entire line.
-
-## Single Station versus Flexible Manufacturing System
-
-A flexible manufacturing system normally consists of several CNC or automated stations connected through automated material handling, centralized scheduling, coordinated computer control, and shared storage.
-
-A sophisticated CNC station with pallet storage may possess many technologies employed in an FMS but remains a single-station cell as long as manufacturing is concentrated at one principal processing station.
-
-# Classification of Single-Station Cells {#sec-ssc-classification-of-single-station-cells}
-
-Single-station cells can be classified according to the interaction among the worker, production machine, and material-handling system.
+: Contrasting manufacturing-system boundaries {#tbl-ssc-boundaries}
 
 | Cell type | Worker involvement | Typical equipment | Typical environment |
-|---|---|---|---|
+|:-----------------|:-----------------|:-----------------|:-----------------|
 | Manual workstation | Worker performs processing and handling | Bench, fixtures, hand and powered tools | Very low volume, high variety |
 | Manually operated machine | Worker controls processing motions | Conventional lathe, mill, press, welder | Job shop |
-| Semi-automated machine | Worker loads and unloads; machine performs automatic cycle | CNC, molding machine, test equipment | Low-to-medium volume |
-| Overlapping worker-machine cell | Worker prepares next part during machine cycle | CNC with pallet changer | Medium volume |
-| Fully automated cell | Worker periodically replenishes system | Pallet-pool CNC, bar-fed lathe | Medium-to-high volume |
+| Semi-automated machine | Worker loads and unloads; machine runs an automatic cycle | CNC, molding machine, test equipment | Low-to-medium volume |
+| Overlapping worker-machine cell | Worker prepares the next part during the machine cycle | CNC with pallet changer | Medium volume |
+| Fully automated cell | Worker periodically replenishes the system | Pallet-pool CNC, bar-fed lathe | Medium-to-high volume |
 | Robot-served cell | Robot handles workpieces | CNC plus robot, press plus robot | Repetitive or hazardous operations |
 | Collaborative cell | Human and robot share tasks | Collaborative robot and smart tools | Variable assembly |
 | Multitasking cell | Several processes occur in one setup | Mill-turn or hybrid machine | Complex, high-value parts |
 
 : Classification of single-station manufacturing cells {#tbl-ssc-classification}
 
-# Manned Single-Station Cells {#sec-ssc-manned-single-station-cells}
+::: callout-important
+## Why is it important?
 
-The most basic configuration consists of one worker and one production machine. The worker may perform unloading, loading, positioning, clamping, machine-cycle initiation, part inspection, tool changes, minor adjustments, and documentation. The machine then performs the primary processing cycle.
+Incorrect boundaries cause double counting of equipment capacity, omission of material-handling delays, and misleading efficiency comparisons. Define the unit of analysis before calculating any performance measure.
+:::
 
-## Sequential Worker-Machine Operation
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
 
-Let
+The boundary determines which losses can be improved locally and which require coordination with upstream scheduling, maintenance, or downstream logistics. A failure in an independent cell usually affects only that cell's capacity, whereas a failure in a tightly coupled line may stop several stations.
+:::
 
-- $T_s$ = manual service time;
-- $T_m$ = automatic machine processing time; and
-- $T_r$ = auxiliary transfer, indexing, or repositioning time.
+### How to implement it? {.unnumbered .unlisted}
 
-If the worker must complete the manual activity before the machine cycle can begin, the station cycle time is
+1. Trace one representative part from its input handoff to its output handoff.
+2. Identify the principal transformation location and the supporting devices.
+3. Define ownership of operator time, inspection, buffers, utilities, downtime, and defects.
+4. Draw a material-and-information flow map and approve the measurement boundary.
+
+::: {#exm-ssc-boundary}
+## A pallet-pool machining center
+
+A CNC machining center has an automatic pallet changer, a six-position pallet pool, a robot for part exchange, a probe, and a tool magazine. Is it a single-station cell?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Yes, **provided the CNC is the only principal processing station**. The pallet changer, pool, robot, probe, and magazine support loading, storage, measurement, and tooling. If a second machine performed a distinct required operation in the same routed cell, the classification would change.
+:::
+
+::: callout-warning
+## Common mistakes
+
+- Classifying every robot or inspection device as an additional production station.
+- Collapsing separate required machining stations into one because they share a controller.
+:::
+
+::: callout-tip
+## Check your understanding
+
+1. Would the same CNC-and-pallet arrangement remain a single station if a separate deburring machine became a mandatory downstream operation inside the boundary? Explain the change in routing.
+2. Which entries of @tbl-ssc-classification can coexist in the same cell?
+:::
+
+::: {.callout-caution icon="false"}
+## Explain it simply
+
+In three sentences, explain to a new technician why several automated devices can support one production station, distinguishing the workpiece's *processing path* from its *support path*. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2022: classification of manual and automated single-station cells and their applications.
+:::
+
+## Operator--machine time and station capacity {#sec-ssc-time}
+
+**In plain terms,** the rate of a cell depends on how long the principal station waits for the operator, the machine, or the transfer device. A worker can service the next part while the current part is being processed only if the layout and equipment make that overlap feasible.
+
+::: {#def-ssc-cycle}
+## Station cycle time
+
+Let $T_s$ be the manual service time, $T_m$ the automatic machine time, and $T_r$ the nonoverlapping transfer, indexing, or repositioning time, all in min/part. When the worker must finish before the machine can start, the **sequential** station cycle time is
 
 $$
-T_c=T_s+T_m+T_r.
+T_c = T_s + T_m + T_r .
 $$ {#eq-ssc-sequential-cycle}
 
-## Production Rate
-
-If $T_c$ is expressed in minutes per part, the ideal hourly production rate is
+When all manual service occurs in parallel with the automatic cycle of another workpiece, the **overlapping** cycle time is
 
 $$
-R_p=\frac{60}{T_c}.
-$$ {#eq-ssc-ideal-production-rate}
-
-If cycle time is expressed in hours,
-
-$$
-R_p=\frac{1}{T_c}.
-$$
-
-This ideal rate assumes no equipment failures, defective products, setups, material shortages, operator delays, or speed losses. Actual production is normally lower.
-
-# Overlapping Worker and Machine Activities {#sec-ssc-overlapping-worker-and-machine-activities}
-
-An important improvement occurs when worker activity can take place **while the machine is processing another workpiece**. A CNC machining center equipped with a two-pallet automatic pallet changer is a classic example.
-
-While one pallet is inside the machining enclosure, the operator can remove the finished part from the external pallet, clean the fixture, inspect the finished part, load the next workpiece, and prepare the pallet for the next machine cycle. When machining ends, the pallets exchange positions.
-
-If worker and machine activities overlap completely,
-
-$$
-T_c=\max(T_s,T_m)+T_r.
+T_c = \max(T_s, T_m) + T_r .
 $$ {#eq-ssc-overlapping-cycle}
 
-This differs fundamentally from the sequential configuration in @eq-ssc-sequential-cycle.
-
-## Worked Example: Effect of Overlapping Operations
-
-Consider a machining operation with
+For $T_c$ in minutes per part, the ideal hourly production rate is
 
 $$
-T_m=4.2\text{ min}
+R_p = \frac{60}{T_c} .
+$$ {#eq-ssc-ideal-production-rate}
+:::
+
+@eq-ssc-overlapping-cycle is a **lower bound** on the cycle time unless the required overlap, material availability, and operator assignment are physically feasible. Neither equation includes faults, setups, starvation, or speed and quality losses.
+
+::: callout-important
+## Why is it important?
+
+Reducing machine time has limited value when loading, indexing, or waiting is the binding portion of the cycle. A two-pallet system can increase output without changing the cutting program.
+:::
+
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
+
+A time study must separate manual tasks on the critical path from tasks that can safely be performed during automatic processing. This distinction changes capacity and staffing estimates.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Observe several complete cycles, including minor stoppages, and construct an operator--machine time chart.
+2. Classify each element as machine, operator, transfer, or parallelizable preparation.
+3. Verify that buffers, pallets, or fixtures permit the claimed overlap.
+4. Compute @eq-ssc-sequential-cycle and @eq-ssc-overlapping-cycle, then test the proposed method under realistic variability.
+
+::: {#exm-ssc-overlap}
+## External pallet preparation
+
+A CNC processes a part in $T_m = 4.2$ min. Load, unload, and fixture preparation require $T_s = 1.1$ min. The sequential machine has no separate transfer penalty. A two-pallet arrangement permits full preparation during cutting but adds $T_r = 0.2$ min for pallet indexing. Compare the ideal rates.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+Sequential operation, by @eq-ssc-sequential-cycle: $T_c = 4.2 + 1.1 = 5.3$ min/part, so $R_p = 60/5.3 = 11.32$ parts/h by @eq-ssc-ideal-production-rate.
+
+Two-pallet operation, by @eq-ssc-overlapping-cycle: $T_c = \max(4.2, 1.1) + 0.2 = 4.4$ min/part, so $R_p = 60/4.4 = 13.64$ parts/h.
+
+The ideal rate increases by $(13.64 - 11.32)/11.32 \approx 20.5\%$. The gain comes from **eliminating machine waiting**, not from faster cutting.
+:::
+
+::: callout-warning
+## Common mistakes
+
+- Adding times that overlap, or subtracting times that cannot overlap.
+- Assuming that the first-part startup transient equals the steady-state cycle.
+- Omitting the transfer time, or including it twice.
+:::
+
+::: callout-tip
+## Check your understanding
+
+If manual preparation increases to 5.5 min while machining remains 4.2 min and transfer is 0.2 min, which activity sets the overlapping cycle, and what is the new $T_c$?
+:::
+
+::: {.callout-caution icon="false"}
+## Explain it simply
+
+Explain why keeping a cutter busy during external part preparation may be more productive than increasing spindle speed. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @groover2022: manned and automated equipment cycles and production-rate analysis.
+:::
+
+## Manning, setup, and batch economics {#sec-ssc-batch}
+
+**In plain terms,** a station uses labor both during the cycle and during periodic setups. Sharing an operator among machines lowers the labor assigned to each machine, while long setups penalize small batches. Neither a low staffing ratio nor a large batch automatically implies low total cost.
+
+::: {#def-ssc-manning}
+## Manning level and labor content
+
+The **manning level** of an equipment group with $n_w$ workers and $n_m$ machines is
+
 $$
-
-and
-
-$$
-T_s=1.1\text{ min}.
-$$
-
-For sequential operation,
-
-$$
-T_c=4.2+1.1=5.3\text{ min}.
-$$
-
-Therefore,
-
-$$
-R_p=\frac{60}{5.3}=11.32\text{ parts/h}.
-$$
-
-Suppose an automatic pallet changer permits preparation to occur simultaneously with machining and requires
-
-$$
-T_r=0.2\text{ min}.
-$$
-
-Then
-
-$$
-T_c=\max(4.2,1.1)+0.2=4.4\text{ min}.
-$$
-
-The production rate becomes
-
-$$
-R_p=\frac{60}{4.4}=13.64\text{ parts/h}.
-$$
-
-The percentage increase is
-
-$$
-\frac{13.64-11.32}{11.32}\times100\approx20.5\%.
-$$
-
-The productivity improvement is obtained primarily by **eliminating non-value-added machine waiting**, not by increasing physical cutting speed.
-
-# Manning Level {#sec-ssc-manning-level}
-
-An elementary measure describing the relationship between workers and production equipment is the **manning level**:
-
-$$
-M=\frac{n_w}{n_m}
+M = \frac{n_w}{n_m} .
 $$ {#eq-ssc-manning-level}
 
-where
-
-- $n_w$ = number of workers assigned; and
-- $n_m$ = number of production machines.
-
-For one worker assigned to one machine, $M=1$. For one worker assigned to four independent machines,
+The **direct labor content** per good unit is
 
 $$
-M=\frac{1}{4}=0.25.
-$$
-
-Values greater than one can occur when multiple workers are required to operate a single station. Manning level is useful descriptively but should not be confused with labor productivity. A more useful operational metric is
-
-$$
-\text{Labor content}=\frac{\text{direct labor time}}{\text{good parts produced}}.
+L_g = \frac{H_{\mathrm{direct}}}{G},
 $$ {#eq-ssc-labor-content}
 
-# Batch Production at a Single Station {#sec-ssc-batch-production-at-a-single-station}
+where $H_{\mathrm{direct}}$ is the direct labor time and $G$ is the number of good units over the **same** interval.
+:::
 
-Suppose
+One worker assigned to four independent machines gives $M = 1/4 = 0.25$. Values above one occur when several workers are required at one station. $M$ is descriptive and must not be confused with labor productivity; @eq-ssc-labor-content is the more useful operating measure.
 
-- $Q_b$ = batch size;
-- $T_{su}$ = setup time; and
-- $T_c$ = production cycle time.
-
-Total time required to process the batch is
+For one setup of duration $T_{su}$ and $Q_b$ units produced at cycle time $T_c$, the batch time is
 
 $$
-T_{batch}=T_{su}+Q_bT_c.
+T_{\mathrm{batch}} = T_{su} + Q_b T_c ,
 $$ {#eq-ssc-batch-time}
 
-Average station time allocated per part is
+and the average station time allocated to each part is
 
 $$
-\bar{T}_p=\frac{T_{batch}}{Q_b}=T_c+\frac{T_{su}}{Q_b}.
+\bar{T}_p = \frac{T_{\mathrm{batch}}}{Q_b} = T_c + \frac{T_{su}}{Q_b} .
 $$ {#eq-ssc-average-batch-time}
 
-The setup-time allocation decreases as batch size increases. However, increasing batch size also tends to increase WIP, manufacturing lead time, inventory, response time, scheduling difficulty, and exposure to demand or engineering changes. Modern manufacturing improvement therefore seeks to **reduce setup time** rather than relying solely on large batches.
+@eq-ssc-average-batch-time is the station time **allocated** to a part, not the time the part spends in processing. It assumes one setup, a stable cycle, and no rework or failure time.
 
-# Automated Single-Station Cells {#sec-ssc-automated-single-station-cells}
+::: callout-important
+## Why is it important?
 
-Automation can progressively reduce the direct labor associated with each production cycle. A common progression is
+Setup reduction allows smaller batches without a proportional loss of capacity. Large batches spread the setup time but increase WIP, lead time, inventory, and exposure to demand or engineering changes; small batches improve responsiveness but multiply setups [@hopp2011]. Modern improvement therefore reduces setup time rather than relying on large batches.
+:::
 
-> **Manual loading → Automatic pallet change → Pallet storage → Robotic handling → Process monitoring → Automatic inspection → Unattended operation**
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
 
-Automation may include automatic tool changing, part loading and unloading, inspection, compensation, tool-life management, fault detection, and remote monitoring. An automated single-station cell can therefore operate for multiple cycles without continuous worker involvement.
+Staffing must be judged by good units per labor hour and by operator waiting, not only by the number of workers assigned per machine.
+:::
 
-# Material Storage and Unattended Operation {#sec-ssc-material-storage-and-unattended-operation}
+### How to implement it? {.unnumbered .unlisted}
 
-Suppose $S_c$ parts are stored for processing and each requires cycle time $T_c$. For identical components, theoretical unattended operating time is
+1. Record internal setup, external setup, cyclic service, and nonproductive operator time separately.
+2. Compute capacity for candidate batch sizes and product mixes with @eq-ssc-batch-time and @eq-ssc-average-batch-time.
+3. Compare labor, setup frequency, WIP, response time, and delivery requirements.
+4. Validate shared-operator assignments with the interference model of @sec-ssc-interference.
+
+::: {#exm-ssc-batch}
+## Batch-size sensitivity
+
+A cell requires a 75-min setup and operates at $T_c = 6.2$ min/part. Compare batches of $Q_b = 48$ and $Q_b = 16$ parts, ignoring losses.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+For $Q_b = 48$: $T_{\mathrm{batch}} = 75 + 48(6.2) = 372.6$ min and $\bar{T}_p = 6.2 + 75/48 = 7.76$ min/part.
+
+For $Q_b = 16$: $T_{\mathrm{batch}} = 75 + 16(6.2) = 174.2$ min and $\bar{T}_p = 6.2 + 75/16 = 10.89$ min/part.
+
+The larger batch allocates less setup time per part, but it also holds three times as much work in process and responds more slowly to changes.
+:::
+
+::: callout-warning
+## Common mistakes
+
+- Presenting setup allocation as an intrinsic speedup of the process. The 6.2-min physical cycle is unchanged.
+- Treating $M = 0.25$ as proof that one worker can serve four machines without delay.
+:::
+
+::: callout-tip
+## Check your understanding
+
+What additional timing data are needed to decide whether one worker can serve four machines? Why does a small setup time permit a small batch?
+:::
+
+::: {.callout-caution icon="false"}
+## Explain it simply
+
+Explain why frequent changeovers consume capacity and why reducing setup time can be preferable to producing more inventory. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @hopp2011: setup, variability, and WIP trade-offs.
+- @groover2022: production-system calculations for batch operations.
+:::
+
+## Automation and unattended-operation limits {#sec-ssc-autonomy}
+
+**In plain terms,** a pallet pool can feed a machine after the operator leaves, but unattended operation ends when the first required resource or safe operating condition is exhausted. Material capacity alone does not establish autonomy.
+
+Automation progressively removes direct labor from each cycle: manual loading → pallet change → pallet storage → robotic handling → process monitoring → automatic inspection → unattended operation. A cell is capable of **lights-out** production only when material, tool, process, fault-management, and utility autonomy all cover the intended period.
+
+::: {#def-ssc-autonomy}
+## Unattended operating time
+
+For $S_c$ stored workpieces, one completed part per stable cycle, and no interruptions, the theoretical material-limited running time is
 
 $$
-T_U=S_cT_c.
+T_U = S_c T_c .
 $$ {#eq-ssc-theoretical-unattended-time}
 
-For a target unattended interval,
+For a target interval $T_{\mathrm{target}}$, a necessary storage condition is
 
 $$
-S_c\geq\left\lceil\frac{T_{target}}{T_c}\right\rceil.
+S_c \geq \left\lceil \frac{T_{\mathrm{target}}}{T_c} \right\rceil .
 $$ {#eq-ssc-required-storage}
 
-## Worked Example: Pallet Capacity
-
-Suppose the cell cycle time is $T_c=4.4$ min and four hours of unattended operation are desired. Then
+When every constraint can be expressed as the time until an intervention becomes necessary, the unattended operating time is bounded by
 
 $$
-T_{target}=240\text{ min}.
-$$
-
-Required workpiece capacity is
-
-$$
-S_c=\left\lceil\frac{240}{4.4}\right\rceil=55.
-$$
-
-At least **55 workpieces** must be available if workpiece availability alone determines autonomy. This calculation, however, is incomplete.
-
-# The Real Constraint on Unattended Operation {#sec-ssc-the-real-constraint-on-unattended-operation}
-
-Increasing material storage does not necessarily increase unattended operation. Actual autonomous operating time is limited by the resource that is exhausted first:
-
-$$
-T_{unattended}=\min\left(T_{material},T_{tool},T_{chip},T_{coolant},T_{inspection},T_{maintenance},T_{fault}\right).
+T_{\mathrm{unattended}} \leq \min\bigl(T_{\mathrm{material}}, T_{\mathrm{tool}}, T_{\mathrm{chip}}, T_{\mathrm{coolant}}, T_{\mathrm{inspection}}, T_{\mathrm{maintenance}}, T_{\mathrm{fault}}\bigr) .
 $$ {#eq-ssc-actual-unattended-time}
+:::
 
-This represents a **bottleneck concept applied to autonomy**.
+@eq-ssc-actual-unattended-time is a **bottleneck concept applied to autonomy**. It is an upper bound under nominal operation, not a guarantee, because random faults can force an earlier safe stop. Resources that the cell can replenish by itself should be modeled by the capability of the replenishment mechanism, not by their initial quantity.
 
-Suppose cutting-tool life in the preceding example is only 40 parts. Then
+::: callout-important
+## Why is it important?
 
-$$
-T_{tool}=40(4.4)=176\text{ min}=2.93\text{ h}.
-$$
+A single limiting tool, a full chip bin, a mandatory manual gage, or an unavailable utility can defeat an otherwise adequate pallet investment. Process monitoring and safe-stop logic must therefore be designed for the full autonomy period [@teti2010; @jardine2006].
+:::
 
-Although the pallet system contains enough material for four hours, the cell cannot reliably achieve four hours of continuous operation unless it contains redundant sister tools, automatic tool-life management, or another means of replacing the limiting tool.
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
 
-> **Storage capacity and autonomous operating capability are not equivalent.**
+Autonomy is a coordinated capacity problem across materials, tools, utilities, safety, and information. Enlarging only the biggest buffer does not remove the shortest limit.
+:::
 
-# Requirements for Lights-Out Manufacturing {#sec-ssc-requirements-for-lights-out-manufacturing}
+### How to implement it? {.unnumbered .unlisted}
 
-A cell should not be considered truly capable of lights-out manufacturing merely because it automatically loads parts.
+1. Define the required good units, mix, unattended period, and permissible defect exposure.
+2. Convert workpiece, tool, waste, consumable, and inspection capacity into equivalent time intervals.
+3. Add sister tools[^ssc-sister], sensing, automated replenishment, or planned interventions for the binding constraints.
+4. Specify part identification, broken-tool response, suspect-part quarantine, safe stop, alarms, and validated restart.
+5. Prove the proposed duration in representative runs that include fault injection and recovery.
 
-## Material autonomy
+[^ssc-sister]: *Sister tools* are duplicate cutting tools of the same type held in the tool magazine. When the active tool reaches its life limit or breaks, the control switches to a sister tool, so tool life no longer limits the unattended interval.
 
-The system must have adequate raw-material, finished-part, pallet, and chip or scrap capacity, as well as material-identification capability.
+::: {#exm-ssc-unattended}
+## Four-hour unattended target
 
-## Tool autonomy
+At $T_c = 4.4$ min/part, how many workpieces are needed for 240 min of unattended operation? If the cutting tool lasts 40 parts and cannot be changed automatically, how long can the cell run without a tool intervention?
+:::
 
-The cell may require tool-life tracking, redundant tools, automatic tool measurement, broken-tool detection, and automatic replacement strategies.
+::: {.callout-tip collapse="true"}
+## Solution
 
-## Process autonomy
+By @eq-ssc-required-storage, $S_c \geq \lceil 240/4.4 \rceil = \lceil 54.5 \rceil = 55$ workpieces.
 
-Control may require automatic recipe selection, fixture verification, process monitoring, compensation algorithms, and in-process inspection [@teti2010].
+The tool limit is $T_{\mathrm{tool}} = 40(4.4) = 176$ min, or **2.93 h**. By @eq-ssc-actual-unattended-time, the four-hour target is infeasible without sister tools, automatic tool-life management, or an intervention, even though 55 workpieces are stored.
+:::
 
-## Fault-management autonomy
+::: callout-warning
+## Common mistakes
 
-The system should detect abnormal conditions, stop safely, identify the failed subsystem, quarantine suspect parts, notify personnel, and support controlled restart.
+- Equating scheduled unattended time with fault-free production time.
+- Ignoring inspection intervals, waste storage, utilities, and the evidence that an automatic stop leaves the equipment safe and the product traceable.
+:::
 
-## Utility autonomy
+::: callout-tip
+## Check your understanding
 
-Relevant utilities may include electrical power, compressed air, coolant, lubrication, process gas, vacuum, and temperature control.
+What is the new bottleneck if sister tools remove the 176-min limit but inspection still requires manual intervention every 20 parts?
+:::
 
-A sophisticated automated cell is therefore a **self-monitoring manufacturing system**, not simply an automatically loaded machine.
+::: {.callout-caution icon="false"}
+## Explain it simply
 
-# Reliability and Availability {#sec-ssc-reliability-and-availability}
+Explain why a machine with enough raw parts for a night shift might still need an operator after two hours. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
 
-For a repairable system, inherent or steady-state availability can be represented by
+::: {.callout-note collapse="true"}
+## Where to learn more
 
-$$
-A=\frac{MTBF}{MTBF+MTTR}
-$$ {#eq-ssc-cell-availability}
+- @teti2010: sensing and monitoring for machining operations.
+- @jardine2006: machinery diagnostics, prognostics, and condition-based maintenance.
+:::
 
-where
+## Availability, OEE, and good output {#sec-ssc-oee}
 
-- $MTBF$ = mean time between failures; and
-- $MTTR$ = mean time to repair.
+**In plain terms,** a fast cycle does not translate into equally fast good output, because the station may be stopped, running slowly, or making defects. The full treatment of OEE is in @sec-oee. This section applies it to the cell and defines the time base before the factors are multiplied.
 
-Suppose $MTBF=90$ h and $MTTR=5$ h. Then
+::: {#def-ssc-oee}
+## OEE of a cell
 
-$$
-A=\frac{90}{90+5}=0.947.
-$$
-
-Theoretical operating availability is approximately $94.7\%$.
-
-A simplified production approximation is
-
-$$
-Q=\frac{T}{T_c}Aq
-$$ {#eq-ssc-reliability-adjusted-output}
-
-where
-
-- $T$ = scheduled production time;
-- $A$ = availability; and
-- $q$ = quality yield.
-
-This approximation is useful for long-run capacity calculations. For short periods or systems experiencing infrequent but long failures, discrete-event simulation or a detailed reliability model is preferable [@curry2011].
-
-# OEE and Effective Good-Part Rate {#sec-ssc-oee-and-effective-good-part-rate}
-
-Overall Equipment Effectiveness is commonly represented by
+Let $T_{pp}$ be the planned production time of the reporting period, $T_{op} = T_{pp} - T_{down}$ the operating time, $N$ the total units produced, and $G$ the good units. With the ideal cycle time $t^{*} = T_c$ of the station, the OEE factors are
 
 $$
-OEE=A\times P\times Q
+A = \frac{T_{op}}{T_{pp}}, \qquad
+P = \frac{t^{*} N}{T_{op}}, \qquad
+Q = \frac{G}{N},
+$$ {#eq-ssc-oee-factors}
+
+and their product is
+
+$$
+\mathrm{OEE} = A \, P \, Q = \frac{t^{*} G}{T_{pp}} .
 $$ {#eq-ssc-oee-single-station}
+:::
 
-where
-
-- $A$ = availability;
-- $P$ = performance; and
-- $Q$ = quality.
-
-If $R_{ideal}=60/T_c$, an approximate effective good-part rate is
+When the OEE factors refer to the same horizon, the expected good-part rate is
 
 $$
-R_g=R_{ideal}(OEE).
+R_g = R_p \, \mathrm{OEE} .
 $$ {#eq-ssc-good-part-rate}
 
-The OEE time base must be stated carefully. Equipment effectiveness and utilization should be separated when external starvation, lack of orders, or other non-equipment losses are present [@deron2005].
-
-## Worked Example: Expected Cell Production
-
-For the palletized machining cell,
+The inherent availability of a repairable system under long-run renewal assumptions is
 
 $$
-T_c=4.4\text{ min}
-$$
+A_i = \frac{\mathrm{MTBF}}{\mathrm{MTBF} + \mathrm{MTTR}} .
+$$ {#eq-ssc-cell-availability}
 
-and
-
-$$
-R_{ideal}=\frac{60}{4.4}=13.64\text{ parts/h}.
-$$
-
-Assume $A=0.92$, $P=0.95$, and $Q=0.98$. Then
+For a longer planning period $T$ (same unit as $T_c$), expected good output can be screened by
 
 $$
-OEE=0.92(0.95)(0.98)=0.8565.
+E[N_{\mathrm{good}}] \approx \frac{T}{T_c} \, A_i \, Q .
+$$ {#eq-ssc-expected-output}
+
+@eq-ssc-expected-output is **not** an alternative definition of OEE. It must not double-count availability, quality losses, or a cycle time that already includes them [@deron2005equipment; @muchiri2008performance]. For short periods, or for systems with infrequent but long failures, a discrete-event simulation or a detailed reliability model is preferable [@curry2011].
+
+::: callout-important
+## Why is it important?
+
+OEE measures equipment-related losses over a stated planned production interval. It does **not** measure demand utilization, schedule loading, or profitability. Starvation and lack of orders are not equipment failures; separating utilization from equipment effectiveness prevents false conclusions [@deron2005equipment; @nakajima1988introduction]. ISO 22400-2 includes OEE among the standardized manufacturing KPIs [@iso2014kpi].
+:::
+
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
+
+MTBF and MTTR determine maintenance and redundancy requirements, whereas OEE directs improvement toward the dominant loss. Reporting both, with explicit time bases, separates an idle but healthy station from a broken one.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Define scheduled, planned production, run, and stopped time, and state the exclusions.
+2. Log stop causes and defects with timestamps and product identity.
+3. Compute $A$, $P$, and $Q$ from matched denominators, using @eq-ssc-oee-factors.
+4. Report output per planned production hour separately from output per calendar hour.
+5. Examine failure and repair-time distributions when the planning horizon is short.
+
+::: {#exm-ssc-oee}
+## Expected cell production
+
+The palletized cell of @exm-ssc-overlap has $T_c = 4.4$ min/part. Assume $A = 0.92$, $P = 0.95$, and $Q = 0.98$. Estimate the good output of an 8-h planned production period.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+The ideal rate is $R_p = 60/4.4 = 13.64$ parts/h. By @eq-ssc-oee-single-station, $\mathrm{OEE} = 0.92(0.95)(0.98) = 0.8565$.
+
+By @eq-ssc-good-part-rate, $R_g = 13.64(0.8565) = 11.68$ good parts/h, so the expected output in 8 h is $11.68(8) = 93.4$ units, approximately **93 good parts per shift**. A realized shift produces a whole number of parts; 93.4 is a planning expectation.
+:::
+
+::: callout-warning
+## Common mistakes
+
+- Substituting $A_i$ for $A$ without consistent definitions.
+- Applying the quality factor a second time.
+- Using the shift length instead of the planned production time.
+- Treating lack of demand as an equipment loss.
+:::
+
+::: callout-tip
+## Check your understanding
+
+If planned production time excludes a lunch shutdown but calendar time does not, why do OEE and good units per calendar hour have different denominators?
+:::
+
+::: {.callout-caution icon="false"}
+## Explain it simply
+
+Explain the three separate questions behind OEE: Was the machine running? Was it running at standard speed? How many units met the specification? Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @nakajima1988introduction: the original presentation of OEE within Total Productive Maintenance.
+- @muchiri2008performance: definitions, derived measures, and practice of OEE.
+- @deron2005equipment: the choice of time base and equipment-independent states.
+:::
+
+## Shared operators, interference, and queueing {#sec-ssc-interference}
+
+**In plain terms,** one worker can tend several long-cycle machines until their requests for attention coincide, and one machine then waits. In any busy single-server station, uncertain arrivals and service times create waiting even when the **average** arrival rate is below the average capacity.
+
+::: {#def-ssc-cluster}
+## Machine-cluster screening bound and utilization
+
+For $n$ identical, regularly sequenced machines, with operator service time $T_s$, machine automatic time $T_m$, and walking time $T_w$ between machines, a deterministic screening condition is
+
 $$
-
-Effective production rate is
-
-$$
-R_g=13.64(0.8565)=11.68\text{ good parts/h}.
-$$
-
-For an eight-hour production period,
-
-$$
-Q_{shift}=11.68(8)=93.4.
-$$
-
-Expected production is approximately **93 good parts per shift**. This illustrates the difference among theoretical cycle capability, ideal production rate, and expected effective output.
-
-# Machine Clusters and Operator Tending {#sec-ssc-machine-clusters-and-operator-tending}
-
-A single operator may sometimes service several independent machines. This arrangement is common when automatic machine time is substantially longer than manual load and unload time.
-
-Let
-
-- $T_s$ = operator service time;
-- $T_m$ = machine automatic time; and
-- $T_w$ = travel allowance between machines.
-
-An approximate deterministic screening condition is
-
-$$
-n\leq\left\lfloor\frac{T_m+T_s}{T_s+T_w}\right\rfloor.
+n \leq \left\lfloor \frac{T_m + T_s}{T_s + T_w} \right\rfloor .
 $$ {#eq-ssc-machine-cluster-size}
 
-Suppose $T_m=8$ min, $T_s=1.5$ min, and $T_w=0.25$ min. Then
+For a station with arrival rate $\lambda$ and mean effective service time $t_e$, the utilization is
 
 $$
-n\leq\left\lfloor\frac{8+1.5}{1.5+0.25}\right\rfloor
-=\lfloor5.43\rfloor=5.
-$$
-
-This suggests that one worker could theoretically tend approximately five machines under perfectly regular conditions. In practice, machine completions are rarely perfectly synchronized.
-
-# Machine Interference {#sec-ssc-machine-interference}
-
-When one worker tends multiple machines, two or more machines may simultaneously request operator attention. One machine must then wait. This phenomenon is known as **machine interference**.
-
-As the number of machines assigned to one operator increases, worker utilization tends to rise and labor cost per machine may decline, but machine waiting also tends to increase. The optimal number of machines is therefore not necessarily the maximum number the operator can theoretically visit.
-
-The system contains interacting queues:
-
-- machines waiting for operator service; and
-- an operator waiting for machines to complete processing.
-
-Research on machine interference uses queueing and stochastic models rather than relying entirely on deterministic timing calculations [@desruelle1996; @elsayed1987; @haque2007].
-
-# Variability and Queue Formation {#sec-ssc-variability-and-queue-formation}
-
-Suppose $\lambda$ is the average arrival rate and $t_e$ is average effective processing time. Utilization is
-
-$$
-\rho=\lambda t_e.
+\rho = \lambda t_e, \qquad 0 \leq \rho < 1 .
 $$ {#eq-ssc-station-utilization}
+:::
 
-A useful approximation for waiting time in a general single-server queue is
+@eq-ssc-machine-cluster-size assumes repeated visits, no interruptions, and negligible dispatch conflicts; it is **not** a guaranteed optimal staffing count. Real machine completions are rarely synchronized. When two or more machines request service at once, one waits. This phenomenon is **machine interference**: as machines are added, operator utilization rises and labor cost per machine falls, but machine waiting also grows, so the best number of machines is not the maximum the operator can visit [@desruelle1996; @elsayed1987; @haque2007].
+
+For a stable, approximately stationary $G/G/1$ queue, Kingman's approximation of the mean queue wait is
 
 $$
-W_q\approx\frac{c_a^2+c_s^2}{2}\frac{\rho}{1-\rho}t_e
+W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \, t_e ,
 $$ {#eq-ssc-kingman-waiting-time}
 
-where
+where $c_a$ and $c_s$ are the coefficients of variation of the interarrival and effective service times [@kingman1961]. A shared-operator cluster has interacting machine and operator queues and **cannot generally be reduced to an independent $G/G/1$ model**; use dedicated interference models or simulation [@desruelle1996; @haque2007].
 
-- $c_a$ = coefficient of variation of interarrival times; and
-- $c_s$ = coefficient of variation of service times.
+::: callout-important
+## Why is it important?
 
-The approximation is associated with the heavy-traffic behavior of single-server queues [@kingman1961]. The term $\rho/(1-\rho)$ increases nonlinearly as utilization approaches one.
+The factor $\rho/(1-\rho)$ equals 4 at $\rho = 0.80$ and 19 at $\rho = 0.95$. For otherwise equal variability and mean service time, the approximate waiting-time contribution is therefore **4.75 times** as large. A station can have enough average capacity and still produce excessive WIP and lead time because of variability [@hopp2011].
+:::
 
-For example,
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
+
+A staffing plan that looks optimal on a deterministic time chart can yield low machine utilization and late orders when service durations, breakdowns, and travel vary. The most economical response is often to reduce variability, setup, or utilization rather than to buy a faster machine.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Measure interarrival, service, travel, setup, breakdown, and recovery-time distributions.
+2. Check operator workload and effective station utilization for the intended mix.
+3. Use @eq-ssc-machine-cluster-size only as a screening bound.
+4. Model machine requests, dispatch priorities, buffers, and failures, and report worker utilization, machine waiting, good units completed, queue percentiles, and lateness.
+5. Use multiple replications and report the uncertainty of the simulation results.
+
+::: {#exm-ssc-cluster}
+## Screening an operator assignment
+
+One worker tends identical machines with $T_m = 8$ min, $T_s = 1.5$ min, and $T_w = 0.25$ min between visits. What does the deterministic model indicate?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+By @eq-ssc-machine-cluster-size, $n \leq \lfloor (8 + 1.5)/(1.5 + 0.25) \rfloor = \lfloor 5.43 \rfloor = 5$ machines.
+
+The bound holds only for perfectly regular cycles. A stochastic model may favor fewer machines when completions coincide, tools fail, or service takes longer than expected.
+:::
+
+::: callout-warning
+## Common mistakes
+
+- Interpreting the machine count as an observed production rate.
+- Using Kingman's approximation as a plug-in solution for networks of machine--operator interactions.
+- Operating a station at nearly 100% utilization without a capacity margin.
+:::
+
+::: callout-tip
+## Check your understanding
+
+1. What changes in operator demand and machine waiting if one of four machines frequently interrupts its cycle for manual fault clearance?
+2. By what factor does the waiting term $\rho/(1-\rho)$ grow when utilization rises from 0.90 to 0.95?
+:::
+
+::: {.callout-caution icon="false"}
+## Explain it simply
+
+Explain why five machines may fit on a worker's average time chart while two of them still occasionally wait at the same moment. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @desruelle1996: queueing-network model of a single-operator workcell.
+- @haque2007: survey of machine-interference models and solution approaches.
+- @hopp2011: variability, utilization, and congestion.
+:::
+
+## Cell technology, control, monitoring, and safety {#sec-ssc-control}
+
+**In plain terms,** automation must connect the physical process with dependable material handling, information, quality decisions, and a safe response to abnormal conditions. A cell is not autonomous merely because it can repeat a path; it is a *self-monitoring* system.
+
+::: {#def-ssc-control}
+## Integrated cell-control architecture
+
+An **integrated cell-control architecture** coordinates the machine, handling equipment, sensors, inspection, product identity, and fault responses within explicit operating states. Typical states are *stopped/safe*, *manual/setup*, *ready*, *automatic*, *faulted*, and *recovery*, and transitions depend on validated interlocks and authorization rather than on production demand alone.
+:::
+
+A practical control hierarchy has four levels: the **device level** (sensors, actuators, safety devices), the **machine level** (CNC and robot controllers), the **cell level** (PLCs, safety controllers, handling coordination), and the **supervisory level** (HMI, historian, quality records, MES interfaces). The separation shows which functions must stay safe if production software or the network fails. @tbl-ssc-integration lists the design requirement and the validation evidence for each subsystem.
+
+### Supervisory-Level Components and Interfaces
+
+The supervisory level of a manufacturing system provides the information and interaction capabilities necessary to monitor, coordinate, and document production operations. It connects equipment-level control systems with higher-level manufacturing management functions, allowing operational data to be transformed into information useful for production monitoring, performance evaluation, and decision-making.
+
+Within the functional hierarchy described by ISA-95, supervisory monitoring and control are generally associated with Level 2, while manufacturing operations management, including Manufacturing Execution Systems (MES), is primarily associated with Level 3. Communication interfaces between these levels enable the exchange of production information without requiring supervisory systems to perform manufacturing management functions.
+
+The principal components and information structures associated with supervisory-level operations include the following.
+
+**Human–Machine Interface (HMI).** An HMI is the interface through which operators interact with manufacturing equipment and processes. It typically provides graphical displays of equipment status, process variables, alarms, and operating conditions. Depending on the equipment and authorization level, operators may use the HMI to initiate or stop operations, acknowledge alarms, adjust operating parameters, and enter production information. The HMI normally communicates with a programmable logic controller (PLC) or another industrial controller responsible for executing machine-control logic.
+
+**Process Historian.** A process historian is a specialized information system designed to collect, timestamp, store, and retrieve historical data generated by manufacturing equipment and processes. Typical records include temperatures, pressures, machine states, production rates, cycle times, and alarm events. Unlike a conventional transactional database, a historian is optimized primarily for the efficient storage and retrieval of time-series operational data. Historical information supports process analysis, troubleshooting, performance evaluation, and investigations of abnormal operating conditions.
+
+**Quality Records.** Quality records are structured information documenting whether manufactured products and production processes satisfy specified requirements. They may include dimensional measurements, inspection results, test outcomes, defect classifications, nonconformance reports, and corrective-action information. Quality records provide evidence of product conformity and support traceability, statistical process control, and continuous improvement. Although these records may originate at the supervisory level, they are frequently maintained in Manufacturing Execution Systems (MES), Quality Management Systems (QMS), or other enterprise information systems.
+
+**Manufacturing Execution System (MES) Interfaces.** MES interfaces are communication mechanisms through which equipment-level and supervisory systems exchange information with manufacturing execution applications. These interfaces support the transfer of production orders, equipment status, completed quantities, downtime events, quality results, and material-tracking information. Communication may occur through industrial protocols such as OPC Unified Architecture (OPC UA), application programming interfaces (APIs), or other integration technologies. The MES uses this information to coordinate and document manufacturing execution across workstations, production lines, and facilities.
+
+#### Functional Integration
+
+These components perform complementary functions rather than operating as independent layers of manufacturing control.
+
+For example, consider an automated machining workstation. The PLC executes the machine-control logic and receives signals from sensors and actuators. The HMI allows the operator to observe machine conditions and interact with the equipment. A process historian preserves time-stamped operating data for subsequent analysis. Inspection results are recorded as quality information, while an MES interface communicates production quantities, equipment states, and quality outcomes to the manufacturing execution system.
+
+The resulting information flow supports both immediate operational decisions and longer-term production analysis. Operators can respond to machine conditions as they occur, while production supervisors and manufacturing engineers can evaluate historical performance, investigate deviations, and coordinate production activities.
+
+It is important to distinguish between the location where information originates and the system responsible for managing it. For example, a quality measurement may originate at a machine, be displayed through an HMI, and subsequently be stored in an MES or QMS. Similarly, machine-status information may be transmitted directly from a PLC to a historian or MES without passing through the HMI.
+
+Consequently, the supervisory level should be understood primarily as a set of monitoring, interaction, and information-acquisition functions rather than as a rigid collection of software applications. Its integration with manufacturing operations management provides an essential connection between physical production processes and the information systems used to manage manufacturing performance.
+
+| Subsystem | Design requirement | Example validation evidence |
+|:-----------------------|:-----------------------|:-----------------------|
+| Workholding and tooling | Repeatable datums, access, stiffness, tool-life limits | Setup repeatability, first-off inspection, tool-wear trials |
+| Feeding and material handling | Orientation, grip security, buffer sizing, part identity | Misfeed and empty-buffer tests |
+| Sensing and inspection | Detection threshold, calibration, disposition rule | Known-good and known-bad parts, measurement-system tests |
+| Machine and cell control | Interlocks, handshakes, fault codes, state recovery | Factory-acceptance tests, fault injection |
+| Data and traceability | Program version, tool and fixture IDs, part status, timestamps | End-to-end genealogy check |
+| Safety and ergonomics | Risk reduction for operation, setup, clearing, and service | Documented risk assessment and validated safety functions |
+
+: Integration and commissioning evidence for a cell {#tbl-ssc-integration}
+
+Monitoring signals (spindle power, motor current, vibration, force, acoustic emission, temperature, vision, dimensions) improve performance only when each signal supports a decision: *signal → diagnosis → decision → equipment action → product disposition → recovery record* [@teti2010; @jardine2006].
+
+**Robot-served and collaborative cells.** Robots extend a cell through loading, unloading, reorientation, tool handling, inspection, and deburring. Robot-cell design should consider reachability, interference, travel time, end-effector design, fixture access, cycle time, safety, and investment together [@zhang2016], and robot scheduling depends on move sequences, time windows, and computational complexity [@feng2024]. Optimizing robot speed alone is insufficient: moving a machine closer to the robot may shorten travel yet increase collision risk, restrict worker access, or complicate guarding. Collaborative cells assign repetitive handling to the robot and judgment or intricate placement to the person, but a robot's marketing classification does not establish safety. Safety is a property of the complete application, including tooling, workpiece geometry, speed, forces, fixtures, and operator access [@villani2018].
+
+**Safety.** Risk assessment should cover normal operation, loading, setup, programming, tool changes, jam clearing, maintenance, stored energy, unexpected restart, and fault recovery. Relevant standards include ISO 12100:2010 [@iso12100], ISO 10218-2:2025 [@iso10218part2], and ISO 13849-1:2023 [@iso13849part1]. Standard PLC logic is not a safety function unless its architecture is specifically designed and validated for the required performance.
+
+::: callout-important
+## Why is it important?
+
+Monitoring without an action policy produces information, not reliable output. An abnormal spindle load that is only logged will not prevent a defective batch.
+:::
+
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
+
+An automated cell must recover safely from normal variation, jams, bad parts, tool failures, and loss of utilities while preserving traceability and maintainability.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Document normal and abnormal sequences with material and information flows.
+2. Perform hazard identification for loading, programming, setup, maintenance, stored energy, and unexpected restart.
+3. Define control states, safe functions, verified part disposition, and recovery permissions.
+4. Prove grip and fixture reliability, inspection capability, and fault handling before extended unattended trials.
+5. Commission with representative product mixes, faults, and operator roles.
+
+::: {#exm-ssc-brokentool}
+## Suspected broken tool
+
+A robot-tended CNC records an abnormal spindle-load pattern during cutting. What should the cell do before another part is accepted?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+A validated monitoring rule detects the abnormality and requests the appropriate controlled stop. The cell records the part and tool IDs, isolates the potentially affected part, prevents the automatic release of unverified parts, and permits restart only after tool and part inspection or an approved automatic recovery sequence. The precise stop strategy must follow the machine and application risk assessment.
+:::
+
+::: callout-warning
+## Common mistakes
+
+- Assuming that a collaborative robot removes sharp-tool, pinch, hot-part, or hazardous-energy risks.
+- Treating standard process PLC code as a certified safety function.
+- Collecting process data without a defined response.
+:::
+
+::: callout-tip
+## Check your understanding
+
+Which fault-recovery steps require both the physical machine state and the electronic record of part status to remain consistent?
+:::
+
+::: {.callout-caution icon="false"}
+## Explain it simply
+
+Explain how an alarm becomes a safe, traceable response rather than a message on a screen. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @teti2010: process-monitoring signals and decision making.
+- @villani2018: human--robot collaboration, safety, and interfaces.
+- @zhang2016 and @feng2024: robotic-cell layout and scheduling.
+:::
+
+## Engineering economics and performance measurement {#sec-ssc-economics}
+
+**In plain terms,** the preferred design is not necessarily the fastest or most automated cell. It is the alternative that meets quality, demand, flexibility, and safety requirements at acceptable lifecycle cost. Separate the fixed annual costs from the variable costs that scale with good units.
+
+::: {#def-ssc-cost}
+## Unit cost and break-even volume
+
+For consistently defined annual costs, the cost per **good** unit is
 
 $$
-\rho=0.80\quad\Rightarrow\quad\frac{\rho}{1-\rho}=4,
-$$
-
-whereas
-
-$$
-\rho=0.95\quad\Rightarrow\quad\frac{\rho}{1-\rho}=19.
-$$
-
-A relatively small increase in utilization can therefore produce a very large increase in waiting time.
-
-> **A station can possess sufficient average capacity and still produce excessive WIP and manufacturing lead time because of variability.**
-
-# Cell Subsystems {#sec-ssc-cell-subsystems}
-
-## Workholding
-
-Fixtures must provide repeatable location, secure clamping, access to required surfaces, loading mistake prevention, adequate stiffness, collision clearance, and consistent geometric datums. Poor fixturing can negate the advantages of sophisticated automation.
-
-## Tooling
-
-Tool-management considerations include tool capacity, tool-life monitoring, redundant tools, broken-tool detection, tool measurement, presetting, and compensation. In unattended machining, tooling capacity may be more restrictive than pallet capacity.
-
-## Material Handling
-
-Typical technologies include pallet changers, pallet pools, industrial and collaborative robots, bar feeders, bowl feeders, flexible feeders, conveyors, gravity magazines, part carousels, and indexing mechanisms.
-
-Material handling must preserve more than physical location. It may also need to preserve part orientation, product identification, process routing, datum relationships, and manufacturing traceability.
-
-# Process Monitoring and Inspection {#sec-ssc-process-monitoring-and-inspection}
-
-Automated manufacturing increases the importance of process monitoring because a worker may not continuously observe the operation. Monitoring signals can include spindle power, motor current, vibration, force, acoustic emission, temperature, pressure, vision, dimensional measurements, and tool-condition signals [@teti2010].
-
-Collecting data alone does not improve performance. Every monitoring signal should support an operational decision:
-
-> **Signal → Diagnosis → Decision → Action**
-
-A tool-monitoring system might perform the sequence:
-
-> **Measure spindle load → Detect abnormal tool condition → Stop cycle → Replace tool → Reinspect part**
-
-rather than merely recording spindle-load data.
-
-# Control Architecture {#sec-ssc-control-architecture}
-
-A useful control hierarchy contains four levels.
-
-## Device level
-
-Sensors, motors, valves, actuators, switches, and safety devices.
-
-## Machine level
-
-CNC systems, robot controllers, and dedicated equipment controllers.
-
-## Cell level
-
-PLCs, cell controllers, safety controllers, and material-handling coordination.
-
-## Supervisory level
-
-HMI systems, process historians, quality databases, MES interfaces, and production-management systems.
-
-Cell control should explicitly define automatic, manual, setup, maintenance, recovery, and safe states.
-
-# Applications {#sec-ssc-applications}
-
-## Machining
-
-Representative applications include CNC machining centers, turning centers, mill-turn machines, grinding machines, EDM systems, and hybrid additive-subtractive systems.
-
-## Forming and Molding
-
-Examples include stamping presses, injection-molding machines, blow-molding systems, forging presses, and tube-forming machines.
-
-## Assembly
-
-Applications include robotic insertion, screwdriving, press fitting, adhesive dispensing, welding, packaging, and fastening.
-
-## Inspection and Testing
-
-A manufacturing station may principally perform dimensional verification, electrical testing, leak testing, functional testing, machine vision, or nondestructive inspection.
-
-# Robot-Served Manufacturing Cells {#sec-ssc-robot-served-manufacturing-cells}
-
-Industrial robots can extend single-station cells through workpiece loading, unloading, orientation changes, machine tending, tool handling, inspection, deburring, and packaging.
-
-Robot-cell design should simultaneously consider reachability, interference, travel time, end-effector design, fixture accessibility, cycle time, safety, and investment [@zhang2016]. Robotic scheduling also depends on processing times, robot-move sequences, time windows, and computational complexity [@feng2024].
-
-Optimizing robot speed alone is insufficient. Moving a machine closer to the robot may shorten travel time but increase maintenance difficulty, collision risk, restricted worker access, or guarding complexity. The cell should therefore be optimized as a system.
-
-# Collaborative Manufacturing Cells {#sec-ssc-collaborative-manufacturing-cells}
-
-Collaborative cells combine human flexibility and judgment with robot repeatability and endurance. Human tasks may include complex positioning, visual judgment, exception handling, and flexible assembly. Robot tasks may include repetitive motion, consistent fastening, material holding, inspection, and pick-and-place.
-
-A collaborative robot does not automatically make an application safe. Safety depends on the complete system, including tooling, workpiece geometry, robot velocity, mass, forces, fixtures, and operator access [@villani2018]. Collaborative operation is a characteristic of the application, not simply of the robot model.
-
-# Safety {#sec-ssc-safety}
-
-Single-station cells may contain significant hazards despite their compact physical size. Risk assessment should consider normal operation, loading, unloading, setup, programming, tool changes, jam clearing, maintenance, troubleshooting, stored energy, unexpected restart, and fault recovery.
-
-Relevant standards include:
-
-- **ISO 12100:2010**, *Safety of machinery—General principles for design—Risk assessment and risk reduction*;
-- **ISO 10218-2:2025**, *Robotics—Safety requirements—Part 2: Industrial robot applications and robot cells*; and
-- **ISO 13849-1:2023**, *Safety of machinery—Safety-related parts of control systems—Part 1: General principles for design*.
-
-Safety-system design should be separated conceptually from normal productivity control. Standard PLC logic should not be considered an adequate safety function unless the architecture is specifically designed and validated for the required safety performance.
-
-# Economic Analysis {#sec-ssc-economic-analysis}
-
-Automation decisions should not be based solely on cycle-time reduction. A more comprehensive unit-cost model is
-
-$$
-C_u=C_{material}+C_{tool}+C_{consumables}+\frac{C_{capital}+C_{labor}+C_{maintenance}+C_{energy}+C_{floor}+C_{software}+C_{quality}}{Q_{good}}.
+C_u = v_{\mathrm{direct}} + \frac{F_{\mathrm{capital}} + F_{\mathrm{labor}} + F_{\mathrm{maintenance}} + F_{\mathrm{energy}} + F_{\mathrm{floor}} + F_{\mathrm{software}} + F_{\mathrm{quality}}}{Q_{\mathrm{good}}},
 $$ {#eq-ssc-cell-unit-cost}
 
-Automation often increases fixed cost while decreasing variable labor cost. If two alternatives have fixed annual costs $F_1$ and $F_2$, with variable costs $v_1$ and $v_2$, break-even quantity is
+where $v_{\mathrm{direct}}$ collects the unit-dependent material, tooling, and consumable costs, and $Q_{\mathrm{good}}$ is the annual number of good units. For two feasible alternatives with annual fixed costs $F_1, F_2$ and variable costs $v_1, v_2$ per good unit, the cost crossover is
 
 $$
-Q^*=\frac{F_2-F_1}{v_1-v_2}.
+Q^{*} = \frac{F_2 - F_1}{v_1 - v_2}, \qquad v_1 \neq v_2 .
 $$ {#eq-ssc-automation-break-even}
+:::
 
-This expression is meaningful only if both alternatives satisfy the same technical requirements and the automated alternative has a lower variable cost.
+Never include the same expense in both $v_{\mathrm{direct}}$ and a fixed category. A positive $Q^{*}$ is relevant only if it lies within both alternatives' good-output capacities and expected demand, and if both alternatives satisfy the same technical requirements. Economic analysis should also consider integration, spare parts, programming, training, financing, residual value, product life, demand uncertainty, and downtime risk.
 
-Economic analysis should also consider integration, maintenance, spare parts, programming, training, financing, residual value, product life, demand uncertainty, quality, ergonomic improvements, and downtime risk.
+A balanced assessment pairs financial and flow measures. @tbl-ssc-kpi groups the measures most useful for a single-station cell; ISO 22400-2 provides standardized definitions of manufacturing-operations KPIs [@iso2014kpi].
 
-# Performance Measurement {#sec-ssc-performance-measurement}
+| Group | Measures |
+|:-----------------------|:---------------------------------------------------|
+| Production | Cycle time; expected and actual rate; good units per scheduled hour; schedule attainment; WIP; queue time |
+| Equipment | Availability; utilization; OEE; MTBF; MTTR; micro-stoppage frequency; downtime by cause |
+| Quality | First-pass yield; scrap; rework; process capability; inspection results |
+| Labor | Direct labor hours; labor content per good part (@eq-ssc-labor-content); operator utilization; interventions per shift; ergonomic exposure |
+| Resources | Energy per good part; tooling cost per part; coolant and compressed-air consumption; material yield |
 
-A balanced assessment should extend beyond simple production rate.
+: Performance measures for a single-station cell {#tbl-ssc-kpi}
 
-## Production measures
+::: callout-important
+## Why is it important?
 
-- cycle time;
-- expected and actual production rate;
-- good units per scheduled hour;
-- schedule attainment;
-- WIP; and
-- queue time.
+A robot or pallet pool may raise fixed cost while lowering labor and machine waiting. Its value depends on product mix, utilization, technical risk, quality losses, and time horizon, not on cycle-time reduction alone.
+:::
 
-## Equipment measures
+::: {.callout-note icon="false"}
+## Why does the Industrial Engineer care?
 
-- availability;
-- utilization;
-- OEE;
-- MTBF;
-- MTTR;
-- micro-stoppage frequency; and
-- downtime by cause.
+Automation often trades variable labor cost for fixed cost, capital intensity, and technical-support requirements. The break-even analysis shows when that trade pays off, and the measures of @tbl-ssc-kpi show whether it does.
+:::
 
-## Quality measures
+### How to implement it? {.unnumbered .unlisted}
 
-- first-pass yield;
-- scrap;
-- rework;
-- process capability; and
-- inspection results.
+1. Establish the demand range, product mix, operating calendar, and service requirements.
+2. Develop feasible manual, palletized, robot-tended, and process-consolidation alternatives.
+3. Estimate good-output capability including setup, OEE, interference, and material limits.
+4. Annualize capital and maintenance, and compute cost per conforming part, not per start.
+5. Test the sensitivity of the decision to volume, labor, quality, breakdowns, product life, and recovery effort.
 
-## Labor measures
+::: {#exm-ssc-breakeven}
+## Automation crossover
 
-- direct labor hours;
-- labor minutes per good part;
-- operator utilization;
-- interventions per shift; and
-- ergonomic exposure.
+A manual alternative costs $F_1 = \$60{,}000$ per year plus $v_1 = \$14.00$ per good unit. A robot-tended alternative costs $F_2 = \$180{,}000$ per year plus $v_2 = \$8.00$ per good unit. At what annual volume are the modeled costs equal?
+:::
 
-## Resource measures
+::: {.callout-tip collapse="true"}
+## Solution
 
-- energy per good part;
-- tooling cost per part;
-- coolant consumption;
-- material yield; and
-- compressed-air consumption.
+By @eq-ssc-automation-break-even, $Q^{*} = (180{,}000 - 60{,}000)/(14.00 - 8.00) = 20{,}000$ good units per year.
 
-ISO 22400-2:2014 provides standardized definitions for manufacturing-operations KPIs.
+Above this volume the robot-tended case has the lower modeled cost, **provided** it meets the delivery, quality, safety, maintenance, and mix requirements and the cost assumptions hold.
+:::
 
-# Advantages of Single-Station Cells {#sec-ssc-advantages-of-single-station-cells}
+::: callout-warning
+## Common mistakes
 
-Important advantages include:
+- Dividing annual fixed costs by starts when scrap differs across alternatives.
+- Comparing cost at a volume that exceeds an alternative's feasible annual good-output capacity.
+:::
 
-1. **Modularity.** A cell can often be installed without restructuring the entire factory.
-2. **Scalability.** Automation can be added progressively.
-3. **Flexibility.** Programs, fixtures, and tooling can be changed relatively independently.
-4. **Failure isolation.** A failure generally affects one station rather than an entire tightly coupled transfer system.
-5. **Process consolidation.** Multitasking equipment can perform several operations in one setup.
-6. **Reduced handling.** Completing more operations at one station reduces inter-machine transportation.
-7. **Improved geometric accuracy.** Maintaining one setup can preserve dimensional relationships between features.
+::: callout-tip
+## Check your understanding
 
-# Limitations {#sec-ssc-limitations}
+How would the crossover shift if integration support raised the automated option's fixed cost without changing its variable cost?
+:::
 
-Important limitations include:
+::: {.callout-caution icon="false"}
+## Explain it simply
 
-1. **Capacity concentration.** The machine can become a single point of capacity loss.
-2. **Limited redundancy.** A critical equipment failure may stop production for a product family.
-3. **High capital intensity.** Advanced multitasking and automated machines can require substantial investment.
-4. **Automation complexity.** Robot handling, monitoring, inspection, and recovery increase integration complexity.
-5. **Queue sensitivity.** Highly utilized stations can develop large queues under variability.
-6. **Maintenance requirements.** Sophisticated cells require CNC, robotics, software, sensing, networking, and electronics expertise.
+Explain why an inexpensive manual process can be better at low volume and a higher-capital automated process better at sustained high volume. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+:::
 
-Automation may reduce direct production labor while increasing technical-support requirements.
+::: {.callout-note collapse="true"}
+## Where to learn more
 
-# Engineering Procedure for Designing a Single-Station Cell {#sec-ssc-engineering-procedure-for-designing-a-single-}
+- @groover2022: evaluation of automated systems.
+- @iso2014kpi: standardized manufacturing-operations KPIs.
+- @hopp2011: the connection between variability, flow, and cost.
+:::
 
-1. **Define demand.** Determine annual quantity, shifts, takt time, product mix, and uncertainty.
-2. **Define products and processes.** Determine geometry, materials, tolerances, operations, inspection, and product-family characteristics.
-3. **Decompose the work.** Separate manual, machine, robot, handling, inspection, and information tasks.
-4. **Establish baseline performance.** Measure cycle time, setup, availability, labor, yield, downtime, WIP, and cost.
-5. **Develop alternatives.** Consider manual, semi-automatic, palletized, robot-tended, collaborative, and multitasking configurations.
-6. **Determine nominal capacity.** Analyze cycle time, activity overlap, setup, staffing, and storage.
-7. **Incorporate losses.** Account for failures, speed losses, defects, setup, maintenance, and shortages.
-8. **Analyze variability.** Examine arrival variation, processing-time variation, failures, operator interference, and queues.
-9. **Design safety.** Perform hazard identification, risk assessment, guarding design, safe-state definition, and validation.
-10. **Evaluate economics.** Compare investment, labor, tooling, maintenance, quality, energy, floorspace, and risk.
-11. **Prototype high-risk elements.** Test gripping, feeding, vision, fixtures, and automatic inspection.
-12. **Simulate when appropriate.** Use simulation for failures, multiple products, shared operators, robot scheduling, finite storage, or substantial variability.
-13. **Validate.** Factory and site acceptance testing should verify cycle time, capacity, capability, safety, fault response, communications, and documentation.
+## Integrated case: manual loading versus palletized CNC {#sec-ssc-case}
 
-# Common Design Errors {#sec-ssc-common-design-errors}
+A facility needs a machining cell for one part family. @tbl-ssc-case uses measured nominal cycles and *illustrative* loss factors; it is a planning comparison, not a performance guarantee. Both options process the same part mix, meet the same quality specification, and are evaluated over an 8-h **planned production** interval.
 
-| Design error | Likely consequence | Better engineering approach |
-|---|---|---|
-| Designing around average cycle time only | Capacity shortfalls under variability | Analyze cycle-time distributions |
-| Equating pallet capacity with autonomy | Unexpected unattended stoppages | Analyze tools, chips, utilities, and faults |
-| Operating at nearly 100% utilization | Long queues and lead times | Maintain appropriate capacity margin |
-| Automating an unstable process | Automated defects and downtime | Stabilize process before automation |
-| Ignoring setup | Overestimated production capacity | Include setup in effective capacity |
-| Treating starvation as machine failure | Misleading OEE interpretation | Separate utilization and equipment effectiveness |
-| Assuming a cobot automatically makes the cell safe | Residual hazards | Evaluate the complete application |
-| Optimizing only robot travel time | Poor access and maintainability | Optimize the complete cell |
-| Collecting process data without a response strategy | Data without improvement | Connect monitoring to defined actions |
+| Parameter | Manual loading | Two-pallet CNC |
+|:--------------------------|--------------------:|-------------------------:|
+| Automatic machining | 5.0 min | 5.0 min |
+| Manual preparation | 1.1 min | 1.1 min, performed in parallel |
+| Nonoverlapping transfer | 0.2 min | 0.2 min |
+| Availability factor $A$ | 0.94 | 0.91 |
+| Performance factor $P$ | 0.97 | 0.96 |
+| Quality factor $Q$ | 0.99 | 0.99 |
 
-: Common errors in single-station cell design {#tbl-ssc-errors}
+: Illustrative CNC cell alternatives {#tbl-ssc-case}
 
-# Systems Interpretation {#sec-ssc-systems-interpretation}
+::: {#exm-ssc-case}
+## Compare expected output and identify the next constraint
 
-A single-station manufacturing cell illustrates a central concept of production-systems engineering:
+Use @eq-ssc-sequential-cycle, @eq-ssc-overlapping-cycle, @eq-ssc-oee-single-station, and @eq-ssc-good-part-rate. Calculate each alternative's cycle time, nominal rate, expected good-part rate, and expected output in eight planned hours. State why the rates alone cannot determine the selection.
+:::
 
-> **The performance of manufacturing equipment cannot be inferred from machine processing speed alone.**
+::: {.callout-tip collapse="true"}
+## Solution
 
-Actual production performance depends simultaneously on
+**Manual loading.** $T_c = 5.0 + 1.1 + 0.2 = 6.3$ min/part, so $R_p = 60/6.3 = 9.52$ parts/h and $\mathrm{OEE} = 0.94(0.97)(0.99) = 0.9027$. The expected good rate is $R_g = 9.52(0.9027) = 8.60$ good parts/h, or **68.78 expected good parts in eight planned hours**.
 
-$$
-\text{Process}+\text{Handling}+\text{Labor}+\text{Reliability}+\text{Quality}+\text{Variability}+\text{Control}.
-$$
+**Two-pallet CNC.** $T_c = \max(5.0, 1.1) + 0.2 = 5.2$ min/part, so $R_p = 60/5.2 = 11.54$ parts/h and $\mathrm{OEE} = 0.91(0.96)(0.99) = 0.8649$. The expected good rate is $R_g = 11.54(0.8649) = 9.98$ good parts/h, or **79.83 expected good parts in eight planned hours**. The lower assumed availability of the palletized option offsets part of its cycle-time advantage.
 
-Purchasing a faster machine does not necessarily provide the largest system-level improvement. If machining requires four minutes but manual loading and unloading require two minutes, reducing machining time by 10% saves only 0.4 minute. Eliminating most of the two minutes of machine waiting through an automatic pallet changer can provide a larger throughput gain.
+Before selection, examine setup and mix flexibility, operators shared with other machines, downstream demand, tool and pallet autonomy, fault recovery, capital cost, and safe handling. If a tool must be changed manually every 20 parts, autonomy may be more restrictive than the pallet count, whatever the nominal speed.
+:::
 
-Likewise, adding pallet storage may provide no improvement if tool capacity becomes the new autonomy constraint.
+### Advantages, limitations, and design procedure {.unnumbered .unlisted}
 
-The correct engineering question is not simply:
+@tbl-ssc-tradeoffs summarizes what the single-station arrangement offers and what it costs.
 
-> **How fast is the machine?**
+| Advantages | Limitations |
+|:------------------------------------|:------------------------------------|
+| **Modularity:** installable without restructuring the factory | **Capacity concentration:** the machine is a single point of capacity loss |
+| **Scalability:** automation can be added progressively | **Limited redundancy:** a critical failure can stop a product family |
+| **Flexibility:** programs, fixtures, and tooling change independently | **Capital intensity:** multitasking and automated machines are costly |
+| **Failure isolation:** a failure affects one station, not a coupled line | **Integration complexity:** handling, monitoring, and recovery add interfaces |
+| **Process consolidation and reduced handling:** several operations in one setup | **Queue sensitivity:** highly utilized stations form long queues |
+| **Geometric accuracy:** one setup preserves feature relationships | **Maintenance expertise:** CNC, robotics, software, and sensing skills |
 
-It is:
+: Advantages and limitations of single-station cells {#tbl-ssc-tradeoffs}
 
-> **What prevents the system from producing the required number of good parts reliably, safely, and economically?**
+The design procedure connects boundary definition, time analysis, and commissioning rather than treating automation as a stand-alone purchase:
 
+1. **Define demand and acceptance criteria:** product family, mix, rate, quality, takt, shifts, and volume uncertainty.
+2. **Map the actual cell:** principal processing station, operator, material handoff, tooling, inspection, and safety perimeter.
+3. **Measure baseline operation:** time elements, setups, failures, scrap, arrivals, WIP, and recovery effort.
+4. **Develop configurations:** manual, parallel preparation, palletized, robot-tended, collaborative, or consolidated-process arrangements.
+5. **Model flow and constraints:** nominal rate, good-unit rate, staffing and interference, autonomy, queueing, and bottlenecks.
+6. **Specify controls and safety:** modes, interlocks, maintenance access, fault response, identity, data, and validated safe states.
+7. **Compare lifecycle economics:** capacity-feasible alternatives, annualized cost, flexibility, quality, and sensitivity.
+8. **Prototype and validate:** test high-risk elements, simulate when variability matters, and verify cycle time, capacity, safety, and fault response in factory and site acceptance.
 
-# Chapter Summary {#sec-ssc-summary}
+| Common design error | Consequence | Corrective check |
+|:--------------------------|:--------------------------|:--------------------------|
+| Average cycle treated as a guarantee | Missed output under variability | Distribution and sensitivity analysis |
+| Pallet capacity equated with autonomy | Unattended stops at the tool or inspection limit | Minimum-resource horizon (@eq-ssc-actual-unattended-time) |
+| Utilization near 100% | Long queues and unstable lead times | Congestion model and capacity margin (@eq-ssc-kingman-waiting-time) |
+| Automating an unstable process | Automated defects and downtime | Stabilize the process before automation |
+| Setup ignored | Overestimated capacity | Include setup in effective capacity (@eq-ssc-average-batch-time) |
+| Starvation called equipment downtime | Misleading OEE | Separate equipment losses from schedule loading |
+| Scrap excluded from the unit-cost denominator | Understated cost | Count conforming units (@eq-ssc-cell-unit-cost) |
+| Collaborative robot assumed inherently safe | Unassessed cell-level hazards | Application-specific risk assessment |
+| Monitoring without fault-response logic | Undetected defect propagation | Signal-to-action and product-disposition tests |
 
-A single-station cell is the fundamental building block of many production systems. Its performance depends on more than machine speed: manual service, overlap, setup, storage, reliability, quality, tooling, variability, material handling, sensing, control, and safety all affect realized output. Deterministic equations provide a necessary baseline, but robust cell design requires explicit capacity margin and attention to stochastic losses. Automation should therefore be justified by the production constraint it removes and by its effect on good-part output, labor content, risk, flexibility, and lifecycle cost.
+: Checks for common cell-design failures {#tbl-ssc-errors}
 
-# Exercises {#sec-ssc-exercises}
+**Lesson.** The performance of a cell cannot be inferred from machine speed alone. If machining takes 4 min and manual loading takes 2 min, a 10% faster spindle saves only 0.4 min, whereas removing most of the 2 min of machine waiting with a pallet changer saves far more. Likewise, additional pallet storage yields nothing if tool capacity becomes the new autonomy constraint. The correct question is not "How fast is the machine?" but "What prevents the system from producing the required good parts reliably, safely, and economically?"
+
+## Chapter summary {.unnumbered}
+
+::: {.callout-note appearance="simple"}
+## Key ideas
+
+- A single-station cell is defined by its principal production station and system boundary, not by the number of supporting devices.
+- Output depends on **what can overlap**, **which resource runs out first**, and **which losses and variability intervene**.
+- Deterministic models (@eq-ssc-overlapping-cycle, @eq-ssc-batch-time, @eq-ssc-actual-unattended-time) set capacity limits; OEE, interference, and queueing models determine achievable good output.
+- Storage capacity and autonomous capability are not equivalent: the first exhausted resource ends unattended operation.
+- Utilization near one combined with variability produces long queues, even when average capacity is sufficient.
+- Automation is justified by the production constraint it removes and by its effect on good-part output, labor content, risk, flexibility, and lifecycle cost.
+:::
+
+**Key formulas:** @eq-ssc-sequential-cycle, @eq-ssc-overlapping-cycle, @eq-ssc-ideal-production-rate, @eq-ssc-batch-time, @eq-ssc-required-storage, @eq-ssc-actual-unattended-time, @eq-ssc-oee-single-station, @eq-ssc-good-part-rate, @eq-ssc-station-utilization, @eq-ssc-kingman-waiting-time, @eq-ssc-automation-break-even.
+
+## Exercises {.unnumbered}
 
 ::: {#exr-ssc-1}
 **Level 1 (Understand).** Explain why a CNC machining center with a robot, pallet pool, probe, and tool magazine can still be classified as a single-station manufacturing cell. State the system boundary you are using.
 :::
 
 ::: {#exr-ssc-2}
-**Level 1 (Calculate).** A manually loaded machine has $T_s=1.4$ min, $T_m=5.8$ min, and $T_r=0.2$ min. Calculate cycle time and ideal hourly production rate for sequential operation.
+**Level 1 (Calculate).** A manually loaded machine has $T_s = 1.4$ min, $T_m = 5.8$ min, and $T_r = 0.2$ min. Calculate the cycle time and the ideal hourly production rate for sequential operation.
 :::
 
 ::: {#exr-ssc-3}
-**Level 2 (Apply).** For the data in @exr-ssc-2, assume the worker can complete service while the machine processes the previous part. Calculate the overlapping cycle time and percentage increase in ideal production rate.
+**Level 2 (Apply).** For the data in @exr-ssc-2, assume the worker can complete service while the machine processes the previous part. Calculate the overlapping cycle time and the percentage increase in the ideal production rate.
 :::
 
 ::: {#exr-ssc-4}
-**Level 2 (Apply).** A batch of 48 parts requires a 75-minute setup and a 6.2-minute cycle. Calculate total batch time and average station time per part. Repeat for a batch of 16 and interpret the trade-off rather than merely selecting the larger batch.
+**Level 2 (Apply).** A batch of 48 parts requires a 75-min setup and a 6.2-min cycle. Calculate the total batch time and the average station time per part. Repeat for a batch of 16 and interpret the trade-off rather than merely selecting the larger batch.
 :::
 
 ::: {#exr-ssc-5}
-**Level 2 (Analyze).** A palletized cell has a 7.5-minute cycle and storage for 36 parts. Tool life is 28 parts, chip capacity is 5 hours, and planned inspection is required every 20 parts. Determine the theoretical material autonomy and identify the actual limiting autonomy constraint.
+**Level 2 (Analyze).** A palletized cell has a 7.5-min cycle and storage for 36 parts. Tool life is 28 parts, chip capacity is 5 h, and a mandatory **manual** inspection is required every 20 parts. Determine the theoretical material autonomy and identify the limiting autonomy constraint.
 :::
 
 ::: {#exr-ssc-6}
-**Level 2 (Apply).** A cell has $MTBF=72$ h, $MTTR=3$ h, performance $P=0.94$, quality $Q=0.985$, and ideal rate 12 parts/h. Calculate availability, OEE, effective good-part rate, and expected good output during a scheduled 10-hour period.
+**Level 2 (Apply).** A cell has $\mathrm{MTBF} = 72$ h, $\mathrm{MTTR} = 3$ h, performance $P = 0.94$, quality $Q = 0.985$, and an ideal rate of 12 parts/h. Assume the inherent availability is an acceptable approximation of the OEE availability. Calculate the availability, OEE, effective good-part rate, and expected good output in a 10-h planned production period.
 :::
 
 ::: {#exr-ssc-7}
-**Level 3 (Analyze/Design).** One operator serves four machines. Each machine has a deterministic 9-minute automatic cycle, but service time varies from 1.0 to 2.5 minutes. Explain why a simple deterministic machine-count calculation may be misleading. Propose the data and simulation outputs needed to evaluate machine interference.
+**Level 3 (Analyze/Design).** One operator serves four machines. Each machine has a deterministic 9-min automatic cycle, but service time varies from 1.0 to 2.5 min. Explain why a deterministic machine-count calculation may be misleading, and specify the data, event logic, outputs, and uncertainty measures needed to evaluate machine interference by simulation.
 :::
 
 ::: {#exr-ssc-8}
-**Level 3 (Analyze/Design).** Develop a concept for four hours of unattended production for a CNC cell. Specify material, tooling, inspection, chip, coolant, utility, fault-detection, traceability, safe-stop, and restart requirements. Identify the first likely autonomy bottleneck.
+**Level 3 (Analyze/Design).** Develop a concept for four hours of unattended production for a CNC cell. Specify the material, tooling, inspection, chip, coolant, utility, fault-detection, traceability, safe-stop, and restart requirements, and identify the first likely autonomy bottleneck.
 :::
 
 ::: {#exr-ssc-9}
@@ -853,15 +975,17 @@ A single-station cell is the fundamental building block of many production syste
 :::
 
 ::: {#exr-ssc-10}
-**Level 3 (Analyze/Design).** A station operates at 95% average utilization and has long, unstable queues. Management proposes a faster machine. Use @eq-ssc-kingman-waiting-time to explain the role of utilization and variability, then propose at least three alternatives to purchasing capacity.
+**Level 3 (Analyze/Design).** A station operates at 95% average utilization and has long, unstable queues. Management proposes a faster machine. Use @eq-ssc-kingman-waiting-time to explain the roles of utilization and variability, then propose at least three alternatives to purchasing capacity.
 :::
 
 ## Further reading {.unnumbered}
 
 - @groover2022: textbook treatment of manned and automated single-station cells, applications, and quantitative analysis.
-- @desruelle1996: queueing-network treatment of a single-operator workcell with machine/operator interference.
-- @haque2007: survey of machine-interference models and solution approaches.
-- @deron2005: careful interpretation of OEE, equipment effectiveness, and utilization losses.
-- @teti2010: comprehensive review of sensing and monitoring for machining operations.
-- @villani2018: industrial human-robot collaboration, safety, interfaces, and applications.
-- @curry2011: manufacturing-system modeling using queueing, reliability, and stochastic methods.
+- @desruelle1996, @elsayed1987, and @haque2007: shared-operator interference and machine-tending models.
+- @hopp2011 and @kingman1961: factory variability, utilization, and queue waiting.
+- @nakajima1988introduction, @muchiri2008performance, and @deron2005equipment: the scope, definitions, and limitations of OEE.
+- @iso2014kpi: standardized definitions of manufacturing-operations KPIs.
+- @teti2010 and @jardine2006: machining process sensing, machinery diagnostics, and condition-based maintenance.
+- @villani2018, @zhang2016, and @feng2024: collaborative tasks, robot-cell layout, and robot scheduling.
+- @curry2011: manufacturing-system models with queueing and reliability.
+- @smith1776wealth: the classical account of the division of labor against which the consolidation of operations in one station can be contrasted.

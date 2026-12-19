@@ -91,7 +91,7 @@ The literature uses overlapping labels. *Production system*, *manufacturing syst
 A **production system** is a bounded socio-technical arrangement
 
 $$
-\boxed{\mathcal{P}=\langle X,R,\tau,S,C,Y,\boldsymbol{p}\rangle}
+\mathcal{P}=\langle X,R,\tau,S,C,Y,\boldsymbol{p}\rangle
 $$ {#eq-ps-system}
 
 where $X$ is the set of material, information, energy, and customer inputs; $R$ is the set of human, technical, and organizational resources; $\tau$ is the set of transformation and support processes; $S$ is the structural relationship among resources and flows; $C$ is the planning, control, and feedback logic; $Y$ is the set of intended and unintended outputs; and $\boldsymbol{p}$ is the performance vector used to judge the system.
@@ -197,7 +197,7 @@ In three sentences, explain why a production system is more than a set of machin
 A **process archetype** is a recurring structural pattern characterized by the tuple
 
 $$
-\boxed{\mathcal{A}=\langle L,F,B,R_p,D\rangle}
+\mathcal{A}=\langle L,F,B,R_p,D\rangle
 $$ {#eq-ps-archetype}
 
 where $L$ is layout, $F$ is flow-path structure, $B$ is lot/buffer behavior, $R_p$ is routing and task repetitiveness, and $D$ is the degree to which resources are dedicated to a product or family. The archetype is a structural descriptor; it does not, by itself, specify volume, profitability, technology generation, or competitive success.
@@ -297,7 +297,7 @@ Use the metaphor of a restaurant to explain project, job-shop, batch, line, and 
 For a stated product-family boundary and time horizon, the **operating position** is
 
 $$
-\boxed{\mathcal{O}=\langle Q,V,K,F,T_r\rangle}
+\mathcal{O}=\langle Q,V,K,F,T_r\rangle
 $$ {#eq-ps-position}
 
 where $Q$ is volume, $V$ is measured variety, $K$ is the degree of customer-specific differentiation, $F$ is the order-fulfillment mode, and $T_r$ is promised customer response time. Every value must state its measurement basis; “low,” “medium,” and “high” are relative to a product, industry, and horizon.
@@ -396,7 +396,7 @@ Explain the difference among variety, customization, and fulfillment using a bic
 A **multidimensional production-system profile** is the ordered descriptor
 
 $$
-\boxed{\mathcal{C}=\langle G,P,Pr,As,Dm,St\rangle}
+\mathcal{C}=\langle G,P,Pr,As,Dm,St\rangle
 $$ {#eq-ps-profile}
 
 where $G$ is general characterization, $P$ is product characterization, $Pr$ is processing characterization, $As$ is assembly and work organization, $Dm$ is demand and fulfillment, and $St$ is strategy and capability. The profile is valid only for the stated boundary, product family, and horizon.
@@ -519,7 +519,7 @@ Explain a multidimensional classification as if you were describing a person wit
 An **industrial-production era** is a historically situated configuration
 
 $$
-\boxed{\mathcal{E}_i=\langle E_i,T_i,L_i,H_i,G_i\rangle}
+\mathcal{E}_i=\langle E_i,T_i,L_i,H_i,G_i\rangle
 $$ {#eq-ps-era}
 
 where $E_i$ is the dominant energy base, $T_i$ is the enabling technical system, $L_i$ is the prevailing production and market logic, $H_i$ is the role assigned to humans, and $G_i$ is the dominant goal or value orientation. The sequence describes a shift in emphasis; technologies and practices accumulate, overlap, and diffuse unevenly.
@@ -889,7 +889,7 @@ While viewing the video, identify evidence for each of the following:
 11. **Operating position.** What additional information would be needed to determine precisely whether an individual vehicle is produced to stock, to a dealer order, or to a named customer's order?
 12. **System vulnerability.** What would happen downstream if one highly utilized station stopped for several minutes?
 
-## Learning takeaway
+### Learning takeaway
 
 The Toyota Texas case illustrates the defining characteristics of **repetitive mixed-model production**: a standardized major routing, substantial specialization of resources, repeated work cycles, synchronized stations, and a high output rate combined with controlled product variety.
 
@@ -1013,7 +1013,7 @@ While viewing the video, identify evidence for each of the following:
 11. **Quality.** Which processing stages are likely to create variability across units within the same batch?
 12. **Archetype classification.** What visible evidence supports batch production rather than job-shop, project, continuous, or conventional assembly-line production?
 
-## Learning takeaway
+### Learning takeaway
 
 This case demonstrates why production-system classification should be based on **flow and resource organization rather than on the product itself**. Cinnamon rolls could theoretically be produced one at a time to individual orders, in finite batches, or in a highly automated continuous/repetitive industrial system. The product name alone does not determine the archetype.
 
@@ -1023,6 +1023,383 @@ For the operation shown here, the most useful system-level classification is:
 
 The case also shows that production archetype and customer-order position are independent classification dimensions. Batch production describes the physical organization of production; MTS describes where customer demand enters the fulfillment process. Together, these classifications provide a more complete description of the production system.
 
+## Case: An Engineer-to-Order project production system in the recovery of the Costa Concordia {#sec-case-costa-concordia}
+
+This case uses the documentary *The Epic Rescue of the Costa Concordia | The Salvage Masters*, published by Autentic Documentary, to examine how a large-scale maritime salvage operation can be understood as an **Engineer-to-Order (ETO), project-based production system**[^video-sourcecc]. The salvage was organized into five phases: anchoring and stabilizing the wreck, preparing the false bottom, parbuckling, installing the starboard sponsons, and refloating the vessel.[^cc-crowley] The plans for removing the wreck, managing the environment, and restoring the site were overseen by Italy's Civil Protection Department.[^cc-protezione]
+
+[^cc-protezione]: Dipartimento della Protezione Civile. "Intervention Plans." *Costa Concordia Shipwreck 2012–2014*. Presidenza del Consiglio dei Ministri, Italy. <https://emergenze.protezionecivile.gov.it/en/environmental/costa-concordia-shipwreck-2012-2014/intervention-plans/>. Accessed December 15, 2026.
+
+[^cc-crowley]: Crowley. "Past Performance: Raising the Costa Concordia." Crowley News and Media Blog. <https://www.crowley.com/news-and-media/blog/past-performance-raising-the-costa-concordia/>. Accessed December 15, 2026.
+
+Unlike conventional manufacturing, where production systems repeatedly transform raw materials into standardized products, the recovery of the *Costa Concordia* required the coordinated execution of a unique sequence of engineering, construction, stabilization, lifting, and transportation activities.
+
+The case illustrates how project production systems combine specialized engineering, one-of-a-kind operations, resource constraints, technological uncertainty, environmental risks, and strict precedence relationships to accomplish a defined objective.
+
+{{< video https://www.youtube.com/watch?v=VVIX6s4rvlE >}}
+
+[^video-sourcecc]: Autentic Documentary. *The Epic Rescue of the Costa Concordia | The Salvage Masters*. YouTube. https://www.youtube.com/watch?v=VVIX6s4rvlE. Accessed December 15, 2026. The documentary follows the engineering challenges associated with recovering the cruise ship after its grounding near Giglio, Italy, on January 13, 2012. The operation was directed by salvage specialists, including Nick Sloane, and involved extensive engineering, underwater construction, vessel stabilization, and environmental protection.
+
+### Production-system interpretation
+
+The recovery of the *Costa Concordia* is best understood as a **project production system** operating primarily under an **Engineer-to-Order (ETO)** fulfillment strategy.
+
+The objective was not to manufacture multiple identical products but to deliver a unique engineering outcome: the safe removal of a damaged cruise ship from a constrained marine environment.
+
+The ship had grounded near the Italian island of Giglio on January 13, 2012, resulting in the loss of 32 lives. Its position on an irregular, sloping seabed created an extraordinary engineering challenge. Recovery required a purpose-designed technical solution rather than the application of a standardized, repetitive production process.
+
+The operation involved several major activities:
+
+1. Assessing the condition and stability of the wreck.
+2. Removing fuel and other hazardous materials.
+3. Stabilizing and securing the vessel.
+4. Preparing an artificial underwater support structure.
+5. Installing specialized lifting and rotation equipment.
+6. Rotating the vessel upright through *parbuckling*.
+7. Installing additional buoyancy structures.
+8. Refloating the vessel.
+9. Towing the recovered ship to a suitable port.
+
+A simplified representation is:
+
+**Engineering assessment → recovery design → stabilization → underwater support construction → equipment installation → parbuckling → additional buoyancy installation → refloating → towing**
+
+This sequence represents the principal technical dependencies rather than a strictly serial schedule. Several engineering, fabrication, environmental-protection, and logistics activities could proceed concurrently.
+
+The fundamental production-system characteristic is that **the engineering solution and the execution process were developed specifically for one unique deliverable**.
+
+### Project production archetype
+
+The defining production archetype is **project production**.
+
+Project production differs from repetitive and batch manufacturing because the primary output is a unique, complex deliverable produced through a coordinated set of activities with a defined beginning and end.
+
+In the *Costa Concordia* recovery, the product was not a newly manufactured vessel. Instead, the deliverable was the successful recovery and removal of an existing damaged structure.
+
+Several characteristics support the project-production classification.
+
+**Uniqueness of the deliverable.** The recovery solution had to accommodate the ship's dimensions, damage, structural condition, orientation, and location. Although established salvage technologies were available, their integration into a complete recovery solution was specific to this operation.
+
+**Temporary production organization.** Engineers, divers, marine contractors, equipment suppliers, and specialized vessels were assembled to complete a particular project. The organization was structured around the recovery objective rather than the continuous manufacture of a standardized product.
+
+**Fixed product location.** Unlike an assembly line, where products move between stations, the damaged ship remained essentially stationary during the principal recovery preparations. Workers, equipment, materials, and specialized machinery were transported to the worksite.
+
+**High resource specialization.** The operation required marine engineering, underwater construction, hydraulic lifting equipment, heavy fabrication, structural analysis, and environmental monitoring.
+
+**Strong activity dependencies.** Certain operations could not begin until prerequisite engineering and construction activities were completed and verified.
+
+**High uncertainty.** Weather conditions, underwater visibility, seabed characteristics, structural damage, and equipment performance could affect the execution schedule.
+
+The project therefore illustrates a production system in which **the product remains at a fixed location while resources, personnel, and equipment move to it**.
+
+This configuration is characteristic of large construction projects, shipbuilding, offshore installations, and other fixed-position production systems.
+
+### Engineer-to-Order operating position
+
+The most appropriate operating-position classification is **Engineer-to-Order (ETO)**.
+
+In an ETO system, the customer's requirements initiate substantial engineering and design activities before the principal production or execution work can proceed.
+
+For the *Costa Concordia*, the recovery requirements were established by the vessel's physical condition, its location, safety requirements, environmental constraints, and the objective of removing the wreck.
+
+The recovery contractors could not simply select a completed solution from inventory. They had to develop and implement a technical configuration appropriate to the specific situation.
+
+Conceptually, the operating position can be represented as:
+
+**Recovery requirements | engineering and design → specialized fabrication and construction → installation → recovery execution → completed salvage**
+
+The vertical bar represents the approximate **customer-order decoupling point (CODP)**.
+
+In this case, the recovery requirements initiated the project-specific engineering process. Consequently, the decoupling point lies upstream of the principal engineering and execution activities.
+
+However, the project did not require every component to be newly designed or manufactured.
+
+Standard equipment, existing marine vessels, hydraulic systems, cables, and other commercially available resources could be incorporated into the recovery solution.
+
+Thus, the ETO classification applies to the **overall recovery project**, not necessarily to every individual component or subcontracted activity.
+
+::: {.callout-note title="Project production with an ETO operating position"}
+
+The case demonstrates why **production archetype** and **operating position** should be analyzed separately.
+
+- **Primary production archetype:** Project production.
+- **Physical production configuration:** Fixed-position production.
+- **Operating position:** Engineer-to-Order (ETO).
+- **Engineering content:** Extensive project-specific analysis, design, and integration.
+- **Supporting production activities:** Specialized fabrication, construction, equipment preparation, and installation.
+- **Primary deliverable:** Safe recovery and removal of the damaged vessel.
+- **Principal coordination mechanism:** Project scheduling, engineering dependencies, resource allocation, and operational synchronization.
+
+The overall operation is therefore best classified as an **ETO project production system with a fixed-position physical configuration**.
+
+:::
+
+### Engineering and design as production activities
+
+A distinguishing feature of ETO systems is that engineering is an integral part of the value-creation process.
+
+In repetitive manufacturing, product designs and production methods are generally established before routine production begins.
+
+In the *Costa Concordia* recovery, however, substantial engineering was necessary to determine how the operation could be performed.
+
+The engineering activities included evaluating structural integrity, designing stabilization arrangements, determining support requirements, planning the rotation operation, and developing the buoyancy configuration required for refloating.
+
+These activities were not merely administrative preparations. They produced the technical information necessary for subsequent physical operations.
+
+The transformation process therefore included two interconnected flows:
+
+1. **Information transformation:** Recovery requirements were converted into engineering analyses, designs, specifications, operating procedures, and execution plans.
+2. **Physical transformation:** The damaged vessel was progressively stabilized, rotated, refloated, and transported.
+
+The relationship can be expressed as:
+
+**Requirements → engineering information → executable work packages → physical recovery operations**
+
+This distinction is fundamental to understanding ETO production systems.
+
+Engineering information is an essential input to physical execution. Incomplete, incorrect, or delayed engineering outputs can constrain the progress of downstream activities even when labor and equipment are available.
+
+### Project precedence and technological dependencies
+
+The recovery required a sequence of operations governed by strict technological and safety dependencies.
+
+For example, rotating the vessel upright required adequate stabilization and a prepared support arrangement capable of receiving the ship after rotation.
+
+Similarly, refloating required sufficient buoyancy and structural stability.
+
+These dependencies can be represented conceptually as a precedence network:
+
+**Stabilization → support preparation → parbuckling → additional buoyancy installation → refloating**
+
+The simplified network does not represent every activity or dependency in the actual project.
+
+Engineering, fabrication, environmental monitoring, logistics, and other supporting activities could proceed in parallel.
+
+Nevertheless, the principal recovery milestones imposed important restrictions on the sequence of operations.
+
+Unlike an assembly-line balancing problem, where tasks are repeatedly assigned to workstations, project scheduling requires coordinating activities with different durations, resource requirements, and precedence constraints.
+
+The relevant planning methods therefore include:
+
+- Work Breakdown Structure (WBS).
+- Critical Path Method (CPM).
+- Program Evaluation and Review Technique (PERT).
+- Resource-constrained project scheduling.
+- Risk analysis and contingency planning.
+
+The critical path is particularly important because delays in activities on that path can postpone the overall project completion date.
+
+However, the actual critical path cannot be identified reliably from the documentary alone. Doing so would require a sufficiently detailed activity network, duration estimates, and information about resource constraints.
+
+### Specialized fabrication and supporting production systems
+
+Although the overall recovery was a project production system, some supporting activities could exhibit other production archetypes.
+
+For example, specialized steel structures and buoyancy units had to be fabricated and delivered for installation on the vessel.
+
+These activities could involve workshop-based fabrication, component assembly, welding, inspection, and transportation.
+
+Depending on the component and fabrication facility, such work may exhibit characteristics of:
+
+- **Job-shop production**, when specialized components follow different processing routes.
+- **Project-oriented fabrication**, when large assemblies are produced specifically for the recovery.
+- **Repetitive operations**, when similar fabrication or installation tasks are performed multiple times.
+
+This distinction is important because the overall project classification does not require every supporting operation to share the same production archetype.
+
+A specialized fabrication workshop may operate as a job shop while supplying components to a larger ETO project.
+
+The recovery therefore illustrates a **project production system supported by multiple specialized production and service processes**.
+
+### Fixed-position production and site logistics
+
+The recovery operation also illustrates the logistical characteristics of fixed-position production.
+
+In a conventional flow line, material moves through a sequence of workstations.
+
+In the *Costa Concordia* project, the principal work object remained at the recovery site while personnel, equipment, and materials were brought to it.
+
+This configuration changes the nature of material handling and production coordination.
+
+Instead of optimizing the movement of a product between stations, managers must coordinate the arrival, positioning, and availability of resources around a constrained worksite.
+
+Important logistical considerations include:
+
+1. Availability of specialized vessels and marine equipment.
+2. Delivery of fabricated steel structures and buoyancy units.
+3. Access to underwater work locations.
+4. Coordination of divers, engineers, and installation crews.
+5. Equipment positioning and interference between activities.
+6. Weather-dependent transportation and installation windows.
+7. Availability of temporary storage and staging areas.
+
+The relevant inventory is not primarily finished-product inventory.
+
+Instead, the project depends on the timely availability of **materials, fabricated components, specialized equipment, and executable work packages**.
+
+These resources must be synchronized with the project schedule.
+
+A component delivered too late can delay installation. A component delivered too early may require additional storage, handling, and protection.
+
+### Capacity, bottlenecks, and synchronization
+
+Capacity analysis in project production differs from capacity analysis in repetitive manufacturing.
+
+In a repetitive system, a bottleneck is commonly identified as the workstation that limits the sustained output rate.
+
+In a unique recovery project, however, the objective is not to maximize the number of ships recovered per hour.
+
+Instead, the objective is to complete a defined set of activities safely, within the required technical constraints and schedule.
+
+The relevant capacity question is therefore:
+
+**Which resources or activities constrain the progress of the project at a particular stage?**
+
+Potential constraints include:
+
+1. **Engineering capacity:** Availability of specialists to complete structural analyses, designs, and technical approvals.
+2. **Fabrication capacity:** Ability to manufacture specialized structures and components within the required schedule.
+3. **Marine equipment capacity:** Availability of cranes, vessels, hydraulic systems, and other specialized equipment.
+4. **Underwater work capacity:** Number of qualified divers, available diving systems, and safe working hours.
+5. **Installation capacity:** Ability to position, connect, and verify large structures and equipment.
+6. **Environmental operating windows:** Periods during which weather and sea conditions permit safe operations.
+7. **Coordination capacity:** Ability to synchronize interdependent activities without creating unsafe interference or delays.
+
+The limiting resource may change as the project progresses.
+
+For example, underwater construction may constrain one phase, while specialized equipment installation or weather conditions constrain another.
+
+Consequently, the project does not necessarily have one permanent bottleneck.
+
+Instead, it may experience **shifting resource constraints and changing critical activities**.
+
+This is a fundamental difference between a unique project and a stable repetitive production line.
+
+### Variability, uncertainty, and operational risk
+
+The recovery illustrates how variability and uncertainty affect project performance.
+
+Several sources of uncertainty are particularly important.
+
+**Environmental variability.** Wind, waves, currents, and underwater conditions can affect the availability of safe working windows.
+
+**Technical uncertainty.** The behavior of a damaged structure during lifting or rotation may be difficult to predict with complete certainty.
+
+**Processing-time variability.** Underwater construction, installation, inspection, and repair activities may require more or less time than initially estimated.
+
+**Resource variability.** Specialized equipment may become unavailable because of mechanical problems, maintenance, or competing operational requirements.
+
+**Coordination uncertainty.** Delays in one activity can affect multiple downstream operations when activities are tightly coupled.
+
+These uncertainties can produce schedule delays even when the original project plan is technically feasible.
+
+An important distinction is that variability in this case affects **activity completion times and project milestones**, rather than the repeated cycle times of standardized products.
+
+Project managers must therefore consider schedule contingency, resource flexibility, alternative execution plans, and the consequences of delayed critical activities.
+
+### Environmental protection as a production constraint
+
+The recovery was not simply a mechanical lifting operation.
+
+Environmental protection was a central requirement influencing the engineering solution and execution strategy.
+
+The wreck contained fuel, waste, and other materials that could potentially damage the surrounding marine environment.
+
+The project therefore included fuel removal, waste management, environmental monitoring, and measures intended to limit damage to the seabed and nearby ecosystem.
+
+These activities demonstrate that project performance cannot be evaluated solely through cost and completion time.
+
+The recovery was subject to multiple objectives:
+
+- Technical feasibility.
+- Operational safety.
+- Environmental protection.
+- Schedule performance.
+- Resource efficiency.
+- Successful removal of the vessel.
+
+These objectives could create trade-offs.
+
+For example, an operation that reduces execution time but increases environmental risk may not be acceptable.
+
+Similarly, additional inspections or stabilization measures may extend the schedule while reducing the probability or consequences of a major failure.
+
+Thus, the appropriate objective is not simply to minimize project duration but to achieve the required outcome while satisfying critical safety, technical, and environmental constraints.
+
+### Project performance measurement
+
+The recovery illustrates why performance measures must be selected according to the production-system archetype.
+
+Measures such as takt time, assembly-line balance efficiency, and finished units per hour are not the most informative primary indicators for a unique salvage project.
+
+More appropriate measures include:
+
+1. **Milestone completion:** Achievement of defined engineering and recovery stages.
+2. **Schedule variance:** Difference between planned and actual activity or milestone completion.
+3. **Cost variance:** Difference between planned and actual project expenditure.
+4. **Resource utilization:** Use of specialized personnel, vessels, and equipment.
+5. **Critical-path performance:** Delays affecting activities that determine project completion.
+6. **Rework:** Additional work caused by installation defects, design changes, or unexpected technical conditions.
+7. **Safety performance:** Compliance with operational safety requirements and occurrence of safety incidents.
+8. **Environmental performance:** Compliance with environmental constraints and effectiveness of pollution-prevention measures.
+9. **Technical completion:** Successful achievement of stabilization, rotation, refloating, and removal requirements.
+
+A project can perform well on one dimension while performing poorly on another.
+
+For example, a recovery operation may achieve its technical objectives while exceeding its original schedule or budget.
+
+Conversely, completing an activity ahead of schedule does not necessarily indicate good performance if the activity fails to meet engineering or safety requirements.
+
+A meaningful assessment therefore requires a **multidimensional performance vector**, rather than a single productivity measure.
+
+### Observational analysis
+
+While viewing the documentary, identify evidence for each of the following:
+
+1. **Production archetype.** What characteristics distinguish the recovery operation from repetitive, batch, and continuous production?
+
+2. **ETO classification.** Which activities demonstrate that the recovery required engineering and design specific to the damaged vessel and its location?
+
+3. **Fixed-position production.** What evidence shows that workers, equipment, and materials were brought to the product rather than moving the product through conventional workstations?
+
+4. **Engineering transformation.** What technical information had to be developed before physical recovery operations could proceed?
+
+5. **Precedence relationships.** Which activities had to be completed before the vessel could be rotated upright? Which additional activities were required before refloating?
+
+6. **Supporting production archetypes.** Which fabrication or installation activities could be classified as job-shop, project-oriented, or repetitive operations?
+
+7. **Resource constraints.** Which specialized resources appear most likely to constrain progress during different phases of the recovery?
+
+8. **Synchronization.** How did the project require coordination among engineers, divers, equipment operators, fabricators, and marine contractors?
+
+9. **Variability.** How could weather conditions, underwater uncertainty, equipment availability, and unexpected structural conditions affect the project schedule?
+
+10. **Critical path.** Which major activities appear to have strong precedence dependencies? What additional information would be needed to determine the actual critical path?
+
+11. **Risk management.** What could happen if stabilization, lifting, or buoyancy operations were performed incorrectly or prematurely?
+
+12. **Environmental constraints.** How did the need to protect the surrounding marine environment influence the recovery strategy?
+
+13. **Performance measurement.** Which measures would provide a more meaningful assessment of this project than conventional manufacturing throughput or takt time?
+
+14. **System boundary.** How would the production-system classification change if the analysis included only the parbuckling operation rather than the entire recovery project?
+
+15. **Project completion.** What constitutes a completed product in this case: rotating the vessel upright, refloating it, removing it from Giglio, or completing all associated environmental restoration activities?
+
+### Learning takeaway
+
+The recovery of the *Costa Concordia* demonstrates that production systems are not limited to factories producing standardized physical goods.
+
+A production system can also consist of a **unique engineering project in which specialized resources, technical information, materials, and coordinated activities are transformed into a defined outcome**.
+
+The overall recovery is most appropriately classified as a **project production system operating under an Engineer-to-Order strategy**. Its physical configuration exhibits the characteristics of fixed-position production, while supporting fabrication and installation activities may involve job-shop, project-oriented, and repetitive processes.
+
+The case also highlights the importance of distinguishing **production archetype, operating position, and physical configuration**.
+
+Project production describes the organization of work around a unique deliverable. ETO describes the relationship between project-specific requirements, engineering, and execution. Fixed-position production describes the physical arrangement in which resources move to the work object.
+
+Finally, the case demonstrates that production-system performance depends on more than processing capacity. In complex engineering projects, **precedence constraints, specialized resources, uncertainty, synchronization, safety, and environmental requirements** jointly determine the feasibility and performance of the operation.
+
+The central lesson is that **production-system analysis must reflect the nature of the transformation process and the objective being pursued**. Concepts developed for repetitive manufacturing remain useful, but their interpretation must be adapted when the system produces a unique, complex engineering outcome rather than a continuous stream of standardized products.
 
 ## Chapter summary {.unnumbered}
 

@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Single-Station Manufacturing Cells: Design, Analysis, Automation, and Performance – Integrated Production Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../Chapters/Ch_Manual_Assy_Lines.html" rel="next">
+<link href="../Chapters/Ch_Value_Stream_Mapping.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-59a4b00abdbc67d910e5b64a1044cdcf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-dcd0f55847c368b98eb292a2b2e922cc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-59a4b00abdbc67d910e5b64a1044cdcf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=Source+Sans+3:wght@400;600&amp;family=JetBrains+Mono&amp;display=swap">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../Chapters/Ch_Single_Station_Cell.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Single-Station Manufacturing Cells: Design, Analysis, Automation, and Performance</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Integrated Production Systems</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="https://github.com/Educatus/Production-Book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="../Integrated-Production-Systems.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Production_Systems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Production Systems: Characteristics, Classification, and Evolution</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manufacturing_System_Metrics_New.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Manufacturing System Metrics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manufacturing_Costs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Manufacturing Costs and Economic Decisions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_OEE.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Overall Equipment Effectiveness</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Single_Station_Cell.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Single-Station Manufacturing Cells: Design, Analysis, Automation, and Performance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Manual Assembly Lines: Analysis, Balancing, and Design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-ssc-notation" id="toc-sec-ssc-notation" class="nav-link" data-scroll-target="#sec-ssc-notation"><span class="header-section-number">7.1</span> Scope and notation</a></li>
+  <li><a href="#sec-ssc-cell" id="toc-sec-ssc-cell" class="nav-link" data-scroll-target="#sec-ssc-cell"><span class="header-section-number">7.2</span> The single-station manufacturing cell</a></li>
+  <li><a href="#sec-ssc-time" id="toc-sec-ssc-time" class="nav-link" data-scroll-target="#sec-ssc-time"><span class="header-section-number">7.3</span> Operator–machine time and station capacity</a></li>
+  <li><a href="#sec-ssc-batch" id="toc-sec-ssc-batch" class="nav-link" data-scroll-target="#sec-ssc-batch"><span class="header-section-number">7.4</span> Manning, setup, and batch economics</a></li>
+  <li><a href="#sec-ssc-autonomy" id="toc-sec-ssc-autonomy" class="nav-link" data-scroll-target="#sec-ssc-autonomy"><span class="header-section-number">7.5</span> Automation and unattended-operation limits</a></li>
+  <li><a href="#sec-ssc-oee" id="toc-sec-ssc-oee" class="nav-link" data-scroll-target="#sec-ssc-oee"><span class="header-section-number">7.6</span> Availability, OEE, and good output</a></li>
+  <li><a href="#sec-ssc-interference" id="toc-sec-ssc-interference" class="nav-link" data-scroll-target="#sec-ssc-interference"><span class="header-section-number">7.7</span> Shared operators, interference, and queueing</a></li>
+  <li><a href="#sec-ssc-control" id="toc-sec-ssc-control" class="nav-link" data-scroll-target="#sec-ssc-control"><span class="header-section-number">7.8</span> Cell technology, control, monitoring, and safety</a></li>
+  <li><a href="#sec-ssc-economics" id="toc-sec-ssc-economics" class="nav-link" data-scroll-target="#sec-ssc-economics"><span class="header-section-number">7.9</span> Engineering economics and performance measurement</a></li>
+  <li><a href="#sec-ssc-case" id="toc-sec-ssc-case" class="nav-link" data-scroll-target="#sec-ssc-case"><span class="header-section-number">7.10</span> Integrated case: manual loading versus palletized CNC</a></li>
+  <li><a href="#chapter-summary" id="toc-chapter-summary" class="nav-link" data-scroll-target="#chapter-summary">Chapter summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ssc" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Single-Station Manufacturing Cells: Design, Analysis, Automation, and Performance</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;">
+<p><em>The important business of making a pin is, in this manner, divided into about eighteen distinct operations.</em><br>
+— Adam Smith, <em>The Wealth of Nations</em>, Book I, Chapter 1 <span class="citation" data-cites="smith1776wealth">(<a href="../references.html#ref-smith1776wealth" role="doc-biblioref">Smith 1776</a>)</span></p>
+</div>
+<section id="introduction" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Smith’s pin factory divides one product among many specialized stations. A single-station manufacturing cell does the opposite: it concentrates the principal transformation of a work unit at <strong>one</strong> production station. The station may be a manual assembly bench, a CNC machine loaded by an operator, or a machining center supported by pallets, robots, probes, and tooling. The defining feature is the <strong>production-system boundary</strong>, not the number of supporting devices <span class="citation" data-cites="groover2022">(<a href="../references.html#ref-groover2022" role="doc-biblioref">Groover 2022</a>)</span>.</p>
+<p>The advertised cycle time of the machine is only the starting point. A palletized machining cell with a 4.4-min cycle has an ideal rate of 13.64 parts/h, yet its expected output is only 11.68 good parts/h once availability, speed, and quality losses are included (<a href="#exm-ssc-oee" class="quarto-xref">Example&nbsp;<span>7.5</span></a>). Operator waiting, setups, exhausted tools, shared-operator interference, and queueing explain the remaining gap between nameplate and realized output <span class="citation" data-cites="curry2011 hopp2011">(<a href="../references.html#ref-curry2011" role="doc-biblioref">Curry and Feldman 2011</a>; <a href="../references.html#ref-hopp2011" role="doc-biblioref">Hopp and Spearman 2011</a>)</span>.</p>
+<p>The chapter fixes the system boundary (<a href="#sec-ssc-cell" class="quarto-xref"><span>Section 7.2</span></a>) and develops deterministic models of cycle time, staffing, setup, and autonomy (<a href="#sec-ssc-time" class="quarto-xref"><span>Section 7.3</span></a>, <a href="#sec-ssc-batch" class="quarto-xref"><span>Section 7.4</span></a>, and <a href="#sec-ssc-autonomy" class="quarto-xref"><span>Section 7.5</span></a>). It then adds the losses and variability that determine realized performance (<a href="#sec-ssc-oee" class="quarto-xref"><span>Section 7.6</span></a> and <a href="#sec-ssc-interference" class="quarto-xref"><span>Section 7.7</span></a>). It closes with control and safety (<a href="#sec-ssc-control" class="quarto-xref"><span>Section 7.8</span></a>), economics (<a href="#sec-ssc-economics" class="quarto-xref"><span>Section 7.9</span></a>), and an integrated comparison of manual and palletized alternatives (<a href="#sec-ssc-case" class="quarto-xref"><span>Section 7.10</span></a>).</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>After this chapter you will be able to:</p>
+<ol type="1">
+<li><strong>Define</strong> a single-station manufacturing cell, both formally and in plain language, and <strong>distinguish</strong> it from a multi-station cell or a production line.</li>
+<li><strong>Compare</strong> manual, overlapping, palletized, robot-tended, collaborative, and multitasking station configurations.</li>
+<li><strong>Calculate</strong> cycle time, ideal production rate, manning level, batch time, material autonomy, availability, OEE-adjusted good-part rate, and economic break-even volume.</li>
+<li><strong>Analyze</strong> overlapping worker-machine activities, machine interference, utilization, variability, and queue formation.</li>
+<li><strong>Design</strong> the material-handling, monitoring, fault-response, safety, and performance-measurement provisions of a cell for unattended production.</li>
+<li><strong>Evaluate</strong> automation alternatives using good-part capacity, lifecycle cost, and the production constraint that each alternative removes.</li>
+</ol>
+</div>
+</div>
+<p><strong>Prerequisites:</strong> cycle time and production rate; capacity; setup time and batch production; work-in-process (WIP); basic probability and reliability; basic engineering economy; and OEE (<a href="Ch_OEE.html" class="quarto-xref"><span>Chapter 5</span></a>). This chapter builds on the production-system fundamentals of <a href="../intro.html" class="quarto-xref"><span>Chapter 1</span></a>.</p>
+</section>
+<section id="sec-ssc-notation" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-ssc-notation"><span class="header-section-number">7.1</span> Scope and notation</h2>
+<p>This chapter treats the single-station cell as an integrated production system rather than as an isolated machine. Deterministic models provide baseline capacity estimates, whereas reliability, quality, variability, and queueing models explain why realized performance differs from ideal performance <span class="citation" data-cites="groover2022 curry2011">(<a href="../references.html#ref-groover2022" role="doc-biblioref">Groover 2022</a>; <a href="../references.html#ref-curry2011" role="doc-biblioref">Curry and Feldman 2011</a>)</span>. Unless otherwise stated, time measures use consistent units. Production-rate equations refer to good output only after availability, performance, and quality losses have been incorporated. The treatment of OEE follows <a href="Ch_OEE.html" class="quarto-xref"><span>Chapter 5</span></a>; only the elements needed for cell analysis are repeated here.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Terminology alert
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <em>single-station cell</em> is not synonymous with <em>one device</em>. A group-technology cell commonly contains several principal processing machines through which parts travel, and a production line comprises several coordinated processing stations. A mill-turn machine that performs several operations in one setup may still be one station. Make the distinction from the actual routing and control boundary, not from equipment names. Likewise, the <em>availability</em> factor of OEE is <strong>not</strong> the inherent availability <span class="math inline">\(\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})\)</span> of reliability engineering (see <a href="Ch_OEE.html" class="quarto-xref"><span>Chapter 5</span></a>).</p>
+</div>
+</div>
+<div id="tbl-ssc-notation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.1: Notation for <a href="#sec-ssc" class="quarto-xref"><span>Chapter 7</span></a>
+</figcaption>
+<div aria-describedby="tbl-ssc-notation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T_c\)</span></td>
+<td style="text-align: left;">Station cycle time (the ideal cycle time <span class="math inline">\(t^{*}\)</span> of <a href="Ch_OEE.html" class="quarto-xref"><span>Chapter 5</span></a>)</td>
+<td style="text-align: left;">min/part</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_s\)</span>, <span class="math inline">\(T_m\)</span>, <span class="math inline">\(T_r\)</span></td>
+<td style="text-align: left;">Manual service, automatic machine, and nonoverlapping transfer time</td>
+<td style="text-align: left;">min/part</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T_w\)</span></td>
+<td style="text-align: left;">Operator walking time between machines</td>
+<td style="text-align: left;">min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_{su}\)</span>, <span class="math inline">\(Q_b\)</span></td>
+<td style="text-align: left;">Batch setup time, batch size</td>
+<td style="text-align: left;">min/setup; parts/batch</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_p\)</span>, <span class="math inline">\(R_g\)</span></td>
+<td style="text-align: left;">Ideal production rate and expected good-part rate</td>
+<td style="text-align: left;">parts/h; good parts/h</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(n_w\)</span>, <span class="math inline">\(n_m\)</span>, <span class="math inline">\(M\)</span></td>
+<td style="text-align: left;">Workers, machines, and workers per machine</td>
+<td style="text-align: left;">workers; machines; workers/machine</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S_c\)</span>, <span class="math inline">\(T_U\)</span></td>
+<td style="text-align: left;">Stored unprocessed workpieces, theoretical unattended time</td>
+<td style="text-align: left;">parts; min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T_{pp}\)</span>, <span class="math inline">\(T_{down}\)</span>, <span class="math inline">\(T_{op}\)</span></td>
+<td style="text-align: left;">Planned production, downtime loss, and operating time</td>
+<td style="text-align: left;">min</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(N\)</span>, <span class="math inline">\(G\)</span></td>
+<td style="text-align: left;">Total units produced and good units (right first time)</td>
+<td style="text-align: left;">units</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A\)</span>, <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span></td>
+<td style="text-align: left;">OEE availability, performance, and quality</td>
+<td style="text-align: left;">dimensionless</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A_i\)</span></td>
+<td style="text-align: left;">Inherent availability</td>
+<td style="text-align: left;">dimensionless</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\lambda\)</span>, <span class="math inline">\(t_e\)</span>, <span class="math inline">\(\rho\)</span></td>
+<td style="text-align: left;">Arrival rate, mean effective service time, utilization</td>
+<td style="text-align: left;">parts/min; min/part; dimensionless</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c_a\)</span>, <span class="math inline">\(c_s\)</span>, <span class="math inline">\(W_q\)</span></td>
+<td style="text-align: left;">Coefficients of variation of arrivals and service, mean queue wait</td>
+<td style="text-align: left;">dimensionless; dimensionless; min</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-ssc-cell" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-ssc-cell"><span class="header-section-number">7.2</span> The single-station manufacturing cell</h2>
+<p><strong>In plain terms,</strong> a cell may contain many devices and still be one manufacturing station, provided that one principal processing location defines the production cycle. Everything else (pallets, robots, probes, tool magazines, controls) supports that location.</p>
+<div id="def-ssc-cell" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.1 (Single-station manufacturing cell)</strong></span> A <strong>single-station manufacturing cell</strong> is a bounded production system in which the principal value-adding processing, assembly, inspection, or transformation of a work unit occurs at one physical production station that operates substantially independently of other production stations. Supporting automation and storage may be integrated into the cell without creating additional principal processing stations.</p>
+</div>
+<p>For analysis, state whether input stock, finished-part storage, the operator, inspection, controls, and utilities lie <strong>inside</strong> or <strong>outside</strong> the cell boundary. A typical cell contains <strong>process</strong> (machining, molding, assembly, or inspection), <strong>handling</strong> (loading and unloading), <strong>storage</strong> (workpieces, pallets, tools, rejects), <strong>quality</strong> (measurement and disposition), <strong>control</strong> (machine, cell, and supervisory logic), and <strong>safety</strong> subsystems. A part generally follows <em>input → locate/load → process → verify → unload → output</em>, although inspection and identification may occur at several points. Where the station sits within a larger system, upstream starvation and downstream blocking must be analyzed at the interfaces, even though the station operates independently <span class="citation" data-cites="groover2022">(<a href="../references.html#ref-groover2022" role="doc-biblioref">Groover 2022</a>)</span>.</p>
+<p><a href="#tbl-ssc-boundaries" class="quarto-xref">Table&nbsp;<span>7.2</span></a> contrasts the cell with the systems it is most often confused with, and <a href="#tbl-ssc-classification" class="quarto-xref">Table&nbsp;<span>7.3</span></a> classifies cells by the interaction among worker, machine, and handling system.</p>
+<div id="tbl-ssc-boundaries" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-boundaries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.2: Contrasting manufacturing-system boundaries
+</figcaption>
+<div aria-describedby="tbl-ssc-boundaries-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: left;">Primary transformation</th>
+<th style="text-align: left;">Routing or dependence</th>
+<th style="text-align: left;">Boundary decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Stand-alone CNC with robot tending</td>
+<td style="text-align: left;">One machining center</td>
+<td style="text-align: left;">Robot handles work; no second processing machine</td>
+<td style="text-align: left;">Single-station cell</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Group-technology cell with lathe and mill</td>
+<td style="text-align: left;">Two processing machines</td>
+<td style="text-align: left;">Product routed between machines</td>
+<td style="text-align: left;">Multi-station cell</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Four-station paced line</td>
+<td style="text-align: left;">Four processing stations</td>
+<td style="text-align: left;">Stations synchronized by product flow</td>
+<td style="text-align: left;">Production line</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pallet-pool mill-turn machine</td>
+<td style="text-align: left;">One integrated processing machine</td>
+<td style="text-align: left;">Several features in one setup</td>
+<td style="text-align: left;">Single-station cell</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CNC with pallet storage and shared scheduling across several CNCs</td>
+<td style="text-align: left;">Several automated stations</td>
+<td style="text-align: left;">Automated handling and centralized control</td>
+<td style="text-align: left;">Flexible manufacturing system</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="tbl-ssc-classification" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-classification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.3: Classification of single-station manufacturing cells
+</figcaption>
+<div aria-describedby="tbl-ssc-classification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cell type</th>
+<th style="text-align: left;">Worker involvement</th>
+<th style="text-align: left;">Typical equipment</th>
+<th style="text-align: left;">Typical environment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Manual workstation</td>
+<td style="text-align: left;">Worker performs processing and handling</td>
+<td style="text-align: left;">Bench, fixtures, hand and powered tools</td>
+<td style="text-align: left;">Very low volume, high variety</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Manually operated machine</td>
+<td style="text-align: left;">Worker controls processing motions</td>
+<td style="text-align: left;">Conventional lathe, mill, press, welder</td>
+<td style="text-align: left;">Job shop</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Semi-automated machine</td>
+<td style="text-align: left;">Worker loads and unloads; machine runs an automatic cycle</td>
+<td style="text-align: left;">CNC, molding machine, test equipment</td>
+<td style="text-align: left;">Low-to-medium volume</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Overlapping worker-machine cell</td>
+<td style="text-align: left;">Worker prepares the next part during the machine cycle</td>
+<td style="text-align: left;">CNC with pallet changer</td>
+<td style="text-align: left;">Medium volume</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fully automated cell</td>
+<td style="text-align: left;">Worker periodically replenishes the system</td>
+<td style="text-align: left;">Pallet-pool CNC, bar-fed lathe</td>
+<td style="text-align: left;">Medium-to-high volume</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Robot-served cell</td>
+<td style="text-align: left;">Robot handles workpieces</td>
+<td style="text-align: left;">CNC plus robot, press plus robot</td>
+<td style="text-align: left;">Repetitive or hazardous operations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Collaborative cell</td>
+<td style="text-align: left;">Human and robot share tasks</td>
+<td style="text-align: left;">Collaborative robot and smart tools</td>
+<td style="text-align: left;">Variable assembly</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Multitasking cell</td>
+<td style="text-align: left;">Several processes occur in one setup</td>
+<td style="text-align: left;">Mill-turn or hybrid machine</td>
+<td style="text-align: left;">Complex, high-value parts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Incorrect boundaries cause double counting of equipment capacity, omission of material-handling delays, and misleading efficiency comparisons. Define the unit of analysis before calculating any performance measure.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The boundary determines which losses can be improved locally and which require coordination with upstream scheduling, maintenance, or downstream logistics. A failure in an independent cell usually affects only that cell’s capacity, whereas a failure in a tightly coupled line may stop several stations.</p>
+</div>
+</div>
+<section id="how-to-implement-it" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it">How to implement it?</h3>
+<ol type="1">
+<li>Trace one representative part from its input handoff to its output handoff.</li>
+<li>Identify the principal transformation location and the supporting devices.</li>
+<li>Define ownership of operator time, inspection, buffers, utilities, downtime, and defects.</li>
+<li>Draw a material-and-information flow map and approve the measurement boundary.</li>
+</ol>
+<div id="exm-ssc-boundary" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.1 (A pallet-pool machining center)</strong></span> A CNC machining center has an automatic pallet changer, a six-position pallet pool, a robot for part exchange, a probe, and a tool magazine. Is it a single-station cell?</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Yes, <strong>provided the CNC is the only principal processing station</strong>. The pallet changer, pool, robot, probe, and magazine support loading, storage, measurement, and tooling. If a second machine performed a distinct required operation in the same routed cell, the classification would change.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Classifying every robot or inspection device as an additional production station.</li>
+<li>Collapsing separate required machining stations into one because they share a controller.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Would the same CNC-and-pallet arrangement remain a single station if a separate deburring machine became a mandatory downstream operation inside the boundary? Explain the change in routing.</li>
+<li>Which entries of <a href="#tbl-ssc-classification" class="quarto-xref">Table&nbsp;<span>7.3</span></a> can coexist in the same cell?</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In three sentences, explain to a new technician why several automated devices can support one production station, distinguishing the workpiece’s <em>processing path</em> from its <em>support path</em>. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="groover2022">Groover (<a href="../references.html#ref-groover2022" role="doc-biblioref">2022</a>)</span>: classification of manual and automated single-station cells and their applications.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-time" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-ssc-time"><span class="header-section-number">7.3</span> Operator–machine time and station capacity</h2>
+<p><strong>In plain terms,</strong> the rate of a cell depends on how long the principal station waits for the operator, the machine, or the transfer device. A worker can service the next part while the current part is being processed only if the layout and equipment make that overlap feasible.</p>
+<div id="def-ssc-cycle" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.2 (Station cycle time)</strong></span> Let <span class="math inline">\(T_s\)</span> be the manual service time, <span class="math inline">\(T_m\)</span> the automatic machine time, and <span class="math inline">\(T_r\)</span> the nonoverlapping transfer, indexing, or repositioning time, all in min/part. When the worker must finish before the machine can start, the <strong>sequential</strong> station cycle time is</p>
+<p><span id="eq-ssc-sequential-cycle"><span class="math display">\[
+T_c = T_s + T_m + T_r .
+\tag{7.1}\]</span></span></p>
+<p>When all manual service occurs in parallel with the automatic cycle of another workpiece, the <strong>overlapping</strong> cycle time is</p>
+<p><span id="eq-ssc-overlapping-cycle"><span class="math display">\[
+T_c = \max(T_s, T_m) + T_r .
+\tag{7.2}\]</span></span></p>
+<p>For <span class="math inline">\(T_c\)</span> in minutes per part, the ideal hourly production rate is</p>
+<p><span id="eq-ssc-ideal-production-rate"><span class="math display">\[
+R_p = \frac{60}{T_c} .
+\tag{7.3}\]</span></span></p>
+</div>
+<p><a href="#eq-ssc-overlapping-cycle" class="quarto-xref">Equation&nbsp;<span>7.2</span></a> is a <strong>lower bound</strong> on the cycle time unless the required overlap, material availability, and operator assignment are physically feasible. Neither equation includes faults, setups, starvation, or speed and quality losses.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Reducing machine time has limited value when loading, indexing, or waiting is the binding portion of the cycle. A two-pallet system can increase output without changing the cutting program.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A time study must separate manual tasks on the critical path from tasks that can safely be performed during automatic processing. This distinction changes capacity and staffing estimates.</p>
+</div>
+</div>
+<section id="how-to-implement-it-1" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-1">How to implement it?</h3>
+<ol type="1">
+<li>Observe several complete cycles, including minor stoppages, and construct an operator–machine time chart.</li>
+<li>Classify each element as machine, operator, transfer, or parallelizable preparation.</li>
+<li>Verify that buffers, pallets, or fixtures permit the claimed overlap.</li>
+<li>Compute <a href="#eq-ssc-sequential-cycle" class="quarto-xref">Equation&nbsp;<span>7.1</span></a> and <a href="#eq-ssc-overlapping-cycle" class="quarto-xref">Equation&nbsp;<span>7.2</span></a>, then test the proposed method under realistic variability.</li>
+</ol>
+<div id="exm-ssc-overlap" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.2 (External pallet preparation)</strong></span> A CNC processes a part in <span class="math inline">\(T_m = 4.2\)</span> min. Load, unload, and fixture preparation require <span class="math inline">\(T_s = 1.1\)</span> min. The sequential machine has no separate transfer penalty. A two-pallet arrangement permits full preparation during cutting but adds <span class="math inline">\(T_r = 0.2\)</span> min for pallet indexing. Compare the ideal rates.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sequential operation, by <a href="#eq-ssc-sequential-cycle" class="quarto-xref">Equation&nbsp;<span>7.1</span></a>: <span class="math inline">\(T_c = 4.2 + 1.1 = 5.3\)</span> min/part, so <span class="math inline">\(R_p = 60/5.3 = 11.32\)</span> parts/h by <a href="#eq-ssc-ideal-production-rate" class="quarto-xref">Equation&nbsp;<span>7.3</span></a>.</p>
+<p>Two-pallet operation, by <a href="#eq-ssc-overlapping-cycle" class="quarto-xref">Equation&nbsp;<span>7.2</span></a>: <span class="math inline">\(T_c = \max(4.2, 1.1) + 0.2 = 4.4\)</span> min/part, so <span class="math inline">\(R_p = 60/4.4 = 13.64\)</span> parts/h.</p>
+<p>The ideal rate increases by <span class="math inline">\((13.64 - 11.32)/11.32 \approx 20.5\%\)</span>. The gain comes from <strong>eliminating machine waiting</strong>, not from faster cutting.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Adding times that overlap, or subtracting times that cannot overlap.</li>
+<li>Assuming that the first-part startup transient equals the steady-state cycle.</li>
+<li>Omitting the transfer time, or including it twice.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If manual preparation increases to 5.5 min while machining remains 4.2 min and transfer is 0.2 min, which activity sets the overlapping cycle, and what is the new <span class="math inline">\(T_c\)</span>?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain why keeping a cutter busy during external part preparation may be more productive than increasing spindle speed. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="groover2022">Groover (<a href="../references.html#ref-groover2022" role="doc-biblioref">2022</a>)</span>: manned and automated equipment cycles and production-rate analysis.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-batch" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-ssc-batch"><span class="header-section-number">7.4</span> Manning, setup, and batch economics</h2>
+<p><strong>In plain terms,</strong> a station uses labor both during the cycle and during periodic setups. Sharing an operator among machines lowers the labor assigned to each machine, while long setups penalize small batches. Neither a low staffing ratio nor a large batch automatically implies low total cost.</p>
+<div id="def-ssc-manning" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.3 (Manning level and labor content)</strong></span> The <strong>manning level</strong> of an equipment group with <span class="math inline">\(n_w\)</span> workers and <span class="math inline">\(n_m\)</span> machines is</p>
+<p><span id="eq-ssc-manning-level"><span class="math display">\[
+M = \frac{n_w}{n_m} .
+\tag{7.4}\]</span></span></p>
+<p>The <strong>direct labor content</strong> per good unit is</p>
+<p><span id="eq-ssc-labor-content"><span class="math display">\[
+L_g = \frac{H_{\mathrm{direct}}}{G},
+\tag{7.5}\]</span></span></p>
+<p>where <span class="math inline">\(H_{\mathrm{direct}}\)</span> is the direct labor time and <span class="math inline">\(G\)</span> is the number of good units over the <strong>same</strong> interval.</p>
+</div>
+<p>One worker assigned to four independent machines gives <span class="math inline">\(M = 1/4 = 0.25\)</span>. Values above one occur when several workers are required at one station. <span class="math inline">\(M\)</span> is descriptive and must not be confused with labor productivity; <a href="#eq-ssc-labor-content" class="quarto-xref">Equation&nbsp;<span>7.5</span></a> is the more useful operating measure.</p>
+<p>For one setup of duration <span class="math inline">\(T_{su}\)</span> and <span class="math inline">\(Q_b\)</span> units produced at cycle time <span class="math inline">\(T_c\)</span>, the batch time is</p>
+<p><span id="eq-ssc-batch-time"><span class="math display">\[
+T_{\mathrm{batch}} = T_{su} + Q_b T_c ,
+\tag{7.6}\]</span></span></p>
+<p>and the average station time allocated to each part is</p>
+<p><span id="eq-ssc-average-batch-time"><span class="math display">\[
+\bar{T}_p = \frac{T_{\mathrm{batch}}}{Q_b} = T_c + \frac{T_{su}}{Q_b} .
+\tag{7.7}\]</span></span></p>
+<p><a href="#eq-ssc-average-batch-time" class="quarto-xref">Equation&nbsp;<span>7.7</span></a> is the station time <strong>allocated</strong> to a part, not the time the part spends in processing. It assumes one setup, a stable cycle, and no rework or failure time.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Setup reduction allows smaller batches without a proportional loss of capacity. Large batches spread the setup time but increase WIP, lead time, inventory, and exposure to demand or engineering changes; small batches improve responsiveness but multiply setups <span class="citation" data-cites="hopp2011">(<a href="../references.html#ref-hopp2011" role="doc-biblioref">Hopp and Spearman 2011</a>)</span>. Modern improvement therefore reduces setup time rather than relying on large batches.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Staffing must be judged by good units per labor hour and by operator waiting, not only by the number of workers assigned per machine.</p>
+</div>
+</div>
+<section id="how-to-implement-it-2" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-2">How to implement it?</h3>
+<ol type="1">
+<li>Record internal setup, external setup, cyclic service, and nonproductive operator time separately.</li>
+<li>Compute capacity for candidate batch sizes and product mixes with <a href="#eq-ssc-batch-time" class="quarto-xref">Equation&nbsp;<span>7.6</span></a> and <a href="#eq-ssc-average-batch-time" class="quarto-xref">Equation&nbsp;<span>7.7</span></a>.</li>
+<li>Compare labor, setup frequency, WIP, response time, and delivery requirements.</li>
+<li>Validate shared-operator assignments with the interference model of <a href="#sec-ssc-interference" class="quarto-xref"><span>Section 7.7</span></a>.</li>
+</ol>
+<div id="exm-ssc-batch" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.3 (Batch-size sensitivity)</strong></span> A cell requires a 75-min setup and operates at <span class="math inline">\(T_c = 6.2\)</span> min/part. Compare batches of <span class="math inline">\(Q_b = 48\)</span> and <span class="math inline">\(Q_b = 16\)</span> parts, ignoring losses.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For <span class="math inline">\(Q_b = 48\)</span>: <span class="math inline">\(T_{\mathrm{batch}} = 75 + 48(6.2) = 372.6\)</span> min and <span class="math inline">\(\bar{T}_p = 6.2 + 75/48 = 7.76\)</span> min/part.</p>
+<p>For <span class="math inline">\(Q_b = 16\)</span>: <span class="math inline">\(T_{\mathrm{batch}} = 75 + 16(6.2) = 174.2\)</span> min and <span class="math inline">\(\bar{T}_p = 6.2 + 75/16 = 10.89\)</span> min/part.</p>
+<p>The larger batch allocates less setup time per part, but it also holds three times as much work in process and responds more slowly to changes.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Presenting setup allocation as an intrinsic speedup of the process. The 6.2-min physical cycle is unchanged.</li>
+<li>Treating <span class="math inline">\(M = 0.25\)</span> as proof that one worker can serve four machines without delay.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What additional timing data are needed to decide whether one worker can serve four machines? Why does a small setup time permit a small batch?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain why frequent changeovers consume capacity and why reducing setup time can be preferable to producing more inventory. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="hopp2011">Hopp and Spearman (<a href="../references.html#ref-hopp2011" role="doc-biblioref">2011</a>)</span>: setup, variability, and WIP trade-offs.</li>
+<li><span class="citation" data-cites="groover2022">Groover (<a href="../references.html#ref-groover2022" role="doc-biblioref">2022</a>)</span>: production-system calculations for batch operations.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-autonomy" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-ssc-autonomy"><span class="header-section-number">7.5</span> Automation and unattended-operation limits</h2>
+<p><strong>In plain terms,</strong> a pallet pool can feed a machine after the operator leaves, but unattended operation ends when the first required resource or safe operating condition is exhausted. Material capacity alone does not establish autonomy.</p>
+<p>Automation progressively removes direct labor from each cycle: manual loading → pallet change → pallet storage → robotic handling → process monitoring → automatic inspection → unattended operation. A cell is capable of <strong>lights-out</strong> production only when material, tool, process, fault-management, and utility autonomy all cover the intended period.</p>
+<div id="def-ssc-autonomy" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.4 (Unattended operating time)</strong></span> For <span class="math inline">\(S_c\)</span> stored workpieces, one completed part per stable cycle, and no interruptions, the theoretical material-limited running time is</p>
+<p><span id="eq-ssc-theoretical-unattended-time"><span class="math display">\[
+T_U = S_c T_c .
+\tag{7.8}\]</span></span></p>
+<p>For a target interval <span class="math inline">\(T_{\mathrm{target}}\)</span>, a necessary storage condition is</p>
+<p><span id="eq-ssc-required-storage"><span class="math display">\[
+S_c \geq \left\lceil \frac{T_{\mathrm{target}}}{T_c} \right\rceil .
+\tag{7.9}\]</span></span></p>
+<p>When every constraint can be expressed as the time until an intervention becomes necessary, the unattended operating time is bounded by</p>
+<p><span id="eq-ssc-actual-unattended-time"><span class="math display">\[
+T_{\mathrm{unattended}} \leq \min\bigl(T_{\mathrm{material}}, T_{\mathrm{tool}}, T_{\mathrm{chip}}, T_{\mathrm{coolant}}, T_{\mathrm{inspection}}, T_{\mathrm{maintenance}}, T_{\mathrm{fault}}\bigr) .
+\tag{7.10}\]</span></span></p>
+</div>
+<p><a href="#eq-ssc-actual-unattended-time" class="quarto-xref">Equation&nbsp;<span>7.10</span></a> is a <strong>bottleneck concept applied to autonomy</strong>. It is an upper bound under nominal operation, not a guarantee, because random faults can force an earlier safe stop. Resources that the cell can replenish by itself should be modeled by the capability of the replenishment mechanism, not by their initial quantity.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A single limiting tool, a full chip bin, a mandatory manual gage, or an unavailable utility can defeat an otherwise adequate pallet investment. Process monitoring and safe-stop logic must therefore be designed for the full autonomy period <span class="citation" data-cites="teti2010 jardine2006">(<a href="../references.html#ref-teti2010" role="doc-biblioref">Teti et al. 2010</a>; <a href="../references.html#ref-jardine2006" role="doc-biblioref">Jardine et al. 2006</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Autonomy is a coordinated capacity problem across materials, tools, utilities, safety, and information. Enlarging only the biggest buffer does not remove the shortest limit.</p>
+</div>
+</div>
+<section id="how-to-implement-it-3" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-3">How to implement it?</h3>
+<ol type="1">
+<li>Define the required good units, mix, unattended period, and permissible defect exposure.</li>
+<li>Convert workpiece, tool, waste, consumable, and inspection capacity into equivalent time intervals.</li>
+<li>Add sister tools<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, sensing, automated replenishment, or planned interventions for the binding constraints.</li>
+<li>Specify part identification, broken-tool response, suspect-part quarantine, safe stop, alarms, and validated restart.</li>
+<li>Prove the proposed duration in representative runs that include fault injection and recovery.</li>
+</ol>
+<div id="exm-ssc-unattended" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.4 (Four-hour unattended target)</strong></span> At <span class="math inline">\(T_c = 4.4\)</span> min/part, how many workpieces are needed for 240 min of unattended operation? If the cutting tool lasts 40 parts and cannot be changed automatically, how long can the cell run without a tool intervention?</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>By <a href="#eq-ssc-required-storage" class="quarto-xref">Equation&nbsp;<span>7.9</span></a>, <span class="math inline">\(S_c \geq \lceil 240/4.4 \rceil = \lceil 54.5 \rceil = 55\)</span> workpieces.</p>
+<p>The tool limit is <span class="math inline">\(T_{\mathrm{tool}} = 40(4.4) = 176\)</span> min, or <strong>2.93 h</strong>. By <a href="#eq-ssc-actual-unattended-time" class="quarto-xref">Equation&nbsp;<span>7.10</span></a>, the four-hour target is infeasible without sister tools, automatic tool-life management, or an intervention, even though 55 workpieces are stored.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Equating scheduled unattended time with fault-free production time.</li>
+<li>Ignoring inspection intervals, waste storage, utilities, and the evidence that an automatic stop leaves the equipment safe and the product traceable.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What is the new bottleneck if sister tools remove the 176-min limit but inspection still requires manual intervention every 20 parts?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain why a machine with enough raw parts for a night shift might still need an operator after two hours. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="teti2010">Teti et al. (<a href="../references.html#ref-teti2010" role="doc-biblioref">2010</a>)</span>: sensing and monitoring for machining operations.</li>
+<li><span class="citation" data-cites="jardine2006">Jardine et al. (<a href="../references.html#ref-jardine2006" role="doc-biblioref">2006</a>)</span>: machinery diagnostics, prognostics, and condition-based maintenance.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-oee" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-ssc-oee"><span class="header-section-number">7.6</span> Availability, OEE, and good output</h2>
+<p><strong>In plain terms,</strong> a fast cycle does not translate into equally fast good output, because the station may be stopped, running slowly, or making defects. The full treatment of OEE is in <a href="Ch_OEE.html" class="quarto-xref"><span>Chapter 5</span></a>. This section applies it to the cell and defines the time base before the factors are multiplied.</p>
+<div id="def-ssc-oee" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.5 (OEE of a cell)</strong></span> Let <span class="math inline">\(T_{pp}\)</span> be the planned production time of the reporting period, <span class="math inline">\(T_{op} = T_{pp} - T_{down}\)</span> the operating time, <span class="math inline">\(N\)</span> the total units produced, and <span class="math inline">\(G\)</span> the good units. With the ideal cycle time <span class="math inline">\(t^{*} = T_c\)</span> of the station, the OEE factors are</p>
+<p><span id="eq-ssc-oee-factors"><span class="math display">\[
+A = \frac{T_{op}}{T_{pp}}, \qquad
+P = \frac{t^{*} N}{T_{op}}, \qquad
+Q = \frac{G}{N},
+\tag{7.11}\]</span></span></p>
+<p>and their product is</p>
+<p><span id="eq-ssc-oee-single-station"><span class="math display">\[
+\mathrm{OEE} = A \, P \, Q = \frac{t^{*} G}{T_{pp}} .
+\tag{7.12}\]</span></span></p>
+</div>
+<p>When the OEE factors refer to the same horizon, the expected good-part rate is</p>
+<p><span id="eq-ssc-good-part-rate"><span class="math display">\[
+R_g = R_p \, \mathrm{OEE} .
+\tag{7.13}\]</span></span></p>
+<p>The inherent availability of a repairable system under long-run renewal assumptions is</p>
+<p><span id="eq-ssc-cell-availability"><span class="math display">\[
+A_i = \frac{\mathrm{MTBF}}{\mathrm{MTBF} + \mathrm{MTTR}} .
+\tag{7.14}\]</span></span></p>
+<p>For a longer planning period <span class="math inline">\(T\)</span> (same unit as <span class="math inline">\(T_c\)</span>), expected good output can be screened by</p>
+<p><span id="eq-ssc-expected-output"><span class="math display">\[
+E[N_{\mathrm{good}}] \approx \frac{T}{T_c} \, A_i \, Q .
+\tag{7.15}\]</span></span></p>
+<p><a href="#eq-ssc-expected-output" class="quarto-xref">Equation&nbsp;<span>7.15</span></a> is <strong>not</strong> an alternative definition of OEE. It must not double-count availability, quality losses, or a cycle time that already includes them <span class="citation" data-cites="deron2005equipment muchiri2008performance">(<a href="../references.html#ref-deron2005equipment" role="doc-biblioref">Ron and Rooda 2005</a>; <a href="../references.html#ref-muchiri2008performance" role="doc-biblioref">Muchiri and Pintelon 2008</a>)</span>. For short periods, or for systems with infrequent but long failures, a discrete-event simulation or a detailed reliability model is preferable <span class="citation" data-cites="curry2011">(<a href="../references.html#ref-curry2011" role="doc-biblioref">Curry and Feldman 2011</a>)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>OEE measures equipment-related losses over a stated planned production interval. It does <strong>not</strong> measure demand utilization, schedule loading, or profitability. Starvation and lack of orders are not equipment failures; separating utilization from equipment effectiveness prevents false conclusions <span class="citation" data-cites="deron2005equipment nakajima1988introduction">(<a href="../references.html#ref-deron2005equipment" role="doc-biblioref">Ron and Rooda 2005</a>; <a href="../references.html#ref-nakajima1988introduction" role="doc-biblioref">Nakajima 1988</a>)</span>. ISO 22400-2 includes OEE among the standardized manufacturing KPIs <span class="citation" data-cites="iso2014kpi">(<a href="../references.html#ref-iso2014kpi" role="doc-biblioref">Automation Systems and Integration — Key Performance Indicators (<span>KPIs</span>) for Manufacturing Operations Management — Part 2 2014</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>MTBF and MTTR determine maintenance and redundancy requirements, whereas OEE directs improvement toward the dominant loss. Reporting both, with explicit time bases, separates an idle but healthy station from a broken one.</p>
+</div>
+</div>
+<section id="how-to-implement-it-4" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-4">How to implement it?</h3>
+<ol type="1">
+<li>Define scheduled, planned production, run, and stopped time, and state the exclusions.</li>
+<li>Log stop causes and defects with timestamps and product identity.</li>
+<li>Compute <span class="math inline">\(A\)</span>, <span class="math inline">\(P\)</span>, and <span class="math inline">\(Q\)</span> from matched denominators, using <a href="#eq-ssc-oee-factors" class="quarto-xref">Equation&nbsp;<span>7.11</span></a>.</li>
+<li>Report output per planned production hour separately from output per calendar hour.</li>
+<li>Examine failure and repair-time distributions when the planning horizon is short.</li>
+</ol>
+<div id="exm-ssc-oee" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.5 (Expected cell production)</strong></span> The palletized cell of <a href="#exm-ssc-overlap" class="quarto-xref">Example&nbsp;<span>7.2</span></a> has <span class="math inline">\(T_c = 4.4\)</span> min/part. Assume <span class="math inline">\(A = 0.92\)</span>, <span class="math inline">\(P = 0.95\)</span>, and <span class="math inline">\(Q = 0.98\)</span>. Estimate the good output of an 8-h planned production period.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-33-contents" aria-controls="callout-33" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-33" class="callout-33-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The ideal rate is <span class="math inline">\(R_p = 60/4.4 = 13.64\)</span> parts/h. By <a href="#eq-ssc-oee-single-station" class="quarto-xref">Equation&nbsp;<span>7.12</span></a>, <span class="math inline">\(\mathrm{OEE} = 0.92(0.95)(0.98) = 0.8565\)</span>.</p>
+<p>By <a href="#eq-ssc-good-part-rate" class="quarto-xref">Equation&nbsp;<span>7.13</span></a>, <span class="math inline">\(R_g = 13.64(0.8565) = 11.68\)</span> good parts/h, so the expected output in 8 h is <span class="math inline">\(11.68(8) = 93.4\)</span> units, approximately <strong>93 good parts per shift</strong>. A realized shift produces a whole number of parts; 93.4 is a planning expectation.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Substituting <span class="math inline">\(A_i\)</span> for <span class="math inline">\(A\)</span> without consistent definitions.</li>
+<li>Applying the quality factor a second time.</li>
+<li>Using the shift length instead of the planned production time.</li>
+<li>Treating lack of demand as an equipment loss.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If planned production time excludes a lunch shutdown but calendar time does not, why do OEE and good units per calendar hour have different denominators?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain the three separate questions behind OEE: Was the machine running? Was it running at standard speed? How many units met the specification? Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="nakajima1988introduction">Nakajima (<a href="../references.html#ref-nakajima1988introduction" role="doc-biblioref">1988</a>)</span>: the original presentation of OEE within Total Productive Maintenance.</li>
+<li><span class="citation" data-cites="muchiri2008performance">Muchiri and Pintelon (<a href="../references.html#ref-muchiri2008performance" role="doc-biblioref">2008</a>)</span>: definitions, derived measures, and practice of OEE.</li>
+<li><span class="citation" data-cites="deron2005equipment">Ron and Rooda (<a href="../references.html#ref-deron2005equipment" role="doc-biblioref">2005</a>)</span>: the choice of time base and equipment-independent states.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-interference" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-ssc-interference"><span class="header-section-number">7.7</span> Shared operators, interference, and queueing</h2>
+<p><strong>In plain terms,</strong> one worker can tend several long-cycle machines until their requests for attention coincide, and one machine then waits. In any busy single-server station, uncertain arrivals and service times create waiting even when the <strong>average</strong> arrival rate is below the average capacity.</p>
+<div id="def-ssc-cluster" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.6 (Machine-cluster screening bound and utilization)</strong></span> For <span class="math inline">\(n\)</span> identical, regularly sequenced machines, with operator service time <span class="math inline">\(T_s\)</span>, machine automatic time <span class="math inline">\(T_m\)</span>, and walking time <span class="math inline">\(T_w\)</span> between machines, a deterministic screening condition is</p>
+<p><span id="eq-ssc-machine-cluster-size"><span class="math display">\[
+n \leq \left\lfloor \frac{T_m + T_s}{T_s + T_w} \right\rfloor .
+\tag{7.16}\]</span></span></p>
+<p>For a station with arrival rate <span class="math inline">\(\lambda\)</span> and mean effective service time <span class="math inline">\(t_e\)</span>, the utilization is</p>
+<p><span id="eq-ssc-station-utilization"><span class="math display">\[
+\rho = \lambda t_e, \qquad 0 \leq \rho &lt; 1 .
+\tag{7.17}\]</span></span></p>
+</div>
+<p><a href="#eq-ssc-machine-cluster-size" class="quarto-xref">Equation&nbsp;<span>7.16</span></a> assumes repeated visits, no interruptions, and negligible dispatch conflicts; it is <strong>not</strong> a guaranteed optimal staffing count. Real machine completions are rarely synchronized. When two or more machines request service at once, one waits. This phenomenon is <strong>machine interference</strong>: as machines are added, operator utilization rises and labor cost per machine falls, but machine waiting also grows, so the best number of machines is not the maximum the operator can visit <span class="citation" data-cites="desruelle1996 elsayed1987 haque2007">(<a href="../references.html#ref-desruelle1996" role="doc-biblioref">Desruelle and Steudel 1996</a>; <a href="../references.html#ref-elsayed1987" role="doc-biblioref">Elsayed and Norton 1987</a>; <a href="../references.html#ref-haque2007" role="doc-biblioref">Haque and Armstrong 2007</a>)</span>.</p>
+<p>For a stable, approximately stationary <span class="math inline">\(G/G/1\)</span> queue, Kingman’s approximation of the mean queue wait is</p>
+<p><span id="eq-ssc-kingman-waiting-time"><span class="math display">\[
+W_q \approx \frac{c_a^2 + c_s^2}{2} \cdot \frac{\rho}{1 - \rho} \, t_e ,
+\tag{7.18}\]</span></span></p>
+<p>where <span class="math inline">\(c_a\)</span> and <span class="math inline">\(c_s\)</span> are the coefficients of variation of the interarrival and effective service times <span class="citation" data-cites="kingman1961">(<a href="../references.html#ref-kingman1961" role="doc-biblioref">Kingman 1961</a>)</span>. A shared-operator cluster has interacting machine and operator queues and <strong>cannot generally be reduced to an independent <span class="math inline">\(G/G/1\)</span> model</strong>; use dedicated interference models or simulation <span class="citation" data-cites="desruelle1996 haque2007">(<a href="../references.html#ref-desruelle1996" role="doc-biblioref">Desruelle and Steudel 1996</a>; <a href="../references.html#ref-haque2007" role="doc-biblioref">Haque and Armstrong 2007</a>)</span>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The factor <span class="math inline">\(\rho/(1-\rho)\)</span> equals 4 at <span class="math inline">\(\rho = 0.80\)</span> and 19 at <span class="math inline">\(\rho = 0.95\)</span>. For otherwise equal variability and mean service time, the approximate waiting-time contribution is therefore <strong>4.75 times</strong> as large. A station can have enough average capacity and still produce excessive WIP and lead time because of variability <span class="citation" data-cites="hopp2011">(<a href="../references.html#ref-hopp2011" role="doc-biblioref">Hopp and Spearman 2011</a>)</span>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A staffing plan that looks optimal on a deterministic time chart can yield low machine utilization and late orders when service durations, breakdowns, and travel vary. The most economical response is often to reduce variability, setup, or utilization rather than to buy a faster machine.</p>
+</div>
+</div>
+<section id="how-to-implement-it-5" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-5">How to implement it?</h3>
+<ol type="1">
+<li>Measure interarrival, service, travel, setup, breakdown, and recovery-time distributions.</li>
+<li>Check operator workload and effective station utilization for the intended mix.</li>
+<li>Use <a href="#eq-ssc-machine-cluster-size" class="quarto-xref">Equation&nbsp;<span>7.16</span></a> only as a screening bound.</li>
+<li>Model machine requests, dispatch priorities, buffers, and failures, and report worker utilization, machine waiting, good units completed, queue percentiles, and lateness.</li>
+<li>Use multiple replications and report the uncertainty of the simulation results.</li>
+</ol>
+<div id="exm-ssc-cluster" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.6 (Screening an operator assignment)</strong></span> One worker tends identical machines with <span class="math inline">\(T_m = 8\)</span> min, <span class="math inline">\(T_s = 1.5\)</span> min, and <span class="math inline">\(T_w = 0.25\)</span> min between visits. What does the deterministic model indicate?</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>By <a href="#eq-ssc-machine-cluster-size" class="quarto-xref">Equation&nbsp;<span>7.16</span></a>, <span class="math inline">\(n \leq \lfloor (8 + 1.5)/(1.5 + 0.25) \rfloor = \lfloor 5.43 \rfloor = 5\)</span> machines.</p>
+<p>The bound holds only for perfectly regular cycles. A stochastic model may favor fewer machines when completions coincide, tools fail, or service takes longer than expected.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Interpreting the machine count as an observed production rate.</li>
+<li>Using Kingman’s approximation as a plug-in solution for networks of machine–operator interactions.</li>
+<li>Operating a station at nearly 100% utilization without a capacity margin.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>What changes in operator demand and machine waiting if one of four machines frequently interrupts its cycle for manual fault clearance?</li>
+<li>By what factor does the waiting term <span class="math inline">\(\rho/(1-\rho)\)</span> grow when utilization rises from 0.90 to 0.95?</li>
+</ol>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain why five machines may fit on a worker’s average time chart while two of them still occasionally wait at the same moment. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="desruelle1996">Desruelle and Steudel (<a href="../references.html#ref-desruelle1996" role="doc-biblioref">1996</a>)</span>: queueing-network model of a single-operator workcell.</li>
+<li><span class="citation" data-cites="haque2007">Haque and Armstrong (<a href="../references.html#ref-haque2007" role="doc-biblioref">2007</a>)</span>: survey of machine-interference models and solution approaches.</li>
+<li><span class="citation" data-cites="hopp2011">Hopp and Spearman (<a href="../references.html#ref-hopp2011" role="doc-biblioref">2011</a>)</span>: variability, utilization, and congestion.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-control" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-ssc-control"><span class="header-section-number">7.8</span> Cell technology, control, monitoring, and safety</h2>
+<p><strong>In plain terms,</strong> automation must connect the physical process with dependable material handling, information, quality decisions, and a safe response to abnormal conditions. A cell is not autonomous merely because it can repeat a path; it is a <em>self-monitoring</em> system.</p>
+<div id="def-ssc-control" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.7 (Integrated cell-control architecture)</strong></span> An <strong>integrated cell-control architecture</strong> coordinates the machine, handling equipment, sensors, inspection, product identity, and fault responses within explicit operating states. Typical states are <em>stopped/safe</em>, <em>manual/setup</em>, <em>ready</em>, <em>automatic</em>, <em>faulted</em>, and <em>recovery</em>, and transitions depend on validated interlocks and authorization rather than on production demand alone.</p>
+</div>
+<p>A practical control hierarchy has four levels: the <strong>device level</strong> (sensors, actuators, safety devices), the <strong>machine level</strong> (CNC and robot controllers), the <strong>cell level</strong> (PLCs, safety controllers, handling coordination), and the <strong>supervisory level</strong> (HMI, historian, quality records, MES interfaces). The separation shows which functions must stay safe if production software or the network fails. <a href="#tbl-ssc-integration" class="quarto-xref">Table&nbsp;<span>7.4</span></a> lists the design requirement and the validation evidence for each subsystem.</p>
+<section id="supervisory-level-components-and-interfaces" class="level3" data-number="7.8.1">
+<h3 data-number="7.8.1" class="anchored" data-anchor-id="supervisory-level-components-and-interfaces"><span class="header-section-number">7.8.1</span> Supervisory-Level Components and Interfaces</h3>
+<p>The supervisory level of a manufacturing system provides the information and interaction capabilities necessary to monitor, coordinate, and document production operations. It connects equipment-level control systems with higher-level manufacturing management functions, allowing operational data to be transformed into information useful for production monitoring, performance evaluation, and decision-making.</p>
+<p>Within the functional hierarchy described by ISA-95, supervisory monitoring and control are generally associated with Level 2, while manufacturing operations management, including Manufacturing Execution Systems (MES), is primarily associated with Level 3. Communication interfaces between these levels enable the exchange of production information without requiring supervisory systems to perform manufacturing management functions.</p>
+<p>The principal components and information structures associated with supervisory-level operations include the following.</p>
+<p><strong>Human–Machine Interface (HMI).</strong> An HMI is the interface through which operators interact with manufacturing equipment and processes. It typically provides graphical displays of equipment status, process variables, alarms, and operating conditions. Depending on the equipment and authorization level, operators may use the HMI to initiate or stop operations, acknowledge alarms, adjust operating parameters, and enter production information. The HMI normally communicates with a programmable logic controller (PLC) or another industrial controller responsible for executing machine-control logic.</p>
+<p><strong>Process Historian.</strong> A process historian is a specialized information system designed to collect, timestamp, store, and retrieve historical data generated by manufacturing equipment and processes. Typical records include temperatures, pressures, machine states, production rates, cycle times, and alarm events. Unlike a conventional transactional database, a historian is optimized primarily for the efficient storage and retrieval of time-series operational data. Historical information supports process analysis, troubleshooting, performance evaluation, and investigations of abnormal operating conditions.</p>
+<p><strong>Quality Records.</strong> Quality records are structured information documenting whether manufactured products and production processes satisfy specified requirements. They may include dimensional measurements, inspection results, test outcomes, defect classifications, nonconformance reports, and corrective-action information. Quality records provide evidence of product conformity and support traceability, statistical process control, and continuous improvement. Although these records may originate at the supervisory level, they are frequently maintained in Manufacturing Execution Systems (MES), Quality Management Systems (QMS), or other enterprise information systems.</p>
+<p><strong>Manufacturing Execution System (MES) Interfaces.</strong> MES interfaces are communication mechanisms through which equipment-level and supervisory systems exchange information with manufacturing execution applications. These interfaces support the transfer of production orders, equipment status, completed quantities, downtime events, quality results, and material-tracking information. Communication may occur through industrial protocols such as OPC Unified Architecture (OPC UA), application programming interfaces (APIs), or other integration technologies. The MES uses this information to coordinate and document manufacturing execution across workstations, production lines, and facilities.</p>
+<section id="functional-integration" class="level4" data-number="7.8.1.1">
+<h4 data-number="7.8.1.1" class="anchored" data-anchor-id="functional-integration"><span class="header-section-number">7.8.1.1</span> Functional Integration</h4>
+<p>These components perform complementary functions rather than operating as independent layers of manufacturing control.</p>
+<p>For example, consider an automated machining workstation. The PLC executes the machine-control logic and receives signals from sensors and actuators. The HMI allows the operator to observe machine conditions and interact with the equipment. A process historian preserves time-stamped operating data for subsequent analysis. Inspection results are recorded as quality information, while an MES interface communicates production quantities, equipment states, and quality outcomes to the manufacturing execution system.</p>
+<p>The resulting information flow supports both immediate operational decisions and longer-term production analysis. Operators can respond to machine conditions as they occur, while production supervisors and manufacturing engineers can evaluate historical performance, investigate deviations, and coordinate production activities.</p>
+<p>It is important to distinguish between the location where information originates and the system responsible for managing it. For example, a quality measurement may originate at a machine, be displayed through an HMI, and subsequently be stored in an MES or QMS. Similarly, machine-status information may be transmitted directly from a PLC to a historian or MES without passing through the HMI.</p>
+<p>Consequently, the supervisory level should be understood primarily as a set of monitoring, interaction, and information-acquisition functions rather than as a rigid collection of software applications. Its integration with manufacturing operations management provides an essential connection between physical production processes and the information systems used to manage manufacturing performance.</p>
+<div id="tbl-ssc-integration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-integration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.4: Integration and commissioning evidence for a cell
+</figcaption>
+<div aria-describedby="tbl-ssc-integration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Subsystem</th>
+<th style="text-align: left;">Design requirement</th>
+<th style="text-align: left;">Example validation evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Workholding and tooling</td>
+<td style="text-align: left;">Repeatable datums, access, stiffness, tool-life limits</td>
+<td style="text-align: left;">Setup repeatability, first-off inspection, tool-wear trials</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Feeding and material handling</td>
+<td style="text-align: left;">Orientation, grip security, buffer sizing, part identity</td>
+<td style="text-align: left;">Misfeed and empty-buffer tests</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sensing and inspection</td>
+<td style="text-align: left;">Detection threshold, calibration, disposition rule</td>
+<td style="text-align: left;">Known-good and known-bad parts, measurement-system tests</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Machine and cell control</td>
+<td style="text-align: left;">Interlocks, handshakes, fault codes, state recovery</td>
+<td style="text-align: left;">Factory-acceptance tests, fault injection</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Data and traceability</td>
+<td style="text-align: left;">Program version, tool and fixture IDs, part status, timestamps</td>
+<td style="text-align: left;">End-to-end genealogy check</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Safety and ergonomics</td>
+<td style="text-align: left;">Risk reduction for operation, setup, clearing, and service</td>
+<td style="text-align: left;">Documented risk assessment and validated safety functions</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Monitoring signals (spindle power, motor current, vibration, force, acoustic emission, temperature, vision, dimensions) improve performance only when each signal supports a decision: <em>signal → diagnosis → decision → equipment action → product disposition → recovery record</em> <span class="citation" data-cites="teti2010 jardine2006">(<a href="../references.html#ref-teti2010" role="doc-biblioref">Teti et al. 2010</a>; <a href="../references.html#ref-jardine2006" role="doc-biblioref">Jardine et al. 2006</a>)</span>.</p>
+<p><strong>Robot-served and collaborative cells.</strong> Robots extend a cell through loading, unloading, reorientation, tool handling, inspection, and deburring. Robot-cell design should consider reachability, interference, travel time, end-effector design, fixture access, cycle time, safety, and investment together <span class="citation" data-cites="zhang2016">(<a href="../references.html#ref-zhang2016" role="doc-biblioref">Zhang and Fang 2017</a>)</span>, and robot scheduling depends on move sequences, time windows, and computational complexity <span class="citation" data-cites="feng2024">(<a href="../references.html#ref-feng2024" role="doc-biblioref">Feng et al. 2024</a>)</span>. Optimizing robot speed alone is insufficient: moving a machine closer to the robot may shorten travel yet increase collision risk, restrict worker access, or complicate guarding. Collaborative cells assign repetitive handling to the robot and judgment or intricate placement to the person, but a robot’s marketing classification does not establish safety. Safety is a property of the complete application, including tooling, workpiece geometry, speed, forces, fixtures, and operator access <span class="citation" data-cites="villani2018">(<a href="../references.html#ref-villani2018" role="doc-biblioref">Villani et al. 2018</a>)</span>.</p>
+<p><strong>Safety.</strong> Risk assessment should cover normal operation, loading, setup, programming, tool changes, jam clearing, maintenance, stored energy, unexpected restart, and fault recovery. Relevant standards include ISO 12100:2010 <span class="citation" data-cites="iso12100">(<a href="../references.html#ref-iso12100" role="doc-biblioref">Safety of Machinery — General Principles for Design — Risk Assessment and Risk Reduction 2010</a>)</span>, ISO 10218-2:2025 <span class="citation" data-cites="iso10218part2">(<a href="../references.html#ref-iso10218part2" role="doc-biblioref">Robotics — Safety Requirements — Part 2 2025</a>)</span>, and ISO 13849-1:2023 <span class="citation" data-cites="iso13849part1">(<a href="../references.html#ref-iso13849part1" role="doc-biblioref">Safety of Machinery — Safety-Related Parts of Control Systems — Part 1 2023</a>)</span>. Standard PLC logic is not a safety function unless its architecture is specifically designed and validated for the required performance.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Monitoring without an action policy produces information, not reliable output. An abnormal spindle load that is only logged will not prevent a defective batch.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>An automated cell must recover safely from normal variation, jams, bad parts, tool failures, and loss of utilities while preserving traceability and maintainability.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="how-to-implement-it-6" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-6">How to implement it?</h3>
+<ol type="1">
+<li>Document normal and abnormal sequences with material and information flows.</li>
+<li>Perform hazard identification for loading, programming, setup, maintenance, stored energy, and unexpected restart.</li>
+<li>Define control states, safe functions, verified part disposition, and recovery permissions.</li>
+<li>Prove grip and fixture reliability, inspection capability, and fault handling before extended unattended trials.</li>
+<li>Commission with representative product mixes, faults, and operator roles.</li>
+</ol>
+<div id="exm-ssc-brokentool" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.7 (Suspected broken tool)</strong></span> A robot-tended CNC records an abnormal spindle-load pattern during cutting. What should the cell do before another part is accepted?</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-47-contents" aria-controls="callout-47" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-47" class="callout-47-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A validated monitoring rule detects the abnormality and requests the appropriate controlled stop. The cell records the part and tool IDs, isolates the potentially affected part, prevents the automatic release of unverified parts, and permits restart only after tool and part inspection or an approved automatic recovery sequence. The precise stop strategy must follow the machine and application risk assessment.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Assuming that a collaborative robot removes sharp-tool, pinch, hot-part, or hazardous-energy risks.</li>
+<li>Treating standard process PLC code as a certified safety function.</li>
+<li>Collecting process data without a defined response.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Which fault-recovery steps require both the physical machine state and the electronic record of part status to remain consistent?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain how an alarm becomes a safe, traceable response rather than a message on a screen. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-51-contents" aria-controls="callout-51" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-51" class="callout-51-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="teti2010">Teti et al. (<a href="../references.html#ref-teti2010" role="doc-biblioref">2010</a>)</span>: process-monitoring signals and decision making.</li>
+<li><span class="citation" data-cites="villani2018">Villani et al. (<a href="../references.html#ref-villani2018" role="doc-biblioref">2018</a>)</span>: human–robot collaboration, safety, and interfaces.</li>
+<li><span class="citation" data-cites="zhang2016">Zhang and Fang (<a href="../references.html#ref-zhang2016" role="doc-biblioref">2017</a>)</span> and <span class="citation" data-cites="feng2024">Feng et al. (<a href="../references.html#ref-feng2024" role="doc-biblioref">2024</a>)</span>: robotic-cell layout and scheduling.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-economics" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-ssc-economics"><span class="header-section-number">7.9</span> Engineering economics and performance measurement</h2>
+<p><strong>In plain terms,</strong> the preferred design is not necessarily the fastest or most automated cell. It is the alternative that meets quality, demand, flexibility, and safety requirements at acceptable lifecycle cost. Separate the fixed annual costs from the variable costs that scale with good units.</p>
+<div id="def-ssc-cost" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7.8 (Unit cost and break-even volume)</strong></span> For consistently defined annual costs, the cost per <strong>good</strong> unit is</p>
+<p><span id="eq-ssc-cell-unit-cost"><span class="math display">\[
+C_u = v_{\mathrm{direct}} + \frac{F_{\mathrm{capital}} + F_{\mathrm{labor}} + F_{\mathrm{maintenance}} + F_{\mathrm{energy}} + F_{\mathrm{floor}} + F_{\mathrm{software}} + F_{\mathrm{quality}}}{Q_{\mathrm{good}}},
+\tag{7.19}\]</span></span></p>
+<p>where <span class="math inline">\(v_{\mathrm{direct}}\)</span> collects the unit-dependent material, tooling, and consumable costs, and <span class="math inline">\(Q_{\mathrm{good}}\)</span> is the annual number of good units. For two feasible alternatives with annual fixed costs <span class="math inline">\(F_1, F_2\)</span> and variable costs <span class="math inline">\(v_1, v_2\)</span> per good unit, the cost crossover is</p>
+<p><span id="eq-ssc-automation-break-even"><span class="math display">\[
+Q^{*} = \frac{F_2 - F_1}{v_1 - v_2}, \qquad v_1 \neq v_2 .
+\tag{7.20}\]</span></span></p>
+</div>
+<p>Never include the same expense in both <span class="math inline">\(v_{\mathrm{direct}}\)</span> and a fixed category. A positive <span class="math inline">\(Q^{*}\)</span> is relevant only if it lies within both alternatives’ good-output capacities and expected demand, and if both alternatives satisfy the same technical requirements. Economic analysis should also consider integration, spare parts, programming, training, financing, residual value, product life, demand uncertainty, and downtime risk.</p>
+<p>A balanced assessment pairs financial and flow measures. <a href="#tbl-ssc-kpi" class="quarto-xref">Table&nbsp;<span>7.5</span></a> groups the measures most useful for a single-station cell; ISO 22400-2 provides standardized definitions of manufacturing-operations KPIs <span class="citation" data-cites="iso2014kpi">(<a href="../references.html#ref-iso2014kpi" role="doc-biblioref">Automation Systems and Integration — Key Performance Indicators (<span>KPIs</span>) for Manufacturing Operations Management — Part 2 2014</a>)</span>.</p>
+<div id="tbl-ssc-kpi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-kpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.5: Performance measures for a single-station cell
+</figcaption>
+<div aria-describedby="tbl-ssc-kpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: left;">Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Production</td>
+<td style="text-align: left;">Cycle time; expected and actual rate; good units per scheduled hour; schedule attainment; WIP; queue time</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Equipment</td>
+<td style="text-align: left;">Availability; utilization; OEE; MTBF; MTTR; micro-stoppage frequency; downtime by cause</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Quality</td>
+<td style="text-align: left;">First-pass yield; scrap; rework; process capability; inspection results</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Labor</td>
+<td style="text-align: left;">Direct labor hours; labor content per good part (<a href="#eq-ssc-labor-content" class="quarto-xref">Equation&nbsp;<span>7.5</span></a>); operator utilization; interventions per shift; ergonomic exposure</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Resources</td>
+<td style="text-align: left;">Energy per good part; tooling cost per part; coolant and compressed-air consumption; material yield</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Why is it important?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A robot or pallet pool may raise fixed cost while lowering labor and machine waiting. Its value depends on product mix, utilization, technical risk, quality losses, and time horizon, not on cycle-time reduction alone.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why does the Industrial Engineer care?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Automation often trades variable labor cost for fixed cost, capital intensity, and technical-support requirements. The break-even analysis shows when that trade pays off, and the measures of <a href="#tbl-ssc-kpi" class="quarto-xref">Table&nbsp;<span>7.5</span></a> show whether it does.</p>
+</div>
+</div>
+<section id="how-to-implement-it-7" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="how-to-implement-it-7">How to implement it?</h3>
+<ol type="1">
+<li>Establish the demand range, product mix, operating calendar, and service requirements.</li>
+<li>Develop feasible manual, palletized, robot-tended, and process-consolidation alternatives.</li>
+<li>Estimate good-output capability including setup, OEE, interference, and material limits.</li>
+<li>Annualize capital and maintenance, and compute cost per conforming part, not per start.</li>
+<li>Test the sensitivity of the decision to volume, labor, quality, breakdowns, product life, and recovery effort.</li>
+</ol>
+<div id="exm-ssc-breakeven" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.8 (Automation crossover)</strong></span> A manual alternative costs <span class="math inline">\(F_1 = \$60{,}000\)</span> per year plus <span class="math inline">\(v_1 = \$14.00\)</span> per good unit. A robot-tended alternative costs <span class="math inline">\(F_2 = \$180{,}000\)</span> per year plus <span class="math inline">\(v_2 = \$8.00\)</span> per good unit. At what annual volume are the modeled costs equal?</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-54-contents" aria-controls="callout-54" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-54" class="callout-54-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>By <a href="#eq-ssc-automation-break-even" class="quarto-xref">Equation&nbsp;<span>7.20</span></a>, <span class="math inline">\(Q^{*} = (180{,}000 - 60{,}000)/(14.00 - 8.00) = 20{,}000\)</span> good units per year.</p>
+<p>Above this volume the robot-tended case has the lower modeled cost, <strong>provided</strong> it meets the delivery, quality, safety, maintenance, and mix requirements and the cost assumptions hold.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistakes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Dividing annual fixed costs by starts when scrap differs across alternatives.</li>
+<li>Comparing cost at a volume that exceeds an alternative’s feasible annual good-output capacity.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Check your understanding
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>How would the crossover shift if integration support raised the automated option’s fixed cost without changing its variable cost?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Caution</span>Explain it simply
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Explain why an inexpensive manual process can be better at low volume and a higher-capital automated process better at sustained high volume. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-58-contents" aria-controls="callout-58" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where to learn more
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-58" class="callout-58-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="citation" data-cites="groover2022">Groover (<a href="../references.html#ref-groover2022" role="doc-biblioref">2022</a>)</span>: evaluation of automated systems.</li>
+<li><span class="citation" data-cites="iso2014kpi">(<a href="../references.html#ref-iso2014kpi" role="doc-biblioref">Automation Systems and Integration — Key Performance Indicators (<span>KPIs</span>) for Manufacturing Operations Management — Part 2 2014</a>)</span>: standardized manufacturing-operations KPIs.</li>
+<li><span class="citation" data-cites="hopp2011">Hopp and Spearman (<a href="../references.html#ref-hopp2011" role="doc-biblioref">2011</a>)</span>: the connection between variability, flow, and cost.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ssc-case" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-ssc-case"><span class="header-section-number">7.10</span> Integrated case: manual loading versus palletized CNC</h2>
+<p>A facility needs a machining cell for one part family. <a href="#tbl-ssc-case" class="quarto-xref">Table&nbsp;<span>7.6</span></a> uses measured nominal cycles and <em>illustrative</em> loss factors; it is a planning comparison, not a performance guarantee. Both options process the same part mix, meet the same quality specification, and are evaluated over an 8-h <strong>planned production</strong> interval.</p>
+<div id="tbl-ssc-case" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-case-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.6: Illustrative CNC cell alternatives
+</figcaption>
+<div aria-describedby="tbl-ssc-case-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 28%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: right;">Manual loading</th>
+<th style="text-align: right;">Two-pallet CNC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Automatic machining</td>
+<td style="text-align: right;">5.0 min</td>
+<td style="text-align: right;">5.0 min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Manual preparation</td>
+<td style="text-align: right;">1.1 min</td>
+<td style="text-align: right;">1.1 min, performed in parallel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Nonoverlapping transfer</td>
+<td style="text-align: right;">0.2 min</td>
+<td style="text-align: right;">0.2 min</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Availability factor <span class="math inline">\(A\)</span></td>
+<td style="text-align: right;">0.94</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Performance factor <span class="math inline">\(P\)</span></td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.96</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quality factor <span class="math inline">\(Q\)</span></td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-ssc-case" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7.9 (Compare expected output and identify the next constraint)</strong></span> Use <a href="#eq-ssc-sequential-cycle" class="quarto-xref">Equation&nbsp;<span>7.1</span></a>, <a href="#eq-ssc-overlapping-cycle" class="quarto-xref">Equation&nbsp;<span>7.2</span></a>, <a href="#eq-ssc-oee-single-station" class="quarto-xref">Equation&nbsp;<span>7.12</span></a>, and <a href="#eq-ssc-good-part-rate" class="quarto-xref">Equation&nbsp;<span>7.13</span></a>. Calculate each alternative’s cycle time, nominal rate, expected good-part rate, and expected output in eight planned hours. State why the rates alone cannot determine the selection.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-59-contents" aria-controls="callout-59" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-59" class="callout-59-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Manual loading.</strong> <span class="math inline">\(T_c = 5.0 + 1.1 + 0.2 = 6.3\)</span> min/part, so <span class="math inline">\(R_p = 60/6.3 = 9.52\)</span> parts/h and <span class="math inline">\(\mathrm{OEE} = 0.94(0.97)(0.99) = 0.9027\)</span>. The expected good rate is <span class="math inline">\(R_g = 9.52(0.9027) = 8.60\)</span> good parts/h, or <strong>68.78 expected good parts in eight planned hours</strong>.</p>
+<p><strong>Two-pallet CNC.</strong> <span class="math inline">\(T_c = \max(5.0, 1.1) + 0.2 = 5.2\)</span> min/part, so <span class="math inline">\(R_p = 60/5.2 = 11.54\)</span> parts/h and <span class="math inline">\(\mathrm{OEE} = 0.91(0.96)(0.99) = 0.8649\)</span>. The expected good rate is <span class="math inline">\(R_g = 11.54(0.8649) = 9.98\)</span> good parts/h, or <strong>79.83 expected good parts in eight planned hours</strong>. The lower assumed availability of the palletized option offsets part of its cycle-time advantage.</p>
+<p>Before selection, examine setup and mix flexibility, operators shared with other machines, downstream demand, tool and pallet autonomy, fault recovery, capital cost, and safe handling. If a tool must be changed manually every 20 parts, autonomy may be more restrictive than the pallet count, whatever the nominal speed.</p>
+</div>
+</div>
+</div>
+<section id="advantages-limitations-and-design-procedure" class="level3 unnumbered unlisted">
+<h3 class="unnumbered unlisted anchored" data-anchor-id="advantages-limitations-and-design-procedure">Advantages, limitations, and design procedure</h3>
+<p><a href="#tbl-ssc-tradeoffs" class="quarto-xref">Table&nbsp;<span>7.7</span></a> summarizes what the single-station arrangement offers and what it costs.</p>
+<div id="tbl-ssc-tradeoffs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-tradeoffs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.7: Advantages and limitations of single-station cells
+</figcaption>
+<div aria-describedby="tbl-ssc-tradeoffs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Advantages</th>
+<th style="text-align: left;">Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Modularity:</strong> installable without restructuring the factory</td>
+<td style="text-align: left;"><strong>Capacity concentration:</strong> the machine is a single point of capacity loss</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Scalability:</strong> automation can be added progressively</td>
+<td style="text-align: left;"><strong>Limited redundancy:</strong> a critical failure can stop a product family</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Flexibility:</strong> programs, fixtures, and tooling change independently</td>
+<td style="text-align: left;"><strong>Capital intensity:</strong> multitasking and automated machines are costly</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Failure isolation:</strong> a failure affects one station, not a coupled line</td>
+<td style="text-align: left;"><strong>Integration complexity:</strong> handling, monitoring, and recovery add interfaces</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Process consolidation and reduced handling:</strong> several operations in one setup</td>
+<td style="text-align: left;"><strong>Queue sensitivity:</strong> highly utilized stations form long queues</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Geometric accuracy:</strong> one setup preserves feature relationships</td>
+<td style="text-align: left;"><strong>Maintenance expertise:</strong> CNC, robotics, software, and sensing skills</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The design procedure connects boundary definition, time analysis, and commissioning rather than treating automation as a stand-alone purchase:</p>
+<ol type="1">
+<li><strong>Define demand and acceptance criteria:</strong> product family, mix, rate, quality, takt, shifts, and volume uncertainty.</li>
+<li><strong>Map the actual cell:</strong> principal processing station, operator, material handoff, tooling, inspection, and safety perimeter.</li>
+<li><strong>Measure baseline operation:</strong> time elements, setups, failures, scrap, arrivals, WIP, and recovery effort.</li>
+<li><strong>Develop configurations:</strong> manual, parallel preparation, palletized, robot-tended, collaborative, or consolidated-process arrangements.</li>
+<li><strong>Model flow and constraints:</strong> nominal rate, good-unit rate, staffing and interference, autonomy, queueing, and bottlenecks.</li>
+<li><strong>Specify controls and safety:</strong> modes, interlocks, maintenance access, fault response, identity, data, and validated safe states.</li>
+<li><strong>Compare lifecycle economics:</strong> capacity-feasible alternatives, annualized cost, flexibility, quality, and sensitivity.</li>
+<li><strong>Prototype and validate:</strong> test high-risk elements, simulate when variability matters, and verify cycle time, capacity, safety, and fault response in factory and site acceptance.</li>
+</ol>
+<div id="tbl-ssc-errors" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ssc-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7.8: Checks for common cell-design failures
+</figcaption>
+<div aria-describedby="tbl-ssc-errors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Common design error</th>
+<th style="text-align: left;">Consequence</th>
+<th style="text-align: left;">Corrective check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Average cycle treated as a guarantee</td>
+<td style="text-align: left;">Missed output under variability</td>
+<td style="text-align: left;">Distribution and sensitivity analysis</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pallet capacity equated with autonomy</td>
+<td style="text-align: left;">Unattended stops at the tool or inspection limit</td>
+<td style="text-align: left;">Minimum-resource horizon (<a href="#eq-ssc-actual-unattended-time" class="quarto-xref">Equation&nbsp;<span>7.10</span></a>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Utilization near 100%</td>
+<td style="text-align: left;">Long queues and unstable lead times</td>
+<td style="text-align: left;">Congestion model and capacity margin (<a href="#eq-ssc-kingman-waiting-time" class="quarto-xref">Equation&nbsp;<span>7.18</span></a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Automating an unstable process</td>
+<td style="text-align: left;">Automated defects and downtime</td>
+<td style="text-align: left;">Stabilize the process before automation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Setup ignored</td>
+<td style="text-align: left;">Overestimated capacity</td>
+<td style="text-align: left;">Include setup in effective capacity (<a href="#eq-ssc-average-batch-time" class="quarto-xref">Equation&nbsp;<span>7.7</span></a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Starvation called equipment downtime</td>
+<td style="text-align: left;">Misleading OEE</td>
+<td style="text-align: left;">Separate equipment losses from schedule loading</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Scrap excluded from the unit-cost denominator</td>
+<td style="text-align: left;">Understated cost</td>
+<td style="text-align: left;">Count conforming units (<a href="#eq-ssc-cell-unit-cost" class="quarto-xref">Equation&nbsp;<span>7.19</span></a>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Collaborative robot assumed inherently safe</td>
+<td style="text-align: left;">Unassessed cell-level hazards</td>
+<td style="text-align: left;">Application-specific risk assessment</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Monitoring without fault-response logic</td>
+<td style="text-align: left;">Undetected defect propagation</td>
+<td style="text-align: left;">Signal-to-action and product-disposition tests</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Lesson.</strong> The performance of a cell cannot be inferred from machine speed alone. If machining takes 4 min and manual loading takes 2 min, a 10% faster spindle saves only 0.4 min, whereas removing most of the 2 min of machine waiting with a pallet changer saves far more. Likewise, additional pallet storage yields nothing if tool capacity becomes the new autonomy constraint. The correct question is not “How fast is the machine?” but “What prevents the system from producing the required good parts reliably, safely, and economically?”</p>
+</section>
+</section>
+<section id="chapter-summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="chapter-summary">Chapter summary</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Key ideas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>A single-station cell is defined by its principal production station and system boundary, not by the number of supporting devices.</li>
+<li>Output depends on <strong>what can overlap</strong>, <strong>which resource runs out first</strong>, and <strong>which losses and variability intervene</strong>.</li>
+<li>Deterministic models (<a href="#eq-ssc-overlapping-cycle" class="quarto-xref">Equation&nbsp;<span>7.2</span></a>, <a href="#eq-ssc-batch-time" class="quarto-xref">Equation&nbsp;<span>7.6</span></a>, <a href="#eq-ssc-actual-unattended-time" class="quarto-xref">Equation&nbsp;<span>7.10</span></a>) set capacity limits; OEE, interference, and queueing models determine achievable good output.</li>
+<li>Storage capacity and autonomous capability are not equivalent: the first exhausted resource ends unattended operation.</li>
+<li>Utilization near one combined with variability produces long queues, even when average capacity is sufficient.</li>
+<li>Automation is justified by the production constraint it removes and by its effect on good-part output, labor content, risk, flexibility, and lifecycle cost.</li>
+</ul>
+</div>
+</div>
+<p><strong>Key formulas:</strong> <a href="#eq-ssc-sequential-cycle" class="quarto-xref">Equation&nbsp;<span>7.1</span></a>, <a href="#eq-ssc-overlapping-cycle" class="quarto-xref">Equation&nbsp;<span>7.2</span></a>, <a href="#eq-ssc-ideal-production-rate" class="quarto-xref">Equation&nbsp;<span>7.3</span></a>, <a href="#eq-ssc-batch-time" class="quarto-xref">Equation&nbsp;<span>7.6</span></a>, <a href="#eq-ssc-required-storage" class="quarto-xref">Equation&nbsp;<span>7.9</span></a>, <a href="#eq-ssc-actual-unattended-time" class="quarto-xref">Equation&nbsp;<span>7.10</span></a>, <a href="#eq-ssc-oee-single-station" class="quarto-xref">Equation&nbsp;<span>7.12</span></a>, <a href="#eq-ssc-good-part-rate" class="quarto-xref">Equation&nbsp;<span>7.13</span></a>, <a href="#eq-ssc-station-utilization" class="quarto-xref">Equation&nbsp;<span>7.17</span></a>, <a href="#eq-ssc-kingman-waiting-time" class="quarto-xref">Equation&nbsp;<span>7.18</span></a>, <a href="#eq-ssc-automation-break-even" class="quarto-xref">Equation&nbsp;<span>7.20</span></a>.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="exr-ssc-1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.1</strong></span> <strong>Level 1 (Understand).</strong> Explain why a CNC machining center with a robot, pallet pool, probe, and tool magazine can still be classified as a single-station manufacturing cell. State the system boundary you are using.</p>
+</div>
+<div id="exr-ssc-2" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.2</strong></span> <strong>Level 1 (Calculate).</strong> A manually loaded machine has <span class="math inline">\(T_s = 1.4\)</span> min, <span class="math inline">\(T_m = 5.8\)</span> min, and <span class="math inline">\(T_r = 0.2\)</span> min. Calculate the cycle time and the ideal hourly production rate for sequential operation.</p>
+</div>
+<div id="exr-ssc-3" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.3</strong></span> <strong>Level 2 (Apply).</strong> For the data in <a href="#exr-ssc-2" class="quarto-xref">Exercise&nbsp;<span>7.2</span></a>, assume the worker can complete service while the machine processes the previous part. Calculate the overlapping cycle time and the percentage increase in the ideal production rate.</p>
+</div>
+<div id="exr-ssc-4" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.4</strong></span> <strong>Level 2 (Apply).</strong> A batch of 48 parts requires a 75-min setup and a 6.2-min cycle. Calculate the total batch time and the average station time per part. Repeat for a batch of 16 and interpret the trade-off rather than merely selecting the larger batch.</p>
+</div>
+<div id="exr-ssc-5" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.5</strong></span> <strong>Level 2 (Analyze).</strong> A palletized cell has a 7.5-min cycle and storage for 36 parts. Tool life is 28 parts, chip capacity is 5 h, and a mandatory <strong>manual</strong> inspection is required every 20 parts. Determine the theoretical material autonomy and identify the limiting autonomy constraint.</p>
+</div>
+<div id="exr-ssc-6" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.6</strong></span> <strong>Level 2 (Apply).</strong> A cell has <span class="math inline">\(\mathrm{MTBF} = 72\)</span> h, <span class="math inline">\(\mathrm{MTTR} = 3\)</span> h, performance <span class="math inline">\(P = 0.94\)</span>, quality <span class="math inline">\(Q = 0.985\)</span>, and an ideal rate of 12 parts/h. Assume the inherent availability is an acceptable approximation of the OEE availability. Calculate the availability, OEE, effective good-part rate, and expected good output in a 10-h planned production period.</p>
+</div>
+<div id="exr-ssc-7" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.7</strong></span> <strong>Level 3 (Analyze/Design).</strong> One operator serves four machines. Each machine has a deterministic 9-min automatic cycle, but service time varies from 1.0 to 2.5 min. Explain why a deterministic machine-count calculation may be misleading, and specify the data, event logic, outputs, and uncertainty measures needed to evaluate machine interference by simulation.</p>
+</div>
+<div id="exr-ssc-8" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.8</strong></span> <strong>Level 3 (Analyze/Design).</strong> Develop a concept for four hours of unattended production for a CNC cell. Specify the material, tooling, inspection, chip, coolant, utility, fault-detection, traceability, safe-stop, and restart requirements, and identify the first likely autonomy bottleneck.</p>
+</div>
+<div id="exr-ssc-9" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.9</strong></span> <strong>Level 3 (Evaluate).</strong> Compare a manually loaded CNC, a two-pallet CNC, and a robot-tended CNC for a moderate-volume, high-mix part family. Construct an evaluation matrix covering throughput, setup flexibility, labor, maintenance, quality, safety, capital cost, and recovery from abnormal conditions.</p>
+</div>
+<div id="exr-ssc-10" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 7.10</strong></span> <strong>Level 3 (Analyze/Design).</strong> A station operates at 95% average utilization and has long, unstable queues. Management proposes a faster machine. Use <a href="#eq-ssc-kingman-waiting-time" class="quarto-xref">Equation&nbsp;<span>7.18</span></a> to explain the roles of utilization and variability, then propose at least three alternatives to purchasing capacity.</p>
+</div>
+</section>
+<section id="further-reading" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li><span class="citation" data-cites="groover2022">Groover (<a href="../references.html#ref-groover2022" role="doc-biblioref">2022</a>)</span>: textbook treatment of manned and automated single-station cells, applications, and quantitative analysis.</li>
+<li><span class="citation" data-cites="desruelle1996">Desruelle and Steudel (<a href="../references.html#ref-desruelle1996" role="doc-biblioref">1996</a>)</span>, <span class="citation" data-cites="elsayed1987">Elsayed and Norton (<a href="../references.html#ref-elsayed1987" role="doc-biblioref">1987</a>)</span>, and <span class="citation" data-cites="haque2007">Haque and Armstrong (<a href="../references.html#ref-haque2007" role="doc-biblioref">2007</a>)</span>: shared-operator interference and machine-tending models.</li>
+<li><span class="citation" data-cites="hopp2011">Hopp and Spearman (<a href="../references.html#ref-hopp2011" role="doc-biblioref">2011</a>)</span> and <span class="citation" data-cites="kingman1961">Kingman (<a href="../references.html#ref-kingman1961" role="doc-biblioref">1961</a>)</span>: factory variability, utilization, and queue waiting.</li>
+<li><span class="citation" data-cites="nakajima1988introduction">Nakajima (<a href="../references.html#ref-nakajima1988introduction" role="doc-biblioref">1988</a>)</span>, <span class="citation" data-cites="muchiri2008performance">Muchiri and Pintelon (<a href="../references.html#ref-muchiri2008performance" role="doc-biblioref">2008</a>)</span>, and <span class="citation" data-cites="deron2005equipment">Ron and Rooda (<a href="../references.html#ref-deron2005equipment" role="doc-biblioref">2005</a>)</span>: the scope, definitions, and limitations of OEE.</li>
+<li><span class="citation" data-cites="iso2014kpi">(<a href="../references.html#ref-iso2014kpi" role="doc-biblioref">Automation Systems and Integration — Key Performance Indicators (<span>KPIs</span>) for Manufacturing Operations Management — Part 2 2014</a>)</span>: standardized definitions of manufacturing-operations KPIs.</li>
+<li><span class="citation" data-cites="teti2010">Teti et al. (<a href="../references.html#ref-teti2010" role="doc-biblioref">2010</a>)</span> and <span class="citation" data-cites="jardine2006">Jardine et al. (<a href="../references.html#ref-jardine2006" role="doc-biblioref">2006</a>)</span>: machining process sensing, machinery diagnostics, and condition-based maintenance.</li>
+<li><span class="citation" data-cites="villani2018">Villani et al. (<a href="../references.html#ref-villani2018" role="doc-biblioref">2018</a>)</span>, <span class="citation" data-cites="zhang2016">Zhang and Fang (<a href="../references.html#ref-zhang2016" role="doc-biblioref">2017</a>)</span>, and <span class="citation" data-cites="feng2024">Feng et al. (<a href="../references.html#ref-feng2024" role="doc-biblioref">2024</a>)</span>: collaborative tasks, robot-cell layout, and robot scheduling.</li>
+<li><span class="citation" data-cites="curry2011">Curry and Feldman (<a href="../references.html#ref-curry2011" role="doc-biblioref">2011</a>)</span>: manufacturing-system models with queueing and reliability.</li>
+<li><span class="citation" data-cites="smith1776wealth">Smith (<a href="../references.html#ref-smith1776wealth" role="doc-biblioref">1776</a>)</span>: the classical account of the division of labor against which the consolidation of operations in one station can be contrasted.</li>
+</ul>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-iso2014kpi" class="csl-entry" role="listitem">
+Automation Systems and Integration — Key Performance Indicators (<span>KPIs</span>) for Manufacturing Operations Management — Part 2: Definitions and Descriptions, Pub. L. Nos. ISO 22400-2:2014 (2014). <a href="https://www.iso.org/standard/54497.html">https://www.iso.org/standard/54497.html</a>.
+</div>
+<div id="ref-curry2011" class="csl-entry" role="listitem">
+Curry, Guy L., and Richard M. Feldman. 2011. <em>Manufacturing Systems Modeling and Analysis</em>. 2nd ed. Springer. <a href="https://doi.org/10.1007/978-3-642-16618-1">https://doi.org/10.1007/978-3-642-16618-1</a>.
+</div>
+<div id="ref-desruelle1996" class="csl-entry" role="listitem">
+Desruelle, Paul, and Harold J. Steudel. 1996. <span>“A Queuing Network Model of a Single-Operator Manufacturing Workcell with Machine/Operator Interference.”</span> <em>Management Science</em> 42 (4): 576–90. <a href="https://doi.org/10.1287/mnsc.42.4.576">https://doi.org/10.1287/mnsc.42.4.576</a>.
+</div>
+<div id="ref-elsayed1987" class="csl-entry" role="listitem">
+Elsayed, E. A., and J. J. Norton. 1987. <span>“Machine Interference in Automated Cells.”</span> <em>Annals of Operations Research</em> 9: 449–68. <a href="https://doi.org/10.1007/BF02054749">https://doi.org/10.1007/BF02054749</a>.
+</div>
+<div id="ref-feng2024" class="csl-entry" role="listitem">
+Feng, Jianguang, Ada Che, Chengbin Chu, Eugene Levner, and Vladimir Kats. 2024. <span>“Scheduling Robotic Cells with Fixed Processing Times or Time Windows: Classification, Solution Approaches, Polynomial Algorithms and Complexity.”</span> <em>European Journal of Operational Research</em> 319 (2): 468–83. <a href="https://doi.org/10.1016/j.ejor.2024.01.041">https://doi.org/10.1016/j.ejor.2024.01.041</a>.
+</div>
+<div id="ref-groover2022" class="csl-entry" role="listitem">
+Groover, Mikell P. 2022. <em>Automation, Production Systems, and Computer-Integrated Manufacturing</em>. 5th ed. Pearson. <a href="https://www.pearson.com/en-us/pearsonplus/p/9780137518579">https://www.pearson.com/en-us/pearsonplus/p/9780137518579</a>.
+</div>
+<div id="ref-haque2007" class="csl-entry" role="listitem">
+Haque, Lani, and Michael J. Armstrong. 2007. <span>“A Survey of the Machine Interference Problem.”</span> <em>European Journal of Operational Research</em> 179 (2): 469–82. <a href="https://doi.org/10.1016/j.ejor.2006.02.036">https://doi.org/10.1016/j.ejor.2006.02.036</a>.
+</div>
+<div id="ref-hopp2011" class="csl-entry" role="listitem">
+Hopp, Wallace J., and Mark L. Spearman. 2011. <em>Factory Physics</em>. 3rd ed. Waveland Press.
+</div>
+<div id="ref-jardine2006" class="csl-entry" role="listitem">
+Jardine, Andrew K. S., Daming Lin, and Dragan Banjevic. 2006. <span>“A Review on Machinery Diagnostics and Prognostics Implementing Condition-Based Maintenance.”</span> <em>Mechanical Systems and Signal Processing</em> 20 (7): 1483–510. <a href="https://doi.org/10.1016/j.ymssp.2005.09.012">https://doi.org/10.1016/j.ymssp.2005.09.012</a>.
+</div>
+<div id="ref-kingman1961" class="csl-entry" role="listitem">
+Kingman, J. F. C. 1961. <span>“The Single Server Queue in Heavy Traffic.”</span> <em>Proceedings of the Cambridge Philosophical Society</em> 57 (4): 902–4. <a href="https://doi.org/10.1017/S0305004100036094">https://doi.org/10.1017/S0305004100036094</a>.
+</div>
+<div id="ref-muchiri2008performance" class="csl-entry" role="listitem">
+Muchiri, Peter, and Liliane Pintelon. 2008. <span>“Performance Measurement Using Overall Equipment Effectiveness (<span>OEE</span>): Literature Review and Practical Application Discussion.”</span> <em>International Journal of Production Research</em> 46 (13): 3517–35. <a href="https://doi.org/10.1080/00207540601142645">https://doi.org/10.1080/00207540601142645</a>.
+</div>
+<div id="ref-nakajima1988introduction" class="csl-entry" role="listitem">
+Nakajima, Seiichi. 1988. <em>Introduction to <span>TPM</span>: Total Productive Maintenance</em>. Productivity Press.
+</div>
+<div id="ref-iso10218part2" class="csl-entry" role="listitem">
+Robotics — Safety Requirements — Part 2: Industrial Robot Applications and Robot Cells, Pub. L. Nos. ISO 10218-2:2025 (2025). <a href="https://www.iso.org/standard/73934.html">https://www.iso.org/standard/73934.html</a>.
+</div>
+<div id="ref-deron2005equipment" class="csl-entry" role="listitem">
+Ron, A. J. de, and J. E. Rooda. 2005. <span>“Equipment Effectiveness: <span>OEE</span> Revisited.”</span> <em>IEEE Transactions on Semiconductor Manufacturing</em> 18 (1): 190–96. <a href="https://doi.org/10.1109/TSM.2004.836657">https://doi.org/10.1109/TSM.2004.836657</a>.
+</div>
+<div id="ref-iso12100" class="csl-entry" role="listitem">
+Safety of Machinery — General Principles for Design — Risk Assessment and Risk Reduction, Pub. L. Nos. ISO 12100:2010 (2010). <a href="https://www.iso.org/standard/51528.html">https://www.iso.org/standard/51528.html</a>.
+</div>
+<div id="ref-iso13849part1" class="csl-entry" role="listitem">
+Safety of Machinery — Safety-Related Parts of Control Systems — Part 1: General Principles for Design, Pub. L. Nos. ISO 13849-1:2023 (2023). <a href="https://www.iso.org/standard/73481.html">https://www.iso.org/standard/73481.html</a>.
+</div>
+<div id="ref-smith1776wealth" class="csl-entry" role="listitem">
+Smith, Adam. 1776. <em>An Inquiry into the Nature and Causes of the Wealth of Nations</em>. W. Strahan; T. Cadell.
+</div>
+<div id="ref-teti2010" class="csl-entry" role="listitem">
+Teti, Roberto, Krzysztof Jemielniak, Garret O’Donnell, and David Dornfeld. 2010. <span>“Advanced Monitoring of Machining Operations.”</span> <em>CIRP Annals</em> 59 (2): 717–39. <a href="https://doi.org/10.1016/j.cirp.2010.05.010">https://doi.org/10.1016/j.cirp.2010.05.010</a>.
+</div>
+<div id="ref-villani2018" class="csl-entry" role="listitem">
+Villani, Valeria, Fabio Pini, Francesco Leali, and Cristian Secchi. 2018. <span>“Survey on Human–Robot Collaboration in Industrial Settings: Safety, Intuitive Interfaces and Applications.”</span> <em>Mechatronics</em> 55: 248–66. <a href="https://doi.org/10.1016/j.mechatronics.2018.02.009">https://doi.org/10.1016/j.mechatronics.2018.02.009</a>.
+</div>
+<div id="ref-zhang2016" class="csl-entry" role="listitem">
+Zhang, Jiafan, and Xinyu Fang. 2017. <span>“Challenges and Key Technologies in Robotic Cell Layout Design and Optimization.”</span> <em>Proceedings of the Institution of Mechanical Engineers, Part C: Journal of Mechanical Engineering Science</em> 231 (15): 2912–24. <a href="https://doi.org/10.1177/0954406216642473">https://doi.org/10.1177/0954406216642473</a>.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Sister tools</em> are duplicate cutting tools of the same type held in the tool magazine. When the active tool reaches its life limit or breaks, the control switches to a sister tool, so tool life no longer limits the unattended interval.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/Educatus\.github\.io\/Production-Book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../Chapters/Ch_Value_Stream_Mapping.html" class="pagination-link" aria-label="Value Stream Mapping">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Value Stream Mapping</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../Chapters/Ch_Manual_Assy_Lines.html" class="pagination-link" aria-label="Manual Assembly Lines: Analysis, Balancing, and Design">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Manual Assembly Lines: Analysis, Balancing, and Design</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Educatus/Production-Book/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

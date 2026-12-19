@@ -1,0 +1,2377 @@
+# Manufacturing Costs and Economic Decisions {#sec-mcost}
+
+::: {style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;"}
+```{=latex}
+\begin{flushright}\small
+```
+*The cost of a thing is the amount of what I will call life which is required to be exchanged for it, immediately or in the long run.*\
+--- Henry David Thoreau, Walden (1854), Chapter 1, “Economy.”
+
+```{=latex}
+\end{flushright}
+```
+:::
+
+## Introduction {.unnumbered}
+
+Manufacturing systems consume materials, labor, equipment capacity, energy, and supporting resources to produce goods. The economic performance of these systems depends not only on how efficiently resources are used, but also on how their costs are measured, assigned to products, and incorporated into production decisions. For Industrial Engineers, understanding manufacturing costs is therefore essential to designing production systems that are both technically effective and economically justified.
+
+This chapter develops the fundamental principles of manufacturing cost analysis, beginning with cost classification and the determination of material, labor, overhead, equipment usage, and manufacturing cost per acceptable unit. It then examines the economic comparison of manual and automated production systems, traditional overhead allocation, activity-based costing (ABC), and time-driven activity-based costing (TDABC). Particular attention is given to the relationship between resource consumption, practical capacity, unused capacity, and the manufacturing costs assigned to individual products. The chapter also distinguishes factory manufacturing costs from corporate expenses, explains cost-based selling-price determination, and introduces discounted life-cycle costing for manufacturing equipment.
+
+A central theme is that **a change in assigned manufacturing cost does not necessarily represent a change in actual resource consumption or expenditure**. Through worked examples and published manufacturing studies, the chapter demonstrates how cost information must be interpreted before it can support decisions about production technology, process improvement, capacity investment, and pricing.
+
+
+::: {.callout-note appearance="simple" icon=false}
+## Learning objectives
+
+After completing this chapter, students will be able to:
+
+1. **Define and classify** manufacturing costs as fixed, variable, mixed, direct, indirect, product, and period costs.
+
+2. **Calculate** direct material, direct labor, manufacturing overhead, equipment usage, machine-hour rates, and manufacturing cost per acceptable unit.
+
+3. **Compare** manual and automated production systems using consistent cost assumptions, determine their break-even production volume, and identify the economically preferable alternative under specified operating conditions.
+
+4. **Develop and apply** traditional overhead allocation, activity-based costing (ABC), and time-driven activity-based costing (TDABC), including activity cost drivers, practical capacity rates, and unused-capacity costs.
+
+5. **Analyze and interpret** differences in product costs obtained from alternative costing methods, distinguishing changes in assigned costs from changes in actual resource consumption and manufacturing expenditures.
+
+6. **Evaluate** published manufacturing costing studies, recognizing the limitations of comparing products with different processing requirements, production volumes, and cost structures.
+
+7. **Determine** manufacturing product cost, corporate full cost, and selling price by incorporating applicable factory expenses, corporate costs, and target profit margins.
+
+8. **Evaluate** manufacturing equipment investments using discounted life-cycle cost and equivalent annual cost, considering acquisition, operation, maintenance, replacement, and residual value.
+
+9. **Integrate** manufacturing cost information, operational requirements, and economic analysis to support production technology selection, process improvement, capacity investment, and pricing decisions.
+:::
+
+**Prerequisites:** Algebra, units and percentages, present-value arithmetic, and basic production flow and capacity concepts (@sec-intro). The relevant production-cost boundary must be specified *before* computing a rate.
+
+## Scope and notation {#sec-mcost-notation}
+
+Manufacturing cost is the value of resources consumed to make products. It is not automatically the same as a cash payment, a product's accounting carrying value, the company's total expenditure, or the amount a customer is willing to pay. This chapter uses US dollars in the examples, yuan in the cited Chinese plant case, periods specified for each computation, and **good units** for salable output. The costing framework follows the resource–activity–cost-object logic discussed by @popesko2010activity and @duh2009design.
+
+::: {.callout-warning}
+## Terminology alert
+A cost can be *both* direct and variable (sheet steel), *both* indirect and variable (machine electricity), or *both* indirect and fixed (plant insurance). “Direct” concerns traceability to a cost object; “fixed” concerns behavior as volume changes within a relevant range. “Fixed machine cost” and “capital cash flow” must not be added twice in the same decision model. Financial-reporting inventory cost and an internal decision's incremental cost also answer different questions [@ifrs2026ias].
+:::
+
+| Symbol | Meaning | Units |
+|:--|:--|:--|
+| $Q, Q_g, Q_s$ | Units produced, good units, started units | units/period |
+| $F, v, C(Q)$ | Period fixed cost, variable cost per unit, total cost | USD/period, USD/unit, USD/period |
+| $D_M,D_L,H$ | Direct materials, direct labor, manufacturing overhead | USD/period or batch |
+| $h_m,h_l$ | Machine hours and direct labor hours | h/period |
+| $r_m,r_k$ | Machine-hour rate and activity-driver rate | $/h, $/driver unit |
+| $y$ | First-pass or final good-unit yield, as specified | dimensionless |
+| $P,m$ | Selling price and target *sales* margin | USD/good unit, fraction |
+| $i,N$ | Period discount rate and equipment life | fraction/year, years |
+| $LCC_0,EAC$ | Life-cycle cost at time zero; equivalent annual cost | USD, USD/year |
+: Notation for manufacturing cost analysis {#tbl-mcost-notation}
+
+## Fixed, Variable, and Mixed Costs {#sec-mcost-behavior}
+
+**In plain terms,** rent can stay unchanged while a factory makes more parts, whereas bought material usually increases with each additional part. A bill can also contain a standing charge plus a usage charge. Cost behavior depends on the time horizon and available capacity.
+
+::: {#def-mcost-behavior}
+## Cost behavior within the relevant range
+A **fixed cost** $F$ is unchanged in total for a defined period and relevant capacity range. A **variable cost** is proportional to activity in a linear approximation, $vQ$. A **mixed cost** contains both components. **Step-fixed** cost jumps when a capacity threshold (for example an additional shift or supervisor) is crossed.
+
+$$
+C(Q)=F+vQ,\qquad c(Q)=\frac{C(Q)}{Q}=\frac{F}{Q}+v,\quad Q>0
+$$ {#eq-mcost-behavior}
+
+The first expression has units of dollars per period; $c(Q)$ is dollars per unit. Both are planning approximations, not universal physical laws.
+:::
+
+| Example | Behavior in a specified range | Traceability |
+|:--|:--|:--|
+| Annual factory lease | Fixed | Indirect |
+| Bought blanks per part | Variable | Direct |
+| Electricity plus connection fee | Mixed | Usually indirect |
+| Extra production supervisor after second shift | Step-fixed | Indirect |
+| Piece-rate assembler | Variable | Often direct |
+| Salaried assembly technician | Fixed over a short horizon | Direct if reliably traceable to one job, otherwise indirect |
+: Classification depends on driver, period, and object {#tbl-mcost-behavior}
+
+::: {.callout-important}
+## Why is it important?
+Average fixed cost decreases as output rises, but total fixed cost does not. A quoted unit cost therefore changes with assumed utilization, even when machine technology is unchanged.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+A make-or-buy, overtime, or automation decision needs *avoidable* and *incremental* cost over the actual decision horizon, not necessarily an inventory valuation based on allocated overhead.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Choose the cost object, period, activity driver, and relevant range.
+2. Identify fixed commitments, per-unit resource consumption, mixed-cost components, and step thresholds.
+3. Estimate $F$ and $v$ using engineering estimates or sufficiently comparable observations; compute @eq-mcost-behavior at multiple feasible volumes.
+4. Test whether a new shift, tariff, or overtime premium changes the relationship.
+
+::: {#exm-mcost-behavior}
+## Fixed cost dilution
+**Illustrative assumptions:** A workshop incurs \$18,000/month fixed expenses and \$7.50/part variable expense. Compare 4,000 with 6,000 parts/month, both inside the same capacity range.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+At 4,000 units, $C=18{,}000+7.50(4{,}000)=\$48{,}000$ and $c=\$12.00$/part. At 6,000, $C=\$63{,}000$ and $c=\$10.50$/part. Total spending rises \$15,000 although cost per unit falls \$1.50. Neither number alone reveals whether the extra sales cover incremental cost.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Calling an annual depreciation charge “variable” simply because it is divided by units; assuming one fixed-cost estimate is valid beyond available shifts; and treating an allocated fixed cost as automatically avoidable.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+If output goes to zero for one month but the lease cannot be canceled, what happens to total lease expense? Why is fixed cost *per unit* undefined at zero output?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Explain to a new production supervisor why “fixed cost per unit” falls when output grows even though the factory lease has not changed. Ask an AI assistant to challenge your explanation, then correct any gaps yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @ifrs2026ias: normal-capacity treatment of fixed production overhead for inventory reporting.
+- @popesko2010activity: why overhead needs more meaningful drivers than blanket averages.
+:::
+
+## Direct Material, Direct Labor, and Manufacturing Overhead {#sec-mcost-elements}
+
+**In plain terms,** material becomes the part, direct labor transforms it, and overhead keeps the factory capable of manufacturing even when the spending cannot be traced economically to one part.
+
+::: {#def-mcost-elements}
+## Manufacturing cost elements
+**Direct material** is material economically traced to a product; **direct labor** is production work directly traced to a product or order; **manufacturing overhead** includes indirect manufacturing resources such as maintenance labor, lubricants, plant rent, utilities, and production equipment depreciation. **Prime cost** is direct material plus direct labor; **conversion cost** is direct labor plus manufacturing overhead.
+
+$$
+C_{\mathrm{factory}}=D_M+D_L+H,\quad
+C_{\mathrm{prime}}=D_M+D_L,\quad
+C_{\mathrm{conversion}}=D_L+H
+$$ {#eq-mcost-elements}
+
+The amounts refer to the same batch or period and exclude selling and general administrative (SG&A) expense under ordinary inventory-costing conventions [@ifrs2026ias].
+:::
+
+::: {.callout-important}
+## Why is it important?
+Mistaking factory overhead for corporate administration distorts inventory, order profitability, and process-cost comparisons. Some indirect production costs are variable even though they are not directly traceable.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+Tracing the actual process enables engineers to distinguish a material-yield problem, labor-efficiency problem, and capacity-consumption problem rather than combining them into one unexplained variance.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Define the manufactured part, routing, and batch boundaries.
+2. Price the issued material (including normal process loss where relevant); multiply direct labor time by the applicable burden-consistent labor rate.
+3. Capture indirect plant spending in a manufacturing overhead pool, and allocate it by an appropriate activity basis.
+4. Reconcile total assigned production cost to the period's factory-cost ledger without adding corporate expense.
+
+::: {#exm-mcost-elements}
+## Assemble a batch cost
+**Illustrative assumptions:** A completed batch incurs \$12,000 direct material, \$6,000 direct labor, \$9,000 factory overhead and \$4,800 selling-office expenses. Find manufacturing, prime, and conversion costs.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Factory cost is \$12,000 + \$6,000 + \$9,000 = **\$27,000**. Prime cost is **\$18,000**. Conversion cost is **\$15,000**. The \$4,800 is a period/corporate expense, not a manufacturing cost of the batch; it may still matter to a *full-cost pricing analysis* in @sec-mcost-price.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Including sales commissions in factory overhead; assigning indirect supervisors to direct labor with no time tracing; counting purchased material and work-in-process transfers twice.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+Are plant insurance and sales-force travel both overhead? Which is manufacturing overhead, and which is a period expense?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Use one manufactured bracket to explain the distinction between material that goes into the bracket, labor that machines it, and support resources shared across many brackets. Ask an AI assistant to identify ambiguous costs, then justify your classification.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @ifrs2026ias: inventoriable conversion costs versus excluded selling and administrative amounts.
+- @zha2024activity: actual manufacturing-company resource categories and order-cost results.
+:::
+
+## Cost of Equipment Usage {#sec-mcost-equipment}
+
+**In plain terms,** a machine costs money while it exists (capital recovery, insurance, floor space) and as it works (power, wear, tooling, certain maintenance). To cost a machining operation, convert appropriate machine resource costs into an hourly rate and then apply productive time.
+
+::: {#def-mcost-equipment}
+## Machine-hour cost rate
+For a *specified accounting period*, let $A$ be annual ownership/resource cost in dollars per year, $H_p$ be expected practical productive hours per year, and $b$ be time-proportional operating cost in dollars per productive hour. A planning machine-hour rate is
+
+$$
+r_m=\frac{A}{H_p}+b,\qquad
+c_{m,j}=r_m t_j
+$$ {#eq-mcost-machine}
+
+where $t_j$ is productive machine hours consumed by unit or operation $j$. Possible components of $A$ include annual depreciation or capital recovery (choose a consistent accounting/decision basis), insurance, and fixed maintenance; $b$ includes metered power, variable maintenance, and consumables. Do not insert *both* depreciation and the original equipment purchase price in a period-cost numerator.
+:::
+
+| Rate component | Typical estimator | Notes |
+|:--|:--|:--|
+| Capital service | Annual depreciation **or** equivalent annual capital cost | Different uses; do not mix accounting and cash methods |
+| Fixed plant support | Insurance, lease, service retainer | Allocate only if included in machine-pool boundary |
+| Electricity | Mean kW under load × USD/kWh | Include idle/standby demand separately if material |
+| Wear/tooling | $/cutting hour or $/part | Check whether already in consumables |
+| Planned maintenance | Fixed annual $ or variable $/hour | Account for maintenance downtime in capacity estimate |
+: Building a machine-hour rate {#tbl-mcost-equipment}
+
+::: {.callout-important}
+## Why is it important?
+Dividing annual cost by theoretical 24/7 hours understates the cost of available machine capacity. Dividing by a very small actual utilization can overstate the *cost of an incremental job*; distinguish the price of supplied capacity from the cost of unused capacity [@kaplan2004time; @oker2016time].
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+Machine-hour rates translate capacity plans and routings into engineering cost estimates. They help compare setups, cycle-time improvements, parallel machines, and equipment replacement options.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Specify whether this is a short-run machine-cost estimate, accounting allocation, or long-run life-cycle decision.
+2. Establish annual service cost $A$ once; estimate usable hours after scheduled downtime and normal utilization limits.
+3. Estimate load-adjusted energy and wear costs $b$; document the bill-of-rates boundary.
+4. Multiply $r_m$ by operation hours. Keep unused-capacity costs visible separately when using time-driven costing.
+
+::: {#exm-mcost-equipment}
+## CNC milling machine hourly cost
+**Illustrative assumptions:** Annual depreciation is \$20,000, insurance/fixed service is \$4,000, practical productive capacity is 1,600 h/year, loaded power is 7 kW at \$0.18/kWh, variable maintenance is \$3.50/h, and tooling/coolant is \$1.25/h. Each started part consumes 0.15 productive h.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Fixed charge $A/H_p=(20{,}000+4{,}000)/1{,}600=\$15.00$/h. Variable machine cost $b=7(0.18)+3.50+1.25=\$6.01$/h. Therefore $r_m=\$21.01$/productive h, and $c_m=21.01(0.15)=\$3.1515$ per *started* part (about **\$3.15**). A 7-kW load over 0.15 h requires 1.05 kWh, and $1.05(0.18)=0.189$ dollars of this part's energy charge. Yield loss must be handled before quoting cost *per good part*.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Using spindle-on hours for one cost pool and calendar hours for another without reconciling the basis; confusing kW with kWh; assigning full machine depreciation once through the hourly rate and again as batch overhead.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+If only 1,200 of the 1,600 planned practical hours are demanded, what is the 400-hour unused-capacity quantity? Is the machine's \$15/h cost of supplying capacity suddenly different?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Explain why a machine can cost money when it is not cutting material and why the unused hours should not disappear into an artificially inflated job rate. Check your answer with an AI critic and repair it yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @oker2016time: using supplied capacity and actual consumption to analyze manufacturing profitability.
+- @kneifel2025life: discounted treatment of ownership and operating cash flows for long-run choices.
+:::
+
+## Unit Cost of a Manufactured Part {#sec-mcost-unit}
+
+**In plain terms,** to quote a cost per salable part, divide the cost incurred by the number of acceptable parts—not simply by the number started. Normal scrap, rework, and batch setups can be important.
+
+::: {#def-mcost-unit}
+## Good-unit manufacturing cost
+With all batch-level direct material, direct labor, and applied factory overhead consistently included, and $Q_g$ acceptable finished units,
+
+$$
+c_g=\frac{D_M+D_L+H}{Q_g},\qquad
+y=\frac{Q_g}{Q_s},\quad Q_g>0
+$$ {#eq-mcost-unit}
+
+If all production costs occur equally per started part and yield $y$ is homogeneous, $c_g=c_s/y$, where $c_s$ is cost per start. If rework, salvage, by-product credits, or work-in-process completion stages vary, account for them explicitly rather than automatically dividing every cost by $y$.
+:::
+
+::: {.callout-important}
+## Why is it important?
+Even with unchanged material prices and machine rates, a lower first-pass or final yield raises good-unit cost; a lower measured unit cost can also reflect inventory buildup or changed allocation rather than improved physical productivity.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+Scrap and rework connect quality engineering to economic improvement. The textile field study by @duh2009design illustrates why recording rework drivers matters: the original volume-based system ignored differences in rework demands.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Define the good-unit criterion and measurement stage, including final inspection.
+2. Trace batch material and labor; apply relevant machine and indirect activity charges without double counting.
+3. Include normal scrap/rework costs borne by the good output and account separately for abnormal losses under the applicable reporting rule.
+4. Divide by good completed units; reconcile to production and work-in-process records.
+
+::: {#exm-mcost-unit}
+## A batch with 5% scrap
+**Illustrative assumptions:** A batch starts 1,000 units, of which 950 pass final inspection. Direct material is \$8/started unit, direct labor \$5/started unit, and total applied factory overhead for the batch is \$6,000. No salvage or work-in-process remains.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Total batch factory cost $=1{,}000(8+5)+6{,}000=\$19{,}000$. Final good-unit yield $=950/1{,}000=95\%$. Good-unit factory cost $=19{,}000/950=\$20.00$. The \$19 per started unit amount is *not* the saleable-part cost. Here division by yield works because all included costs relate to the completed batch.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Dividing by input pieces instead of good output; counting reworked pieces as new finished output; attributing every scrap charge to normal inventory when abnormal waste must be treated separately for financial reporting.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+For the same \$19,000 batch cost, what is the good-unit cost if 900 parts pass? Does a \$1.11 increase in unit cost imply that purchased material became more expensive?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Explain to a customer why the quoted unit manufacturing cost can exceed the cost per part placed on the machine. Ask an AI reviewer which denominator it would select and explain why.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @duh2009design: rework as a non-volume driver and consequences for order costing.
+- @zha2024activity: distinct routing requirements for automatic, manual, and mixed parts.
+:::
+
+## Manual versus Automated Production: Cost Crossover {#sec-mcost-breakeven}
+
+**In plain terms,** automation usually requires a larger commitment but may cost less for every additional good unit. Manual production may be cheaper at low volume and automation cheaper at high volume. The break-even *cost crossover* is where both systems cost the same to satisfy the same demand.
+
+::: {#def-mcost-breakeven}
+## Two-system cost crossover
+For a common analysis period and identical good-part output requirements,
+
+$$
+C_M(Q)=F_M+v_M Q,\quad C_A(Q)=F_A+v_A Q,\quad
+Q^*=\frac{F_A-F_M}{v_M-v_A}
+$$ {#eq-mcost-breakeven}
+
+Here $M$ is manual, $A$ automated, and the expression is valid when $v_M\ne v_A$. If $F_A>F_M$ and $v_A<v_M$, automation is cheaper above positive $Q^*$ *within the common feasible capacity range*. This is a **cost-indifference volume**, not a revenue break-even threshold. For unequal yields, model costs per good unit or convert required good demand to required starts first.
+:::
+
+::: {.callout-important}
+## Why is it important?
+An isolated comparison of USD/part at a single production rate hides the capital commitment, capacity step changes, and output uncertainty that can reverse a technology decision.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+Economic crossover complements throughput, quality, flexibility, ramp-up risk, and reliability analysis. An automated cell is not a feasible “low-cost” choice above its bottleneck capacity without additional capital or shifts.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Define product equivalence, good-unit demand, period, and maximum feasible output of both alternatives.
+2. Estimate *annualized and comparable* fixed costs; include labor, consumables, reject rates, and relevant variable utility/maintenance in $v_M,v_A$.
+3. Solve @eq-mcost-breakeven and evaluate costs at forecast low, central, and high demand.
+4. If capital lifetimes differ, first annualize discounted life-cycle cost consistently (@sec-mcost-lifecycle); test step capacities, discount rate, and yield scenarios.
+
+::: {#exm-mcost-breakeven}
+## Annual manual–automation comparison
+**Illustrative assumptions:** Manual production has $F_M=\$30{,}000$/year and $v_M=\$21$/good unit; automation has $F_A=\$150{,}000$/year and $v_A=\$9$/good unit. Both can deliver at least 14,000 saleable units/year. Find crossover and costs at 8,000 and 14,000 units.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+$Q^*=(150{,}000-30{,}000)/(21-9)=\mathbf{10{,}000}$ good units/year. At 8,000 units, manual costs $30{,}000+21(8{,}000)=198{,}000$ dollars; automated costs $150{,}000+9(8{,}000)=222{,}000$ dollars, so manual is \$24,000 cheaper. At 14,000 units, manual costs \$324,000 and automated \$276,000; automation is \$48,000 cheaper. If demand is exactly 10,000, both cost \$240,000. No revenue or selling price is required to find this *cost* crossover.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Mixing monthly variable cost with annual fixed cost; comparing different quality outputs; neglecting automation changeovers or minimum staffing; using a crossover outside practical capacity; treating depreciation as an incremental cash payment in a discounted project study.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+If forecast demand is 7,000 good units but the automated machine's rated capacity is 20,000, does a larger rated capacity by itself make automation the cheaper option?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Explain why the system with the cheapest *additional* part need not have the cheapest *total annual* cost. Ask an AI assistant to test your reasoning at one volume below and one above crossover.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @kneifel2025life: consistent annualization of competing capital alternatives.
+- @zha2024activity: observed routes for fully automatic, manual, and mixed processing, not a controlled automation cost-crossover experiment.
+:::
+
+## Factory Overhead Allocation and Activity-Based Costing {#sec-mcost-allocation}
+
+**In plain terms,** an overhead pool is a group of shared factory expenses, and a driver is a measurable cause or proxy for using those resources. A single labor-hour rate may make an easy product subsidize a complex one. Activity-based costing (ABC) assigns resource costs to activities and then assigns activity costs to products according to their demand for those activities [@popesko2010activity; @liu2012production].
+
+::: {#def-mcost-allocation}
+## Conventional and activity-based allocation
+For conventional **plantwide absorption**, an estimated production overhead budget $H_B$ is divided by estimated activity $D_B$ (often labor or machine hours). A product is charged the rate multiplied by its driver quantity. In **ABC**, overhead is partitioned into $K$ coherent activities; each activity cost pool $H_k$ is allocated using a driver total $D_k$.
+
+$$
+r_{\mathrm{plant}}=\frac{H_B}{D_B},\quad
+H_j^{\mathrm{plant}}=r_{\mathrm{plant}}d_j,\qquad
+H_j^{\mathrm{ABC}}=\sum_{k=1}^{K}\frac{H_k}{D_k}d_{jk}
+$$ {#eq-mcost-abc}
+
+Here $d_j$ is the product or job's conventional-driver amount and $d_{jk}$ is the amount of activity $k$ demanded by job or product $j$. The pools must reconcile to the same factory overhead total when comparing methods; they must not include direct material or direct labor already traced to products.
+:::
+
+| Activity level | Possible driver | Illustrative work |
+|:--|:--|:--|
+| Unit-level | Machine hours | Cutting each part |
+| Batch-level | Setup count or minutes | Fixture changeover |
+| Product-sustaining | Engineering change hours | Maintaining product-specific process plans |
+| Facility-sustaining | Practical floor area or facility capacity | Common building support; causality may be weaker |
+: Cost hierarchy and candidate activity drivers {#tbl-mcost-drivers}
+
+::: {.callout-important}
+## Why is it important?
+ABC can reveal cross-subsidy: simple, high-volume products can be overstated while low-volume, setup-intensive products are understated by a plantwide volume driver. The textile implementation study found complexity and rework were important for interpreting overhead variation [@duh2009design]. ABC is not automatically superior for every decision; added data collection and maintenance have costs.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+ABC makes process design, setup reduction, and inspection policy financially visible. Evidence of association is not proof of cause: @ittner2002association reports correlations of extensive ABC use with quality and cycle-time improvements but no significant average association with return on assets.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. **Map resources to activities:** define factory cost pools (preparation, machining, inspection, rework, support) and trace resources using resource drivers. Choose the decision-relevant level of detail.
+2. **Choose activity drivers:** count orders, setups, inspections, rework minutes, and machine hours where these reflect resource demand. Record unit, batch, and product-sustaining activities separately.
+3. **Assign support activities:** allocate supporting resource pools once to production activities, or retain them as identifiable support pools when appropriate; reconcile to the original total.
+4. **Compute and apply rates:** calculate $H_k/D_k$ and multiply by each product's actual or standard driver use using @eq-mcost-abc.
+5. **Reconcile and maintain:** verify that assigned plus separately disclosed unused-capacity/facility expenses equal the available factory overhead. Revalidate drivers and data systems when products or routings change [@popesko2010activity; @duh2009design].
+
+::: {#exm-mcost-allocation}
+## Plantwide rate versus ABC for two products
+**Illustrative assumptions inspired by the volume-versus-complexity issue in** @duh2009design **(not data from that study):** A plant makes 8,000 standard A parts and 1,000 complex B parts. A uses 8,000 direct labor hours, 10 setups, 40 inspections; B uses 1,000 direct labor hours, 30 setups, 60 inspections. Factory overhead is \$90,000 machining support, \$60,000 setups, and \$30,000 inspection. Direct material plus direct labor per unit is \$15 for A and \$22 for B. Compare a single direct-labor-hour allocation with ABC.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Total overhead is \$180,000 and total labor hours are 9,000, so the plantwide rate is **\$20/labor h**. A receives \$160,000 (\$20/part); B receives \$20,000 (\$20/part), giving conventional factory unit costs of **\$35 A** and **\$42 B**.
+
+The ABC rates are \$90,000/9,000 = **\$10/machining-support labor h** (an assumed proxy), \$60,000/40 = **\$1,500/setup**, and \$30,000/100 = **\$300/inspection**. A's overhead is \$80,000 + \$15,000 + \$12,000 = **\$107,000**, or **\$13.375/part**. B's is \$10,000 + \$45,000 + \$18,000 = **\$73,000**, or **\$73/part**. ABC factory costs are therefore **\$28.375 A** and **\$95 B**. The ABC allocations reconcile: \$107,000 + \$73,000 = \$180,000. The plantwide system overstates A's allocated unit cost by \$6.625 and understates B's by \$53, even though total overhead is unchanged.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Treating a correlation between activity and cost as proof of causation; selecting the driver solely because it is easy to record; allocating a shared facility expense with false precision; mixing overhead pools with costs already charged directly; claiming ABC creates real savings merely by changing allocations.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+Why does B consume three times as many setups as A despite having only one-eighth the volume? Which product appears unprofitable if both sell for \$60 under the illustrative direct costs and ABC overhead?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Explain how an order for a complicated part can consume more factory support than a much larger order for a simple part. Ask an AI assistant which driver it would choose for setup cost, then justify the selection with observations rather than convenience.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @popesko2010activity: an implementation method covering activity definition, resource assignment, drivers, support activities, and cost objects.
+- @duh2009design: a 39-month Taiwanese textile case, including rework and implementation barriers.
+- @liu2012production: a two-stage assignment illustration for manufacturing products M and N.
+- @ittner2002association: manufacturing performance associations and limits of interpreting profitability from ABC adoption.
+:::
+
+## Time-driven ABC and unused capacity {.unnumbered .unlisted}
+
+**In plain terms,** time-driven activity-based costing (TDABC) determines the cost of manufacturing support activities by measuring two quantities: the cost of making productive capacity available and the amount of that capacity consumed by a product, order, or manufacturing activity.
+
+Traditional activity-based costing (ABC) assigns indirect costs to activities and subsequently to products using activity cost drivers. TDABC simplifies this procedure by estimating the cost of supplying one unit of practical resource capacity, usually expressed in minutes or hours, and multiplying that rate by the time required to perform an activity.
+
+The approach developed by @kaplan2004time is particularly useful when manufacturing activities differ in processing time, setup requirements, inspection effort, or product complexity. @oker2016time demonstrates its application in manufacturing, including the distinction between capacity supplied and capacity consumed.
+
+An important advantage of TDABC is that it makes **unused capacity visible**. When a department supplies more capacity than production requires, the associated cost can be identified separately rather than automatically distributed among the products manufactured.
+
+### Definition and mathematical development {.unnumbered .unlisted}
+
+::: {#def-mcost-tdabc}
+## Time-driven activity-based costing
+
+Time-driven activity-based costing is a resource-consumption costing method that assigns indirect costs to cost objects according to the time required to perform activities and the cost per unit of practical resource capacity.
+
+Let:
+
+- $C_{\mathrm{supplied}}$ = total cost of supplying the department's resources during the accounting period ($/period).
+- $T_{\mathrm{theoretical}}$ = theoretical capacity available during the period (h/period).
+- $T_{\mathrm{practical}}$ = capacity realistically available after accounting for planned interruptions (h/period).
+- $r_{\mathrm{capacity}}$ = cost per practical capacity hour ($/h).
+- $T_j$ = capacity time consumed by product or order $j$ (h).
+- $T_{\mathrm{used}}$ = total capacity consumed by all activities during the period (h/period).
+- $T_{\mathrm{unused}}$ = practical capacity not consumed during the period (h/period).
+
+The capacity cost rate is
+
+$$
+r_{\mathrm{capacity}}
+=
+\frac{C_{\mathrm{supplied}}}
+{T_{\mathrm{practical}}}
+$$ {#eq-mcost-tdabc}
+
+The cost assigned to a particular product or order is
+
+$$
+C_{j,\mathrm{used}}
+=
+r_{\mathrm{capacity}}T_j
+$$ {#eq-mcost-tdabc-assigned}
+
+The unused capacity is
+
+$$
+T_{\mathrm{unused}}
+=
+T_{\mathrm{practical}}-T_{\mathrm{used}}
+$$ {#eq-mcost-tdabc-unused-time}
+
+The corresponding cost of unused capacity is
+
+$$
+C_{\mathrm{unused}}
+=
+r_{\mathrm{capacity}}T_{\mathrm{unused}}
+$$ {#eq-mcost-tdabc-unused-cost}
+
+For a department operating within its practical capacity, the total cost of supplying resources can be reconciled as
+
+$$
+C_{\mathrm{supplied}}
+=
+C_{\mathrm{used}}+C_{\mathrm{unused}}
+$$ {#eq-mcost-tdabc-reconciliation}
+
+where
+
+$$
+C_{\mathrm{used}}
+=
+r_{\mathrm{capacity}}T_{\mathrm{used}}
+$$ {#eq-mcost-tdabc-total-used}
+
+These expressions assume that the department's resources can reasonably be represented by a common capacity cost rate and that the cost and capacity measurements refer to the same accounting period.
+:::
+
+::: {.callout-important}
+## Why is it important?
+
+A conventional overhead allocation system may distribute the entire departmental cost among the products manufactured during the period, even when a substantial proportion of the available capacity remains unused.
+
+This practice can increase the reported unit cost when production volume decreases, even though the time and resources required to manufacture an individual part have not changed.
+
+TDABC separates the cost of capacity consumed from the cost of capacity supplied but not consumed. This distinction helps managers evaluate product costs, resource utilization, and opportunities for capacity improvement.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+
+Industrial Engineers routinely measure machine utilization, labor requirements, setup times, processing times, and production capacity.
+
+TDABC connects these operational measurements with manufacturing costs. It allows engineers to estimate how changes in process design, setup reduction, automation, product complexity, and production scheduling affect the consumption of manufacturing resources.
+
+However, unused capacity does not necessarily represent an immediately avoidable expense. Eliminating its cost may require reducing resource commitments, transferring capacity to other activities, or increasing production demand.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+The TDABC calculation can be developed through six steps.
+
+1. **Identify the resource pool.** Define the department, production cell, or support activity whose costs will be analyzed.
+
+2. **Determine the cost of supplying capacity.** Identify the annual or periodic expenses required to maintain the resources available for production.
+
+3. **Calculate practical capacity.** Begin with theoretical capacity and subtract planned interruptions, such as breaks, preventive maintenance, and scheduled meetings.
+
+4. **Calculate the capacity cost rate.** Divide the cost of supplying resources by practical capacity using @eq-mcost-tdabc.
+
+5. **Estimate capacity consumption.** Determine the time required for each product, order, or activity using observations, time studies, engineering standards, or production records.
+
+6. **Assign costs and identify unused capacity.** Multiply the capacity cost rate by the time consumed and report the cost of unused capacity separately using @eq-mcost-tdabc-unused-cost.
+
+The following example demonstrates each calculation.
+
+::: {#exm-mcost-tdabc}
+## Worked example: Manufacturing support costs and unused capacity
+
+A manufacturing company operates a machining-support department that provides machine preparation, process monitoring, and inspection assistance to several production cells.
+
+Management wants to determine:
+
+1. The cost of supplying one practical hour of machining-support capacity.
+2. The support cost assigned to a complex manufactured part.
+3. The total cost of support capacity consumed during the year.
+4. The cost of unused support capacity.
+5. The effect of unused capacity on the reported cost per manufactured part.
+
+The analysis uses the following explicitly defined assumptions.
+
+**Assumption 1: Departmental resources**
+
+The department has four technicians who support machining operations. The technicians are interchangeable for the activities included in this example.
+
+The department incurs the following annual costs:
+
+| Cost component | Annual cost ($) |
+|:--|--:|
+| Technician compensation and benefits | 96,000 |
+| Support equipment depreciation | 12,000 |
+| Maintenance and calibration | 6,000 |
+| Utilities and consumable supplies | 6,000 |
+| **Total annual resource cost** | **120,000** |
+
+: Annual cost of supplying machining-support capacity {#tbl-mcost-tdabc-resources}
+
+The annual resource cost is therefore
+
+$$
+C_{\mathrm{supplied}}
+=
+96{,}000+12{,}000+6{,}000+6{,}000
+$$ {#eq-mcost-tdabc-resource-sum}
+
+$$
+C_{\mathrm{supplied}}
+=
+\$120{,}000/\mathrm{year}
+$$ {#eq-mcost-tdabc-resource-total}
+
+The example assumes that all four technicians and the associated equipment and support costs form one sufficiently homogeneous resource pool.
+
+**Assumption 2: Available working time**
+
+Each technician is scheduled to work:
+
+- 250 working days per year.
+- 8 hours per working day.
+
+Theoretical annual capacity is therefore
+
+$$
+T_{\mathrm{theoretical}}
+=
+4(250)(8)
+$$ {#eq-mcost-tdabc-theoretical-input}
+
+$$
+T_{\mathrm{theoretical}}
+=
+8{,}000\ \mathrm{h/year}
+$$ {#eq-mcost-tdabc-theoretical-result}
+
+However, not all scheduled hours are available for manufacturing-support activities.
+
+The company establishes the following annual allowances per technician:
+
+| Planned interruption | Hours per technician per year |
+|:--|--:|
+| Breaks and personal allowances | 250 |
+| Preventive maintenance and equipment preparation | 100 |
+| Training and scheduled meetings | 100 |
+| Other planned nonproductive time | 50 |
+| **Total planned interruptions** | **500** |
+
+: Planned interruptions used to calculate practical capacity {#tbl-mcost-tdabc-interruptions}
+
+These allowances are engineering assumptions for the example. In an actual manufacturing facility, they should be established using time studies, maintenance schedules, personnel records, and operating data.
+
+**Assumption 3: Actual capacity consumption**
+
+Production records indicate that manufacturing orders consumed 4,500 hours of machining-support capacity during the year.
+
+This quantity represents the aggregate time required by all products and manufacturing-support activities included in the departmental model.
+
+**Assumption 4: Requirements of a complex part**
+
+A particular complex part requires:
+
+- 12 minutes of machining-support activity.
+- 3 additional minutes of inspection-support activity.
+
+For this example, both activities are performed by resources belonging to the same departmental cost pool.
+
+**Assumption 5: Production quantity**
+
+The company produces 18,000 acceptable units of the complex part during the year.
+
+The example assumes that these units account for all 4,500 hours of support capacity consumed during the accounting period. The department also supports other production cells, but those cells do not demand additional hours from this resource pool during the period analyzed.
+
+The objective is to assign only the capacity actually consumed by the complex part while identifying the departmental capacity that remains unused.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**Step 1. Calculate theoretical annual capacity**
+
+Theoretical capacity represents the maximum scheduled working time before planned interruptions are deducted.
+
+With four technicians, 250 working days, and eight scheduled hours per day,
+
+$$
+T_{\mathrm{theoretical}}
+=
+4\ \mathrm{technicians}
+\times
+250\frac{\mathrm{days}}{\mathrm{year}}
+\times
+8\frac{\mathrm{h}}{\mathrm{technician\,day}}
+$$ {#eq-mcost-tdabc-theoretical-development}
+
+Thus,
+
+$$
+T_{\mathrm{theoretical}}
+=
+8{,}000\ \mathrm{h/year}
+$$ {#eq-mcost-tdabc-theoretical-calculated}
+
+This is the total scheduled capacity of the department.
+
+**Step 2. Determine practical annual capacity**
+
+Each technician has 500 hours of planned interruptions.
+
+Consequently, the total planned interruption time is
+
+$$
+T_{\mathrm{interruptions}}
+=
+4(500)
+=
+2{,}000\ \mathrm{h/year}
+$$ {#eq-mcost-tdabc-interruption-total}
+
+Practical capacity is obtained by subtracting these interruptions from theoretical capacity:
+
+$$
+T_{\mathrm{practical}}
+=
+T_{\mathrm{theoretical}}
+-
+T_{\mathrm{interruptions}}
+$$ {#eq-mcost-tdabc-practical-definition}
+
+Substituting,
+
+$$
+T_{\mathrm{practical}}
+=
+8{,}000-2{,}000
+$$ {#eq-mcost-tdabc-practical-substitution}
+
+Therefore,
+
+$$
+T_{\mathrm{practical}}
+=
+6{,}000\ \mathrm{h/year}
+$$ {#eq-mcost-tdabc-practical-result}
+
+The department can realistically supply 6,000 hours of manufacturing-support services annually.
+
+Its practical capacity represents
+
+$$
+U_{\mathrm{practical}}
+=
+\frac{6{,}000}{8{,}000}(100)
+=
+75\%
+$$ {#eq-mcost-tdabc-practical-percent}
+
+of theoretical capacity.
+
+The 75% practical-capacity factor is calculated from the assumptions of this example. It should not be interpreted as a universal manufacturing standard.
+
+**Step 3. Calculate the capacity cost rate**
+
+The department incurs $120,000 annually to supply 6,000 practical hours.
+
+Using @eq-mcost-tdabc,
+
+$$
+r_{\mathrm{capacity}}
+=
+\frac{C_{\mathrm{supplied}}}
+{T_{\mathrm{practical}}}
+$$ {#eq-mcost-tdabc-rate-development}
+
+Substituting,
+
+$$
+r_{\mathrm{capacity}}
+=
+\frac{\$120{,}000/\mathrm{year}}
+{6{,}000\ \mathrm{h/year}}
+$$ {#eq-mcost-tdabc-rate-substitution}
+
+Therefore,
+
+$$
+r_{\mathrm{capacity}}
+=
+\$20/\mathrm{h}
+$$ {#eq-mcost-tdabc-rate-result}
+
+This means that supplying one hour of practical machining-support capacity costs the company $20.
+
+Notice that the denominator is practical capacity, not the actual number of hours used during the year.
+
+**Step 4. Determine the support time required by one complex part**
+
+The part requires two support activities.
+
+Machining support:
+
+$$
+t_{\mathrm{machining}}
+=
+12\ \mathrm{min/part}
+$$ {#eq-mcost-tdabc-machining-time}
+
+Inspection support:
+
+$$
+t_{\mathrm{inspection}}
+=
+3\ \mathrm{min/part}
+$$ {#eq-mcost-tdabc-inspection-time}
+
+Total support time is
+
+$$
+t_{\mathrm{part}}
+=
+t_{\mathrm{machining}}
++
+t_{\mathrm{inspection}}
+$$ {#eq-mcost-tdabc-part-time-definition}
+
+Substituting,
+
+$$
+t_{\mathrm{part}}
+=
+12+3
+=
+15\ \mathrm{min/part}
+$$ {#eq-mcost-tdabc-part-time-minutes}
+
+Convert minutes to hours:
+
+$$
+t_{\mathrm{part}}
+=
+\frac{15}{60}
+=
+0.25\ \mathrm{h/part}
+$$ {#eq-mcost-tdabc-part-time-hours}
+
+Each complex part therefore consumes one-quarter of a practical support hour.
+
+**Step 5. Calculate the support cost per complex part**
+
+The assigned cost is the capacity cost rate multiplied by the time consumed.
+
+$$
+c_{\mathrm{support,part}}
+=
+r_{\mathrm{capacity}}t_{\mathrm{part}}
+$$ {#eq-mcost-tdabc-unit-cost-definition}
+
+Substituting,
+
+$$
+c_{\mathrm{support,part}}
+=
+(\$20/\mathrm{h})(0.25\ \mathrm{h/part})
+$$ {#eq-mcost-tdabc-unit-cost-substitution}
+
+Therefore,
+
+$$
+c_{\mathrm{support,part}}
+=
+\$5/\mathrm{part}
+$$ {#eq-mcost-tdabc-unit-cost-result}
+
+This is the machining-support cost assigned to one complex part.
+
+It is not the total manufacturing cost of the part. Direct materials, direct labor, other manufacturing overhead, and other applicable costs must be considered separately.
+
+**Step 6. Determine the annual support cost assigned to the complex part**
+
+The company manufactures 18,000 acceptable complex parts.
+
+The total capacity consumed by these parts is
+
+$$
+T_{\mathrm{complex}}
+=
+18{,}000(0.25)
+$$ {#eq-mcost-tdabc-complex-time-input}
+
+$$
+T_{\mathrm{complex}}
+=
+4{,}500\ \mathrm{h}
+$$ {#eq-mcost-tdabc-complex-time-result}
+
+The assigned annual support cost is
+
+$$
+C_{\mathrm{complex}}
+=
+18{,}000(\$5)
+$$ {#eq-mcost-tdabc-complex-cost-input}
+
+Therefore,
+
+$$
+C_{\mathrm{complex}}
+=
+\$90{,}000
+$$ {#eq-mcost-tdabc-complex-cost-result}
+
+Because the complex part consumes all 4,500 hours recorded as used capacity in this example, no additional hours are consumed by other products or orders from this particular pool during the accounting period.
+
+Thus,
+
+$$
+T_{\mathrm{used}}
+=
+4{,}500\ \mathrm{h/year}
+$$ {#eq-mcost-tdabc-used-time-result}
+
+and
+
+$$
+C_{\mathrm{used}}
+=
+\$90{,}000/\mathrm{year}
+$$ {#eq-mcost-tdabc-used-cost-result}
+
+**Step 7. Calculate unused capacity**
+
+The department supplies 6,000 practical hours but uses only 4,500 hours.
+
+Using @eq-mcost-tdabc-unused-time,
+
+$$
+T_{\mathrm{unused}}
+=
+T_{\mathrm{practical}}
+-
+T_{\mathrm{used}}
+$$ {#eq-mcost-tdabc-unused-development}
+
+Substituting,
+
+$$
+T_{\mathrm{unused}}
+=
+6{,}000-4{,}500
+$$ {#eq-mcost-tdabc-unused-substitution}
+
+Therefore,
+
+$$
+T_{\mathrm{unused}}
+=
+1{,}500\ \mathrm{h/year}
+$$ {#eq-mcost-tdabc-unused-result}
+
+The unused-capacity percentage is
+
+$$
+U_{\mathrm{unused}}
+=
+\frac{1{,}500}{6{,}000}(100)
+$$ {#eq-mcost-tdabc-unused-percent-input}
+
+$$
+U_{\mathrm{unused}}
+=
+25\%
+$$ {#eq-mcost-tdabc-unused-percent-result}
+
+Consequently, the department uses 75% of its practical capacity and leaves 25% unused.
+
+**Step 8. Calculate the cost of unused capacity**
+
+Using @eq-mcost-tdabc-unused-cost,
+
+$$
+C_{\mathrm{unused}}
+=
+r_{\mathrm{capacity}}
+T_{\mathrm{unused}}
+$$ {#eq-mcost-tdabc-unused-cost-development}
+
+Substituting,
+
+$$
+C_{\mathrm{unused}}
+=
+(\$20/\mathrm{h})(1{,}500\ \mathrm{h/year})
+$$ {#eq-mcost-tdabc-unused-cost-substitution}
+
+Therefore,
+
+$$
+C_{\mathrm{unused}}
+=
+\$30{,}000/\mathrm{year}
+$$ {#eq-mcost-tdabc-unused-cost-result}
+
+The company spends $30,000 annually to supply practical support capacity that is not consumed by production.
+
+This amount does not necessarily represent an immediately recoverable saving. The technicians and equipment may remain committed even when production demand is insufficient to utilize them fully.
+
+**Step 9. Reconcile the departmental costs**
+
+The cost of capacity supplied must equal the cost assigned to used capacity plus the cost of unused capacity.
+
+Using @eq-mcost-tdabc-reconciliation,
+
+$$
+C_{\mathrm{supplied}}
+=
+C_{\mathrm{used}}
++
+C_{\mathrm{unused}}
+$$ {#eq-mcost-tdabc-reconciliation-development}
+
+Substituting,
+
+$$
+\$120{,}000
+=
+\$90{,}000+\$30{,}000
+$$ {#eq-mcost-tdabc-reconciliation-result}
+
+The reconciliation is satisfied.
+
+| Capacity measure | Hours/year | Cost ($/year) |
+|:--|--:|--:|
+| Practical capacity supplied | 6,000 | 120,000 |
+| Capacity consumed | 4,500 | 90,000 |
+| Unused capacity | 1,500 | 30,000 |
+
+: Reconciliation of supplied, consumed, and unused capacity {#tbl-mcost-tdabc-reconciliation}
+
+**Step 10. Compare TDABC with full allocation of departmental costs**
+
+Suppose the company instead allocates the entire $120,000 departmental cost to the 4,500 hours consumed during the year.
+
+The resulting allocation rate would be
+
+$$
+r_{\mathrm{traditional}}
+=
+\frac{\$120{,}000}{4{,}500\ \mathrm{h}}
+$$ {#eq-mcost-tdabc-traditional-rate-input}
+
+$$
+r_{\mathrm{traditional}}
+\approx
+\$26.67/\mathrm{h}
+$$ {#eq-mcost-tdabc-traditional-rate-result}
+
+The corresponding allocated cost per complex part would be
+
+$$
+c_{\mathrm{traditional}}
+=
+\left(\frac{\$120{,}000}{4{,}500\ \mathrm{h}}\right)
+(0.25\ \mathrm{h/part})
+$$ {#eq-mcost-tdabc-traditional-unit-input}
+
+$$
+c_{\mathrm{traditional}}
+\approx
+\$6.67/\mathrm{part}
+$$ {#eq-mcost-tdabc-traditional-unit-result}
+
+Compare the two results:
+
+| Costing approach | Support cost per part ($) |
+|:--|--:|
+| TDABC using practical capacity | 5.00 |
+| Full allocation using actual hours | 6.67 |
+| Difference | 1.67 |
+
+: Comparison of TDABC and full departmental cost allocation {#tbl-mcost-tdabc-comparison}
+
+The full-allocation approach assigns approximately $1.67 more to each complex part.
+
+The difference arises because the traditional calculation distributes the cost of unused capacity among the manufactured units.
+
+Under TDABC, the support cost remains $5 per part, while the $30,000 cost of unused capacity is reported separately.
+
+This does not mean that TDABC eliminates the unused-capacity cost. It makes that cost visible for management analysis.
+
+**Step 11. Interpret the manufacturing implications**
+
+The department currently uses only 75% of its practical capacity.
+
+Management could investigate whether the remaining 1,500 hours can be used to:
+
+1. Support additional production orders.
+2. Introduce new products without immediately expanding support capacity.
+3. Transfer suitable support activities from overloaded departments.
+4. Reduce avoidable resource commitments when lower demand is expected to persist.
+
+If the department's practical capacity and annual resource cost remain unchanged, increasing the number of parts manufactured will increase the amount of capacity consumed but will not change the $20 practical-capacity cost rate.
+
+The cost of unused capacity will decrease as additional orders consume the available hours.
+
+However, once practical capacity is exhausted, additional production may require overtime, additional personnel, equipment, or outsourcing. At that point, the resource cost structure must be reconsidered.
+:::
+
+### Extending TDABC with time equations {.unnumbered .unlisted}
+
+A major advantage of TDABC is that the time required by a product does not need to be constant.
+
+Manufacturing orders may differ in setup requirements, processing complexity, inspection effort, and rework.
+
+A **time equation** represents the capacity consumed by an activity as a function of the characteristics of the product or order.
+
+For example, suppose the machining-support department estimates that each part requires:
+
+- 12 minutes of basic machining support.
+- 3 minutes of routine inspection.
+- An additional 4 minutes when special inspection is required.
+- An additional 6 minutes when rework is necessary.
+
+Define two indicator variables:
+
+$$
+I_{\mathrm{special}}
+=
+\begin{cases}
+1 & \text{if special inspection is required}\\
+0 & \text{otherwise}
+\end{cases}
+$$ {#eq-mcost-tdabc-special-indicator}
+
+$$
+I_{\mathrm{rework}}
+=
+\begin{cases}
+1 & \text{if rework is required}\\
+0 & \text{otherwise}
+\end{cases}
+$$ {#eq-mcost-tdabc-rework-indicator}
+
+The time equation becomes
+
+$$
+t_j
+=
+12+3
++4I_{\mathrm{special}}
++6I_{\mathrm{rework}}
+$$ {#eq-mcost-tdabc-time-equation}
+
+where $t_j$ is measured in minutes per part.
+
+For a standard part requiring neither special inspection nor rework,
+
+$$
+t_j
+=
+12+3+4(0)+6(0)
+=
+15\ \mathrm{min}
+$$ {#eq-mcost-tdabc-standard-time}
+
+The support cost is
+
+$$
+c_j
+=
+\$20\left(\frac{15}{60}\right)
+=
+\$5.00
+$$ {#eq-mcost-tdabc-standard-cost}
+
+For a part requiring both special inspection and rework,
+
+$$
+t_j
+=
+12+3+4(1)+6(1)
+=
+25\ \mathrm{min}
+$$ {#eq-mcost-tdabc-complex-time}
+
+Its support cost becomes
+
+$$
+c_j
+=
+\$20\left(\frac{25}{60}\right)
+\approx
+\$8.33
+$$ {#eq-mcost-tdabc-complex-unit-cost}
+
+The more complex part consumes additional support resources and therefore receives a higher assigned cost.
+
+The additional cost is
+
+$$
+\Delta c
+=
+\$20\left(\frac{10}{60}\right)
+\approx
+\$3.33/\mathrm{part}
+$$ {#eq-mcost-tdabc-complex-premium}
+
+This additional $3.33 reflects ten additional minutes of support capacity consumption.
+
+In an actual manufacturing system, these time coefficients should be estimated from observed process data rather than selected arbitrarily.
+
+::: {.callout-warning}
+## Common mistakes
+
+**Confusing theoretical and practical capacity.** Theoretical capacity includes scheduled time that may not realistically be available for productive activities. Practical capacity accounts for planned interruptions.
+
+**Using actual consumption as the denominator.** Dividing supplied resource costs by actual hours used distributes unused-capacity costs among the products manufactured.
+
+**Treating unused capacity as an immediate saving.** Unused capacity may represent committed resources whose costs cannot be eliminated without changing staffing, equipment, or other resource arrangements.
+
+**Combining unrelated resource pools.** A common departmental rate is appropriate only when the resources have sufficiently similar costs and capacity-consumption characteristics. Machine hours and labor hours may require separate rates.
+
+**Confusing support time with machine processing time.** The example measures machining-support resource hours. It does not automatically include the cost of the production machine itself.
+
+**Ignoring capacity constraints.** The basic unused-capacity equation assumes that total demand does not exceed practical capacity. If demand exceeds capacity, the model must identify overload and any additional resource costs.
+
+**Confusing managerial costing with financial reporting.** Separately identifying unused capacity is useful for operational decisions. Inventory valuation and external financial reporting may require different treatment under applicable accounting standards.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+
+Suppose the same machining-support department receives additional orders requiring 900 support hours during the year.
+
+Assume its annual resource cost and practical capacity remain unchanged.
+
+1. What is the new total capacity consumed?
+2. How many practical hours remain unused?
+3. What is the new cost of unused capacity?
+4. Does the capacity cost rate change?
+5. Why does the assigned support cost of the original complex part remain unchanged?
+
+**Verification results:**
+
+Total capacity consumed:
+
+$$
+T_{\mathrm{used,new}}
+=
+4{,}500+900
+=
+5{,}400\ \mathrm{h}
+$$ {#eq-mcost-tdabc-check-used}
+
+Unused capacity:
+
+$$
+T_{\mathrm{unused,new}}
+=
+6{,}000-5{,}400
+=
+600\ \mathrm{h}
+$$ {#eq-mcost-tdabc-check-unused}
+
+Cost of unused capacity:
+
+$$
+C_{\mathrm{unused,new}}
+=
+600(\$20)
+=
+\$12{,}000
+$$ {#eq-mcost-tdabc-check-cost}
+
+The capacity cost rate remains $20 per practical hour because neither the cost of supplying resources nor practical capacity has changed.
+
+The original complex part continues to consume 0.25 support hours and therefore retains an assigned support cost of $5.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Imagine that a factory pays for a machining-support department capable of providing 6,000 hours of service annually but uses only 4,500 hours.
+
+Explain, in your own words:
+
+1. Why the factory incurs costs for the unused 1,500 hours.
+2. Why the cost of unused capacity should be visible to management.
+3. Why a part requiring 15 minutes of support receives a $5 activity charge.
+4. Why reducing unused capacity does not necessarily produce immediate cash savings.
+
+Write your explanation without using equations.
+
+Then ask an AI assistant to identify conceptual gaps in your reasoning. Evaluate its feedback and revise the explanation yourself.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+
+- @kaplan2004time: Introduces time-driven activity-based costing and explains how capacity cost rates and time estimates simplify activity-based costing systems.
+- @oker2016time: Demonstrates TDABC implementation in manufacturing, including departmental cost allocation, time equations, and capacity utilization analysis.
+:::
+## Factory Cost, Corporate Cost, and Selling Price {#sec-mcost-price}
+
+**In plain terms,** the *factory* cost asks how much it costs to manufacture. The *corporate* view adds selling, distribution, administration, financing, or other relevant company-wide costs for a chosen managerial purpose. The final *price* needs a specified target return and a check against customer value and market competition; a cost-plus calculation is a price **target**, not a guarantee of acceptance.
+
+::: {#def-mcost-price}
+## Two cost boundaries and cost-plus selling price
+In a simple internal full-cost pricing model, manufacturing cost per good unit is $c_f$ and allocated nonmanufacturing corporate cost per **unit sold** is $c_c$; total assigned cost per saleable unit is $c_t=c_f+c_c$. A target **gross or operating sales margin as specified** $m$ on this particular cost base implies
+
+$$
+c_t=c_f+c_c,\qquad P=\frac{c_t}{1-m},\quad 0\leq m<1
+$$ {#eq-mcost-price}
+
+Here $m=(P-c_t)/P$ is the assumed margin on selling price **after all costs included in $c_t$**, rather than a markup on cost. The corresponding markup is $m/(1-m)$. Treating $c_c$ as a per-unit amount is a management allocation, not a claim that all corporate costs are caused by each unit. Report factory production cost separately from corporate period expenses [@ifrs2026ias].
+:::
+
+| Boundary | Included | Excluded from that boundary |
+|:--|:--|:--|
+| Factory product cost | Direct materials, direct labor, allocated normal factory conversion overhead | Sales, general administration, financing expense |
+| Corporate full cost for planning | Factory cost of goods sold plus relevant selling, distribution, warranty, administration, and other agreed expenses | Items outside defined decision or duplicated in factory pools |
+| Selling-price target | Corporate full-cost estimate plus chosen profit allowance | Sales tax or freight pass-through unless expressly specified |
+: Boundaries for cost accounting and managerial pricing {#tbl-mcost-boundaries}
+
+::: {.callout-important}
+## Why is it important?
+Putting corporate overhead into factory inventories can misstate accounting profits. Ignoring corporate costs when testing long-run price adequacy can also hide insufficient contribution to company sustainability. The distinction is financial-reporting versus managerial *purpose*, not a disagreement about the amount paid.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+Cost-estimation teams must communicate whether a quoted unit number is *manufacturing cost*, *cost of goods sold*, *fully assigned corporate cost*, or *incremental cost*. That boundary determines which improvements change pricing capacity and profitability.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Calculate factory cost for completed goods using @eq-mcost-elements and @eq-mcost-unit, and reconcile production to goods sold through inventory.
+2. Budget SG&A and other relevant corporate amounts separately. Allocate only for the explicitly stated planning objective, preferably with cost-causal drivers when available.
+3. Distinguish target margin on **sales** from markup on **cost**; solve @eq-mcost-price and state the corporate-cost allocation volume.
+4. Stress-test projected sales, unused capacity, discounts, taxes, competitive limits, and customer-specific cost-to-serve; identify costs that are not incremental.
+
+::: {#exm-mcost-price}
+## Factory-versus-corporate calculation
+**Illustrative assumptions:** A factory makes 60,000 good parts at \$42 manufacturing cost each, sells 50,000, starts and ends with no other finished-goods balances, and incurs \$400,000 in period SG&A for those sales. Ignore tax, finance, other inventory effects, and customer differences. Find factory cost produced, closing inventory, cost of goods sold, assigned corporate cost per sold unit, and a selling price with a 20% margin on the assigned full-cost base.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Factory cost produced is $42(60{,}000)=2{,}520{,}000$ dollars = **\$2,520,000**. Closing finished inventory is 10,000 × USD 42 =  **\$420,000**; cost of goods sold is 50,000 × USD 42 =  **\$2,100,000**. SG&A is **\$400,000 in the period**, equivalently \$8 per unit sold for this internal allocation, *not an inventory cost*. Full assigned cost per saleable unit is \$42 + \$8 = **\$50**. A target 20% margin on sales implies $P=50/(1-0.20)=62.50$ dollars/part; the associated markup on cost is 25%, not 20%. At 50,000 units sold, revenue would be \$3,125,000 and profit on this simplified full-cost basis \$3,125,000 - \$2,100,000 - \$400,000 = **\$625,000**. That equals \$12.50 per sold unit and 20% of revenue. Real market price might be different.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Adding all annual corporate expense to each factory unit; allocating corporate expenses over units *produced* while the price example uses units *sold*; calling a 20% markup a 20% sales margin; including already assigned factory support a second time under corporate administration.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+What price would correspond to a 20% *markup* rather than a 20% *sales margin* on \$50 assigned full cost? Why would the two answers differ?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Explain why a factory can report a \$42 manufactured part while company management quotes \$50 full assigned cost. Challenge your explanation with an AI assistant: are the extra \$8 manufacturing expense, or part of a separate period-cost allocation?
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @ifrs2026ias: inventory cost and fixed factory overhead normal-capacity limits.
+- @ittner2002association: why operational improvements and accounting profitability are different performance measures.
+:::
+
+## Life-Cycle Cost of a Machine {#sec-mcost-lifecycle}
+
+**In plain terms,** a low purchase price does not guarantee a low-cost machine. Installation, energy, maintenance, downtime, overhauls, and disposal can outweigh the initial invoice; future expenditures should be compared at a common valuation date.
+
+::: {#def-mcost-lifecycle}
+## Present-value life-cycle cost and equivalent annual cost
+For $N$ years and a consistent annual discount rate $i>0$, life-cycle cost is the present value of acquisition and installation at time zero, net operating and repair cash outflows in each year, and net terminal disposal cost (or salvage credit):
+
+$$
+LCC_0=I_0+\sum_{t=1}^{N}\frac{O_t+M_t+D_t}{(1+i)^t}
++\frac{K_N-S_N}{(1+i)^N}
+$$ {#eq-mcost-lcc}
+
+where $I_0$ is time-zero capital outlay; $O_t$, $M_t$, and $D_t$ are energy/operation, maintenance, and **other incremental** costs such as downtime consequences; $K_N$ is terminal removal/disposal cost and $S_N$ is residual sale or salvage proceeds. Avoid double counting if maintenance already contains downtime. When every year has a level annual cost $a$, its present value is $a[1-(1+i)^{-N}]/i$. The **equivalent annual cost** is
+
+$$
+EAC=LCC_0\frac{i(1+i)^N}{(1+i)^N-1}
+$$ {#eq-mcost-eac}
+
+The calculation uses a constant discount rate and end-of-year operating costs. Use either real cash flows with a real discount rate or nominal cash flows with a nominal rate, and treat taxes explicitly if material. Accounting depreciation is *not* another cash outflow on top of acquisition in a before-tax LCC [@kneifel2025life].
+:::
+
+::: {.callout-important}
+## Why is it important?
+Replacement and automation comparisons depend on the timing of expenditures, operating life, residual value, and annual output. Equipment purchase price alone neglects these economic differences.
+:::
+
+::: {.callout-note icon=false}
+## Why does the Industrial Engineer care?
+LCC links reliability, maintainability, energy efficiency, and capacity improvement to machine selection. Equivalent annual cost makes alternatives with different service lives more comparable, subject to consistent replacement-chain or study-period assumptions.
+:::
+
+### How to implement it? {.unnumbered .unlisted}
+
+1. Specify common service function, annual good output, service life, study period, base-year currency, and ownership boundary.
+2. Record purchase, shipping, commissioning, facility changes, training, utility demand, routine maintenance, major overhauls, expected downtime, and final disposal/salvage.
+3. Put each *cash* amount in its actual year; select and disclose real or nominal discount rate, price escalation assumptions, and any tax effects.
+4. Discount and sum cash flows using @eq-mcost-lcc; convert to equivalent annual cost using @eq-mcost-eac, and divide by good annual output only when that output is stable and feasible.
+5. Run sensitivity analysis on utilization, failure costs, energy prices, life, discount rate, and salvage. Consider reliability and service needs not easily monetized.
+
+::: {#exm-mcost-lifecycle}
+## CNC machine six-year ownership cost
+A CNC machine costs \$210,000 installed at time zero, requires operating and normal maintenance cash expenses of \$50,000 at the end of *each* of six years, has one extra \$30,000 overhaul at the end of year 3, and yields **net** salvage of \$25,000 at the end of year 6 (already after removal costs). Use 8% nominal annual discount with level nominal cash expenses; ignore tax and financing flows. Compute present-value LCC and equivalent annual cost.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+At $i=0.08$, six-year annuity factor $[1-(1.08)^{-6}]/0.08=4.622879664$. Thus
+
+$$
+LCC_0=210{,}000+50{,}000(4.622879664)
++\frac{30{,}000}{1.08^3}-\frac{25{,}000}{1.08^6}
+=\$449{,}204.71.
+$$
+
+The positive overhaul raises LCC; salvage reduces it. The equivalent annual cost is \$449{,}204.71/4.622879664=**\$97,169.89/year**. At an *assumed constant* 12,000 good units/year, average annual ownership-and-operation cost would be \$97,169.89/12,000 = **\$8.10/good unit** after rounding. This is a discounted ownership cost, not an additional charge to place on top of a machine-hour rate already recovering the same capital and operating expenditures.
+:::
+
+::: {.callout-warning}
+## Common mistakes
+Discounting an end-of-year cash flow as if it happened today; mixing 8% real rate with nominal cash flows subject to inflation; charging purchase price and depreciation separately; ignoring residual value, overhaul timing, utilization, and replacement at the end of unequal service lives.
+:::
+
+::: {.callout-tip}
+## Check your understanding
+Holding every cash flow fixed, would increasing the discount rate raise or lower the present value of the year-6 salvage credit? Why should a machine that makes fewer good units have a higher levelized cost per good unit?
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+Explain why a \$210,000 machine can have a much larger ownership-and-operation cost over six years without implying that the machine was purchased more than once. Ask an AI assistant to identify the sign and timing of every cash flow in your explanation.
+:::
+
+::: {.callout-note collapse="true"}
+## Where to learn more
+- @kneifel2025life: systematic cash-flow timing, present value, salvage, and alternative comparison. Its handbook focuses on federal energy projects; the same financial mathematics is adapted here to manufacturing machinery.
+- @kaplan2004time: distinction between supplying and using resource capacity.
+:::
+
+## Integrated Case: From Manufacturing Cost Estimates to Production Decisions {#sec-mcost-case}
+
+Manufacturing cost information is essential for decisions involving production methods, automation, product pricing, capacity investment, and process improvement. However, before using a calculated product cost to support a decision, an Industrial Engineer must understand **what that cost represents, how it was calculated, and whether it reflects the resources actually consumed by the production system**.
+
+Different costing methods can assign different amounts of manufacturing overhead to the same product. Consequently, the reported unit cost may change even when the manufacturing process, production volume, and total factory expenditures remain unchanged.
+
+This distinction is particularly important when comparing traditional overhead allocation with activity-based costing (ABC) and time-driven activity-based costing (TDABC).
+
+A more detailed costing system may reveal that certain products consume more setup time, inspection effort, maintenance resources, or production-support capacity than previously recognized. Such information can improve production decisions, but the revised cost estimate does not, by itself, demonstrate that the factory has become more or less efficient.
+
+The purpose of this integrated case is to demonstrate how manufacturing cost information progresses through three stages:
+
+1. **Cost measurement:** Determine how manufacturing costs are assigned to products.
+2. **Cost interpretation:** Identify why alternative costing methods produce different results.
+3. **Production decisions:** Determine which additional information is required before selecting a production method, changing a process, or establishing a selling price.
+
+The case draws on published manufacturing studies and connects their findings with the numerical decision models developed earlier in this chapter.
+
+### Why is this distinction important? {.unnumbered .unlisted}
+
+Consider a manufacturing company producing two types of parts.
+
+Product A requires relatively little setup and inspection effort, while Product B requires frequent machine adjustments, additional inspections, and more manufacturing-support activities.
+
+Suppose the company allocates manufacturing overhead according to direct labor hours.
+
+If both products consume similar direct labor hours, they may receive similar overhead allocations even though Product B requires substantially more support resources.
+
+An ABC system could reveal that Product B consumes more manufacturing activities than the traditional allocation method recognizes.
+
+As a result, the calculated manufacturing cost of Product B may increase.
+
+However, this increase does not necessarily mean that:
+
+- The factory spent more money.
+- The manufacturing process became less efficient.
+- Additional resources were consumed.
+- The company experienced a reduction in cash flow.
+
+Instead, the revised calculation may provide a more representative assignment of costs already incurred.
+
+This distinction separates **cost measurement** from **operational improvement**.
+
+Cost measurement determines how expenditures are attributed to products. Operational improvement changes the resources required to manufacture those products.
+
+Both are important, but they answer different engineering questions.
+
+### Published evidence A: How production routing affects assigned manufacturing costs {.unnumbered .unlisted}
+
+@zha2024activity examines the application of activity-based costing to three manufacturing orders at Company X during January–March 2023.
+
+The three orders represent different manufacturing routings:
+
+- **Product A:** Fully automated processing.
+- **Product B:** Manual processing.
+- **Product C:** Combined manual and automated processing.
+
+The study compares costs calculated using a traditional allocation method with costs calculated using time-driven activity-based costing.
+
+| Order and routing | Traditional total (yuan) | TDABC total (yuan) | Change (yuan) | TDABC cost (yuan/piece) |
+|:--|--:|--:|--:|--:|
+| A, automatic | 412,291.36 | 413,710.10 | +1,418.74 | 0.18316 |
+| B, manual | 281,865.94 | 330,300.97 | +48,435.03 | 0.28784 |
+| C, mixed | 446,529.46 | 534,582.64 | +88,053.18 | 0.20811 |
+
+: Published manufacturing order costs and derived unit-cost estimates [@zha2024activity] {#tbl-mcost-zha}
+
+The reported production quantities were:
+
+- Product A: 2,258,700 parts.
+- Product B: 1,147,500 parts.
+- Product C: 2,568,700 parts.
+
+The changes in assigned cost are not identical across the three products.
+
+For Product A, the difference between the traditional and TDABC estimates is relatively small.
+
+For Products B and C, the differences are substantially larger.
+
+These differences suggest that the traditional allocation method may not adequately represent the manufacturing-support activities required by products with different processing characteristics.
+
+::: {#exm-mcost-sourced}
+## Worked example: Interpreting a change in assigned manufacturing cost
+
+Consider Product B, which is manufactured using manual processing.
+
+The published study reports:
+
+- Production quantity: 1,147,500 parts.
+- Traditional assigned manufacturing cost: 281,865.94 yuan.
+- TDABC assigned manufacturing cost: 330,300.97 yuan.
+
+Determine:
+
+1. The change in total assigned manufacturing cost.
+2. The traditional manufacturing cost per part.
+3. The TDABC manufacturing cost per part.
+4. The percentage change in assigned manufacturing cost.
+5. Whether the results demonstrate an increase in actual factory expenditure.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**Step 1. Calculate the difference in total assigned cost.**
+
+$$
+\Delta C
+=
+C_{\mathrm{TDABC}}
+-
+C_{\mathrm{traditional}}
+$$ {#eq-mcost-case-cost-difference}
+
+Substituting,
+
+$$
+\Delta C
+=
+330{,}300.97-281{,}865.94
+$$ {#eq-mcost-case-cost-substitution}
+
+Therefore,
+
+$$
+\Delta C
+=
+48{,}435.03\ \mathrm{yuan}
+$$ {#eq-mcost-case-cost-result}
+
+**Step 2. Calculate traditional cost per part.**
+
+$$
+c_{\mathrm{traditional}}
+=
+\frac{281{,}865.94}{1{,}147{,}500}
+$$ {#eq-mcost-case-traditional-unit}
+
+$$
+c_{\mathrm{traditional}}
+\approx
+0.24563\ \mathrm{yuan/part}
+$$ {#eq-mcost-case-traditional-result}
+
+**Step 3. Calculate TDABC cost per part.**
+
+$$
+c_{\mathrm{TDABC}}
+=
+\frac{330{,}300.97}{1{,}147{,}500}
+$$ {#eq-mcost-case-tdabc-unit}
+
+$$
+c_{\mathrm{TDABC}}
+\approx
+0.28784\ \mathrm{yuan/part}
+$$ {#eq-mcost-case-tdabc-result}
+
+**Step 4. Calculate the percentage difference.**
+
+$$
+\Delta C_{\%}
+=
+\frac{
+C_{\mathrm{TDABC}}-C_{\mathrm{traditional}}
+}{
+C_{\mathrm{traditional}}
+}(100)
+$$ {#eq-mcost-case-percent-definition}
+
+Substituting,
+
+$$
+\Delta C_{\%}
+=
+\frac{48{,}435.03}{281{,}865.94}(100)
+$$ {#eq-mcost-case-percent-substitution}
+
+$$
+\Delta C_{\%}
+\approx
+17.18\%
+$$ {#eq-mcost-case-percent-result}
+
+The TDABC estimate is approximately 17.18% higher than the traditional estimate.
+
+**Step 5. Interpret the result.**
+
+The difference indicates that TDABC assigns more manufacturing cost to Product B than the traditional method.
+
+However, the calculation does not establish that the factory incurred an additional 48,435.03 yuan in expenditure.
+
+The difference arises from applying alternative costing methods to the manufacturing order.
+
+To determine whether actual manufacturing costs increased, additional information about changes in labor hours, machine time, material consumption, support activities, and factory expenditures would be required.
+:::
+
+::: {.callout-important}
+## What does this example demonstrate?
+
+The manufacturing cost assigned to a product depends partly on the method used to allocate indirect costs.
+
+A revised costing method can change the estimated profitability of a product without changing the physical production process.
+
+This information is useful for identifying potentially distorted product costs, but it must not be confused with measured operational savings or additional expenditures.
+:::
+
+### Published evidence B: Why cost allocation can distort product comparisons {.unnumbered .unlisted}
+
+@liu2012production compares traditional manufacturing cost allocation with ABC for two manufactured products, M and N.
+
+The reported total costs are:
+
+| Product | Traditional cost (\$) | ABC cost (\$) | Difference (\$) |
+|:--|--:|--:|--:|
+| M | 9,465,253 | 8,176,413 | -1,288,840 |
+| N | 6,353,928 | 6,060,037 | -293,891 |
+
+: Published comparison of traditional and ABC product costs [@liu2012production] {#tbl-mcost-case-liu}
+
+In this study, ABC produces lower assigned costs for both products.
+
+This result differs from the direction of the differences observed in @zha2024activity.
+
+The comparison demonstrates an important principle: **ABC does not necessarily increase or decrease product costs. It changes how indirect costs are assigned according to the selected activity drivers and costing boundaries.**
+
+The direction and magnitude of the change depend on the characteristics of the manufacturing system and the allocation methods being compared.
+
+Consequently, the Industrial Engineer should investigate why the cost estimates differ rather than assuming that one costing method will systematically produce higher or lower costs.
+
+The studies describe different manufacturing organizations and cannot be combined into a single factory cost model.
+
+### Published evidence C: Why a better costing model may not produce better decisions {.unnumbered .unlisted}
+
+A costing model can be mathematically consistent yet difficult to implement in an operating manufacturing organization.
+
+@duh2009design investigates the design and implementation of ABC in a Taiwanese textile company.
+
+The researchers collected and analyzed 39 months of manufacturing information and identified limitations in the company's existing cost allocation system.
+
+In particular, the traditional system did not adequately represent differences in product complexity and rework requirements.
+
+The proposed ABC model incorporated additional activity drivers to better represent the resources consumed by different manufacturing orders.
+
+However, the company did not progress beyond the analysis stage of implementation.
+
+The study identifies several organizational and information-system barriers, including inadequate inventory information, limited management information system support, and insufficient integration with organizational incentives.
+
+This finding is important because calculating a more representative product cost is only one part of manufacturing cost management.
+
+The company must also possess the operational information, organizational processes, and decision-making procedures necessary to use that information.
+
+@ittner2002association provides additional empirical evidence that ABC use is associated with some operational improvements, particularly quality and cycle time, but does not establish a universal improvement in accounting profitability.
+
+Similarly, @oker2016time demonstrates how TDABC can provide information about resource consumption and unused capacity in manufacturing.
+
+Together, these studies emphasize that cost information must be connected to operational decisions before it can contribute to manufacturing improvement.
+
+### From cost information to a production decision {.unnumbered .unlisted}
+
+The preceding studies demonstrate that different costing methods can produce different estimates of manufacturing costs.
+
+However, selecting a manufacturing technology requires an additional step.
+
+The Industrial Engineer must determine the **relevant costs that will actually differ between the available production alternatives**.
+
+For example, selecting between manual and automated production requires information about:
+
+1. Equipment acquisition and installation costs.
+2. Fixed operating costs.
+3. Variable manufacturing costs.
+4. Production capacity.
+5. Expected demand.
+6. Product quality and acceptable output.
+7. Equipment reliability and maintenance.
+8. The economic life of the equipment.
+
+A comparison of assigned product costs alone is insufficient.
+
+The manual and automated systems must be evaluated using consistent product specifications, production quantities, operating periods, and cost boundaries.
+
+::: {#exm-mcost-case}
+## Worked example: Connecting manufacturing cost analysis with technology selection
+
+Consider the manual and automated manufacturing systems developed in @exm-mcost-breakeven.
+
+At an expected annual production quantity of 14,000 saleable parts, the previously established annual costs are:
+
+- Manual manufacturing: $324,000.
+- Automated manufacturing: $276,000.
+
+Assume both systems manufacture equivalent acceptable products and that the cost estimates use consistent annual operating boundaries.
+
+Determine:
+
+1. Which production system has the lower annual cost?
+2. The annual cost difference.
+3. The cost per saleable part for each system.
+4. Whether the selling price from @exm-mcost-price can be directly applied to this comparison.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+
+**Step 1. Compare annual manufacturing costs.**
+
+The manual system costs $324,000 per year.
+
+The automated system costs $276,000 per year.
+
+Therefore, the automated system has the lower annual manufacturing cost under the stated assumptions.
+
+**Step 2. Calculate the annual difference.**
+
+$$
+\Delta C_{\mathrm{annual}}
+=
+324{,}000-276{,}000
+$$ {#eq-mcost-case-annual-difference}
+
+$$
+\Delta C_{\mathrm{annual}}
+=
+\$48{,}000/\mathrm{year}
+$$ {#eq-mcost-case-annual-result}
+
+**Step 3. Calculate the cost per saleable part.**
+
+For manual manufacturing,
+
+$$
+c_{\mathrm{manual}}
+=
+\frac{324{,}000}{14{,}000}
+\approx
+\$23.14/\mathrm{part}
+$$ {#eq-mcost-case-manual-unit}
+
+For automated manufacturing,
+
+$$
+c_{\mathrm{automated}}
+=
+\frac{276{,}000}{14{,}000}
+\approx
+\$19.71/\mathrm{part}
+$$ {#eq-mcost-case-automated-unit}
+
+The automated system has a lower estimated annual manufacturing cost per saleable part.
+
+**Step 4. Interpret the result.**
+
+The difference represents a comparison of two production alternatives using the assumptions established in the earlier break-even example.
+
+Unlike the published ABC comparisons, this calculation concerns alternative manufacturing systems evaluated under a common set of assumptions.
+
+However, the result remains conditional on those assumptions.
+
+Changes in demand, equipment reliability, maintenance requirements, labor costs, or production capacity could change the comparison.
+
+**Step 5. Consider the selling-price calculation.**
+
+The $62.50 selling price developed in @exm-mcost-price belongs to a different illustrative manufacturing organization.
+
+That example uses:
+
+- Manufactured unit cost of $42.
+- Annual production of 60,000 units.
+- Annual sales of 50,000 units.
+- Corporate selling, general, and administrative expenses of $400,000.
+
+These values cannot be directly combined with the 14,000-part technology comparison.
+
+A valid selling-price calculation would require a consistent cost structure for the selected manufacturing system, including applicable factory costs, corporate expenses, forecast sales, and the intended profit margin.
+:::
+
+::: {.callout-important}
+## What does this decision demonstrate?
+
+Manufacturing cost analysis involves three related but fundamentally different questions:
+
+**1. How much does it cost to manufacture a product?**
+
+This question concerns **cost measurement and allocation**. Traditional costing, activity-based costing (ABC), and time-driven activity-based costing (TDABC) assign direct and indirect manufacturing costs to products according to their resource consumption and the selected allocation methods.
+
+The answer is an estimated manufacturing cost per product or production order. Different costing methods may produce different estimates without any change in actual resource consumption or factory expenditures.
+
+**2. Which manufacturing alternative is more economical?**
+
+This question concerns **production-system selection**. For example, should a product be manufactured using a manual or an automated system?
+
+The answer requires comparing the relevant costs of competing alternatives under consistent assumptions about product specifications, production volume, operating conditions, capacity, and the decision horizon.
+
+Break-even analysis identifies the production volume at which the alternatives have equal costs and determines which alternative has the lower expected cost at a specified production volume. For investment decisions involving different capital requirements or asset lives, discounted cash-flow analysis may also be necessary.
+
+**3. At what price should the manufactured product be sold?**
+
+This question concerns **pricing and profitability**. Manufacturing cost provides an important starting point, but establishing a selling price may also require considering corporate expenses, expected sales volume, target profit margins, customer demand, market competition, and the value perceived by customers.
+
+A cost-based pricing calculation determines the price required to recover the relevant costs and achieve a specified margin. However, this calculated price does not necessarily represent the price customers are willing to pay.
+
+**How are the three questions connected?**
+
+The first question establishes the manufacturing cost information needed to understand resource consumption. The second uses relevant cost information to compare alternative production systems. The third combines the selected system's cost structure with corporate and commercial considerations to establish a financially justified selling-price target.
+
+The three analyses must use **consistent assumptions, cost boundaries, production quantities, and time horizons**. Their results cannot be combined simply because they are expressed in monetary units.
+
+The essential distinction is that **cost allocation measures how costs are attributed, economic comparison supports the selection of a manufacturing alternative, and pricing determines how the organization intends to recover its costs and generate profit**.
+:::
+
+### Lessons for manufacturing cost analysis {.unnumbered .unlisted}
+
+This integrated case establishes three principles.
+
+**First, cost estimates depend on the costing method.**
+
+Traditional allocation, ABC, and TDABC may assign different manufacturing costs to the same product because they represent resource consumption differently.
+
+**Second, changes in assigned cost are not necessarily changes in actual expenditure.**
+
+A costing method may reveal previously unrecognized resource consumption without changing the physical manufacturing process.
+
+**Third, production decisions require consistent and relevant economic information.**
+
+Selecting a manufacturing technology or establishing a selling price requires additional assumptions about production volume, resource consumption, capacity, operating costs, and the decision horizon.
+
+The purpose of manufacturing cost analysis is therefore not simply to calculate a numerical cost. It is to develop reliable information that supports technically and economically defensible production decisions.
+
+::: {.callout-tip}
+## Check your understanding
+
+Consider the following statements:
+
+1. A company adopts ABC and discovers that one product has a higher assigned manufacturing cost than previously reported.
+2. A production improvement reduces the machine time required to manufacture that product.
+3. An automated production system has a lower estimated annual cost than a manual alternative.
+4. A company increases its selling price after discovering that its previous overhead allocation understated product cost.
+
+For each statement, explain whether it describes:
+
+- A change in cost measurement.
+- A change in physical resource consumption.
+- An economic comparison between production alternatives.
+- A pricing decision.
+
+Explain what additional evidence would be necessary to determine whether the company has achieved an actual reduction in manufacturing expenditure.
+:::
+
+::: {.callout-caution icon=false}
+## Explain it simply
+
+Imagine that a factory changes its accounting system and discovers that a product previously estimated to cost $20 now has an assigned cost of $25.
+
+Explain why the factory has not necessarily become $5 more expensive per unit.
+
+Then describe what must physically change in the manufacturing process for the company to achieve an actual reduction in resource consumption.
+
+Finally, explain how improved cost information can help an Industrial Engineer select between manual and automated production.
+
+Develop your explanation independently, then use an AI assistant to identify gaps in your reasoning and revise it yourself.
+:::
+
+## Chapter Summary {.unnumbered}
+
+Manufacturing cost analysis provides the economic foundation for understanding, designing, and improving production systems. It connects the physical consumption of manufacturing resources with the costs assigned to products and the financial consequences of production decisions. Reliable analysis requires clearly defined cost boundaries, consistent measurement periods, appropriate allocation methods, and explicit assumptions about production volume and capacity.
+
+::: {.callout-note appearance="simple" icon=false}
+## Key ideas
+
+1. **Manufacturing cost classification.** Costs are classified according to their behavior, traceability, and accounting or decision-making purpose. Fixed, variable, mixed, direct, and indirect costs describe different characteristics and must be interpreted within a defined production range and time horizon.
+
+2. **Manufacturing cost elements and unit cost.** Direct materials, direct labor, and manufacturing overhead constitute factory manufacturing cost. The cost per acceptable unit depends on resource consumption, production quantity, scrap, rework, and final manufacturing yield.
+
+3. **Equipment usage costs.** Machine-hour rates combine relevant equipment ownership and operating expenses with practical productive capacity. The cost of supplying equipment capacity must be distinguished from the cost of capacity actually consumed.
+
+4. **Manual versus automated production.** Alternative manufacturing technologies have different fixed and variable cost structures. Cost-crossover analysis identifies the production volume at which their total costs are equal, provided both systems can satisfy the same production requirements within their feasible capacity ranges.
+
+5. **Manufacturing overhead allocation.** Traditional costing assigns indirect manufacturing costs using selected allocation bases. Activity-based costing (ABC) uses multiple activity drivers to represent differences in resource consumption among products, batches, and manufacturing processes.
+
+6. **Time-driven activity-based costing.** TDABC assigns resource costs according to practical capacity rates and the time required by manufacturing activities. It also identifies the cost of unused capacity rather than automatically distributing all supplied resource costs among manufactured products.
+
+7. **Factory costs, corporate costs, and selling prices.** Manufacturing product cost, corporate full cost, and selling price answer different economic questions. Cost-based pricing incorporates relevant corporate expenses and target profit margins, but the resulting price must also be considered in relation to market conditions and customer demand.
+
+8. **Machine life-cycle economics.** Equipment selection requires consideration of acquisition, installation, operation, maintenance, overhaul, and residual value over the equipment's economic life. Present-value life-cycle cost and equivalent annual cost provide consistent measures for comparing alternatives with different cash-flow patterns and service lives.
+
+9. **Interpretation of manufacturing cost information.** Different costing methods can produce different assigned product costs without changing actual factory expenditures. More detailed cost information can reveal previously unrecognized resource consumption, but improved cost measurement must not be confused with actual operational savings.
+
+10. **Economic production decisions.** Manufacturing cost estimation, production-system selection, and selling-price determination are related but distinct analyses. Their results must be connected using consistent assumptions about product specifications, production quantities, resource requirements, capacity, cost boundaries, and decision horizons.
+:::
+
+The fundamental purpose of manufacturing cost analysis is not simply to determine how much a product costs, but to understand **how manufacturing resources generate costs, how those costs should be interpreted, and how reliable economic information can support technically and financially justified production decisions**.
+
+**Key equations:** Cost behavior @eq-mcost-behavior; manufacturing cost elements @eq-mcost-elements; machine-hour rate @eq-mcost-machine; good-unit manufacturing cost @eq-mcost-unit; manual–automation cost crossover @eq-mcost-breakeven; activity-based allocation @eq-mcost-abc; time-driven capacity rate @eq-mcost-tdabc; unused-capacity cost @eq-mcost-tdabc-unused-cost; selling-price determination @eq-mcost-price; machine life-cycle cost @eq-mcost-lcc; and equivalent annual cost @eq-mcost-eac.
+
+## Exercises {.unnumbered}
+
+::: {#exr-mcost-1}
+**Level 1 (Recall).** Classify a \$90,000 annual plant lease, a \$3.20-per-started-part steel blank, a \$0.70-per-part cutting-tool charge, a supervisor salary, and a sales commission along three axes: fixed/variable in a one-shift relevant range, direct/indirect to a product, and factory/SG&A. State assumptions needed to classify the supervisor.
+:::
+
+::: {#exr-mcost-2}
+**Level 1 (Recall).** Define prime cost, conversion cost, and the difference between fixed overhead *supplied* and overhead *used* under time-driven ABC. Explain why SG&A is not added to financial-reporting inventory cost.
+:::
+
+::: {#exr-mcost-3}
+**Level 2 (Apply).** A line starts 2,400 units and achieves 92.5% final yield. Each start uses \$11 material, \$4 direct labor, and \$3 in variable factory overhead. The batch also receives \$5,400 fixed factory overhead. Determine good output and manufacturing cost per good unit, assuming no salvage or unfinished inventory.
+:::
+
+::: {#exr-mcost-4}
+**Level 2 (Apply).** A machine has \$36,000/year fixed machine cost, 1,800 practical productive h/year, and \$5.40/h variable operating cost. A part needs 9 productive minutes. Find its machine rate and assigned machine cost per started part. Explain how idle-capacity reporting differs from simply dividing the fixed cost by last month's actual hours.
+:::
+
+::: {#exr-mcost-5}
+**Level 2 (Apply).** Manual production has \$40,000/year fixed cost and \$19/good unit variable cost. Automation has \$112,000/year fixed cost and \$10/good unit variable cost. Find annual crossover, compare costs at 6,000 and 12,000 good units, and check your answer against a hypothetical automation limit of 10,000 units/year.
+:::
+
+::: {#exr-mcost-6}
+**Level 2 (Apply).** A plant has \$75,000 setup overhead for 50 setups and \$120,000 machining overhead for 10,000 machine hours. Product X uses 12 setups and 3,000 machine hours; product Y uses the remainder. Calculate ABC overhead assigned to X and Y; reconcile to \$195,000. Compare with an allocation using machine hours alone.
+:::
+
+::: {#exr-mcost-7}
+**Level 3 (Analyze/Design).** Construct a two-product ABC model using resources (maintenance, programming, inspection, and facilities), activity drivers, batch sizes, and documented process times. Show how to avoid double counting product-sustaining activities and how the chosen drivers would be validated empirically. Discuss which costs you would leave facility-sustaining instead of inventing a weak driver.
+:::
+
+::: {#exr-mcost-8}
+**Level 3 (Analyze/Design).** Design a pricing worksheet that separates factory production cost, ending inventory, cost of goods sold, corporate SG&A, and a target 18% margin **on sales**. Assume 24,000 good units produced, 20,000 sold, factory cost of \$28 per good unit, and SG&A of \$180,000. Compute a target price, then explain its limits if demand falls to 12,000 sales.
+:::
+
+::: {#exr-mcost-9}
+**Level 3 (Analyze/Design).** Compare two machines with equal service output and different lives: Machine A costs \$160,000 now, \$34,000/year to operate for four years, and has \$20,000 end-of-year-4 net salvage; machine B costs \$210,000 now, \$26,000/year for six years, and has \$24,000 end-of-year-6 net salvage. At a real 7% discount rate with constant real costs, compute separate present values and equivalent annual costs. State what replacement-chain and quality assumptions justify comparison, and test how results change with 15% lower utilization of B.
+:::
+
+::: {#exr-mcost-10}
+**Level 1 (Recall): Practical capacity and capacity cost rates.**
+
+Time-driven activity-based costing (TDABC) distinguishes between theoretical capacity, practical capacity, and actual capacity consumption.
+
+Answer the following questions:
+
+1. Define theoretical capacity and practical capacity. Explain why these quantities are generally different in a manufacturing environment.
+
+2. Identify four types of planned interruptions that may reduce theoretical capacity to practical capacity.
+
+3. Explain why TDABC uses practical capacity rather than actual capacity consumption to calculate the capacity cost rate.
+
+4. Using @eq-mcost-tdabc, explain the physical and economic meaning of the numerator and denominator.
+
+5. A machining-support department has a practical capacity of 8,000 hours per year but consumes only 6,000 hours. Does this necessarily mean that the department is inefficient? Explain.
+
+6. Distinguish between unused capacity and avoidable cost. Under what circumstances might unused capacity represent an opportunity to reduce future manufacturing expenses?
+:::
+
+::: {#exr-mcost-11}
+**Level 1 (Recall): Time equations and resource consumption.**
+
+A manufacturing company uses TDABC to estimate the support costs associated with different products.
+
+Answer the following questions:
+
+1. Explain the purpose of a time equation in TDABC.
+
+2. Distinguish between a time equation and a conventional overhead allocation rate based on direct labor hours.
+
+3. Explain how setup requirements, inspection activities, and rework can affect the time required to manufacture or support a product.
+
+4. In @eq-mcost-tdabc-time-equation, explain the meaning of the indicator variables $I_{\mathrm{special}}$ and $I_{\mathrm{rework}}$.
+
+5. Why might a complex part receive a higher assigned support cost than a standard part even when both require the same amount of direct material?
+
+6. Explain why a manufacturing company may need separate capacity cost rates for machine resources, direct labor, and inspection personnel.
+:::
+
+::: {#exr-mcost-12}
+**Level 2 (Apply): Capacity cost rate and unused-capacity analysis.**
+
+A manufacturing company operates a production-support department with five technicians. The department provides machine preparation, process monitoring, and technical assistance to several machining cells.
+
+The following annual information is available:
+
+| Parameter | Value |
+|:--|--:|
+| Number of technicians | 5 |
+| Scheduled working days per year | 240 |
+| Scheduled working hours per day | 8 |
+| Annual compensation and benefits | $150,000 |
+| Equipment depreciation | $18,000 |
+| Maintenance and calibration | $12,000 |
+| Utilities and supplies | $12,000 |
+| Planned interruptions per technician | 360 h/year |
+| Actual annual support time consumed | 6,500 h |
+
+: Operating data for the production-support department {#tbl-mcost-exr12-data}
+
+Assume that the department's technicians and equipment constitute a homogeneous resource pool and that all costs refer to the same accounting year.
+
+**Required:**
+
+1. Calculate the theoretical annual capacity of the department.
+
+2. Calculate the total annual planned interruption time.
+
+3. Determine the practical annual capacity.
+
+4. Calculate practical capacity as a percentage of theoretical capacity.
+
+5. Determine the total annual cost of supplying the department's resources.
+
+6. Using @eq-mcost-tdabc, calculate the capacity cost rate in dollars per practical hour.
+
+7. Calculate the annual cost assigned to the support activities actually performed.
+
+8. Determine the number of unused practical capacity hours.
+
+9. Calculate the annual cost of unused capacity using @eq-mcost-tdabc-unused-cost.
+
+10. Verify that the cost assigned to used capacity plus the cost of unused capacity equals the total cost of supplying resources.
+
+11. Suppose the department receives additional orders requiring 800 support hours annually. Assume that the department's annual resource cost and practical capacity remain unchanged. Recalculate:
+    - Total capacity consumed.
+    - Unused capacity.
+    - Cost of unused capacity.
+    - Capacity utilization.
+
+12. Explain why the capacity cost rate does not change when the additional orders are accepted under these assumptions.
+
+Show all calculations, identify the units of each result, and explain the managerial significance of the unused-capacity cost.
+:::
+
+::: {#exr-mcost-13}
+**Level 2 (Apply): Product costing using TDABC time equations.**
+
+A manufacturing company produces three types of precision-machined components: standard, inspected, and reworked parts.
+
+All three products use a common machining-support department.
+
+The department has an annual resource cost of $180,000 and a practical capacity of 9,000 support hours.
+
+Engineering time studies establish the following support requirements:
+
+- Basic machining support: 8 minutes per part.
+- Routine inspection: 4 minutes per part.
+- Additional special inspection: 6 minutes per part.
+- Additional rework support: 10 minutes per part.
+
+The company manufactures the following quantities during the accounting year:
+
+| Product category | Annual production | Special inspection | Rework |
+|:--|--:|:--:|:--:|
+| Standard part | 12,000 | No | No |
+| Inspected part | 8,000 | Yes | No |
+| Reworked part | 4,000 | Yes | Yes |
+
+: Production quantities and activity requirements {#tbl-mcost-exr13-products}
+
+Assume that all listed production quantities represent acceptable finished parts. For the reworked category, each part requires exactly one additional rework-support activity.
+
+**Required:**
+
+1. Calculate the departmental capacity cost rate.
+
+2. Define indicator variables for special inspection and rework.
+
+3. Develop a general time equation, in minutes per part, that represents the support requirements of the three product categories.
+
+4. Calculate the support time required for one unit of each product category.
+
+5. Convert the calculated times to hours per part.
+
+6. Determine the support cost assigned to one unit of each product category.
+
+7. Calculate the total annual support hours consumed by each product category.
+
+8. Determine the total annual support cost assigned to each product category.
+
+9. Calculate the department's total annual capacity consumption.
+
+10. Determine the unused practical capacity and its associated cost.
+
+11. Reconcile the total assigned support cost and unused-capacity cost with the department's annual resource cost.
+
+12. Explain how TDABC captures the additional resource consumption associated with special inspection and rework.
+
+13. Suppose process improvement eliminates the additional rework-support requirement for all 4,000 reworked parts. Calculate the resulting reduction in annual support hours consumed and the corresponding reduction in assigned support cost.
+
+14. Explain why the reduction in assigned support cost does not necessarily represent an immediate reduction in the department's cash expenditures.
+
+Use @eq-mcost-tdabc and @eq-mcost-tdabc-time-equation as the basis for your calculations.
+:::
+
+::: {#exr-mcost-14}
+**Level 3 (Analyze/Design): Traditional overhead allocation versus TDABC.**
+
+A manufacturer produces two families of components using a common production-support department.
+
+Product A is a relatively simple component manufactured in large quantities. Product B is a complex component requiring additional inspection and setup assistance.
+
+The department incurs $240,000 in annual support costs and provides 12,000 practical support hours.
+
+The following production data are available:
+
+| Parameter | Product A | Product B |
+|:--|--:|--:|
+| Annual production (parts) | 30,000 | 10,000 |
+| Direct labor time (h/part) | 0.40 | 0.60 |
+| Basic support time (min/part) | 8 | 12 |
+| Additional inspection time (min/part) | 0 | 6 |
+| Additional setup-support time (min/part) | 0 | 4 |
+
+: Production data for traditional allocation and TDABC comparison {#tbl-mcost-exr14-products}
+
+The company currently allocates the entire annual departmental support cost to products in proportion to direct labor hours.
+
+Management is considering TDABC as an alternative.
+
+Assume that all production quantities represent acceptable finished parts and that the departmental resource pool is sufficiently homogeneous to use one practical-capacity cost rate.
+
+**Required:**
+
+**Part A: Traditional allocation**
+
+1. Calculate the total annual direct labor hours associated with Product A and Product B.
+
+2. Determine the traditional overhead allocation rate in dollars per direct labor hour.
+
+3. Calculate the annual support cost allocated to each product family.
+
+4. Determine the allocated support cost per part for each product.
+
+**Part B: Time-driven activity-based costing**
+
+5. Calculate the departmental capacity cost rate in dollars per practical support hour.
+
+6. Develop a time equation for each product family.
+
+7. Calculate the support time consumed by one unit of each product.
+
+8. Determine the TDABC support cost per part.
+
+9. Calculate the annual support hours consumed by each product family.
+
+10. Determine the total annual support cost assigned to each product family.
+
+11. Calculate unused practical capacity and its associated cost.
+
+12. Verify the reconciliation between total departmental resource cost, assigned support cost, and unused-capacity cost.
+
+**Part C: Comparative analysis**
+
+13. Construct a table comparing the traditional and TDABC support costs per part for both products.
+
+14. Identify which product is overcosted or undercosted under the traditional allocation method relative to TDABC.
+
+15. Explain why allocating overhead using direct labor hours may distort product costs when products have different support requirements.
+
+16. Discuss how the choice of costing method could affect:
+    - Product pricing.
+    - Product-mix decisions.
+    - Process improvement priorities.
+    - Evaluation of product profitability.
+
+17. Suppose management increases production of Product B by 5,000 units annually while Product A production remains unchanged. Determine whether the existing practical support capacity is sufficient.
+
+18. If the additional production exceeds practical capacity, calculate the capacity shortfall and propose two operational alternatives for meeting the additional demand.
+
+19. Explain why the company should not automatically use the original capacity cost rate to estimate the cost of production beyond its practical capacity.
+
+Support your conclusions with numerical calculations and a discussion of the operational assumptions.
+:::
+
+::: {#exr-mcost-15}
+**Level 3 (Analyze/Design): Designing a TDABC system for a manufacturing cell.**
+
+A manufacturing company is evaluating the introduction of TDABC in a precision-machining cell that produces several product families.
+
+The cell uses two distinct resource pools:
+
+1. CNC machining equipment.
+2. Manufacturing-support technicians.
+
+The annual resource and capacity information is summarized below.
+
+| Parameter | CNC equipment | Support technicians |
+|:--|--:|--:|
+| Annual resource cost | $360,000 | $144,000 |
+| Theoretical capacity (h/year) | 12,000 | 9,600 |
+| Planned interruptions (h/year) | 2,000 | 2,400 |
+| Actual capacity consumed (h/year) | 7,500 | 5,400 |
+
+: Resource and capacity information for the machining cell {#tbl-mcost-exr15-resources}
+
+The company produces two types of components.
+
+**Product X: Standard precision component**
+
+- CNC processing time: 15 minutes per part.
+- Technician support time: 6 minutes per part.
+- Annual production: 18,000 acceptable parts.
+
+**Product Y: Complex precision component**
+
+- CNC processing time: 20 minutes per part.
+- Technician support time: 12 minutes per part.
+- Annual production: 9,000 acceptable parts.
+
+The actual capacity-consumption figures in the resource table include all production activities performed during the year. The two product families account for the quantities specified above.
+
+**Required:**
+
+**Part A: Resource-pool design**
+
+1. Explain why CNC equipment and manufacturing-support technicians should be treated as separate TDABC resource pools.
+
+2. Calculate the practical annual capacity of each resource pool.
+
+3. Determine the capacity cost rate for CNC equipment in dollars per practical machine hour.
+
+4. Determine the capacity cost rate for manufacturing-support technicians in dollars per practical labor hour.
+
+**Part B: Product cost assignment**
+
+5. Calculate the CNC processing cost per unit of Product X.
+
+6. Calculate the technician-support cost per unit of Product X.
+
+7. Determine the combined TDABC conversion-support cost per unit of Product X.
+
+8. Repeat the calculations for Product Y.
+
+9. Calculate the annual CNC machine hours consumed by each product family.
+
+10. Calculate the annual technician-support hours consumed by each product family.
+
+11. Determine the annual resource costs assigned to Products X and Y from each resource pool.
+
+**Part C: Capacity analysis**
+
+12. Calculate unused CNC practical capacity and its associated cost.
+
+13. Calculate unused technician practical capacity and its associated cost.
+
+14. Reconcile the annual resource costs of both pools with their respective used-capacity and unused-capacity costs.
+
+15. Calculate the percentage utilization of each resource pool.
+
+16. Identify which resource pool has the greater unused-capacity percentage.
+
+17. Explain why unused CNC machine capacity and unused technician capacity should not automatically be considered interchangeable.
+
+**Part D: Manufacturing-system redesign**
+
+Management is considering increasing annual production of Product Y by 6,000 acceptable parts without reducing production of Product X.
+
+18. Calculate the additional CNC machine hours required.
+
+19. Calculate the additional technician-support hours required.
+
+20. Determine whether the existing practical capacity of each resource pool can accommodate the proposed production increase.
+
+21. Identify any resource-capacity shortfall and calculate its magnitude.
+
+22. Propose an operational improvement that could reduce the capacity requirement of the limiting resource.
+
+23. Explain how setup reduction, process redesign, automation, or improved scheduling could affect the time equations and resource utilization.
+
+24. Discuss the additional cost information required before management can determine whether expanding production is economically justified.
+
+**Part E: Engineering interpretation**
+
+Prepare a short technical recommendation addressing:
+
+- The economic significance of unused capacity.
+- The limitations of using a single blended departmental rate.
+- The relationship between product complexity and resource consumption.
+- The difference between assigned manufacturing cost and avoidable cost.
+- The role of TDABC in production planning and capacity investment decisions.
+
+Your recommendation must distinguish conclusions supported by the calculations from assumptions that require further operational data.
+:::
+
+## Further Reading {.unnumbered}
+
+- @popesko2010activity: stepwise ABC implementation and its driver-definition choices in manufacturing.
+- @zha2024activity: published manual, automatic, and mixed routing costs with time-driven activity rates.
+- @duh2009design: longitudinal field study of cost distortion, rework, and stalled ABC implementation.
+- @oker2016time: practical capacity and product-profitability analysis in a manufacturing TDABC implementation.
+- @ittner2002association: empirical operational-performance associations and the distinction from ROA.
+- @liu2012production: two-stage manufacturing ABC with a reported comparison against traditional cost assignments.
+- @kaplan2004time: foundational presentation of time-driven activity-based costing.
+- @ifrs2026ias: inventory reporting boundary and overhead treatment.
+- @kneifel2025life: NIST present-value and equivalent annual cost methods, adapted here from energy-project evaluation to machines.

@@ -1,60 +1,44 @@
 # Manufacturing System Metrics {#sec-msm}
 
-
 ::: {style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;"}
 ```{=latex}
 \begin{flushright}\small
 ```
 
-*For time is just this --- number of motion in respect of "before" and "after."*\
---- Aristotle, *Physics* IV.11, 219b1--2 (trans. R. P. Hardie and R. K. Gaye)
+*It is wrong to suppose that if you can’t measure it, you can’t manage it – a costly myth.*\
+--- Source: Deming, The New Economics for Industry, Government, Education, p. 10 [^ch_manufacturing_system_metrics_new-1].
 
-*Remember that time is money.*\
---- Benjamin Franklin, "Advice to a Young Tradesman" (1748)
+*In a production plant operation, data are highly regarded — but I consider facts to be even more important.*\
+--- Taiichi Ohno, Toyota Production System: Beyond Large-Scale Production, p. 18 [^ch_manufacturing_system_metrics_new-2].
 
 ```{=latex}
 \end{flushright}
 ```
 :::
 
+[^ch_manufacturing_system_metrics_new-1]: The W. Edwards Deming Institute, "Myth: If You Can't Measure It, You Can't Manage It," <https://deming.org/myth-if-you-cant-measure-it-you-cant-manage-it/>.
+
+[^ch_manufacturing_system_metrics_new-2]: HM Operations Management, "Taiichi Ohno's Quote," <https://www.hmoperationsmanagement.com/post/taiichi-ohno-s-quote>.
+
 ## Introduction
 
-Production systems are fundamental to the way organizations create value. Every manufactured product, from a cinnamon roll or customized control cabinet to an automobile or semiconductor, results from a coordinated system of **people, materials, equipment, information, methods, energy, and decisions**. How these elements are organized determines not only how much can be produced, but also the system's cost, quality, lead time, flexibility, safety, sustainability, and ability to respond to change.
+Every decision about a production system, whether to accept an order, add a shift, rebalance a line, or reduce inventory, rests on a small set of time-, rate-, and capacity-based measures. Together they answer three questions: how often the customer requires a finished unit, how often the process actually delivers one, and how long work remains inside the system. Answering these questions correctly requires precise definitions, because the same term, most notably *cycle time*, is used in practice with several incompatible meanings (@sec-msm-notation).
 
-**In simple terms, a production system is the organized way an organization transforms inputs into useful outputs.** It describes what is produced, which resources perform the work, how materials and information flow, how production is planned and controlled, and how the organization determines whether the system is performing well. A production system is therefore much more than a collection of machines or a factory layout. Two organizations can use similar equipment and produce similar products yet achieve very different results because their workflows, worker skills, scheduling rules, inventories, information systems, maintenance practices, quality methods, and relationships with suppliers and customers are different.
+This chapter defines each measure formally and in plain language, distinguishes measures that are frequently confused, and shows how to compute them from shop-floor data with consistent boundaries and units. Comparing cycle time with takt time tests whether a process can meet demand. Availability, MTTF, and MTTR explain why actual output falls below nominal rates. Workload and capacity identify the bottleneck, and Little's Law links WIP, throughput, and manufacturing lead time. The chapter closes by adapting these measures to job shops, batch production, assembly lines, and continuous production (@sec-msm-case).
 
-Understanding production systems is particularly important for Industrial Engineers because improvements must be evaluated at the **system level**. Making one machine faster does not necessarily improve the production system if the change simply creates a larger queue at the next operation. Reducing inventory may not be beneficial if it increases shortages or disrupts downstream work. Similarly, installing advanced automation does not guarantee better performance if the technology does not match the required product variety, production volume, workforce capabilities, or customer-response strategy. Effective production-system design therefore requires understanding the relationships among individual resources rather than optimizing them independently.
+The epigraphs frame the approach. Measurement is necessary but not sufficient: a metric becomes useful only when its definition is explicit and its value is interpreted against facts observed in the process itself.
 
-Production systems can take very different forms. A large construction project may keep the product stationary while people and equipment move around it. A machine shop may route different jobs through different combinations of general-purpose resources. A bakery or pharmaceutical facility may process material in finite batches. A manufacturing cell can organize different machines around a family of similar products. An automotive plant can move different vehicle models through a synchronized assembly line, while a petroleum refinery can transform materials through an almost uninterrupted continuous process. These recurring structural patterns provide the basis for the **project, job-shop, batch, cellular, repetitive/assembly-line, and continuous-flow archetypes** examined in this chapter.
-
-Real production systems, however, rarely fit perfectly into a single category. A facility can combine several archetypes, and even different stages of the same value stream can operate differently. For this reason, production-system classification must consider more than process layout. Important dimensions include **production volume, product variety, customization, routing, repetitiveness, automation, buffers, work organization, variability, and product architecture**.
-
-The chapter also distinguishes the physical production system from its **operating position**. In particular, the point at which a specific customer order enters the production flow determines whether an operation functions primarily as **Make-to-Stock (MTS), Assemble-to-Order (ATO), Make-to-Order (MTO), or Engineer-to-Order (ETO)**. A repetitive assembly line, for example, may support standardized products produced to forecast or highly configurable products completed only after customer requirements are known. The production archetype and the fulfillment strategy therefore describe different, but closely related, aspects of the same system.
-
-Because no single descriptor adequately characterizes a modern production system, the chapter develops a **multidimensional production-system profile**. This perspective considers the product, processing structure, assembly system, material and information flows, demand characteristics, automation, planning and control, workforce organization, competitive priorities, sustainability, and resilience. It provides a more useful basis for diagnosing whether a production system is properly aligned with its market and operating requirements.
-
-Finally, production systems are not static. Their development has been shaped by successive changes in energy, technology, information, markets, and the role of people. The chapter follows this evolution from the mechanization associated with **Industry 1.0**, through electrification and mass production in **Industry 2.0**, programmable automation and flexible manufacturing in **Industry 3.0**, connected and data-driven production in **Industry 4.0**, and the emerging emphasis on **human-centricity, sustainability, and resilience in Industry 5.0**.
-
-Throughout the chapter, production systems are therefore examined from four complementary perspectives:
-
-1. **System structure:** What resources, processes, material flows, information flows, and control mechanisms transform inputs into outputs?
-2. **Process archetype:** Is the dominant structure project, job shop, batch, cellular, repetitive/assembly-line, continuous flow, or a hybrid?
-3. **Operating position:** What combination of volume, variety, customization, customer-order penetration, and response time must the system support?
-4. **Evolution and capability:** How have mechanization, automation, digital integration, flexible technologies, human capabilities, sustainability, and resilience changed what production systems can accomplish?
-
-The central idea of the chapter is that **there is no universally superior production system**. A production system is effective when its structure, technology, people, control methods, and capabilities are aligned with the products it must produce, the variability it must manage, the customers it must serve, and the performance objectives it is expected to achieve.
-
-::: {.callout-note appearance="simple" icon=false}
+::: {.callout-note appearance="simple" icon="false"}
 ## Learning objectives
 
 After this chapter you will be able to:
 
-1. **Define** cycle time, takt time, production rate, production time, availability, MTTF, MTTR, workload, capacity, manufacturing lead time, and work in progress (WIP), both formally and in plain language.
-2. **Distinguish** takt time (the voice of the customer) from cycle time (the voice of the process), output cycle time from manufacturing lead time, MTTF from MTBF, availability from utilization, and capacity from actual output.
-3. **Compute** each measure from shop-floor data using consistent boundaries and units.
-4. **Judge** whether a process can meet customer demand by comparing cycle time with takt time.
-5. **Apply** Little's Law to relate WIP, throughput, and lead time.
-6. **Adapt** the measures to job shops, batch production, assembly lines, and continuous production.
+1.  **Define** cycle time, takt time, production rate, production time, availability, MTTF, MTTR, workload, capacity, manufacturing lead time, and work in progress (WIP), both formally and in plain language.
+2.  **Distinguish** takt time (the voice of the customer) from cycle time (the voice of the process), output cycle time from manufacturing lead time, MTTF from MTBF, availability from utilization, and capacity from actual output.
+3.  **Compute** each measure from shop-floor data using consistent boundaries and units.
+4.  **Judge** whether a process can meet customer demand by comparing cycle time with takt time.
+5.  **Apply** Little's Law to relate WIP, throughput, and lead time.
+6.  **Adapt** the measures to job shops, batch production, assembly lines, and continuous production.
 :::
 
 **Prerequisites:** basic algebra; averages and expected values; elementary probability (random variables, the exponential distribution); production-system types (@sec-intro).
@@ -65,19 +49,19 @@ Some diagrams and texts use the term **"Workshop"**; the standard term used in t
 
 To prevent a common terminology problem, this chapter uses four distinct time measures:
 
-- **Cycle time ($C$):** time between successive completed good units. It is set by the process.
-- **Takt time ($T_{\mathrm{takt}}$):** time between successive units that the *customer demand* requires. It is set by the market.
-- **Manufacturing lead time ($T_{\mathrm{MLT}}$):** time one particular order or unit spends in the production system.
-- **Production time ($T_{\mathrm{prod}}$):** elapsed time required to produce a specified order or quantity.
+- **Cycle time (**$C$): time between successive completed good units. It is set by the process.
+- **Takt time (**$T_{\mathrm{takt}}$): time between successive units that the *customer demand* requires. It is set by the market.
+- **Manufacturing lead time (**$T_{\mathrm{MLT}}$): time one particular order or unit spends in the production system.
+- **Production time (**$T_{\mathrm{prod}}$): elapsed time required to produce a specified order or quantity.
 
-::: {.callout-warning}
+::: callout-warning
 ## Terminology alert
 
 Some publications use "cycle time" to mean lead time or flow time, and some use it as a synonym for takt time. Every calculation should therefore state explicitly which definition is being used.
 :::
 
 | Symbol | Meaning | Units |
-|:--|:--|:--|
+|:-----------------------|:-----------------------|:-----------------------|
 | $H$ | Observation or planning horizon | min (e.g., 480 min/shift) |
 | $N_g(H)$ | Number of good units completed during $H$ | units |
 | $Q$ | Required quantity of good units | units |
@@ -93,7 +77,8 @@ Some publications use "cycle time" to mean lead time or flow time, and some use 
 | $B$ | Batch size | units |
 | $m_k$ | Number of parallel machines at work center $k$ | machines |
 | $I(t)$ | WIP at time $t$ | units |
-: Notation for @sec-msm {#tbl-msm-notation}
+
+: Notation for @sec-msm
 
 Unless otherwise stated, rates are **good-output rates**, and capacity formulas are expected values under stable operating conditions.
 
@@ -104,24 +89,20 @@ Unless otherwise stated, rates are **good-output rates**, and capacity formulas 
 ::: {#def-msm-cycle-time}
 ## Output cycle time
 
-If completed good units leave the system at times $d_1, d_2, \ldots, d_n$, the observed average output cycle time is
-$$
+If completed good units leave the system at times $d_1, d_2, \ldots, d_n$, the observed average output cycle time is $$
 \bar{C} = \frac{1}{n-1}\sum_{i=2}^{n}\left(d_i - d_{i-1}\right) = \frac{d_n - d_1}{n-1}.
-$$ {#eq-msm-ct-observed}
-For a stable production system over a sufficiently long period,
-$$
-\boxed{C = \lim_{H\to\infty}\frac{H}{N_g(H)} = \frac{1}{R}},
-$$ {#eq-msm-cycle-time}
-provided that $C$ and $R$ refer to the same product, output boundary, and time basis.
+$$ {#eq-msm-ct-observed} For a stable production system over a sufficiently long period, $$
+C = \lim_{H\to\infty}\frac{H}{N_g(H)} = \frac{1}{R},
+$$ {#eq-msm-cycle-time} provided that $C$ and $R$ refer to the same product, output boundary, and time basis.
 :::
 
-::: {.callout-important}
+::: callout-important
 ## Why is it important?
 
 Cycle time is the pulse of the production system. It connects customer demand to the pace at which every resource must work, and it is the quantity that line design, staffing, and scheduling must satisfy.
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 The IE uses cycle time to size lines, balance stations, compare against takt targets (@sec-msm-takt), and estimate labor cost per unit. Reducing cycle time at the bottleneck increases output without new equipment elsewhere.
@@ -129,10 +110,10 @@ The IE uses cycle time to size lines, balance stations, compare against takt tar
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Define the output boundary (which product, which point in the process) and count only **good** units.
-2. Record completion times $d_i$, or count $N_g(H)$ over a horizon $H$.
-3. Compute $\bar{C}$ with @eq-msm-ct-observed or $C = H/N_g(H)$ with @eq-msm-cycle-time.
-4. Report the definition and time basis with the result.
+1.  Define the output boundary (which product, which point in the process) and count only **good** units.
+2.  Record completion times $d_i$, or count $N_g(H)$ over a horizon $H$.
+3.  Compute $\bar{C}$ with @eq-msm-ct-observed or $C = H/N_g(H)$ with @eq-msm-cycle-time.
+4.  Report the definition and time basis with the result.
 
 ::: {#exm-msm-cycle-time}
 ## Observed cycle time
@@ -146,19 +127,19 @@ During a 480-minute shift, a cell completes 240 good units. Find the output cycl
 $C = 480/240 = 2$ min/unit, and $R = 1/C = 0.5$ units/min $= 30$ units/hr.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Confusing cycle time with processing time. The processing time of one product may be 20 minutes while the cycle time is only two minutes, because several units are processed simultaneously at different stations.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 A product takes 20 minutes to travel through ten stations, and one unit leaves every 2 minutes. Which number is the cycle time, and what does the other number measure?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain the difference between cycle time and processing time from your current understanding. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -175,31 +156,24 @@ In three sentences, explain the difference between cycle time and processing tim
 
 **In plain terms,** takt time is the pace the customer asks for. It answers: *"To deliver exactly what customers want in the time we work, how often must one finished unit come off the line?"* If customers need 220 units in a 440-minute working day, one unit must be finished every 2 minutes.
 
-::: {.callout-note appearance="simple" icon=false}
+::: {.callout-note appearance="simple" icon="false"}
 ## Why the name *Takt*?
 
-*Takt* is a German word for the **beat, pulse, or meter of music**. A conductor's baton is a *Taktstock*, and to play *im Takt* means to play in time with the beat. In manufacturing, takt time is the beat to which every station must work so that the whole line moves in step, like an orchestra following its conductor. Historical accounts trace the industrial term *Taktzeit* to German aircraft production in the 1930s, from which it reached Japanese industry and the Toyota Production System. The exact route of transmission is reported in secondary sources and should be treated as historical account rather than settled fact.
+*Takt* is a German word for the **beat, pulse, or meter of music**. A conductor's baton is a *Taktstock*, and to play *im Takt* means to play in time with the beat. In manufacturing, takt time is the beat to which every station must work so that the whole line moves in step, like an orchestra following its conductor. Historical accounts trace the industrial term *Taktzeit* to German aircraft production in the 1930s, from which it reached Japanese industry and the Toyota Production System.
 :::
 
 ::: {#def-msm-takt}
 ## Takt time
 
-Let $T_{\mathrm{avail}}$ be the net available working time in a period (scheduled time minus planned breaks, meetings, and planned non-production time), and let $D$ be the customer demand for the same period. Takt time is
-$$
-\boxed{T_{\mathrm{takt}} = \frac{T_{\mathrm{avail}}}{D}}.
-$$ {#eq-msm-takt}
-The process can meet demand only if its output cycle time does not exceed takt time,
-$$
+Let $T_{\mathrm{avail}}$ be the net available working time in a period (scheduled time minus planned breaks, meetings, and planned non-production time), and let $D$ be the customer demand for the same period. Takt time is $$
+T_{\mathrm{takt}} = \frac{T_{\mathrm{avail}}}{D}.
+$$ {#eq-msm-takt} The process can meet demand only if its output cycle time does not exceed takt time, $$
 C \le T_{\mathrm{takt}}
 \quad\Longleftrightarrow\quad
 R \ge \frac{D}{T_{\mathrm{avail}}}.
-$$ {#eq-msm-takt-condition}
-If unplanned losses are expected, with availability $A$ and yield $y$, the nominal cycle time the process must be designed for is
-$$
+$$ {#eq-msm-takt-condition} If unplanned losses are expected, with availability $A$ and yield $y$, the nominal cycle time the process must be designed for is $$
 C_0 \le A\,y\,T_{\mathrm{takt}}.
-$$ {#eq-msm-takt-planned}
-For a line with total work content $\sum_i t_i$, the theoretical minimum number of stations or operators is
-$$
+$$ {#eq-msm-takt-planned} For a line with total work content $\sum_i t_i$, the theoretical minimum number of stations or operators is $$
 n_{\min} = \left\lceil \frac{\sum_i t_i}{T_{\mathrm{takt}}} \right\rceil.
 $$ {#eq-msm-takt-nmin}
 :::
@@ -209,7 +183,7 @@ $$ {#eq-msm-takt-nmin}
 Takt time is the **voice of the customer**: it is fixed by demand and by the time the plant chooses to work. Cycle time is the **voice of the manufacturing process**: it is what the equipment, methods, people, and losses actually deliver. Good production design makes the voice of the process match the voice of the customer.
 
 | Aspect | Takt time | Cycle time |
-|:--|:--|:--|
+|:-----------------------|:-----------------------|:-----------------------|
 | Voice | Voice of the customer | Voice of the manufacturing process |
 | Question answered | How often *must* we finish a good unit? | How often *do* we finish a good unit? |
 | Determined by | Demand $D$ and available time $T_{\mathrm{avail}}$ | Work content, methods, staffing, equipment, availability, yield |
@@ -217,7 +191,8 @@ Takt time is the **voice of the customer**: it is fixed by demand and by the tim
 | How it changes | Only when demand or working time change | Through process improvement, line balancing, added capacity |
 | Nature | A target (a requirement) | A measurement (a performance) |
 | Units | Time per unit | Time per unit |
-: Takt time compared with cycle time {#tbl-msm-takt-vs-ct}
+
+: Takt time compared with cycle time
 
 The comparison has three possible outcomes:
 
@@ -225,13 +200,13 @@ The comparison has three possible outcomes:
 - $C = T_{\mathrm{takt}}$: the process exactly matches demand, with no margin for disturbances.
 - $C < T_{\mathrm{takt}}$: the process is faster than demand; if it runs continuously it overproduces, so the extra margin should absorb losses or free resources.
 
-::: {.callout-important}
+::: callout-important
 ## Why is it important?
 
 Takt time converts a sales forecast into a production pace. It is the reference against which line balance, staffing, and capacity decisions are judged, and it is the base of lean flow design [@rother1999learning; @rother2001creating].
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 The IE uses takt time to set the number of operators and stations (@eq-msm-takt-nmin), to balance work so that no station exceeds takt, to plan overtime when demand rises, and to avoid overproduction, which Toyota identifies as a primary form of waste [@ohno1988toyota; @liker2004toyota].
@@ -239,13 +214,13 @@ The IE uses takt time to set the number of operators and stations (@eq-msm-takt-
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Choose a period (shift, day, week) and compute net available time $T_{\mathrm{avail}}$ for that period.
-2. Obtain customer demand $D$ for the **same** period.
-3. Compute $T_{\mathrm{takt}}$ with @eq-msm-takt.
-4. Measure or estimate the process cycle time $C$ and test @eq-msm-takt-condition.
-5. If losses are expected, design to the tighter target in @eq-msm-takt-planned.
-6. Size the line with @eq-msm-takt-nmin, and balance tasks so that every station workload satisfies $w_s \le$ the design cycle time.
-7. Recompute takt whenever demand or working time changes.
+1.  Choose a period (shift, day, week) and compute net available time $T_{\mathrm{avail}}$ for that period.
+2.  Obtain customer demand $D$ for the **same** period.
+3.  Compute $T_{\mathrm{takt}}$ with @eq-msm-takt.
+4.  Measure or estimate the process cycle time $C$ and test @eq-msm-takt-condition.
+5.  If losses are expected, design to the tighter target in @eq-msm-takt-planned.
+6.  Size the line with @eq-msm-takt-nmin, and balance tasks so that every station workload satisfies $w_s \le$ the design cycle time.
+7.  Recompute takt whenever demand or working time changes.
 
 ::: {#exm-msm-takt}
 ## Takt time versus cycle time
@@ -265,7 +240,7 @@ A plant works one 480-minute shift with a 30-minute lunch and two 5-minute break
 (c) By @eq-msm-takt-planned, $C_0 \le 0.90 \times 0.98 \times 2.0 = 1.764$ min/unit.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Using total shift time instead of **net** available time, which makes takt look longer than it is.
@@ -274,13 +249,13 @@ A plant works one 480-minute shift with a 30-minute lunch and two 5-minute break
 - Treating takt time and cycle time as synonyms; some texts call the demand-based target "cycle time," so always state the definition.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 In @exm-msm-takt, demand rises to 264 units per shift. What is the new takt time? With total work content of 9 minutes per unit, what is the minimum number of stations?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain takt time from your current understanding, using a rowing team that must keep the beat set by the coxswain; say who plays the role of the customer and who plays the role of the process. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -297,7 +272,7 @@ In three sentences, explain takt time from your current understanding, using a r
 
 ## Production Rate {#sec-msm-rate}
 
-**In plain terms,** production rate tells us how much good product the system makes in a given amount of time, for example 30 good parts per hour.
+**In plain terms,** production rate tells us how much good product the system makes in a given amount of time, for example 30 good parts per hour. The *gross rate* is how fast the process turns out units of any quality while it is actually running. The good rate is lower, because the process does not run all the time and not every unit it makes is good.
 
 ::: {#def-msm-rate}
 ## Production rate
@@ -310,66 +285,97 @@ and its long-run value is
 $$
 R = \lim_{H\to\infty}\frac{N_g(H)}{H}.
 $$
-If the input or gross rate is $R_{\mathrm{gross}}$, yield is $y$, and availability is $A$, a basic approximation is
+
+**Gross rate.** Let $N_t(H)$ be the total number of units completed during $H$, good and defective, and let $T_{\mathrm{op}}$ be the operating time (the part of $H$ during which the process is actually producing). The gross rate is the output rate of the process *while it runs*, counting every unit regardless of quality:
 $$
-\boxed{R_{\mathrm{good}} \approx A\,y\,R_{\mathrm{gross}}}.
+R_{\mathrm{gross}} = \frac{N_t(H)}{T_{\mathrm{op}}}.
+$$ {#eq-msm-rate-gross}
+Equivalently, if $T_c$ is the actual average operating cycle time per unit (the time from one completion to the next while the process runs),
+$$
+R_{\mathrm{gross}} = \frac{1}{T_c},
+$$ {#eq-msm-rate-gross-tc}
+for example, $R_{\mathrm{gross}} = 60/T_c$ units/hr when $T_c$ is expressed in minutes [@groover2015automation].
+
+**From gross rate to good rate.** Define availability as $A = T_{\mathrm{op}}/H$ and yield as $y = N_g(H)/N_t(H)$. Then
+$$
+R(H) = \frac{N_g(H)}{H}
+= \underbrace{\frac{T_{\mathrm{op}}}{H}}_{A}\;
+\underbrace{\frac{N_g(H)}{N_t(H)}}_{y}\;
+\underbrace{\frac{N_t(H)}{T_{\mathrm{op}}}}_{R_{\mathrm{gross}}},
+$$
+which gives the planning approximation
+$$
+R_{\mathrm{good}} \approx A\,y\,R_{\mathrm{gross}}.
 $$ {#eq-msm-rate-good}
+For observed data over the same horizon, this relation is an identity. It becomes an approximation when $A$, $y$, and $R_{\mathrm{gross}}$ are long-run averages used to predict future output.
+
 Typical units are parts/hour, batches/day, automobiles/shift, kilograms/hour, and liters/minute.
+:::
+
+::: {.callout-note appearance="simple" icon=false}
+## Gross rate versus ideal rate
+
+$R_{\mathrm{gross}}$ is the rate the process *actually* achieves while running. It may be lower than the ideal or nameplate rate $R_{\mathrm{ideal}} = 1/T_{c,\mathrm{ideal}}$ because of reduced speed and minor stops. The ratio $P = R_{\mathrm{gross}}/R_{\mathrm{ideal}}$ is the performance factor of OEE (@sec-oee), so
+$$
+R_{\mathrm{good}} \approx A\,P\,y\,R_{\mathrm{ideal}}.
+$$
+If the nameplate rate is substituted for $R_{\mathrm{gross}}$ in @eq-msm-rate-good, speed losses are silently ignored and output is overestimated.
 :::
 
 ::: {.callout-important}
 ## Why is it important?
-
 Production rate is the measure that customers and managers feel directly: it determines whether demand is met and how much revenue the system generates per hour.
 :::
 
 ::: {.callout-note icon=false}
 ## Why does the Industrial Engineer care?
-
-The gap between gross rate and good rate in @eq-msm-rate-good shows exactly how much output is lost to downtime ($A$) and to scrap ($y$), which tells the IE where improvement effort pays off.
+The gap between gross rate and good rate in @eq-msm-rate-good separates three distinct losses: time lost to stoppages ($A$), units lost to scrap ($y$), and, when compared with $R_{\mathrm{ideal}}$, speed lost while running ($P$). Each loss calls for a different remedy (maintenance and setup reduction, quality control, or method and equipment improvement), which tells the IE where improvement effort pays off.
 :::
 
 ### How to implement it? {.unnumbered .unlisted}
 
 1. Fix the horizon $H$ and the output boundary.
-2. Count good units only; record scrap and rework separately.
-3. Compute $R(H)$ with @eq-msm-rate, and compare it with $R_{\mathrm{gross}}$ to quantify losses.
+2. Log downtime events and compute the operating time $T_{\mathrm{op}} = H - T_{\mathrm{downtime}}$, so that $A = T_{\mathrm{op}}/H$.
+3. Count all completed units $N_t(H)$ and good units $N_g(H)$; record scrap and rework separately, so that $y = N_g(H)/N_t(H)$.
+4. Compute $R_{\mathrm{gross}}$ with @eq-msm-rate-gross, or from the measured running cycle time with @eq-msm-rate-gross-tc.
+5. Compute $R(H)$ with @eq-msm-rate, and verify that it equals $A\,y\,R_{\mathrm{gross}}$; a mismatch indicates inconsistent boundaries or time bases.
 
 ::: {#exm-msm-rate}
-## Good-output rate
+## Gross rate and good-output rate
 
-A machine runs at a gross rate of 60 parts/hr, with $A = 0.90$ and $y = 0.95$. Estimate the good-output rate.
+During a 480-minute shift, a machine is down for 48 minutes. While running, it completes 400 units, of which 380 are good.
+(a) Compute $A$, $y$, and $R_{\mathrm{gross}}$. (b) Estimate the good-output rate with @eq-msm-rate-good and verify it with @eq-msm-rate.
 :::
 
 ::: {.callout-tip collapse="true"}
 ## Solution
+(a) $T_{\mathrm{op}} = 480 - 48 = 432$ min, so $A = 432/480 = 0.90$. Yield is $y = 380/400 = 0.95$. The gross rate is $R_{\mathrm{gross}} = 400/432 \approx 0.926$ units/min $\approx 55.6$ units/hr.
 
-$R_{\mathrm{good}} \approx 0.90 \times 0.95 \times 60 = 51.3$ good parts/hr.
+(b) $R_{\mathrm{good}} \approx 0.90 \times 0.95 \times 55.6 \approx 47.5$ good units/hr. Directly, $R(H) = 380/8 = 47.5$ good units/hr, which confirms the decomposition.
 :::
 
 ::: {.callout-warning}
 ## Common mistakes
-
 - Reporting gross output as production rate.
+- Computing $R_{\mathrm{gross}}$ over scheduled time $H$ instead of operating time $T_{\mathrm{op}}$; this counts downtime twice when multiplied by $A$.
+- Using the nameplate rate as $R_{\mathrm{gross}}$, which ignores speed losses.
 - Mixing time bases (per shift versus per scheduled hour versus per calendar hour).
 :::
 
 ::: {.callout-tip}
 ## Check your understanding
-
-If yield improves from 0.95 to 0.99 with everything else unchanged, by what percentage does the good-output rate increase?
+In @exm-msm-rate, if yield improves from 0.95 to 0.99 with everything else unchanged, by what percentage does the good-output rate increase? If the nameplate rate is 60 units/hr, what is the performance factor $P$?
 :::
 
 ::: {.callout-caution icon=false}
 ## Explain it simply
-
-In three sentences, explain from your current understanding why a machine rated at 60 parts/hr rarely delivers 60 good parts/hr. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
+In three sentences, explain from your current understanding why a machine rated at 60 parts/hr rarely delivers 60 good parts/hr, naming the three kinds of loss. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
 :::
 
 ::: {.callout-note collapse="true"}
 ## Where to learn more
-
 - @groover2015automation: production rate and production capacity models.
+- @nakajima1988tpm: availability, performance, and quality losses in OEE.
 :::
 
 ## Production Time {#sec-msm-prod-time}
@@ -379,25 +385,24 @@ In three sentences, explain from your current understanding why a machine rated 
 ::: {#def-msm-prod-time}
 ## Production time
 
-For an order containing a set of jobs $\mathcal{J}_Q$, production time is the elapsed time from the beginning of the first production activity to the completion of the final good unit:
-$$
-\boxed{T_{\mathrm{prod}}(Q) = \max_{j\in\mathcal{J}_Q} C_j - \min_{j\in\mathcal{J}_Q} S_j},
-$$ {#eq-msm-prod-time}
-where $S_j$ and $C_j$ are the start and completion times of job $j$. This is closely related to the scheduling concept of **makespan**.
+For an order containing a set of jobs $\mathcal{J}_Q$, production time is the elapsed time from the beginning of the first production activity to the completion of the final good unit: $$
+T_{\mathrm{prod}}(Q) = \max_{j\in\mathcal{J}_Q} C_j - \min_{j\in\mathcal{J}_Q} S_j,
+$$ {#eq-msm-prod-time} where $S_j$ and $C_j$ are the start and completion times of job $j$. This is closely related to the scheduling concept of **makespan**[^msm-makespan].
 
-For a simple system that immediately produces at a constant good rate $R$, $T_{\mathrm{prod}}(Q) \approx Q/R$, and if setup and startup time are required,
-$$
+[^msm-makespan]: **Makespan** ($C_{\max}$) is the total elapsed time from the start of the first job to the completion of the last job in a set of jobs, $C_{\max} = \max_j C_j - \min_j S_j$; when all jobs are available at time zero, it reduces to $C_{\max} = \max_j C_j$. In plain terms, it is how long the whole set of work takes from first start to last finish. Minimizing makespan is a classic objective in machine scheduling [@pinedo2016scheduling].
+
+For a simple system that immediately produces at a constant good rate $R$, $T_{\mathrm{prod}}(Q) \approx Q/R$, and if setup and startup time are required, $$
 T_{\mathrm{prod}}(Q) \approx T_{\mathrm{startup}} + \frac{Q}{R}.
 $$ {#eq-msm-prod-time-startup}
 :::
 
-::: {.callout-important}
+::: callout-important
 ## Why is it important?
 
 Because "production time" has several meanings, it must always be attached to a defined order or quantity. It is the basis for promising delivery dates.
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 Quoting delivery dates, planning overtime, and sequencing orders all depend on a correct estimate of how long an order will take, not on the sum of its machine hours.
@@ -405,8 +410,8 @@ Quoting delivery dates, planning overtime, and sequencing orders all depend on a
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Define the order: quantity $Q$ and the set of jobs it contains.
-2. Record start and completion times and apply @eq-msm-prod-time, or estimate it in advance with @eq-msm-prod-time-startup.
+1.  Define the order: quantity $Q$ and the set of jobs it contains.
+2.  Record start and completion times and apply @eq-msm-prod-time, or estimate it in advance with @eq-msm-prod-time-startup.
 
 ::: {#exm-msm-prod-time}
 ## Estimating production time
@@ -420,19 +425,19 @@ An order of $Q = 600$ good units is run on a system with $R = 40$ good units/hr 
 $T_{\mathrm{prod}} \approx 0.5 + 600/40 = 0.5 + 15 = 15.5$ hr.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Adding machine hours from parallel resources and reporting the total as elapsed production time.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 Two identical machines each need 10 hours to produce half of an order. Is the production time 10 or 20 hours? Why?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain makespan from your current understanding, using the example of cooking a three-dish dinner with two burners. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -451,46 +456,40 @@ In three sentences, explain makespan from your current understanding, using the 
 ::: {#def-msm-availability}
 ## Operational and inherent availability
 
-Observed availability over scheduled time $T_s$ is
-$$
+Observed availability over scheduled time $T_s$ is $$
 A_o = \frac{T_{\mathrm{uptime}}}{T_s} = \frac{T_s - T_{\mathrm{downtime}}}{T_s} = 1 - \frac{T_{\mathrm{downtime}}}{T_s}.
-$$ {#eq-msm-avail-op}
-When $T_{\mathrm{downtime}}$ includes all corrective and preventive maintenance and all logistics delays, such as waiting for parts or crews, $A_o$ is the **operational availability** of reliability engineering. Its expected value is $\mathrm{MTBM}/(\mathrm{MTBM}+\mathrm{MMT}+\mathrm{MLDT})$.[^msm-mtbm]
-
-[^msm-mtbm]: **MTBM** (mean time between maintenance) is the average operating time between successive maintenance actions of any kind, corrective or preventive; **MMT** (mean maintenance time) is the average duration of the hands-on work in one maintenance action, corrective or preventive, weighted by how often each type occurs; and **MLDT** (mean logistics delay time) is the average time a maintenance action spends waiting rather than being worked on, for example for spare parts, tools, technicians, transport, permits, or administrative approval. If corrective actions occur at rate $\lambda$ with mean duration $\overline{M}_{ct}$, and preventive actions occur at rate $f_{pt}$ with mean duration $\overline{M}_{pt}$, both per unit of operating time, then $\mathrm{MTBM} = 1/(\lambda + f_{pt})$ and $\mathrm{MMT} = (\lambda\,\overline{M}_{ct} + f_{pt}\,\overline{M}_{pt})/(\lambda + f_{pt})$.
+$$ {#eq-msm-avail-op} When $T_{\mathrm{downtime}}$ includes all corrective and preventive maintenance and all logistics delays, such as waiting for parts or crews, $A_o$ is the **operational availability** of reliability engineering. Its expected value is $\mathrm{MTBM}/(\mathrm{MTBM}+\mathrm{MMT}+\mathrm{MLDT})$.[^ch_manufacturing_system_metrics_new-3]
 
 For an alternating renewal process with mean operating interval $\mu_U$ and mean corrective-repair interval $\mu_D$, the **inherent availability** is $A_i = \mu_U/(\mu_U + \mu_D)$. It counts only corrective repairs. For repairable equipment, $\mu_U$ is normally represented by **MTBF** (Mean Time Between Failures) or mean uptime, and $\mu_D$ by **MTTR** (Mean Time To Repair):
 
 $$
-\boxed{A_i = \frac{\mathrm{MTBF}}{\mathrm{MTBF} + \mathrm{MTTR}}}.
+A_i = \frac{\mathrm{MTBF}}{\mathrm{MTBF} + \mathrm{MTTR}}.
 $$ {#eq-msm-avail-inherent}
 
-When each failed unit is replaced or restored "as good as new," and **MTTF** (Mean Time To Failure) represents the mean operating interval,
-$$
+When each failed unit is replaced or restored "as good as new," and **MTTF** (Mean Time To Failure) represents the mean operating interval, $$
 A_i = \frac{\mathrm{MTTF}}{\mathrm{MTTF} + \mathrm{MTTR}}.
 $$
 :::
 
-When $T_s$ is the planned production time and $T_{\mathrm{downtime}}$ also includes setups, changeovers, and material shortages, the ratio in @eq-msm-avail-op is the availability factor of overall equipment effectiveness (@sec-oee):
-$$
+When $T_s$ is the planned production time and $T_{\mathrm{downtime}}$ also includes setups, changeovers, and material shortages, the ratio in @eq-msm-avail-op is the availability factor of overall equipment effectiveness (@sec-oee): $$
 \mathrm{OEE} = \mathrm{Availability} \times \mathrm{Performance} \times \mathrm{Quality}.
-$$ {#eq-msm-oee}
-This OEE factor differs from both the operational availability of reliability engineering and the inherent availability $A_i$. @tbl-msm-availability-types compares the three measures.
+$$ {#eq-msm-oee} This OEE factor differs from both the operational availability of reliability engineering and the inherent availability $A_i$. @tbl-msm-availability-types compares the three measures.
 
 | Measure | Formula | Counts as downtime | Divides by |
-|:--|:--|:--|:--|
+|:-----------------|:-----------------|:-----------------|:-----------------|
 | Inherent availability $A_i$ | $\mathrm{MTBF}/(\mathrm{MTBF}+\mathrm{MTTR})$ | Corrective repairs only | Uptime + repair time |
 | Operational availability $A_o$ (reliability engineering) | $\mathrm{MTBM}/(\mathrm{MTBM}+\mathrm{MMT}+\mathrm{MLDT})$ | All maintenance (corrective and preventive) plus logistics delays such as waiting for parts | Time the equipment is required |
 | OEE availability factor | $T_{\mathrm{op}}/T_{\mathrm{pp}}$ | Breakdowns, setups, changeovers, material shortages | Planned production time |
-: How the three types of availability compare {#tbl-msm-availability-types}
 
-::: {.callout-important}
+: How the three types of availability compare
+
+::: callout-important
 ## Why is it important?
 
 Every hour of downtime is lost capacity. Availability contributes directly to production rate, capacity, and OEE.
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 Availability tells the IE whether a capacity shortfall comes from slow processing or from stoppages, which determines whether to improve methods, setups, or maintenance. Peer-reviewed research cautions that availability and OEE must be calculated with clearly defined time losses and production boundaries [@deron2006oee].
@@ -498,10 +497,10 @@ Availability tells the IE whether a capacity shortfall comes from slow processin
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Define scheduled time $T_s$, excluding planned non-production time consistently.
-2. Decide which stops count as downtime (repairs only; all maintenance and logistics delays; or, for OEE, setups, changeovers, and shortages as well), and state the choice.
-3. Log every downtime event with start time, end time, and reason.
-4. Compute $A_o$ with @eq-msm-avail-op; when MTBF and MTTR are known, compute $A_i$ with @eq-msm-avail-inherent.
+1.  Define scheduled time $T_s$, excluding planned non-production time consistently.
+2.  Decide which stops count as downtime (repairs only; all maintenance and logistics delays; or, for OEE, setups, changeovers, and shortages as well), and state the choice.
+3.  Log every downtime event with start time, end time, and reason.
+4.  Compute $A_o$ with @eq-msm-avail-op; when MTBF and MTTR are known, compute $A_i$ with @eq-msm-avail-inherent.
 
 ::: {#exm-msm-availability}
 ## Operational and inherent availability
@@ -517,20 +516,20 @@ Availability tells the IE whether a capacity shortfall comes from slow processin
 (b) $A_i = 380/(380 + 20) = 0.95 = 95\%$.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Confusing availability with utilization. Availability asks whether the equipment *can* operate; utilization asks how much of the available capacity is *used*.
 - Comparing availability figures computed with different downtime definitions, for example an inherent availability from MTBF and MTTR with an OEE availability factor that also counts changeovers (@tbl-msm-availability-types).
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 If MTTR is cut in half while MTBF stays at 380 min, what is the new inherent availability in part (b) of @exm-msm-availability?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain availability from your current understanding, using a car that sometimes is in the repair shop. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -550,26 +549,25 @@ In three sentences, explain availability from your current understanding, using 
 ::: {#def-msm-mttf}
 ## Mean time to failure
 
-Let $T_f$ be the random lifetime of a nonrepairable component, and let $S(t) = P(T_f > t)$ be its survival or reliability function. Then
-$$
-\boxed{\mathrm{MTTF} = E[T_f] = \int_0^\infty S(t)\,dt}.
-$$ {#eq-msm-mttf}
-For $n$ observed lifetimes without censoring, $\widehat{\mathrm{MTTF}} = \frac{1}{n}\sum_{i=1}^{n} t_{f,i}$. If the lifetime is exponentially distributed with failure rate $\lambda_f$, then $\mathrm{MTTF} = 1/\lambda_f$.
+Let $T_f$ be the random lifetime of a nonrepairable component, and let $S(t) = P(T_f > t)$ be its survival or reliability function. Then $$
+\mathrm{MTTF} = E[T_f] = \int_0^\infty S(t)\,dt.
+$$ {#eq-msm-mttf} For $n$ observed lifetimes without censoring, $\widehat{\mathrm{MTTF}} = \frac{1}{n}\sum_{i=1}^{n} t_{f,i}$. If the lifetime is exponentially distributed with failure rate $\lambda_f$, then $\mathrm{MTTF} = 1/\lambda_f$.
 :::
 
 | Measure | Typical use |
-|:--|:--|
+|:-----------------------------------|:-----------------------------------|
 | MTTF | Nonrepairable items, or one life cycle |
 | MTBF | Repairable equipment; average operating time between successive failures |
-: MTTF versus MTBF {#tbl-msm-mttf-mtbf}
 
-::: {.callout-important}
+: MTTF versus MTBF
+
+::: callout-important
 ## Why is it important?
 
 MTTF determines replacement intervals and spare-parts stocks, and the choice between MTTF and MTBF changes availability calculations.
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 Preventive replacement policies, spare-parts inventory, and reliability-based capacity estimates all start from MTTF. Research on manufacturing equipment also stresses collecting enough uptime and downtime observations before treating MTBF and MTTR estimates as reliable [@alavian2021precise].
@@ -577,9 +575,9 @@ Preventive replacement policies, spare-parts inventory, and reliability-based ca
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Decide whether the item is repairable (use MTBF) or nonrepairable (use MTTF).
-2. Record lifetimes $t_{f,i}$; note any censored observations (items still running).
-3. Without censoring, average the lifetimes with @eq-msm-mttf; with censoring, use survival-analysis methods.
+1.  Decide whether the item is repairable (use MTBF) or nonrepairable (use MTTF).
+2.  Record lifetimes $t_{f,i}$; note any censored observations (items still running).
+3.  Without censoring, average the lifetimes with @eq-msm-mttf; with censoring, use survival-analysis methods.
 
 ::: {#exm-msm-mttf}
 ## Estimating MTTF
@@ -593,19 +591,19 @@ Four identical bearings failed after 1200, 1500, 900, and 1400 operating hours. 
 $\widehat{\mathrm{MTTF}} = (1200 + 1500 + 900 + 1400)/4 = 1250$ hr, and $\lambda_f = 1/1250 = 0.0008$ failures/hr.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Automatically substituting MTTF for MTBF. MTBF or mean uptime is normally the correct numerator for repairable equipment.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 Why would ignoring bearings that are still running at the end of a study bias the MTTF estimate?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain the difference between MTTF and MTBF from your current understanding, using light bulbs and a car. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -624,22 +622,20 @@ In three sentences, explain the difference between MTTF and MTBF from your curre
 ::: {#def-msm-mttr}
 ## Mean time to repair
 
-If $T_r$ is the random time required to restore failed equipment,
-$$
-\boxed{\mathrm{MTTR} = E[T_r]},
-$$ {#eq-msm-mttr}
-and for $n$ repair events, $\widehat{\mathrm{MTTR}} = \frac{1}{n}\sum_{i=1}^{n} t_{r,i}$.
+If $T_r$ is the random time required to restore failed equipment, $$
+\mathrm{MTTR} = E[T_r],
+$$ {#eq-msm-mttr} and for $n$ repair events, $\widehat{\mathrm{MTTR}} = \frac{1}{n}\sum_{i=1}^{n} t_{r,i}$.
 
 The repair-time boundary must be defined. Depending on the study, it may include diagnosis, obtaining tools, active repair, adjustment and testing, and restart. Logistics and spare-parts delays may be included in operational downtime but excluded from a narrowly defined "active MTTR."
 :::
 
-::: {.callout-important}
+::: callout-important
 ## Why is it important?
 
 MTTR is the lever maintenance controls most directly; together with MTBF it fixes availability (@eq-msm-avail-inherent).
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 Standardized repair procedures, spare-parts placement, and quick-changeover methods are IE tools that reduce MTTR and therefore raise capacity.
@@ -647,9 +643,9 @@ Standardized repair procedures, spare-parts placement, and quick-changeover meth
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Write down which activities the repair interval includes.
-2. Record each repair duration with that same boundary.
-3. Average the durations with @eq-msm-mttr and report the boundary with the result.
+1.  Write down which activities the repair interval includes.
+2.  Record each repair duration with that same boundary.
+3.  Average the durations with @eq-msm-mttr and report the boundary with the result.
 
 ::: {#exm-msm-mttr}
 ## Estimating MTTR
@@ -663,19 +659,19 @@ Four repairs took 30, 45, 20, and 25 minutes. Estimate MTTR.
 $\widehat{\mathrm{MTTR}} = (30 + 45 + 20 + 25)/4 = 30$ min.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Comparing MTTR values from two plants that use different repair-time boundaries.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 Should waiting 2 hours for a spare part count in MTTR? Answer for "active MTTR" and for operational downtime.
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain MTTR from your current understanding, using a flat tire on a bicycle. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -694,30 +690,28 @@ In three sentences, explain MTTR from your current understanding, using a flat t
 ::: {#def-msm-workload}
 ## Workload and workload ratio
 
-For work center $k$, products or jobs $j$, quantities $q_j$, processing times $p_{jk}$, setup times $s_{jk}$, and numbers of setups $n_{jk}$,
-$$
-\boxed{\mathcal{W}_k = \sum_j\left(q_j p_{jk} + n_{jk} s_{jk}\right)}
-$$ {#eq-msm-workload}
-in machine-minutes, machine-hours, or labor-hours. Available capacity time is $T_{k,\mathrm{available}} = m_k H A_k$, and the workload ratio or planned utilization is
-$$
-\boxed{\rho_k = \frac{\mathcal{W}_k}{m_k H A_k}}.
+For work center $k$, products or jobs $j$, quantities $q_j$, processing times $p_{jk}$, setup times $s_{jk}$, and numbers of setups $n_{jk}$, $$
+\mathcal{W}_k = \sum_j\left(q_j p_{jk} + n_{jk} s_{jk}\right)
+$$ {#eq-msm-workload} in machine-minutes, machine-hours, or labor-hours. Available capacity time is $T_{k,\mathrm{available}} = m_k H A_k$, and the workload ratio or planned utilization is $$
+\rho_k = \frac{\mathcal{W}_k}{m_k H A_k}.
 $$ {#eq-msm-rho}
 :::
 
 | Value | Interpretation |
-|:--|:--|
+|:-----------------------------------|:-----------------------------------|
 | $\rho_k < 1$ | Nominal workload is below effective capacity |
 | $\rho_k = 1$ | The resource is fully loaded |
 | $\rho_k > 1$ | The work cannot be completed in $H$ without overtime, added capacity, reduced demand, or rescheduling |
-: Interpreting the workload ratio {#tbl-msm-rho}
 
-::: {.callout-important}
+: Interpreting the workload ratio
+
+::: callout-important
 ## Why is it important?
 
 At high utilization, variability can cause queues and lead times to increase substantially even when $\rho_k < 1$. This relationship is central to workload-control research [@thurer2011three].
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 Workload by work center reveals the bottleneck, guides order release, and tells the IE when overtime or extra shifts are needed.
@@ -725,9 +719,9 @@ Workload by work center reveals the bottleneck, guides order release, and tells 
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. List every job routed through work center $k$ with $q_j$, $p_{jk}$, $n_{jk}$, and $s_{jk}$.
-2. Compute $\mathcal{W}_k$ with @eq-msm-workload.
-3. Compute $\rho_k$ with @eq-msm-rho and act on any $\rho_k$ near or above 1.
+1.  List every job routed through work center $k$ with $q_j$, $p_{jk}$, $n_{jk}$, and $s_{jk}$.
+2.  Compute $\mathcal{W}_k$ with @eq-msm-workload.
+3.  Compute $\rho_k$ with @eq-msm-rho and act on any $\rho_k$ near or above 1.
 
 ::: {#exm-msm-workload}
 ## Workload at a work center
@@ -743,20 +737,20 @@ $\mathcal{W}_k = (200)(2) + (2)(30) + (150)(3) + (1)(45) = 400 + 60 + 450 + 45 =
 Available time $= 2(480)(0.90) = 864$ min, so $\rho_k = 955/864 \approx 1.105$. The center is overloaded by about 91 min.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Forgetting setup time.
 - Dividing by scheduled time instead of available time $m_k H A_k$.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 In @exm-msm-workload, how many setups of product A could be eliminated to bring $\rho_k$ closest to 1? Is that enough to remove the overload?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain workload and overload from your current understanding, using a student's homework for one week. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -775,24 +769,20 @@ In three sentences, explain workload and overload from your current understandin
 ::: {#def-msm-capacity}
 ## Production capacity
 
-Production capacity over horizon $H$ is the maximum feasible good output under a stated combination of resources, product mix, availability, and operating conditions:
-$$
+Production capacity over horizon $H$ is the maximum feasible good output under a stated combination of resources, product mix, availability, and operating conditions: $$
 K(H) = \max\left\{N_g(H) : \text{resource and process constraints are satisfied}\right\}.
-$$
-If each good unit requires $a_k$ effective machine-hours at resource $k$,
-$$
-\boxed{K(H) \approx \min_k\left\{\frac{m_k H A_k}{a_k}\right\}}.
-$$ {#eq-msm-capacity}
-The minimum identifies the capacity-constraining resource, or bottleneck. The capacity rate is $R_{\mathrm{cap}} = K(H)/H$, and $R_{\mathrm{actual}} \le R_{\mathrm{cap}}$.
+$$ If each good unit requires $a_k$ effective machine-hours at resource $k$, $$
+K(H) \approx \min_k\left\{\frac{m_k H A_k}{a_k}\right\}.
+$$ {#eq-msm-capacity} The minimum identifies the capacity-constraining resource, or bottleneck. The capacity rate is $R_{\mathrm{cap}} = K(H)/H$, and $R_{\mathrm{actual}} \le R_{\mathrm{cap}}$.
 :::
 
-::: {.callout-important}
+::: callout-important
 ## Why is it important?
 
 Actual output may be lower than capacity because of insufficient demand, starvation, blocking, shortages, quality losses, or poor scheduling. Research explicitly links capacity planning with lead-time performance rather than treating capacity as an isolated number [@zijm1996capacity].
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 Capacity decides whether the plant can accept an order, where to invest, and which resource limits the whole system.
@@ -800,9 +790,9 @@ Capacity decides whether the plant can accept an order, where to invest, and whi
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. For each resource, determine $m_k$, $A_k$, and the work content $a_k$ per good unit.
-2. Compute $m_k H A_k / a_k$ for every resource with @eq-msm-capacity.
-3. The smallest value is the capacity; its resource is the bottleneck.
+1.  For each resource, determine $m_k$, $A_k$, and the work content $a_k$ per good unit.
+2.  Compute $m_k H A_k / a_k$ for every resource with @eq-msm-capacity.
+3.  The smallest value is the capacity; its resource is the bottleneck.
 
 ::: {#exm-msm-capacity}
 ## Finding the bottleneck
@@ -818,20 +808,20 @@ Resource 1: $432/4 = 108$. Resource 2: $432/5 = 86.4$. Resource 3: $864/8 = 108$
 $K(H) \approx 86$ good units per shift; resource 2 is the bottleneck.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Treating capacity as actual output.
 - Computing capacity without stating the product mix.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 In @exm-msm-capacity, if a second machine is added to resource 2, what is the new capacity and which resource becomes the bottleneck?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain from your current understanding why the slowest step limits a whole process, using a line of people passing buckets of water. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -851,26 +841,22 @@ In three sentences, explain from your current understanding why the slowest step
 ::: {#def-msm-mlt}
 ## Manufacturing lead time
 
-For job $j$ with release time $r_j$ and completion time $C_j$,
-$$
+For job $j$ with release time $r_j$ and completion time $C_j$, $$
 T_{\mathrm{MLT},j} = C_j - r_j,
 \qquad
 \overline{T}_{\mathrm{MLT}} = \frac{1}{n}\sum_{j=1}^{n}\left(C_j - r_j\right).
-$$ {#eq-msm-mlt}
-A useful decomposition is
-$$
-\boxed{T_{\mathrm{MLT}} = T_{\mathrm{batch\ formation}} + T_{\mathrm{queue}} + T_{\mathrm{setup}} + T_{\mathrm{processing}} + T_{\mathrm{move}} + T_{\mathrm{inspection}} + T_{\mathrm{blocking}}}.
-$$ {#eq-msm-mlt-decomp}
-Not every component is present in every system.
+$$ {#eq-msm-mlt} A useful decomposition is $$
+T_{\mathrm{MLT}} = T_{\mathrm{batch\ formation}} + T_{\mathrm{queue}} + T_{\mathrm{setup}} + T_{\mathrm{processing}} + T_{\mathrm{move}} + T_{\mathrm{inspection}} + T_{\mathrm{blocking}}.
+$$ {#eq-msm-mlt-decomp} Not every component is present in every system.
 :::
 
-::: {.callout-important}
+::: callout-important
 ## Why is it important?
 
 Peer-reviewed batch-production research defines manufacturing lead time as including processing, waiting, and transportation, and shows that batch size, capacity utilization, and congestion influence both lead time and WIP [@karmarkar1987lot].
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 Lead time determines delivery promises and responsiveness. The decomposition in @eq-msm-mlt-decomp shows where waiting can be removed.
@@ -878,9 +864,9 @@ Lead time determines delivery promises and responsiveness. The decomposition in 
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Record release time $r_j$ and completion time $C_j$ for each job.
-2. Compute $T_{\mathrm{MLT},j}$ and the average with @eq-msm-mlt.
-3. Break the time into the components of @eq-msm-mlt-decomp to find the largest one.
+1.  Record release time $r_j$ and completion time $C_j$ for each job.
+2.  Compute $T_{\mathrm{MLT},j}$ and the average with @eq-msm-mlt.
+3.  Break the time into the components of @eq-msm-mlt-decomp to find the largest one.
 
 ::: {#exm-msm-mlt}
 ## Lead-time decomposition
@@ -894,19 +880,19 @@ A job spends 300 min in queues, 30 min in setup, 40 min in processing, 15 min mo
 $T_{\mathrm{MLT}} = 300 + 30 + 40 + 15 + 15 = 400$ min. Processing is $40/400 = 10\%$ of lead time; queueing is $75\%$.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Using cycle time and lead time interchangeably. Output cycle time measures the spacing between completions; lead time measures how long one item remains in the system.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 Which component of @eq-msm-mlt-decomp would you attack first in @exm-msm-mlt, and with what IE tool?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain lead time from your current understanding, using the time from ordering at a restaurant until the food arrives. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -925,9 +911,8 @@ In three sentences, explain lead time from your current understanding, using the
 ::: {#def-msm-wip}
 ## Work in progress and Little's Law
 
-At time $t$, $I(t) = \#\left\{\text{units released into production but not yet completed}\right\}$, and average WIP over $H$ is $\overline{I} = \frac{1}{H}\int_0^H I(t)\,dt$. For a stable production system, Little's Law gives
-$$
-\boxed{\overline{I} = R\,\overline{T}_{\mathrm{MLT}}},
+At time $t$, $I(t) = \#\left\{\text{units released into production but not yet completed}\right\}$, and average WIP over $H$ is $\overline{I} = \frac{1}{H}\int_0^H I(t)\,dt$. For a stable production system, Little's Law gives $$
+\overline{I} = R\,\overline{T}_{\mathrm{MLT}},
 \qquad
 \overline{T}_{\mathrm{MLT}} = \frac{\overline{I}}{R},
 \qquad
@@ -935,13 +920,13 @@ R = \frac{\overline{I}}{\overline{T}_{\mathrm{MLT}}}.
 $$ {#eq-msm-little}
 :::
 
-::: {.callout-important}
+::: callout-important
 ## Why is it important?
 
 Little's original proof established $L = \lambda W$ [@little1961proof]; later manufacturing research developed finite-horizon [@kanet2004mean] and continuous-production [@jodlbauer2006little] versions. With it, any two of WIP, throughput, and lead time determine the third.
 :::
 
-::: {.callout-note icon=false}
+::: {.callout-note icon="false"}
 ## Why does the Industrial Engineer care?
 
 WIP ties up cash and floor space and hides problems. Little's Law shows that, at the same throughput, cutting WIP cuts lead time proportionally.
@@ -949,9 +934,9 @@ WIP ties up cash and floor space and hides problems. Little's Law shows that, at
 
 ### How to implement it? {.unnumbered .unlisted}
 
-1. Define one process boundary: the entry point (e.g., order release) and the exit point (e.g., final inspection). WIP is everything between them; throughput is the rate across the exit; lead time is the time from entry to exit.
-2. Measure WIP, throughput, and lead time over that same boundary and period.
-3. Use @eq-msm-little to compute the missing quantity or to check data consistency.
+1.  Define one process boundary: the entry point (e.g., order release) and the exit point (e.g., final inspection). WIP is everything between them; throughput is the rate across the exit; lead time is the time from entry to exit.
+2.  Measure WIP, throughput, and lead time over that same boundary and period.
+3.  Use @eq-msm-little to compute the missing quantity or to check data consistency.
 
 ::: {#exm-msm-wip}
 ## Applying Little's Law
@@ -965,19 +950,19 @@ A shop produces $R = 30$ good units/hr, and the average manufacturing lead time 
 $\overline{I} = 30 \times 8 = 240$ units.
 :::
 
-::: {.callout-warning}
+::: callout-warning
 ## Common mistakes
 
 - Mixing boundaries, for example counting WIP for the whole plant but lead time for one department. Little's Law requires consistent boundaries and long-run flow balance.
 :::
 
-::: {.callout-tip}
+::: callout-tip
 ## Check your understanding
 
 If WIP in @exm-msm-wip is capped at 120 units and throughput stays at 30 units/hr, what happens to lead time?
 :::
 
-::: {.callout-caution icon=false}
+::: {.callout-caution icon="false"}
 ## Explain it simply
 
 In three sentences, explain Little's Law from your current understanding, using people in line at a coffee shop. Then ask an AI assistant to find gaps in your explanation, and fix them yourself.
@@ -1000,16 +985,15 @@ The same measures take different forms depending on the production type. This se
 
 A job shop has different products following different machine routes. For product $j$, let $q_j$ be the quantity, $p_{jk}$ the unit processing time at work center $k$, $n_{jk}$ the number of setups, and $s_{jk}$ the setup time.
 
-- **Workload at work center $k$:** $\mathcal{W}_k = \sum_j\left(q_j p_{jk} + n_{jk} s_{jk}\right)$ (@eq-msm-workload).
+- **Workload at work center** $k$: $\mathcal{W}_k = \sum_j\left(q_j p_{jk} + n_{jk} s_{jk}\right)$ (@eq-msm-workload).
 - **Capacity condition:** $\mathcal{W}_k \le m_k H A_k$ for every $k$.
 - **Utilization:** $\rho_k = \mathcal{W}_k / (m_k H A_k)$ (@eq-msm-rho).
 - **Production time for a group of jobs (makespan):** $T_{\mathrm{prod}} = \max_j C_j - \min_j S_j$ (@eq-msm-prod-time).
 - **Actual production rate and cycle time:** $R_j = N_{g,j}/H$ and $C_j = 1/R_j$.
 - **Average WIP:** $\overline{I} = R\,\overline{T}_{\mathrm{MLT}}$ (@eq-msm-little).
-- **Lead time of job $j$** over its route $\mathcal{R}_j$:
-$$
-T_{\mathrm{MLT},j} = \sum_{o\in\mathcal{R}_j}\left(t_{q,o} + t_{s,o} + t_{p,o} + t_{m,o} + t_{i,o}\right).
-$$
+- **Lead time of job** $j$ over its route $\mathcal{R}_j$: $$
+  T_{\mathrm{MLT},j} = \sum_{o\in\mathcal{R}_j}\left(t_{q,o} + t_{s,o} + t_{p,o} + t_{m,o} + t_{i,o}\right).
+  $$
 
 In a job shop, one plant-wide "cycle time" can be misleading because products have different routes. Workload, capacity, and cycle time should normally be calculated by product family, by work center, by bottleneck, and for the shop as a whole. A single takt time is also rarely meaningful in a job shop, because demand is a mix of custom orders. Workload-control research is particularly relevant to this production type [@thurer2011three].
 
@@ -1018,7 +1002,7 @@ In a job shop, one plant-wide "cycle time" can be misleading because products ha
 Consider a serial-processing batch of $B$ units with setup time $s$, processing time $p$ per unit, availability $A$, and yield $y$.
 
 | Measure | Formula |
-|:--|:--|
+|:-----------------------------------|:-----------------------------------|
 | Nominal batch-processing time | $T_B = s + Bp$ |
 | Effective work content per started unit | $a_B = p + s/B$ |
 | Effective good production rate | $R_B \approx Ay/(p + s/B)$ |
@@ -1028,18 +1012,16 @@ Consider a serial-processing batch of $B$ units with setup time $s$, processing 
 | Average unit completion time within the batch (from start of setup) | $s + \frac{B+1}{2}p$ |
 | Production time for $n_B$ consecutive batches | $T_{\mathrm{prod}} \approx n_B(s + Bp)/A$ |
 | WIP | $\overline{I} = R_B\,\overline{T}_{\mathrm{MLT}}$ |
-: Batch-production measures {#tbl-msm-batch}
 
-Lead time in batch production is
-$$
+: Batch-production measures
+
+Lead time in batch production is $$
 T_{\mathrm{MLT}} = T_{\mathrm{batch\ formation}} + T_{\mathrm{queue}} + T_{\mathrm{setup}} + T_{\mathrm{batch\ processing}} + T_{\mathrm{move}} + T_{\mathrm{inspection}}.
 $$
 
-**Parallel batch equipment.** For an oven, furnace, or autoclave that processes all $B$ units simultaneously in $p_B$ minutes,
-$$
+**Parallel batch equipment.** For an oven, furnace, or autoclave that processes all $B$ units simultaneously in $p_B$ minutes, $$
 R_B \approx \frac{AyB}{s + p_B},
-$$
-not $Ay/(p + s/B)$, which assumes serial unit processing.
+$$ not $Ay/(p + s/B)$, which assumes serial unit processing.
 
 Increasing $B$ reduces setup time per unit ($s/B$) and may increase nominal capacity, but can increase batch-formation waiting, queueing, WIP, and lead time. This trade-off is examined directly in research on lot sizes, lead times, and in-process inventory [@karmarkar1987lot].
 
@@ -1064,7 +1046,7 @@ The larger batch gives more capacity, but each batch takes longer to form and pr
 Suppose a line has $K$ stations. Task $i$ has time $t_i$, and $x_{is} = 1$ when task $i$ is assigned to station $s$.
 
 | Measure | Formula |
-|:--|:--|
+|:-----------------------------------|:-----------------------------------|
 | Station workload | $w_s = \sum_i x_{is} t_i$ |
 | Nominal line cycle time | $C_0 = \max_{s=1,\ldots,K} w_s$, with $w_s \le C_0$ for all $s$ |
 | Demand requirement (takt) | $C_0 \le A_{\mathrm{line}}\,y\,T_{\mathrm{takt}}$ |
@@ -1075,25 +1057,20 @@ Suppose a line has $K$ stations. Task $i$ has time $t_i$, and $x_{is} = 1$ when 
 | Line-balancing efficiency | $\eta_{\mathrm{balance}} = \sum_i t_i / (K C_0)$ |
 | Ideal first-unit lead time | $T_{\mathrm{MLT,ideal}} \approx K C_0$ |
 | WIP | $\overline{I} = R_{\mathrm{line}}\,\overline{T}_{\mathrm{MLT}}$ |
-: Assembly-line measures {#tbl-msm-line}
+
+: Assembly-line measures
 
 The assembly line is where takt time matters most: takt sets the upper limit for every station workload, and line balancing assigns tasks so that each $w_s$ fits under that limit (@sec-msm-takt).
 
-**Production time from an empty $K$-station synchronous line.** If $Q_s = \lceil Q/y \rceil$ units must be started to obtain approximately $Q$ good units,
-$$
+**Production time from an empty** $K$-station synchronous line. If $Q_s = \lceil Q/y \rceil$ units must be started to obtain approximately $Q$ good units, $$
 T_{\mathrm{prod}} \approx \frac{(K + Q_s - 1)\,C_0}{A_{\mathrm{line}}}.
-$$ {#eq-msm-line-prod}
-More generally, lead time is
-$$
+$$ {#eq-msm-line-prod} More generally, lead time is $$
 T_{\mathrm{MLT}} = \sum_s t_s + \sum_s t_{\mathrm{buffer},s} + T_{\mathrm{stoppages}}.
-$$
-In an ideal single-piece paced line with no external buffers, WIP is approximately one unit per occupied station.
+$$ In an ideal single-piece paced line with no external buffers, WIP is approximately one unit per occupied station.
 
-**Availability of an unbuffered line.** If all stations must operate and station failures are independent,
-$$
+**Availability of an unbuffered line.** If all stations must operate and station failures are independent, $$
 A_{\mathrm{line}} \approx \prod_{s=1}^{K} A_s.
-$$
-This product approximation should not be used blindly for buffered lines, because buffers allow upstream or downstream stations to continue temporarily after a failure. Assembly-line balancing research formalizes cycle time as a constraint on station workloads and studies the assignment of tasks to stations [@scholl2006state].
+$$ This product approximation should not be used blindly for buffered lines, because buffers allow upstream or downstream stations to continue temporarily after a failure. Assembly-line balancing research formalizes cycle time as a constraint on station workloads and studies the assignment of tasks to stations [@scholl2006state].
 
 ::: {#exm-msm-line}
 ## Assembly-line measures
@@ -1114,7 +1091,7 @@ $Q_s = \lceil 1000/0.98 \rceil = 1021$, so by @eq-msm-line-prod, $T_{\mathrm{pro
 Suppose a continuous process contains stages with nominal flow capacities $r_k$, in kilograms/hour, liters/minute, or another flow unit.
 
 | Measure | Formula |
-|:--|:--|
+|:-----------------------------------|:-----------------------------------|
 | Nominal bottleneck flow rate | $r_0 = \min_k r_k$ |
 | Effective good-output rate | $R_{\mathrm{cont}} \approx A_{\mathrm{line}}\,y\,r_0$ |
 | Capacity during $H$ | $K_{\mathrm{cont}}(H) = H A_{\mathrm{line}}\,y\,r_0$ |
@@ -1124,14 +1101,15 @@ Suppose a continuous process contains stages with nominal flow capacities $r_k$,
 | Ideal plug-flow residence time | $T_{\mathrm{residence}} = V/q$ |
 | Material WIP | $\overline{I}_{\mathrm{material}} = R_{\mathrm{material}}\,T_{\mathrm{residence}}$ |
 | Equivalent unit cycle time (unit of mass $m_u$) | $C_{\mathrm{equivalent}} = m_u/R_{\mathrm{mass}}$ |
-: Continuous-production measures {#tbl-msm-continuous}
+
+: Continuous-production measures
 
 For a truly continuous process, "cycle time per piece" may not be physically meaningful. Flow rate, residence time, and material inventory are usually better measures; the takt idea survives as a required flow rate $D/T_{\mathrm{avail}}$. A continuous-setting extension confirms that the WIP–throughput–time relationship applies to continuous production [@jodlbauer2006little].
 
 ### Summary comparison {.unnumbered .unlisted}
 
 | Measure | Job shop | Batch | Assembly line | Continuous |
-|:--|:--|:--|:--|:--|
+|:--------------|:--------------|:--------------|:--------------|:--------------|
 | Cycle time | $H/N_{g,j}$, normally by product | $(p + s/B)/(Ay)$ | $\max_s w_s$, then adjust for availability and yield | $m_u/R_{\mathrm{mass}}$ for an equivalent unit |
 | Takt time | Rarely meaningful plant-wide; by product family | $T_{\mathrm{avail}}/D$ per product | $T_{\mathrm{avail}}/D$; limits every station workload | Required flow rate $D/T_{\mathrm{avail}}$ |
 | Rate | $N_{g,j}/H$ | $Ay/(p + s/B)$ | $A_{\mathrm{line}}\,y/C_0$ | $A_{\mathrm{line}}\,y\,r_0$ |
@@ -1141,7 +1119,8 @@ For a truly continuous process, "cycle time per piece" may not be physically mea
 | Lead time | Processing plus substantial queueing | Batch formation plus queue and batch processing | Transit through stations and buffers | Material residence time |
 | WIP | Jobs in queues and processing | Waiting and active batches | Units at stations and in buffers | Mass or volume inside the process |
 | Primary constraint | Loaded work center | Setup–batch-size trade-off | Slowest station | Flow bottleneck |
-: Measures by production type {#tbl-msm-summary-systems}
+
+: Measures by production type
 
 ## Chapter summary {.unnumbered}
 
@@ -1221,3 +1200,6 @@ For a truly continuous process, "cycle time per piece" may not be physically mea
 - @alavian2021precise: precise estimation of MTBF and MTTR from shop-floor data.
 - @scholl2006state: exact and heuristic procedures for simple assembly-line balancing.
 - @hopp2008factory and @groover2015automation: textbook treatments of all measures in this chapter.
+
+
+[^ch_manufacturing_system_metrics_new-3]: **MTBM** (mean time between maintenance) is the average operating time between successive maintenance actions of any kind, corrective or preventive; **MMT** (mean maintenance time) is the average duration of the hands-on work in one maintenance action, corrective or preventive, weighted by how often each type occurs; and **MLDT** (mean logistics delay time) is the average time a maintenance action spends waiting rather than being worked on, for example for spare parts, tools, technicians, transport, permits, or administrative approval. If corrective actions occur at rate $\lambda$ with mean duration $\overline{M}_{ct}$, and preventive actions occur at rate $f_{pt}$ with mean duration $\overline{M}_{pt}$, both per unit of operating time, then $\mathrm{MTBM} = 1/(\lambda + f_{pt})$ and $\mathrm{MMT} = (\lambda\,\overline{M}_{ct} + f_{pt}\,\overline{M}_{pt})/(\lambda + f_{pt})$.

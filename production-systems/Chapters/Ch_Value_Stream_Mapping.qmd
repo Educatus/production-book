@@ -1,6 +1,35 @@
 # Value Stream Mapping {#sec-vsm}
 
+::: {style="text-align: right; font-size: 0.85em; margin-bottom: 2rem;"}
+```{=latex}
+\begin{flushright}\small
+```
+
+*You can observe a lot by watching.*\
+--- Yogi Berra
+
+*I skate to where the puck is going to be, not where it's been.*\
+--- Wayne Gretzky
+
+```{=latex}
+\end{flushright}
+```
+:::
+## Introduction
+
+Improving the performance of individual manufacturing processes does not necessarily improve the performance of the production system as a whole. Poor coordination among processes, excessive inventories, unnecessary transportation, and disconnected production schedules can create substantial delays even when individual operations are efficient. Understanding these interactions requires examining the entire flow of materials and information rather than evaluating each process independently.
+
+**Value Stream Mapping (VSM)** is a Lean manufacturing method used to visualize, analyze, and redesign the material and information flows associated with a particular product family. **Its primary objective is to improve the performance of the entire value stream by identifying sources of waste, reducing interruptions and delays, and designing a more effective flow of production in response to customer demand** [@rother1999learning].
+
+VSM accomplishes this through two complementary representations. The **current-state map**, developed from direct observation and operational measurements, describes existing processes, inventories, information flows, and production lead times. The **future-state map** establishes a target operating design based on continuous flow, pull production, coordinated scheduling, and targeted process improvements. An implementation plan then translates this design into actions with measurable objectives and assigned responsibilities.
+
+This chapter develops the principles and procedures required to select a product family, establish mapping boundaries, recognize VSM symbols, collect and interpret operational data, construct and analyze current-state maps, design future-state maps, and implement improvements. Throughout the chapter, VSM is treated as a **system-level analysis and improvement method**, rather than merely a technique for documenting production processes.
+
+
+
 ::: {.callout-note appearance="simple" icon=false}
+
+
 ## Learning objectives
 
 After this chapter you will be able to:
@@ -129,19 +158,372 @@ planning. It prevents these topics from being optimized independently.
 9. Review actual results and draw the next future state.
 
 ::: {#exm-vsm-local-global}
-**Worked example - local efficiency versus value-stream performance.** A
-machining department increases batch size from 100 to 500 units to reduce
-the percentage of time spent on changeovers. Machine utilization rises,
-but downstream assembly consumes only 100 units per day.
+**Worked example: Local efficiency versus value-stream performance.**
+
+A machining department supplies components to a downstream assembly
+line. Assembly consumes 100 components per day, and the machining
+department operates one 8-hour shift per day.
+
+The machining department uses a single CNC machine with the following
+operating characteristics:
+
+| Parameter | Value |
+|:--|--:|
+| Available production time | 480 min/day |
+| Processing time | 2 min/component |
+| Setup time per batch | 60 min |
+| Downstream assembly demand | 100 components/day |
+| Initial batch size | 100 components |
+| Proposed batch size | 500 components |
+
+Management proposes increasing the machining batch size from 100 to
+500 components to reduce the proportion of production time spent on
+changeovers.
+
+Assume that the machine experiences no breakdowns, all components
+meet quality requirements, demand is constant, and completed batches
+are transferred to assembly as single lots. Production is scheduled
+to replenish the quantity consumed by assembly. Sufficient initial
+inventory is available to prevent assembly shortages during machining.
+
+**Determine:**
+
+1. The setup time per component for each batch size.
+2. The total machining time required to produce each batch.
+3. The average daily machine workload and utilization.
+4. The inventory coverage associated with each completed batch.
+5. The average cycle inventory and inventory residence time.
+6. Whether increasing batch size improves overall value-stream
+   performance.
 :::
 
 ::: {.callout-tip collapse="true" title="Solution"}
-The department-level metric improves, but the larger batch creates four
-additional days of inventory each time the lot is produced. The value
-stream experiences longer lead time, more hidden defects, and slower
-response to demand changes. A VSM makes this tradeoff visible by linking
-the machine's data box, the inventory triangle, downstream demand, and
-the production-control signal.
+
+**Step 1. Calculate setup time per component.**
+
+The setup time allocated to each component is
+
+$$
+s_u=\frac{s}{B},
+$$
+
+where $s=60$ min is the setup time and $B$ is the batch size.
+
+For a batch of 100 components,
+
+$$
+s_{u,100}=\frac{60}{100}
+=0.60\text{ min/component}.
+$$
+
+For a batch of 500 components,
+
+$$
+s_{u,500}=\frac{60}{500}
+=0.12\text{ min/component}.
+$$
+
+The percentage reduction in setup time per component is
+
+$$
+\frac{0.60-0.12}{0.60}\times100
+=80\%.
+$$
+
+The larger batch therefore improves local setup efficiency.
+
+**Step 2. Calculate total batch-processing time.**
+
+For a serial machining process, the elapsed time required to
+complete a batch is
+
+$$
+T_B=s+Bp,
+$$
+
+where $p=2$ min/component.
+
+For 100 components,
+
+$$
+T_{B,100}=60+100(2)
+=260\text{ min}.
+$$
+
+For 500 components,
+
+$$
+T_{B,500}=60+500(2)
+=1{,}060\text{ min}.
+$$
+
+The larger batch requires
+
+$$
+\frac{1{,}060}{480}=2.21
+$$
+
+production shifts to complete, assuming processing can continue
+across shifts without additional setup.
+
+Thus, although setup time per component decreases, the elapsed
+time required to complete the entire batch increases substantially.
+
+**Step 3. Calculate average daily machine workload and utilization.**
+
+Downstream assembly consumes 100 components per day. Under
+steady-state conditions, machining must therefore produce an
+average of 100 components per day.
+
+For batches of 100 components, one setup is required each day.
+
+The daily workload is
+
+$$
+\mathcal{W}_{100}=100(2)+60
+=260\text{ min/day}.
+$$
+
+The corresponding planned machine utilization is
+
+$$
+\rho_{100}=\frac{260}{480}
+=54.17\%.
+$$
+
+For batches of 500 components, one setup is required every
+five production days.
+
+The average daily setup time becomes
+
+$$
+\frac{60}{5}=12\text{ min/day}.
+$$
+
+Therefore, the average daily workload is
+
+$$
+\mathcal{W}_{500}=100(2)+12
+=212\text{ min/day}.
+$$
+
+The corresponding planned utilization is
+
+$$
+\rho_{500}=\frac{212}{480}
+=44.17\%.
+$$
+
+**Interpretation.**
+
+Increasing batch size reduces planned machine utilization from
+54.17% to 44.17%.
+
+This is not a deterioration in operating performance. The machine
+performs the same amount of productive processing with fewer
+changeovers.
+
+The reduction in required machine time is
+
+$$
+260-212=48\text{ min/day}.
+$$
+
+Thus, the larger batch releases 48 minutes of machine capacity
+per day.
+
+Importantly, **reducing setup time does not automatically increase
+machine utilization**. When demand remains constant, reducing
+required workload generally decreases utilization while increasing
+available capacity.
+
+**Step 4. Calculate inventory coverage.**
+
+Inventory coverage expresses how many days of downstream demand
+are represented by one completed batch.
+
+Let $D=100$ components/day.
+
+Then
+
+$$
+T_{\mathrm{coverage}}=\frac{B}{D}.
+$$
+
+For the smaller batch,
+
+$$
+T_{\mathrm{coverage},100}
+=\frac{100}{100}
+=1\text{ day}.
+$$
+
+For the larger batch,
+
+$$
+T_{\mathrm{coverage},500}
+=\frac{500}{100}
+=5\text{ days}.
+$$
+
+Therefore,
+
+$$
+\Delta T_{\mathrm{coverage}}
+=5-1
+=4\text{ days}.
+$$
+
+Each completed 500-component batch represents four additional
+days of downstream demand compared with a 100-component batch.
+
+However, inventory coverage is not the same as average inventory
+residence time.
+
+**Step 5. Calculate average cycle inventory and residence time.**
+
+Assume that completed batches replenish the downstream inventory
+buffer as single lots, assembly consumes components at a constant
+rate, and safety stock is excluded.
+
+Under these idealized conditions, inventory decreases from $B$
+to zero between replenishments.
+
+Average cycle inventory is therefore
+
+$$
+\overline{I}=\frac{B}{2}.
+$$
+
+For batches of 100 components,
+
+$$
+\overline{I}_{100}=\frac{100}{2}
+=50\text{ components}.
+$$
+
+For batches of 500 components,
+
+$$
+\overline{I}_{500}=\frac{500}{2}
+=250\text{ components}.
+$$
+
+The increase in average cycle inventory is
+
+$$
+\Delta\overline{I}
+=250-50
+=200\text{ components}.
+$$
+
+Using Little's Law,
+
+$$
+\overline{I}=R\overline{T},
+$$
+
+where the downstream consumption rate is
+
+$$
+R=100\text{ components/day},
+$$
+
+the average residence time in the inventory buffer is
+
+$$
+\overline{T}=\frac{\overline{I}}{R}.
+$$
+
+For the smaller batch,
+
+$$
+\overline{T}_{100}
+=\frac{50}{100}
+=0.5\text{ day}.
+$$
+
+For the larger batch,
+
+$$
+\overline{T}_{500}
+=\frac{250}{100}
+=2.5\text{ days}.
+$$
+
+Thus,
+
+$$
+\Delta\overline{T}
+=2.5-0.5
+=2\text{ production days}.
+$$
+
+The larger batch increases average downstream inventory residence
+time by approximately two production days under the stated
+idealized inventory assumptions.
+
+These residence times describe only the downstream inventory
+buffer, not the complete manufacturing lead time.
+
+**Step 6. Compare local and value-stream performance.**
+
+| Performance measure | Batch 100 | Batch 500 |
+|:--|--:|--:|
+| Setup time per component | 0.60 min | 0.12 min |
+| Total batch-processing time | 260 min | 1,060 min |
+| Average machine workload | 260 min/day | 212 min/day |
+| Planned machine utilization | 54.17% | 44.17% |
+| Released capacity | Baseline | 48 min/day |
+| Inventory coverage | 1 day | 5 days |
+| Average cycle inventory | 50 units | 250 units |
+| Average inventory residence time | 0.5 day | 2.5 days |
+
+The larger batch improves local setup efficiency and releases
+machining capacity.
+
+However, it also increases average cycle inventory by 200
+components and average downstream inventory residence time by
+two production days.
+
+Furthermore, the larger batch takes longer to complete and may
+delay the detection of quality problems or the response to
+changes in customer demand.
+
+These effects illustrate the distinction between improving an
+individual operation and improving the entire value stream.
+
+**Step 7. Interpret the results using Value Stream Mapping.**
+
+A Value Stream Map (VSM) makes the trade-off visible by connecting:
+
+1. **Machining data box:** Processing time, changeover time,
+   available production time, and batch size.
+2. **Inventory triangle:** Components accumulated between machining
+   and assembly, expressed as quantity and days of demand.
+3. **Downstream assembly:** The customer process consuming
+   100 components per day.
+4. **Production-control signal:** The information that determines
+   when machining starts another batch and how much it produces.
+
+The VSM reveals that a local reduction in setup time per component
+can coexist with higher inventory and longer material residence time.
+
+**Engineering conclusion.**
+
+Increasing batch size from 100 to 500 components reduces setup
+time per component by 80% and releases 48 minutes of machining
+capacity per day. However, it increases average cycle inventory
+from 50 to 250 components and average downstream inventory
+residence time from 0.5 to 2.5 production days.
+
+The larger batch therefore improves local setup efficiency but
+does not necessarily improve overall value-stream performance.
+
+The Industrial Engineer should evaluate setup efficiency,
+inventory, lead time, responsiveness, and downstream demand
+together rather than optimize machine-level measures in isolation.
+
 :::
 
 ::: {.callout-warning}
@@ -1174,17 +1556,17 @@ work; they possess information that no transaction log fully captures.
 Key formulas:
 
 $$
-\boxed{T_t=\frac{T_a}{D}}
+T_t=\frac{T_a}{D}
 \qquad
-\boxed{d_j=\frac{I_j}{D_{day}}}
+d_j=\frac{I_j}{D_{day}}
 \qquad
-\boxed{\mathrm{PCE}=\frac{T_{VA}}{T_L}\times100\%}
+\mathrm{PCE}=\frac{T_{VA}}{T_L}\times100\%
 $$
 
 $$
-\boxed{P=T_tq_p}
+P=T_tq_p
 \qquad
-\boxed{N_k=\left\lceil\frac{DL_r(1+s)}{C}\right\rceil}
+N_k=\left\lceil\frac{DL_r(1+s)}{C}\right\rceil
 $$
 
 ## Exercises {.unnumbered}

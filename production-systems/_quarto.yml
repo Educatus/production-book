@@ -6,7 +6,7 @@ lang: en
 
 book:
   title: "Integrated Production Systems"
-  author: "Dr. Ernesto Garcia"
+  author: "Dr. Ernesto L. García C."
   date: "11/30/2026"
   site-url: https://Educatus.github.io/Production-Book/
   repo-url: https://github.com/Educatus/Production-Book
@@ -19,9 +19,12 @@ book:
     - intro.qmd
     - Chapters/Ch_Production_Systems.qmd
     - Chapters/Ch_Manufacturing_System_Metrics_New.qmd
+    - Chapters/Ch_Manufacturing_Costs.qmd
     - Chapters/Ch_OEE.qmd
     - Chapters/Ch_Value_Stream_Mapping.qmd
+    - Chapters/Ch_Single_Station_Cell.qmd
     - Chapters/Ch_Manual_Assy_Lines.qmd
+    - Chapters/Ch_Automated_Assy_Lines.qmd
     - summary.qmd
     - references.qmd
 

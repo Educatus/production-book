@@ -19,6 +19,15 @@
 ```
 :::
 
+## Introduction
+
+A machine scheduled for a full shift rarely spends that shift making good product at its best speed. It stops for breakdowns and changeovers, runs below its ideal rate because of jams and minor stoppages, and consumes time on units that are later scrapped or reworked. These losses are often invisible in routine production reports, yet together they can absorb a large share of planned capacity: in the ampoule-filling machine studied in this chapter, only 58% of the planned production time produced good output (@exm-oee-rapid).
+
+Overall Equipment Effectiveness (OEE) makes these losses visible. Developed as the central metric of Total Productive Maintenance [@nakajima1988introduction] and now included among the manufacturing key performance indicators of ISO 22400-2 [@iso2014kpi], OEE expresses equipment performance as a single fraction of planned time and decomposes it into Availability, Performance, and Quality. Its importance is practical. A capacity estimate based on nameplate speed and no stoppages overstates real capacity by the factor $1/\mathrm{OEE}$, and capacity recovered by reducing losses often costs far less than new equipment. OEE therefore informs capacity planning, maintenance priorities, and investment decisions.
+
+The chapter builds the OEE time model and the six big losses (@sec-oee-timemodel), defines the three factors and proves that their product equals the rapid method (@sec-oee-factors and @sec-oee-product), and extends the measure to calendar time and production lines (@sec-oee-teep and @sec-oee-case). It also stresses the limits of OEE: the measure is only as sound as its ideal cycle time and its good-unit count, and a low value at one station does not by itself identify the bottleneck of a line. The epigraphs anticipate the central lesson: lost capacity is recovered not by hurrying, but by running steadily and doing the work right the first time.
+
+
 ::: {.callout-note appearance="simple" icon="false"}
 ## Learning objectives
 
@@ -76,7 +85,7 @@ OEE is generally credited to Seiichi Nakajima and the Japan Institute of Plant M
 ## Overall Equipment Effectiveness
 
 Let $T_{\mathrm{pp}}$ be the planned production time of a piece of equipment over a reporting period, $t^{*}$ its ideal cycle time, and $G$ the number of good units it produced in that period. The Overall Equipment Effectiveness is the ratio of the fully productive time to the planned production time: $$
-\boxed{\mathrm{OEE} = \frac{T_{\mathrm{fp}}}{T_{\mathrm{pp}}} = \frac{t^{*}\,G}{T_{\mathrm{pp}}} = \frac{G}{r^{*}\,T_{\mathrm{pp}}}}
+\mathrm{OEE} = \frac{T_{\mathrm{fp}}}{T_{\mathrm{pp}}} = \frac{t^{*}\,G}{T_{\mathrm{pp}}} = \frac{G}{r^{*}\,T_{\mathrm{pp}}}
 $$ {#eq-oee-rapid} where $0 \le \mathrm{OEE} \le 1$ whenever $t^{*}$ is a true lower bound on the cycle time. Equation @eq-oee-rapid is called the **rapid method** because it requires only three numbers [@appaloosa2021oee]. The denominator $r^{*} T_{\mathrm{pp}}$ is the maximum number of units the equipment could have produced in the planned time.
 :::
 
@@ -176,7 +185,7 @@ $$ so that $T_{\mathrm{pp}} = T_{\mathrm{fp}} + L_A + L_P + L_Q$. The losses $L_
 | Quality $L_Q$ | 5\. Defects and rework | Scrap and reworked units in steady state | Quality |
 | Quality $L_Q$ | 6\. Start-up (yield) losses | Scrap until the process stabilizes after start-up | Quality |
 
-: The six big losses and their place in the OEE time model
+: The six big losses and their place in the OEE time model {#tbl-oee-sixlosses}
 
 ::: callout-important
 ## Why is it important?
@@ -268,7 +277,7 @@ The three factors decompose the time model of @def-oee-timemodel into ratios bet
 ## Availability (OEE)
 
 $$
-\boxed{A = \frac{T_{\mathrm{op}}}{T_{\mathrm{pp}}} = \frac{T_{\mathrm{pp}} - T_{\mathrm{down}}}{T_{\mathrm{pp}}}}
+A = \frac{T_{\mathrm{op}}}{T_{\mathrm{pp}}} = \frac{T_{\mathrm{pp}} - T_{\mathrm{down}}}{T_{\mathrm{pp}}}
 $$ {#eq-oee-availability} with $0 \le A \le 1$.
 :::
 
@@ -339,7 +348,7 @@ Explain to a maintenance technician why a machine with no breakdowns can still h
 ## Performance
 
 $$
-\boxed{P = \frac{T_{\mathrm{net}}}{T_{\mathrm{op}}} = \frac{t^{*}N}{T_{\mathrm{op}}} = \frac{N}{r^{*}\,T_{\mathrm{op}}}}
+P = \frac{T_{\mathrm{net}}}{T_{\mathrm{op}}} = \frac{t^{*}N}{T_{\mathrm{op}}} = \frac{N}{r^{*}\,T_{\mathrm{op}}}
 $$ {#eq-oee-performance} with $0 \le P \le 1$ when $t^{*}$ is a valid lower bound on the cycle time.
 :::
 
@@ -412,7 +421,7 @@ Explain why a machine that "never stopped" can still have a Performance of 80%. 
 ## Quality
 
 $$
-\boxed{Q = \frac{T_{\mathrm{fp}}}{T_{\mathrm{net}}} = \frac{G}{N}}
+Q = \frac{T_{\mathrm{fp}}}{T_{\mathrm{net}}} = \frac{G}{N}
 $$ {#eq-oee-quality} where $G$ includes only units that are right first time; scrapped units, reworked units, and start-up rejects are excluded.
 :::
 
@@ -481,7 +490,7 @@ Explain why a reworked unit lowers OEE even though it is eventually shipped. The
 ## Factor form of OEE
 
 $$
-\boxed{\mathrm{OEE} = A \times P \times Q}
+\mathrm{OEE} = A \times P \times Q
 $$ {#eq-oee-product} **Proof of equivalence with @eq-oee-rapid.** Substituting @eq-oee-availability, @eq-oee-performance, and @eq-oee-quality, $$
 A\,P\,Q = \frac{T_{\mathrm{op}}}{T_{\mathrm{pp}}} \cdot \frac{t^{*}N}{T_{\mathrm{op}}} \cdot \frac{G}{N} = \frac{t^{*}G}{T_{\mathrm{pp}}} = \frac{T_{\mathrm{fp}}}{T_{\mathrm{pp}}}.
 $$ The intermediate quantities $T_{\mathrm{op}}$ and $N$ cancel, so the identity holds exactly for any data, provided the same $t^{*}$, $N$, and $G$ are used in all factors. $\blacksquare$
@@ -494,7 +503,7 @@ $$ The intermediate quantities $T_{\mathrm{op}}$ and $N$ cancel, so the identity
 | about 60% | Focused improvement projects are needed |
 | below 50% | Substantial gains are required urgently |
 
-: Commonly used OEE reference levels
+: Commonly used OEE reference levels {#tbl-oee-benchmarks}
 
 ::: callout-important
 ## Why is it important?
@@ -564,7 +573,7 @@ Explain why the rapid method and the factor method must always agree, without us
 - @muchiri2008performance: the gap between theoretical OEE definitions and industrial practice.
 :::
 
-## Utilization, TEEP, and line-level extensions {#sec-oee-teep}
+## Utilization, Total Effective Equipment Performance (TEEP), and line-level extensions {#sec-oee-teep}
 
 **In plain terms,** OEE judges how well the equipment used the time it was *scheduled* to work. TEEP widens the view to *all* calendar time, so it also shows how much time was never scheduled at all. Line-level measures widen the view in a different direction: from one machine to a chain of machines that feed one another.
 
@@ -573,7 +582,7 @@ Explain why the rapid method and the factor method must always agree, without us
 
 Let $T_{\mathrm{cal}}$ be the calendar time of the period. The utilization (loading) and the Total Effective Equipment Performance are $$
 U = \frac{T_{\mathrm{pp}}}{T_{\mathrm{cal}}}, \qquad
-\boxed{\mathrm{TEEP} = U \times \mathrm{OEE} = \frac{t^{*}G}{T_{\mathrm{cal}}}}
+\mathrm{TEEP} = U \times \mathrm{OEE} = \frac{t^{*}G}{T_{\mathrm{cal}}}
 $$ {#eq-oee-teep} TEEP measures good output at ideal speed as a fraction of all the time in the period [@muchiri2008performance].
 :::
 
@@ -660,7 +669,7 @@ A pharmaceutical line has three stations in series: a filler (M1), a capper (M2)
 | M2 Capper | 70 | 15 | 21,670 | 110 |
 | M3 Labeller | 65 | 25 | 21,560 | 220 |
 
-: Shift data for the three-station line
+: Shift data for the three-station line {#tbl-oee-case-data}
 
 **Step 1: station OEE.** Applying @eq-oee-availability, @eq-oee-performance, @eq-oee-quality, and @eq-oee-product to each station gives @tbl-oee-case-results.
 
@@ -670,7 +679,7 @@ A pharmaceutical line has three stations in series: a filler (M1), a capper (M2)
 | M2 Capper   |                     435 | 0.9667 | 0.7117 | 0.9949 | 0.6844 |
 | M3 Labeller |                     425 | 0.9444 | 0.7805 | 0.9898 | 0.7296 |
 
-: OEE by station
+: OEE by station {#tbl-oee-case-results}
 
 For example, for M1: $A = 410/450 = 0.9111$, $P = 22{,}000/(60 \times 410) = 22{,}000/24{,}600 = 0.8943$, $Q = 21{,}670/22{,}000 = 0.9850$, and $\mathrm{OEE} = 0.8026$.
 
